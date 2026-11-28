@@ -10,3 +10,5 @@
 - `src/storage.mjs`：`openStore()`、`saveProject(db,localKey,asset)`、`listProjects(db)`、`deleteProject(db,localKey)`。回傳 transaction 完成的 Promise；錯誤會 reject。後續獨立工具應使用自己的 DB 名稱。
 
 建立新類型 chord／arrangement 時不能假裝它符合 melody v0.1。可先交換明確具體化的 melody notes；需要新的結構時另提共用契約版本。音高 69=440Hz；PPQ 固定 960；休止用空隙與 lengthTicks 保留。單獨改 assistance 不改 notes。
+
+Phase 1.1：`creative.mjs` 的 `candidate(asset,options)` 為純函式，回傳 fingerprint 與具體notes／可選建軌；`acceptCandidate(asset,draft,mode)` 檢查失效後回傳新的原子snapshot。`groove.mjs` 提供版本化具體hits、`grooveHits`、`drum` 和 `mixGroove`。`renderAsset` / `renderAsync` 新增 `includeGroove`（預設false），transport播放明確傳true；不擴充共同WMF核心欄位。`creative-ui.mjs` 以回呼與 `paint:change` 事件接既有app，不持有正式作品資料的第二份權威副本。

@@ -1,3 +1,4 @@
+import {grooves} from '../src/groove.mjs';
 import {AudioEngine,renderAsync,renderAsset} from '../src/audio.mjs';import {blank,clone,compileStroke,eraseRange,History} from '../src/domain.mjs';import {openStore,saveProject,listProjects,deleteProject,transact} from '../src/storage.mjs';
 const output=document.querySelector('#results'),results={userAgent:navigator.userAgent,started:new Date().toISOString(),checks:[]};
 const engine=new AudioEngine(),wait=ms=>new Promise(r=>setTimeout(r,ms));let stressTimer;
@@ -22,7 +23,7 @@ document.querySelector('#quick').onclick=async()=>{try{
  let failed=false;try{await transact(db,'readonly',s=>s.put({key:'not-written',asset:a}));}catch{failed=true;}check('storage failure propagates rejection',failed);db.close();engine.stop();results.quickComplete=true;show();
  }catch(e){report(e);}};
 document.querySelector('#stress').onclick=async()=>{try{
- engine.stop();clearInterval(stressTimer);const a=blank('loop stress');a.lengthTicks=960;a.tempoBpm=120;a.notes=[{id:'first',trackId:'lead',startTick:0,durationTicks:240,pitch:60,velocity:.3}];engine.setVolume(.04);const before=engine.scheduled;await engine.play(a,{loop:true});const began=engine.ctx.currentTime;let last=engine.position(),wrapped=0,jitter=0;
+ engine.stop();clearInterval(stressTimer);const a=blank('loop stress');a.extensions['codex.groove']={...grooves[0],version:1,enabled:true,volume:.35};a.lengthTicks=960;a.tempoBpm=120;a.notes=[{id:'first',trackId:'lead',startTick:0,durationTicks:240,pitch:60,velocity:.3}];engine.setVolume(.04);const before=engine.scheduled;await engine.play(a,{loop:true});const began=engine.ctx.currentTime;let last=engine.position(),wrapped=0,jitter=0;
  stressTimer=setInterval(()=>{try{const elapsed=engine.ctx.currentTime-began,position=engine.position();if(position<last)wrapped++;last=position;const expected=((engine.ctx.currentTime-engine.started)*1920)%960;jitter=Math.max(jitter,Math.abs(position-expected));results.stress={elapsedSeconds:+elapsed.toFixed(2),sources:engine.sources.size,scheduled:engine.scheduled-before,wrapped,maxSources:engine.maxSources,positionErrorTicks:jitter};show();if(elapsed>=120){clearInterval(stressTimer);engine.stop();setTimeout(()=>{const s=results.stress;check('2-minute real AudioContext loop',s.elapsedSeconds>=120&&s.scheduled>=240&&s.sources<=3&&engine.sources.size===0,{...s,sourcesAfterStop:engine.sources.size});results.stressComplete=true;show();},100);}}catch(e){clearInterval(stressTimer);report(e);}},100);
  }catch(e){report(e);}};
 document.querySelector('#stop').onclick=()=>{clearInterval(stressTimer);engine.stop();results.stopped=true;show();};

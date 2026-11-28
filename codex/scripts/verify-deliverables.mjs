@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {readFile,readdir,writeFile} from 'node:fs/promises';import assert from 'node:assert/strict';import {importWild} from '../src/validation.mjs';
-const schema=JSON.parse(await readFile('contracts/wmf-melody-v0.1.schema.json','utf8')),files=await readdir('evaluation');let wmf=0,wav=0,midi=0;
+const schema=JSON.parse(await readFile('contracts/wmf-melody-v0.1.schema.json','utf8')),files=(await readdir('evaluation',{withFileTypes:true})).filter(e=>e.isFile()).map(e=>e.name);let wmf=0,wav=0,midi=0;
 for(const name of files){const b=await readFile(`evaluation/${name}`);
  if(name.endsWith('.wild.json')){importWild(b.toString('utf8'),schema);wmf++;}
  if(name.endsWith('.wav')){const v=new DataView(b.buffer,b.byteOffset,b.byteLength);assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WAVE');assert.equal(v.getUint32(24,true),44100);assert.equal(v.getUint16(22,true),1);assert.equal(v.getUint16(34,true),16);assert.equal(v.getUint32(40,true),b.length-44);wav++;}

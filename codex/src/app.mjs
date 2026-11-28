@@ -1,3 +1,4 @@
+import {installCreative} from './creative-ui.mjs';
 import {blank,presets,scales,uid,clone,clamp,snapPitch,compileStroke,eraseRange,History,curveAt,sliceNote,ticksToSeconds,transformNotes} from './domain.mjs';
 import {importWild,exportWild,validateAsset} from './validation.mjs';
 import {AudioEngine,renderAsync,wavBytes} from './audio.mjs';
@@ -9,15 +10,15 @@ const schema=await fetch(new URL('../contracts/wmf-melody-v0.1.schema.json',impo
 let asset=blank(),projectKey=uid('local'),db,saveQueue=Promise.resolve(),saveTimer,saveGeneration=0;
 let history=new History(),brush='pencil',tool='draw',trackId='lead',selected=[],low=48,zoom=1,raw=false,gesture=null,cursor={tick:960,pitch:60},variation=null;
 const canvas=$('canvas'),ctx=canvas.getContext('2d'),colors=['#bb5b41','#467d76','#a18b4a','#78648d','#699087'];
-let toastTimer;
+let toastTimer,creativeOverlay=null,creativeUI=null;
 function message(text){if($('dialog').open){let status=$('dialog-status');if(!status){status=document.createElement('p');status.id='dialog-status';status.setAttribute('role','status');$('dialog-content').append(status);}status.textContent=text;} $('message').textContent=text;$('message').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('message').style.display='none',5500);}
 const engine=new AudioEngine(text=>{syncTransport();if(text==='正在準備聲音…')message(text);if(text.includes('暫停')||text.includes('結束'))message(text);});engine.setVolume(.65);
 function safe(fn){return async(...args)=>{try{return await fn(...args);}catch(e){message(e.message);}};}
 function on(id,event,fn){$(id).addEventListener(event,safe(fn));}
 function currentTrack(){return asset.tracks.find(t=>t.id===trackId)||asset.tracks[0];}
 function currentPatch(){return asset.patches.find(p=>p.id===currentTrack().patchId);}
-function pauseEdit(){if(engine.playing){engine.pause();message('已暫停，修改後按播放聆聽。');}}
-function commit(next){validateAsset(next,schema);if(JSON.stringify(next)===JSON.stringify(asset))return;pauseEdit();history.push(asset);asset=next;selected=selected.filter(id=>asset.notes.some(n=>n.id===id));scheduleSave();sync();}
+function pauseEdit(){if(engine.playing&&engine.grooveOnly)return;if(engine.playing){engine.pause();message('已暫停，修改後按播放聆聽。');}}
+function commit(next){validateAsset(next,schema);if(engine.playing&&engine.grooveOnly&&next.tempoBpm!==asset.tempoBpm)engine.pause();if(JSON.stringify(next)===JSON.stringify(asset))return;pauseEdit();history.push(asset);asset=next;selected=selected.filter(id=>asset.notes.some(n=>n.id===id));scheduleSave();sync();}
 function change(fn){const next=clone(asset);fn(next);commit(next);}
 function scheduleSave(){clearTimeout(saveTimer);$('save-state').textContent='尚未儲存';saveTimer=setTimeout(()=>persist().catch(()=>{}),300);}
 async function persist(){
@@ -29,6 +30,7 @@ async function persist(){
 }
 async function replace(next,key=uid('local')){const saved=await persist();if(!saved&&asset.notes.length){download(exportWild(asset),filename()+'.wild.json','application/json');message('儲存不可用，已先下載原作備份。');}engine.stop();asset=clone(next);projectKey=key;history=new History();selected=[];trackId=asset.tracks[0].id;gesture=null;low=48;sync();await persist();}
 function sync(){
+ document.dispatchEvent(new Event('paint:change'));
  if(!asset.tracks.some(t=>t.id===trackId))trackId=asset.tracks[0].id;
  $('title').value=asset.title;$('tempo').value=asset.tempoBpm;$('bpm').textContent=asset.tempoBpm;
  $('note-count').textContent=`${asset.notes.length} 個聲音`;$('length-label').textContent=`${+(asset.lengthTicks/3840).toFixed(2)} 小節 · ${+ticksToSeconds(asset.lengthTicks,asset.tempoBpm).toFixed(1)} 秒`;
@@ -65,6 +67,8 @@ function draw(){
  const gridStep=Math.max(960,Math.ceil(asset.lengthTicks/960/64)*960);
  for(let t=0;t<=asset.lengthTicks;t+=gridStep){const x=xAt(t,d),bar=t%3840===0;ctx.strokeStyle=bar?'#ccd2c1':'#e6e8dc';ctx.lineWidth=bar?1:.7;ctx.beginPath();ctx.moveTo(x,d.top);ctx.lineTo(x,d.bottom);ctx.stroke();if(bar){ctx.fillStyle='#8d9486';ctx.fillText(`${t/3840+1}`,x+4,16);}}
  if(raw)for(const s of asset.strokes??[]){ctx.strokeStyle='#a8afa040';ctx.lineWidth=1.5;ctx.beginPath();s.points.forEach((p,i)=>{const x=xAt(s.startTick+p.x*(s.endTick-s.startTick),d),y=yAt(s.pitchHigh-p.y*(s.pitchHigh-s.pitchLow),d);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();}
+ const guide=creativeUI?.sketch();if(guide){ctx.fillStyle='#3b706510';for(let i=0;i<4;i++){const x=xAt(asset.lengthTicks*i/4,d);ctx.fillRect(x,d.top,(d.right-d.left)/4,d.bottom-d.top);ctx.fillStyle='#638171';ctx.fillText(guide[i+1],x+10,d.top+16);ctx.fillStyle=i%2?'#3b706508':'#3b706514';}}
+ if(creativeOverlay){ctx.save();ctx.globalAlpha=.5;ctx.strokeStyle='#426e8b';ctx.lineWidth=6;ctx.setLineDash([5,5]);for(const n of creativeOverlay.notes){ctx.beginPath();ctx.moveTo(xAt(n.startTick,d),yAt(n.pitch,d));ctx.lineTo(xAt(n.startTick+n.durationTicks,d),yAt(n.pitch,d));ctx.stroke();}ctx.restore();}
  const shown=gesture?.candidate??asset;
  for(const n of shown.notes){
   const tr=asset.tracks.findIndex(t=>t.id===n.trackId),sel=selected.includes(n.id),c=colors[tr%colors.length];ctx.globalAlpha=n.trackId===trackId?(.45+.55*n.velocity):.36;ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=sel?8:5;ctx.lineCap='round';
@@ -127,7 +131,7 @@ on('title','focus',()=>titleEditing=false);
 on('title','input',()=>{if(!titleEditing){history.push(asset);titleEditing=true;}asset.title=$('title').value.trim()||'未命名的旋律';scheduleSave();$('undo').disabled=false;});
 on('title','change',()=>{if(asset.title!==($('title').value.trim()||'未命名的旋律'))change(a=>a.title=$('title').value.trim()||'未命名的旋律');});
 on('undo','click',()=>{pauseEdit();asset=history.undo(asset);selected=[];scheduleSave();sync();});on('redo','click',()=>{pauseEdit();asset=history.redo(asset);selected=[];scheduleSave();sync();});
-on('play','click',async()=>{if(engine.playing)engine.pause();else {const range=loopRange();await engine.play(asset,{from:$('loop').getAttribute('aria-pressed')==='true'?range.start:engine.positionTick,to:$('loop').getAttribute('aria-pressed')==='true'?range.end:asset.lengthTicks,loop:$('loop').getAttribute('aria-pressed')==='true'});}syncTransport();});
+on('play','click',async()=>{if(engine.playing&&!engine.grooveOnly)engine.pause();else {const range=loopRange();await engine.play(asset,{from:$('loop').getAttribute('aria-pressed')==='true'?range.start:engine.positionTick,to:$('loop').getAttribute('aria-pressed')==='true'?range.end:asset.lengthTicks,loop:$('loop').getAttribute('aria-pressed')==='true'});}syncTransport();});
 function loopRange(){const start=clamp(Math.round((+$('loop-start').value-1)*960),0,asset.lengthTicks-1),end=clamp(Math.round(+$('loop-end').value*960),start+1,asset.lengthTicks);return{start,end};}
 on('stop','click',()=>{engine.stop();syncTransport();updatePlayhead();});on('loop','click',()=>{const b=$('loop');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');if(engine.playing){engine.pause();message('循環設定已更新，按播放繼續。');}});
 on('tempo','change',()=>change(a=>a.tempoBpm=+$('tempo').value));on('tempo','input',()=>$('bpm').textContent=$('tempo').value);
@@ -155,7 +159,7 @@ function closeModal(){if(variation){engine.stop();variation=null;syncTransport()
 on('close-dialog','click',closeModal);$('dialog').addEventListener('cancel',()=>{if(variation){engine.stop();variation=null;syncTransport();}});
 function action(parent,label,fn,cls=''){const b=el('button',label,cls);b.addEventListener('click',safe(fn));parent.append(b);return b;}
 function confirmAction(title,text,fn){const box=modal(title,text),row=el('div',undefined,'dialog-actions');box.append(row);action(row,'確認',async()=>{closeModal();await fn();},'dark');action(row,'取消',()=>{$('dialog').close();sync();});}
-function trackSettings(t){const box=modal('圖層設定','各層音量會保存在 WMF；音量設為 0 的圖層仍保留所有音符。');const name=el('input');name.value=t.name;name.maxLength=200;name.setAttribute('aria-label','圖層名稱');const label=el('label','圖層音量 '),gain=el('input');gain.type='range';gain.min=0;gain.max=100;gain.value=t.gain*100;label.append(gain);box.append(name,label);const row=el('div',undefined,'dialog-actions');box.append(row);action(row,'套用',()=>{change(a=>{const track=a.tracks.find(x=>x.id===t.id);track.name=name.value.trim()||'圖層';track.gain=+gain.value/100;});closeModal();},'dark');}
+function trackSettings(t){const box=modal('圖層設定','各層音量會保存在 WMF；音量設為 0 的圖層仍保留所有音符。');const name=el('input');name.value=t.name;name.maxLength=200;name.setAttribute('aria-label','圖層名稱');const label=el('label','圖層音量 '),gain=el('input');gain.type='range';gain.min=0;gain.max=100;gain.value=t.gain*100;label.append(gain);box.append(name,label);const mute=el('input'),solo=el('input');mute.type=solo.type='checkbox';mute.checked=!!t.extensions?.['codex.mix']?.mute;solo.checked=!!t.extensions?.['codex.mix']?.solo;const ml=el('label',' 靜音 '),sl=el('label',' 獨奏 ');ml.prepend(mute);sl.prepend(solo);box.append(ml,sl);const row=el('div',undefined,'dialog-actions');box.append(row);action(row,'套用',()=>{change(a=>{const track=a.tracks.find(x=>x.id===t.id);(track.extensions??={})['codex.mix']={mute:mute.checked,solo:solo.checked};track.name=name.value.trim()||'圖層';track.gain=+gain.value/100;});closeModal();},'dark');}
 on('tracks','contextmenu',e=>{e.preventDefault();trackSettings(currentTrack());});
 const layerSettings=el('button','圖層設定');layerSettings.id='track-settings';layerSettings.onclick=()=>trackSettings(currentTrack());$('add-track').after(layerSettings);
 on('help','click',()=>{const box=modal('你的第一筆旋律','橫向是時間，縱向是音高。每次抬筆之間的空白，會成為真正的休止。');const list=el('ul');['鉛筆把線條變成音符；水平線延成長音。毛筆保留滑音；噴槍留下有疏密的短顆粒。','溫室靠齊色票，野生保留半音，無重力保留小數音高。切換只改下一筆。','選取／移動：點聲音或拖出範圍。拖曳移動、拖右端改長短，也可在下方輸入數值。','鍵盤：畫布方向鍵移動游標、Enter 加音。選取模式 Tab 輪選音符、方向鍵微移、Delete 刪除。Space 播放，Esc 停止。','點上方時間列可定位。雙擊圖層名稱或按圖層設定調音量。播放中編輯會先暫停。','同一層的重疊筆觸會局部覆蓋舊音；其他圖層不變。原始筆跡可在「筆跡」疊圖查看。','WMF 保留可編輯作品。WAV 保留聲音。MIDI 保留近似音符，無法保存完整滑音與音色。'].forEach(s=>list.append(el('li',s)));box.append(list);});
@@ -164,15 +168,15 @@ async function showLibrary(){await persist();const box=modal('你的作品庫','
  const projects=(await listProjects(db)).sort((a,b)=>b.updated-a.updated);
  for(const project of projects){const r=el('div',undefined,'project-row'),title=el('span',project.asset.title);title.append(el('small',`${project.asset.notes.length} 個聲音 · ${new Date(project.updated).toLocaleString('zh-TW')}`));r.append(title);action(r,'開啟',async()=>{validateAsset(project.asset,schema);await replace(project.asset,project.key);closeModal();});action(r,'刪除',()=>confirmAction('刪除這份作品？',project.asset.title,async()=>{await deleteProject(db,project.key);if(project.key===projectKey){projectKey=uid('local');asset=blank();history=new History();selected=[];trackId='lead';sync();}await showLibrary();}));box.append(r);}
 }
-on('file-input','change',async()=>{const file=$('file-input').files[0];$('file-input').value='';if(!file)return;if(file.size>10*1024*1024)throw Error('檔案超過 10 MiB');const next=importWild(await file.text(),schema);const box=modal('匯入預覽',`${next.title} · ${next.notes.length} 個聲音 · ${next.tracks.length} 個圖層 · ${ticksToSeconds(next.lengthTicks,next.tempoBpm).toFixed(2)} 秒`);box.append(el('p','使用檔案的可攜加法音色播放；其他實作的豐富音色效果可能近似。原始筆觸與所有 extensions 都會保留。'));const row=el('div',undefined,'dialog-actions');box.append(row);action(row,'另存並開啟',async()=>{await replace(next);closeModal();},'dark');action(row,'取消',closeModal);});
+on('file-input','change',async()=>{const file=$('file-input').files[0];$('file-input').value='';if(!file)return;if(file.size>10*1024*1024)throw Error('檔案超過 10 MiB');const next=importWild(await file.text(),schema);if(Object.keys(next.extensions??{}).some(k=>/groove|drum|rhythm/i.test(k)&&k!=='codex.groove'))message('此檔有額外鼓點設定，目前無法還原；旋律可正常播放，原設定會保留。');const box=modal('匯入預覽',`${next.title} · ${next.notes.length} 個聲音 · ${next.tracks.length} 個圖層 · ${ticksToSeconds(next.lengthTicks,next.tempoBpm).toFixed(2)} 秒`);box.append(el('p','使用檔案的可攜加法音色播放；其他實作的豐富音色效果可能近似。原始筆觸與所有 extensions 都會保留。'));const row=el('div',undefined,'dialog-actions');box.append(row);action(row,'另存並開啟',async()=>{await replace(next);closeModal();},'dark');action(row,'取消',closeModal);});
 function download(bytes,name,type){const blob=bytes instanceof Blob?bytes:new Blob([bytes],{type});const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 let exportRendering=false;
 const filename=()=>asset.title.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,100)||'melody';
-on('export','click',()=>{const box=modal('把旋律帶走','每一種檔案，都保留作品不同的可能。音訊匯出所有圖層，依各層音量與固定保守總增益渲染，不含節拍參考；監聽音量不改輸出。');const row=el('div',undefined,'export-options');box.append(row);
+on('export','click',()=>{const box=modal('把旋律帶走','每一種檔案，都保留作品不同的可能。音訊匯出所有圖層，依各層音量與固定保守總增益渲染，不含節拍參考；監聽音量不改輸出。');const include=el('input');include.type='checkbox';include.id='include-groove';const label=el('label','包含目前鼓點（預設不含；節拍器永不匯出） ');label.append(include);box.append(label);const row=el('div',undefined,'export-options');box.append(row);
  const format=(title,desc,fn)=>{const b=action(row,'',fn);b.append(el('strong',title),el('span',desc));return b;};
  format('WMF','完整筆觸、音符與滑音。可重新編輯。',()=>{validateAsset(asset,schema);download(exportWild(asset),filename()+'.wild.json','application/json');message('已下載可編輯的 WMF');});
- format('WAV','真正可聆聽的聲音。44.1 kHz / 16-bit 單聲道。',async()=>{if(exportRendering){message('聲音正在渲染中，請稍候。');return;}exportRendering=true;try{engine.stop();message('正在離線渲染聲音…');const snap=clone(asset),name=filename(),r=await renderAsync(snap);download(wavBytes(r),name+'.wav','audio/wav');message(`WAV 已完成 · ${r.duration.toFixed(2)} 秒 · peak ${r.peak.toFixed(3)}`);}finally{exportRendering=false;}});
- format('MIDI','給其他作曲軟體。音色與連續滑音會近似。',()=>{const run=()=>download(midiBytes(asset),filename()+'.mid','audio/midi');if(midiLoss(asset))confirmAction('匯出近似 MIDI？','小數音高會取最近半音，滑音曲線與合成音色不會保留。原作品不變；WMF 與 WAV 可保留完整曲線。',run);else run();});
+ format('WAV','真正可聆聽的聲音。44.1 kHz / 16-bit 單聲道。',async()=>{if(exportRendering){message('聲音正在渲染中，請稍候。');return;}exportRendering=true;try{engine.stop();message('正在離線渲染聲音…');const snap=clone(asset),name=filename(),r=await renderAsync(snap,{includeGroove:include.checked});download(wavBytes(r),name+'.wav','audio/wav');message(`WAV 已完成 · ${r.duration.toFixed(2)} 秒 · peak ${r.peak.toFixed(3)}`);}finally{exportRendering=false;}});
+ format('MIDI','所有旋律軌；靜音／獨奏不套用。音色與連續滑音會近似。',()=>{const run=()=>download(midiBytes(asset),filename()+'.mid','audio/midi');if(midiLoss(asset))confirmAction('匯出近似 MIDI？','小數音高會取最近半音，滑音曲線與合成音色不會保留。原作品不變；WMF 與 WAV 可保留完整曲線。',run);else run();});
 });
 on('examples','click',()=>{const box=modal('借一點靈感，繼續畫','這些都是可拆解、修改、另存的新素材。開啟前會先保存目前作品。');for(const [i,a]of examples().entries()){const row=el('div',undefined,'project-row'),span=el('span',a.title);span.append(el('small',['琥珀琴 · 動機與留白','雙圖層 · 切分與轉折','自由音高 · 連續滑音'][i]));row.append(span);action(row,'開啟',async()=>{await replace(a);closeModal();});box.append(row);}});
 on('variation','click',()=>{if(!selected.length)return;const original=clone(asset),box=modal('比較一個局部變化','只改選取的聲音。先聽，喜歡才套用；取消會保留原作。');variation={candidate:clone(asset)};const select=el('select');select.setAttribute('aria-label','變化方法');[['up','往上兩階'],['down','往下兩階'],['mirror','上下倒影'],['soft','放輕力道']].forEach(([v,t])=>select.add(new Option(t,v)));box.append(select);const make=()=>{variation.candidate={...clone(original),notes:transformNotes(original.notes,selected,select.value)};};make();select.onchange=safe(make);const row=el('div',undefined,'dialog-actions');box.append(row);action(row,'聽原作',()=>engine.play(original));action(row,'聽變化',()=>engine.play(variation.candidate));action(row,'套用變化',()=>{make();const a=variation.candidate;engine.stop();variation=null;commit(a);closeModal();},'dark');action(row,'取消',closeModal);});
@@ -201,4 +205,5 @@ new ResizeObserver(resize).observe($('canvas').parentElement.parentElement);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelGesture();if(engine.playing)engine.pause();persist().catch(()=>{});syncTransport();}});
 window.addEventListener('pagehide',()=>engine.stop());
 try{db=await openStore();const projects=(await listProjects(db)).sort((a,b)=>b.updated-a.updated);if(projects.length){validateAsset(projects[0].asset,schema);asset=projects[0].asset;projectKey=projects[0].key;trackId=asset.tracks[0].id;}$('save-state').textContent='已存於本機';}catch(e){$('save-state').textContent='儲存不可用 · 請下載 WMF';message(e.message);}
+creativeUI=installCreative({get:()=>asset,commit,engine,message,draw,overlay:d=>{creativeOverlay=d;$('empty-hint').hidden=!!d||asset.notes.length>0;draw();},cursor:()=>engine.positionTick||0,track:()=>trackId,reference:()=>asset.notes.filter(n=>selected.includes(n.id))});
 sync();if(db)await persist();

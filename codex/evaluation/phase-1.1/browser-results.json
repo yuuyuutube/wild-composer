@@ -1,0 +1,131 @@
+{
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "started": "2026-11-28T12:29:35.140Z",
+  "checks": [
+    {
+      "name": "AudioContext user activation",
+      "status": "PASS",
+      "details": {
+        "state": "running",
+        "rate": 48000
+      }
+    },
+    {
+      "name": "patch audition uses real buffer and separate pool",
+      "status": "PASS",
+      "details": {
+        "auditions": 1
+      }
+    },
+    {
+      "name": "stop releases sample audition",
+      "status": "PASS",
+      "details": {
+        "auditions": 0
+      }
+    },
+    {
+      "name": "continuous preview reuses one voice group",
+      "status": "PASS",
+      "details": {
+        "oscillators": 4
+      }
+    },
+    {
+      "name": "continuous preview cancellation releases voice handle",
+      "status": "PASS"
+    },
+    {
+      "name": "real Worker / offline output exact equality",
+      "status": "PASS",
+      "details": {
+        "samples": 110250,
+        "peak": 0.975070059299469
+      }
+    },
+    {
+      "name": "20 rapid play-stop requests cancel pending rendering",
+      "status": "PASS",
+      "details": {
+        "sources": 0,
+        "token": 61
+      }
+    },
+    {
+      "name": "stop aborts in-flight Worker preparation",
+      "status": "PASS"
+    },
+    {
+      "name": "pause freezes clock; no source remains",
+      "status": "PASS",
+      "details": {
+        "position": 323.58399999999983,
+        "frozen": 323.58399999999983,
+        "sources": 0
+      }
+    },
+    {
+      "name": "seek uses audio clock",
+      "status": "PASS",
+      "details": {
+        "position": 1209.8559999999998,
+        "ctxTime": 1.44
+      }
+    },
+    {
+      "name": "stop resets position and releases source",
+      "status": "PASS",
+      "details": {
+        "sources": 0
+      }
+    },
+    {
+      "name": "suspended context pauses transport",
+      "status": "PASS",
+      "details": {
+        "state": "suspended"
+      }
+    },
+    {
+      "name": "30 draw/erase/undo-redo cycles stable in browser",
+      "status": "PASS",
+      "details": {
+        "notes": 20
+      }
+    },
+    {
+      "name": "IndexedDB persists exact asset",
+      "status": "PASS",
+      "details": {
+        "key": "diagnostic-1795868979757"
+      }
+    },
+    {
+      "name": "storage failure propagates rejection",
+      "status": "PASS"
+    },
+    {
+      "name": "2-minute real AudioContext loop",
+      "status": "PASS",
+      "details": {
+        "elapsedSeconds": 120.01,
+        "sources": 2,
+        "scheduled": 241,
+        "wrapped": 239,
+        "maxSources": 2,
+        "positionErrorTicks": 5.119999999995343,
+        "sourcesAfterStop": 0
+      }
+    }
+  ],
+  "quickComplete": true,
+  "stress": {
+    "elapsedSeconds": 120.01,
+    "sources": 2,
+    "scheduled": 241,
+    "wrapped": 239,
+    "maxSources": 2,
+    "positionErrorTicks": 5.119999999995343
+  },
+  "stressComplete": true
+}
