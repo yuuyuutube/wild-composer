@@ -1,0 +1,29 @@
+{
+  "name": "wild-composer-melody-paint-claude",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "WILD COMPOSER 01 MELODY PAINT — Claude track",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "vite --port 5180 --strictPort",
+    "build": "tsc --noEmit && tsc -p tsconfig.node.json && vite build",
+    "preview": "vite preview --port 5181 --strictPort",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "e2e": "node scripts/e2e.mjs",
+    "evaluation": "node scripts/evaluation.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.17.1",
+    "preact": "11.2.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "2.10.6",
+    "@types/node": "24.10.1",
+    "playwright": "1.65.1",
+    "typescript": "5.9.3",
+    "vite": "7.2.4",
+    "vitest": "4.0.14"
+  }
+}

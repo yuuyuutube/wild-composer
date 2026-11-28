@@ -1,0 +1,312 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "demo-quiet",
+  "title": "示例：留白",
+  "ppq": 960,
+  "tempoBpm": 72,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "主旋律",
+      "patchId": "cw-glass",
+      "gain": 0.8
+    },
+    {
+      "id": "voice-2",
+      "name": "低語",
+      "patchId": "cw-whisper",
+      "gain": 0.55
+    }
+  ],
+  "patches": [
+    {
+      "id": "cw-glass",
+      "name": "玻璃微光",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.55
+          },
+          {
+            "ratio": 2.76,
+            "amplitude": 0.22
+          },
+          {
+            "ratio": 5.4,
+            "amplitude": 0.1
+          },
+          {
+            "ratio": 8.93,
+            "amplitude": 0.05
+          }
+        ],
+        "attackSec": 0.002,
+        "decaySec": 1.8,
+        "sustain": 0,
+        "releaseSec": 0.7,
+        "gain": 0.36
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "glass",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 14,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.55
+                  },
+                  {
+                    "ratio": 2.76,
+                    "amplitude": 0.25,
+                    "decay": 0.9
+                  },
+                  {
+                    "ratio": 5.4,
+                    "amplitude": 0.12,
+                    "decay": 0.4
+                  },
+                  {
+                    "ratio": 8.93,
+                    "amplitude": 0.06,
+                    "decay": 0.18
+                  }
+                ],
+                "gain": 0.8
+              },
+              {
+                "kind": "fm",
+                "ratio": 3.5,
+                "index": 0.7,
+                "indexSustain": 0,
+                "indexDecay": 0.3,
+                "gain": 0.16
+              }
+            ],
+            "env": {
+              "a": 0.002,
+              "d": 2.4,
+              "s": 0,
+              "r": 0.9
+            },
+            "space": 0.32,
+            "gain": 0.52
+          }
+        }
+      }
+    },
+    {
+      "id": "cw-whisper",
+      "name": "低語",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.8
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.12
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.04
+          }
+        ],
+        "attackSec": 0.07,
+        "decaySec": 0.3,
+        "sustain": 0.82,
+        "releaseSec": 0.32,
+        "gain": 0.29
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "whisper",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 75,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.85
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.1
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.03
+                  }
+                ],
+                "gain": 0.62
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 1,
+                "q": 9,
+                "gain": 0.9
+              },
+              {
+                "kind": "noise",
+                "filter": "highpass",
+                "freqRatio": 5,
+                "q": 0.5,
+                "gain": 0.05
+              }
+            ],
+            "env": {
+              "a": 0.08,
+              "d": 0.3,
+              "s": 0.85,
+              "r": 0.35
+            },
+            "vibrato": {
+              "rate": 5.2,
+              "depth": 14,
+              "delay": 0.25
+            },
+            "space": 0.28,
+            "gain": 0.63
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "q1",
+      "trackId": "lead",
+      "startTick": 0,
+      "durationTicks": 720,
+      "pitch": 74,
+      "velocity": 0.62
+    },
+    {
+      "id": "q2",
+      "trackId": "lead",
+      "startTick": 960,
+      "durationTicks": 480,
+      "pitch": 70,
+      "velocity": 0.5
+    },
+    {
+      "id": "q3",
+      "trackId": "lead",
+      "startTick": 1440,
+      "durationTicks": 1440,
+      "pitch": 69,
+      "velocity": 0.44
+    },
+    {
+      "id": "q4",
+      "trackId": "lead",
+      "startTick": 4320,
+      "durationTicks": 480,
+      "pitch": 77,
+      "velocity": 0.55
+    },
+    {
+      "id": "q5",
+      "trackId": "lead",
+      "startTick": 4800,
+      "durationTicks": 960,
+      "pitch": 76,
+      "velocity": 0.48
+    },
+    {
+      "id": "q6",
+      "trackId": "lead",
+      "startTick": 5760,
+      "durationTicks": 1680,
+      "pitch": 74,
+      "velocity": 0.4
+    },
+    {
+      "id": "q7",
+      "trackId": "lead",
+      "startTick": 10080,
+      "durationTicks": 240,
+      "pitch": 81,
+      "velocity": 0.28
+    },
+    {
+      "id": "q8",
+      "trackId": "lead",
+      "startTick": 10560,
+      "durationTicks": 240,
+      "pitch": 82,
+      "velocity": 0.22
+    },
+    {
+      "id": "q9",
+      "trackId": "lead",
+      "startTick": 11520,
+      "durationTicks": 480,
+      "pitch": 70,
+      "velocity": 0.5
+    },
+    {
+      "id": "q10",
+      "trackId": "lead",
+      "startTick": 12000,
+      "durationTicks": 2400,
+      "pitch": 69,
+      "velocity": 0.42
+    },
+    {
+      "id": "w1",
+      "trackId": "voice-2",
+      "startTick": 0,
+      "durationTicks": 3360,
+      "pitch": 50,
+      "velocity": 0.4
+    },
+    {
+      "id": "w2",
+      "trackId": "voice-2",
+      "startTick": 5760,
+      "durationTicks": 3600,
+      "pitch": 53,
+      "velocity": 0.34
+    },
+    {
+      "id": "w3",
+      "trackId": "voice-2",
+      "startTick": 11520,
+      "durationTicks": 3000,
+      "pitch": 45,
+      "velocity": 0.3
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 2,
+    "scaleIntervals": [
+      0,
+      2,
+      3,
+      7,
+      8
+    ]
+  }
+}

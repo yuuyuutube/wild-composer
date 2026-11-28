@@ -1,0 +1,270 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { BRUSHES, type BrushId } from '../domain/brushes';
+import * as ops from '../domain/ops';
+import { trackExt } from '../domain/project';
+import { paletteFor } from '../domain/scales';
+import type { Mode } from '../domain/types';
+import type { ImportResult } from '../storage/wmf';
+import { IconButton, Segmented, Slider, TextField } from './controls';
+import { Icon } from './icons';
+import { MusicCanvas } from './MusicCanvas';
+import { BrushPanel, ConfirmDialog, ExportDialog, ImportDialog, PalettePanel, ScaleRing, SettingsPanel, TimbrePanel, TracksPanel, WorksPanel } from './panels';
+import { studio, useStudio } from './studio';
+import { pigment } from './theme';
+
+type PanelId = 'palette' | 'timbre' | 'tracks' | 'settings' | 'works' | 'brush' | null;
+
+const BRUSH_ICON: Record<BrushId, string> = { pencil: 'pencil', ink: 'ink', spray: 'spray', wash: 'wash', stardust: 'stardust', echo: 'echo', twin: 'twin' };
+
+const MIN_BPM = 40;
+const MAX_BPM = 200;
+const bpmToSlider = (b: number) => Math.log(b / MIN_BPM) / Math.log(MAX_BPM / MIN_BPM);
+const sliderToBpm = (v: number) => Math.round(MIN_BPM * (MAX_BPM / MIN_BPM) ** v);
+
+function isTyping(t: EventTarget | null) {
+  const el = t as HTMLElement | null;
+  return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
+}
+
+export function App() {
+  const s = useStudio();
+  const [panel, setPanel] = useState<PanelId>(null);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [imp, setImp] = useState<ImportResult | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const tempoBase = useRef<typeof s.project | null>(null);
+  const toggle = (id: PanelId) => setPanel((p) => (p === id ? null : id));
+
+  useEffect(() => { studio.init(); }, []);
+
+  // global shortcuts
+  useEffect(() => {
+    // After a mouse/touch press, focus sits on that button; Space should still mean play/pause.
+    // Keyboard users (Tab) keep normal Space-activates-button behaviour.
+    let pointerMode = true;
+    const onPtr = () => { pointerMode = true; };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') pointerMode = false;
+      if (isTyping(e.target) || studio.confirmReq) return;
+      const mod = e.metaKey || e.ctrlKey;
+      const k = e.key.toLowerCase();
+      if (mod && k === 'z') { e.preventDefault(); if (e.shiftKey) studio.redo(); else studio.undo(); return; }
+      if (mod && k === 'y') { e.preventDefault(); studio.redo(); return; }
+      if (mod && k === 'c' && studio.sel.size) { e.preventDefault(); studio.copySel(); return; }
+      if (mod && k === 'v') { e.preventDefault(); studio.paste(); return; }
+      if (mod && k === 'd') { e.preventDefault(); studio.duplicateSel(); return; }
+      if (mod && k === 'a') { e.preventDefault(); studio.selectAll(); studio.setTool('select'); return; }
+      if (mod && k === 's') { e.preventDefault(); studio.saveNow(); return; }
+      if (mod || e.altKey) return;
+      const target = e.target as HTMLElement;
+      const onControl = target.closest('button, [role=slider], [role=radio], [role=switch]');
+      if (e.key === ' ' && (!onControl || (pointerMode && target.tagName === 'BUTTON' && !target.closest('.dialog')))) { e.preventDefault(); studio.togglePlay(); return; }
+      if ((e.key === 'Delete' || e.key === 'Backspace') && studio.sel.size) { e.preventDefault(); studio.deleteSel(); return; }
+      if (e.key === 'Escape') {
+        if (studio.pending) studio.cancelPending();
+        else if (panel) setPanel(null);
+        else studio.clearSel();
+        return;
+      }
+      if (e.key === 'Enter' && studio.pending && !onControl) { e.preventDefault(); studio.applyPending(); return; }
+      if (onControl && target.getAttribute('role') !== null) return;
+      if (k === 'b') studio.setTool('draw');
+      else if (k === 'v') studio.setTool('select');
+      else if (k === 'e') studio.setTool('erase');
+      else if (/^[1-7]$/.test(e.key)) studio.setBrush(BRUSHES[Number(e.key) - 1].id);
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('pointerdown', onPtr, true);
+    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('pointerdown', onPtr, true); };
+  }, [panel]);
+
+  // save before leaving; resume audio state reporting
+  useEffect(() => {
+    const onHide = () => { if (document.visibilityState === 'hidden') studio.saveNow(); };
+    document.addEventListener('visibilitychange', onHide);
+    const onDrop = (e: DragEvent) => {
+      e.preventDefault();
+      const f = e.dataTransfer?.files?.[0];
+      if (f) readFile(f);
+    };
+    const onOver = (e: DragEvent) => { if (e.dataTransfer?.types.includes('Files')) e.preventDefault(); };
+    window.addEventListener('drop', onDrop);
+    window.addEventListener('dragover', onOver);
+    return () => { document.removeEventListener('visibilitychange', onHide); window.removeEventListener('drop', onDrop); window.removeEventListener('dragover', onOver); };
+  }, []);
+
+  const readFile = (f: File) => {
+    if (f.size > 10 * 1024 * 1024) { setImp({ ok: false, errors: ['檔案超過 10 MB，無法開啟。'], warnings: [] }); return; }
+    f.arrayBuffer().then((buf) => setImp(studio.readImport(buf))).catch(() => setImp({ ok: false, errors: ['無法讀取這個檔案。'], warnings: [] }));
+  };
+
+  const p = s.project;
+  const a = p.assistance;
+  const pal = paletteFor(a.scaleIntervals);
+  const track = s.activeTrack;
+  const saveText = s.saveState === 'saving' ? '儲存中' : s.saveState === 'saved' ? '已儲存' : s.saveState === 'error' ? '無法儲存' : '';
+  const needsAudio = s.audio === 'suspended' || s.audio === 'error';
+  const selCount = s.sel.size;
+  const ids = () => new Set(studio.sel);
+
+  return (
+    <div class="app">
+      <header class="topbar">
+        <div class="brand" aria-label="MELODY PAINT">MELODY PAINT</div>
+        <TextField value={p.title} label="作品名稱" maxLength={200} onCommit={(v) => s.rename(v)} class="title-field" />
+        <span class={`save-state is-${s.saveState}`} role="status" title={s.saveError || saveText}>
+          <span class="dot" aria-hidden="true" />
+          <span class="save-text">{saveText}</span>
+        </span>
+        {s.saveState === 'error' && <button type="button" class="link-btn" onClick={() => setExportOpen(true)}>匯出備份</button>}
+        <div class="top-actions">
+          <IconButton icon="undo" label={s.history.canUndo ? `復原：${s.history.undoLabel}` : '復原'} disabled={!s.history.canUndo && !s.pending} onClick={() => s.undo()} />
+          <IconButton icon="redo" label={s.history.canRedo ? `重做：${s.history.redoLabel}` : '重做'} disabled={!s.history.canRedo} onClick={() => s.redo()} />
+          <span class="sep" />
+          <span data-panel-toggle><IconButton icon="folder" label="作品" showLabel active={panel === 'works'} onClick={() => toggle('works')} /></span>
+          <IconButton icon="upload" label="匯入" showLabel onClick={() => fileRef.current?.click()} />
+          <IconButton icon="download" label="匯出" showLabel onClick={() => setExportOpen(true)} />
+          <input ref={fileRef} type="file" accept=".json,.wild.json,application/json" class="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => { const f = (e.currentTarget as HTMLInputElement).files?.[0]; if (f) readFile(f); (e.currentTarget as HTMLInputElement).value = ''; }} />
+        </div>
+      </header>
+
+      {needsAudio && (
+        <div class="banner" role="alert">
+          <span>{s.audio === 'error' ? '這個瀏覽器無法啟動聲音。' : '聲音暫停了。'}</span>
+          <button type="button" class="btn btn-ink" onClick={() => s.ensureAudio()}><Icon name="power" size={18} /><span>啟用聲音</span></button>
+        </div>
+      )}
+
+      <div class="workspace">
+        <nav class="rail" aria-label="工具與筆刷">
+          <div class="rail-group" role="radiogroup" aria-label="工具">
+            {([['draw', 'draw', '畫'], ['select', 'select', '選取'], ['erase', 'erase', '擦']] as const).map(([id, icon, label]) => (
+              <button type="button" role="radio" aria-checked={s.tool === id} class={`rail-btn${s.tool === id ? ' is-active' : ''}`} onClick={() => s.setTool(id)} title={`${label}（${id === 'draw' ? 'B' : id === 'select' ? 'V' : 'E'}）`}>
+                <Icon name={icon} />
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+          <div class="rail-sep" />
+          <div class="rail-group brushes" role="radiogroup" aria-label="筆刷">
+            {BRUSHES.map((b, i) => {
+              const active = s.brush === b.id && s.tool === 'draw';
+              return (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={s.brush === b.id}
+                  data-panel-toggle
+                  class={`rail-btn brush-btn${active ? ' is-active' : s.brush === b.id ? ' is-chosen' : ''}`}
+                  title={`${b.name}（${i + 1}）：${b.hint}`}
+                  onClick={() => { if (s.brush === b.id && s.tool === 'draw') toggle('brush'); else { s.setBrush(b.id); if (panel === 'brush') setPanel('brush'); } }}
+                >
+                  <Icon name={BRUSH_ICON[b.id]} />
+                  <span>{b.name}</span>
+                </button>
+              );
+            })}
+          </div>
+          <button type="button" class="rail-btn rail-tune" data-panel-toggle aria-expanded={panel === 'brush'} onClick={() => toggle('brush')} title="調整筆刷">
+            <Icon name="sliders" />
+            <span>調整</span>
+          </button>
+        </nav>
+
+        <main class="stage">
+          <MusicCanvas />
+          {(selCount > 0 || s.pending) && (
+            <div class="selbar" role="toolbar" aria-label="選取的音符">
+              {s.pending ? (
+                <>
+                  <span class="selbar-label">{s.pending.label}・預覽中</span>
+                  {s.pending.reroll && <button type="button" class="chip" onClick={() => s.reroll()}><Icon name="dice" size={18} /><span>換一個</span></button>}
+                  <button type="button" class="chip" onClick={() => s.cancelPending()}><Icon name="close" size={18} /><span>取消</span></button>
+                  <button type="button" class="chip chip-ink" onClick={() => s.applyPending()}><Icon name="check" size={18} /><span>套用</span></button>
+                </>
+              ) : (
+                <>
+                  <span class="selbar-label">{selCount} 個音</span>
+                  <button type="button" class="chip" onClick={() => s.commit(ops.transposeSel(p, ids(), 1, a), '往上')}><Icon name="up" size={18} /><span>高</span></button>
+                  <button type="button" class="chip" onClick={() => s.commit(ops.transposeSel(p, ids(), -1, a), '往下')}><Icon name="down" size={18} /><span>低</span></button>
+                  <button type="button" class="chip" onClick={() => s.preview('stretch', '拉長', (b) => ops.stretchSel(b, ids(), 2))}><Icon name="stretch" size={18} /><span>拉長</span></button>
+                  <button type="button" class="chip" onClick={() => s.preview('squeeze', '縮短', (b) => ops.stretchSel(b, ids(), 0.5))}><Icon name="squeeze" size={18} /><span>縮短</span></button>
+                  <button type="button" class="chip" onClick={() => s.preview('mirror', '上下翻轉', (b) => ops.mirrorPitchSel(b, ids(), a))}><Icon name="flipv" size={18} /><span>上下翻</span></button>
+                  <button type="button" class="chip" onClick={() => s.preview('retro', '前後倒轉', (b) => ops.mirrorTimeSel(b, ids()))}><Icon name="fliph" size={18} /><span>倒轉</span></button>
+                  <button type="button" class="chip" onClick={() => s.commit(ops.velocitySel(p, ids(), 1.18), '大聲一點')}><Icon name="louder" size={18} /><span>強</span></button>
+                  <button type="button" class="chip" onClick={() => s.commit(ops.velocitySel(p, ids(), 0.82), '小聲一點')}><Icon name="quieter" size={18} /><span>弱</span></button>
+                  <button type="button" class="chip" onClick={() => s.preview('simplify', '精簡', (b) => ops.simplifySel(b, ids()))}><Icon name="thin" size={18} /><span>精簡</span></button>
+                  <button type="button" class="chip" onClick={() => s.preview('humanize', '像人手', (b, seed) => ops.humanizeSel(b, ids(), seed), true)}><Icon name="hand" size={18} /><span>像人手</span></button>
+                  <button type="button" class="chip" onClick={() => s.preview('vary', '變奏', (b, seed) => ops.variationSel(b, ids(), seed, a), true)}><Icon name="dice" size={18} /><span>變奏</span></button>
+                  <button type="button" class="chip" onClick={() => s.preview('snap', '套用吸附', (b) => ops.snapSel(b, ids(), a))}><Icon name="magnet" size={18} /><span>吸附</span></button>
+                  <button type="button" class="chip" onClick={() => s.duplicateSel()}><Icon name="copy" size={18} /><span>再一次</span></button>
+                  <button type="button" class="chip" onClick={() => s.deleteSel()}><Icon name="trash" size={18} /><span>刪除</span></button>
+                  <IconButton icon="close" label="取消選取" size="sm" onClick={() => s.clearSel()} />
+                </>
+              )}
+            </div>
+          )}
+        </main>
+        <BrushPanel open={panel === 'brush'} onClose={() => setPanel(null)} />
+      </div>
+
+      <footer class="dock">
+        <div class="transport" role="group" aria-label="播放">
+          <IconButton icon={s.playing ? 'pause' : 'play'} label={s.playing ? '暫停（空白鍵）' : '播放（空白鍵）'} size="lg" class="play-btn" onClick={() => s.togglePlay()} />
+          <IconButton icon="stop" label="停止並回到開頭" onClick={() => s.stop()} />
+          <IconButton icon="loop" label={s.loopOn ? '循環：開' : '循環：關'} pressed={s.loopOn} active={s.loopOn} onClick={() => s.setLoopOn(!s.loopOn)} />
+        </div>
+        <div class="tempo">
+          <Slider
+            label="速度"
+            value={bpmToSlider(p.tempoBpm)}
+            min={0}
+            max={1}
+            step={0.005}
+            left="慢"
+            right="快"
+            showLabel={false}
+            valueText={s.settings.showBpm ? `${p.tempoBpm} BPM` : undefined}
+            onInput={(v) => { if (!tempoBase.current) tempoBase.current = studio.project; s.setTempo(sliderToBpm(v), false); }}
+            onCommit={() => { if (tempoBase.current) s.commitTempoFrom(tempoBase.current); tempoBase.current = null; }}
+          />
+        </div>
+        <Segmented
+          label="創作模式"
+          class="mode-seg"
+          value={a.mode}
+          onChange={(m: Mode) => s.setMode(m)}
+          options={[
+            { value: 'greenhouse', label: '溫室', hint: '音會落在色票的音上，容易找到彼此搭配的聲音' },
+            { value: 'wild', label: '野生', hint: '所有半音都能用，時間更自由' },
+            { value: 'zero-gravity', label: '無重力', hint: '音高連續、不吸附：滑音與微分音' },
+          ]}
+        />
+        <div class="dock-chips">
+          <button type="button" data-panel-toggle class={`dock-chip${panel === 'palette' ? ' is-open' : ''}`} onClick={() => toggle('palette')} aria-expanded={panel === 'palette'} title="音高色票">
+            <ScaleRing intervals={a.scaleIntervals} size={22} />
+            <span>{pal?.name ?? '自訂'}</span>
+          </button>
+          <button type="button" data-panel-toggle class={`dock-chip${panel === 'timbre' ? ' is-open' : ''}`} onClick={() => toggle('timbre')} aria-expanded={panel === 'timbre'} title="音色">
+            <Icon name="wave" size={20} />
+            <span>{s.timbreName(track.patchId)}</span>
+          </button>
+          <button type="button" data-panel-toggle class={`dock-chip${panel === 'tracks' ? ' is-open' : ''}`} onClick={() => toggle('tracks')} aria-expanded={panel === 'tracks'} title="聲部">
+            <span class="swatches" aria-hidden="true">{p.tracks.map((t, i) => <span class={`swatch-sm${t.id === track.id ? ' is-active' : ''}${trackExt(t).mute ? ' is-muted' : ''}`} style={{ background: pigment(trackExt(t).color ?? i) }} />)}</span>
+            <span>{track.name}</span>
+          </button>
+          <span data-panel-toggle><IconButton icon="sliders" label="更多設定" active={panel === 'settings'} onClick={() => toggle('settings')} /></span>
+        </div>
+        <PalettePanel open={panel === 'palette'} onClose={() => setPanel(null)} />
+        <TimbrePanel open={panel === 'timbre'} onClose={() => setPanel(null)} />
+        <TracksPanel open={panel === 'tracks'} onClose={() => setPanel(null)} />
+        <SettingsPanel open={panel === 'settings'} onClose={() => setPanel(null)} />
+      </footer>
+      <WorksPanel open={panel === 'works'} onClose={() => setPanel(null)} />
+      <ExportDialog open={exportOpen} onClose={() => setExportOpen(false)} />
+      <ImportDialog result={imp} onClose={() => setImp(null)} />
+      <ConfirmDialog />
+      {s.notice && <div class={`toast is-${s.notice.kind}`} role="status">{s.notice.text}</div>}
+    </div>
+  );
+}

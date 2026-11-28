@@ -1,0 +1,998 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "melody-8psnchdlx1",
+  "title": "e2e 測試作品",
+  "ppq": 960,
+  "tempoBpm": 96,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "主旋律",
+      "patchId": "cw-wood",
+      "gain": 0.8
+    }
+  ],
+  "patches": [
+    {
+      "id": "cw-wood",
+      "name": "溫木",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.75
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.15
+          },
+          {
+            "ratio": 9.9,
+            "amplitude": 0.05
+          }
+        ],
+        "attackSec": 0.002,
+        "decaySec": 0.5,
+        "sustain": 0.02,
+        "releaseSec": 0.22,
+        "gain": 0.46
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "wood",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 12,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.85
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.22,
+                    "decay": 0.09
+                  },
+                  {
+                    "ratio": 9.9,
+                    "amplitude": 0.08,
+                    "decay": 0.03
+                  }
+                ],
+                "gain": 0.8
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 3,
+                "q": 2.2,
+                "gain": 0.22,
+                "decay": 0.018
+              }
+            ],
+            "env": {
+              "a": 0.002,
+              "d": 0.6,
+              "s": 0,
+              "r": 0.25
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 6,
+              "q": 0.7,
+              "env": 3,
+              "envDecay": 0.12,
+              "keytrack": 1
+            },
+            "velToBright": 0.5,
+            "space": 0.14,
+            "gain": 0.68
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "s-8psnche594.0",
+      "trackId": "lead",
+      "startTick": 4608,
+      "durationTicks": 922,
+      "pitch": 62,
+      "velocity": 0.72,
+      "sourceStrokeId": "s-8psnche594"
+    },
+    {
+      "id": "s-8psnchebb5.0",
+      "trackId": "lead",
+      "startTick": 7920,
+      "durationTicks": 451,
+      "pitch": 67,
+      "velocity": 0.72,
+      "sourceStrokeId": "s-8psnchebb5"
+    },
+    {
+      "id": "s-8psnchebb5.1",
+      "trackId": "lead",
+      "startTick": 8400,
+      "durationTicks": 451,
+      "pitch": 64,
+      "velocity": 0.72,
+      "sourceStrokeId": "s-8psnchebb5"
+    },
+    {
+      "id": "s-8psnchebb5.2",
+      "trackId": "lead",
+      "startTick": 8880,
+      "durationTicks": 451,
+      "pitch": 62,
+      "velocity": 0.72,
+      "sourceStrokeId": "s-8psnchebb5"
+    },
+    {
+      "id": "s-8psnchebb5.3",
+      "trackId": "lead",
+      "startTick": 9360,
+      "durationTicks": 451,
+      "pitch": 60,
+      "velocity": 0.72,
+      "sourceStrokeId": "s-8psnchebb5"
+    },
+    {
+      "id": "s-8psnchebb5.4",
+      "trackId": "lead",
+      "startTick": 9840,
+      "durationTicks": 451,
+      "pitch": 57,
+      "velocity": 0.72,
+      "sourceStrokeId": "s-8psnchebb5"
+    },
+    {
+      "id": "s-8psnchebb5.5",
+      "trackId": "lead",
+      "startTick": 10320,
+      "durationTicks": 226,
+      "pitch": 55,
+      "velocity": 0.72,
+      "sourceStrokeId": "s-8psnchebb5"
+    },
+    {
+      "id": "s-8psnchh8d7.0",
+      "trackId": "lead",
+      "startTick": 768,
+      "durationTicks": 912,
+      "pitch": 50.4378,
+      "velocity": 0.72,
+      "sourceStrokeId": "s-8psnchh8d7",
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 0
+        },
+        {
+          "tickOffset": 2,
+          "semitones": 0
+        },
+        {
+          "tickOffset": 912,
+          "semitones": 4.8667
+        }
+      ]
+    },
+    {
+      "id": "n-8psnchhvhc",
+      "trackId": "lead",
+      "startTick": 1920,
+      "durationTicks": 2688,
+      "pitch": 50.4378,
+      "velocity": 0.72,
+      "sourceStrokeId": "s-8psnchh8d7",
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 5.4919
+        },
+        {
+          "tickOffset": 1150,
+          "semitones": 1.4495
+        },
+        {
+          "tickOffset": 1170,
+          "semitones": 1.4904
+        },
+        {
+          "tickOffset": 2680,
+          "semitones": 8.0257
+        }
+      ]
+    },
+    {
+      "id": "s-8psnchhee8.0",
+      "trackId": "lead",
+      "startTick": 12000,
+      "durationTicks": 1202,
+      "pitch": 62,
+      "velocity": 0.72,
+      "sourceStrokeId": "s-8psnchhee8"
+    },
+    {
+      "id": "n-8psnchhqda",
+      "trackId": "lead",
+      "startTick": 13731,
+      "durationTicks": 1202,
+      "pitch": 62,
+      "velocity": 0.72,
+      "sourceStrokeId": "s-8psnchhee8"
+    },
+    {
+      "id": "s-8psnchhke9.0",
+      "trackId": "lead",
+      "startTick": 5640,
+      "durationTicks": 97,
+      "pitch": 72,
+      "velocity": 0.578,
+      "sourceStrokeId": "s-8psnchhke9"
+    },
+    {
+      "id": "s-8psnchhke9.1",
+      "trackId": "lead",
+      "startTick": 5760,
+      "durationTicks": 168,
+      "pitch": 72,
+      "velocity": 0.333,
+      "sourceStrokeId": "s-8psnchhke9"
+    },
+    {
+      "id": "s-8psnchhke9.2",
+      "trackId": "lead",
+      "startTick": 5880,
+      "durationTicks": 153,
+      "pitch": 69,
+      "velocity": 0.624,
+      "sourceStrokeId": "s-8psnchhke9"
+    },
+    {
+      "id": "s-8psnchhke9.3",
+      "trackId": "lead",
+      "startTick": 6000,
+      "durationTicks": 87,
+      "pitch": 72,
+      "velocity": 0.351,
+      "sourceStrokeId": "s-8psnchhke9"
+    },
+    {
+      "id": "s-8psnchhke9.4",
+      "trackId": "lead",
+      "startTick": 6120,
+      "durationTicks": 156,
+      "pitch": 72,
+      "velocity": 0.66,
+      "sourceStrokeId": "s-8psnchhke9"
+    },
+    {
+      "id": "s-8psnchhke9.5",
+      "trackId": "lead",
+      "startTick": 6240,
+      "durationTicks": 128,
+      "pitch": 72,
+      "velocity": 0.507,
+      "sourceStrokeId": "s-8psnchhke9"
+    },
+    {
+      "id": "s-8psnchhke9.6",
+      "trackId": "lead",
+      "startTick": 6360,
+      "durationTicks": 161,
+      "pitch": 72,
+      "velocity": 0.34,
+      "sourceStrokeId": "s-8psnchhke9"
+    },
+    {
+      "id": "s-8psnchhke9.7",
+      "trackId": "lead",
+      "startTick": 6480,
+      "durationTicks": 103,
+      "pitch": 72,
+      "velocity": 0.594,
+      "sourceStrokeId": "s-8psnchhke9"
+    },
+    {
+      "id": "s-8psnchhke9.8",
+      "trackId": "lead",
+      "startTick": 6600,
+      "durationTicks": 135,
+      "pitch": 74,
+      "velocity": 0.324,
+      "sourceStrokeId": "s-8psnchhke9"
+    },
+    {
+      "id": "s-8psnchhke9.9",
+      "trackId": "lead",
+      "startTick": 6720,
+      "durationTicks": 92,
+      "pitch": 72,
+      "velocity": 0.621,
+      "sourceStrokeId": "s-8psnchhke9"
+    },
+    {
+      "id": "s-8psnchhke9.a",
+      "trackId": "lead",
+      "startTick": 6840,
+      "durationTicks": 133,
+      "pitch": 72,
+      "velocity": 0.592,
+      "sourceStrokeId": "s-8psnchhke9"
+    },
+    {
+      "id": "s-8psnchhke9.b",
+      "trackId": "lead",
+      "startTick": 6960,
+      "durationTicks": 159,
+      "pitch": 74,
+      "velocity": 0.374,
+      "sourceStrokeId": "s-8psnchhke9"
+    },
+    {
+      "id": "s-8psnchhke9.c",
+      "trackId": "lead",
+      "startTick": 7080,
+      "durationTicks": 125,
+      "pitch": 72,
+      "velocity": 0.434,
+      "sourceStrokeId": "s-8psnchhke9"
+    },
+    {
+      "id": "s-8psnchhke9.d",
+      "trackId": "lead",
+      "startTick": 7320,
+      "durationTicks": 114,
+      "pitch": 72,
+      "velocity": 0.326,
+      "sourceStrokeId": "s-8psnchhke9"
+    },
+    {
+      "id": "s-8psnchhke9.e",
+      "trackId": "lead",
+      "startTick": 7440,
+      "durationTicks": 161,
+      "pitch": 74,
+      "velocity": 0.376,
+      "sourceStrokeId": "s-8psnchhke9"
+    },
+    {
+      "id": "s-8psnchhke9.f",
+      "trackId": "lead",
+      "startTick": 7560,
+      "durationTicks": 157,
+      "pitch": 74,
+      "velocity": 0.368,
+      "sourceStrokeId": "s-8psnchhke9"
+    },
+    {
+      "id": "n-8psnchhvhb",
+      "trackId": "lead",
+      "startTick": 1680,
+      "durationTicks": 240,
+      "pitch": 64,
+      "velocity": 0.72
+    }
+  ],
+  "strokes": [
+    {
+      "id": "s-8psnchdz83",
+      "trackId": "lead",
+      "brushId": "pencil",
+      "startTick": 460,
+      "endTick": 3072,
+      "pitchLow": 47.5,
+      "pitchHigh": 76.5,
+      "points": [
+        {
+          "x": 0.00031,
+          "y": 0.8,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.08361,
+          "y": 0.7625,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.16692,
+          "y": 0.725,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.25023,
+          "y": 0.6875,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.33354,
+          "y": 0.65,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.41685,
+          "y": 0.6125,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.50015,
+          "y": 0.575,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.58346,
+          "y": 0.5375,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.66677,
+          "y": 0.5,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.75008,
+          "y": 0.4625,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.83338,
+          "y": 0.425,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.91669,
+          "y": 0.3875,
+          "pressure": 0.5
+        },
+        {
+          "x": 1,
+          "y": 0.35,
+          "pressure": 0.5
+        }
+      ],
+      "extensions": {
+        "claude.wild-composer": {
+          "brushVersion": 1,
+          "params": {
+            "force": 0.72,
+            "artic": 0.94,
+            "smooth": 0.15
+          }
+        }
+      }
+    },
+    {
+      "id": "s-8psnche594",
+      "trackId": "lead",
+      "brushId": "pencil",
+      "startTick": 4300,
+      "endTick": 6913,
+      "pitchLow": 47.5,
+      "pitchHigh": 76.5,
+      "points": [
+        {
+          "x": 0.00031,
+          "y": 0.5,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.08358,
+          "y": 0.5,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.16686,
+          "y": 0.5,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.25013,
+          "y": 0.5,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.33341,
+          "y": 0.5,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.41669,
+          "y": 0.5,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.49996,
+          "y": 0.5,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.58324,
+          "y": 0.5,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.66651,
+          "y": 0.5,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.74979,
+          "y": 0.5,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.83307,
+          "y": 0.5,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.91634,
+          "y": 0.5,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.99962,
+          "y": 0.5,
+          "pressure": 0.5
+        }
+      ],
+      "extensions": {
+        "claude.wild-composer": {
+          "brushVersion": 1,
+          "params": {
+            "force": 0.72,
+            "artic": 0.94,
+            "smooth": 0.15
+          }
+        }
+      }
+    },
+    {
+      "id": "s-8psnchebb5",
+      "trackId": "lead",
+      "brushId": "pencil",
+      "startTick": 7987,
+      "endTick": 10445,
+      "pitchLow": 47.5,
+      "pitchHigh": 76.5,
+      "points": [
+        {
+          "x": 0.00008,
+          "y": 0.3,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.0834,
+          "y": 0.3375,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.16672,
+          "y": 0.375,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.25004,
+          "y": 0.4125,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.33336,
+          "y": 0.45,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.41668,
+          "y": 0.4875,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.5,
+          "y": 0.525,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.58332,
+          "y": 0.5625,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.66664,
+          "y": 0.6,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.74996,
+          "y": 0.6375,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.83328,
+          "y": 0.675,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.9166,
+          "y": 0.7125,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.99992,
+          "y": 0.75,
+          "pressure": 0.5
+        }
+      ],
+      "extensions": {
+        "claude.wild-composer": {
+          "brushVersion": 1,
+          "params": {
+            "force": 0.72,
+            "artic": 0.94,
+            "smooth": 0.15
+          }
+        }
+      }
+    },
+    {
+      "id": "s-8psnchebk6",
+      "trackId": "lead",
+      "brushId": "pencil",
+      "startTick": 12287,
+      "endTick": 12288,
+      "pitchLow": 47.5,
+      "pitchHigh": 76.5,
+      "points": [
+        {
+          "x": 0.99972,
+          "y": 0.4,
+          "pressure": 0.5
+        }
+      ],
+      "extensions": {
+        "claude.wild-composer": {
+          "brushVersion": 1,
+          "params": {
+            "force": 0.72,
+            "artic": 0.94,
+            "smooth": 0.15
+          }
+        }
+      }
+    },
+    {
+      "id": "s-8psnchh8d7",
+      "trackId": "lead",
+      "brushId": "ink",
+      "startTick": 768,
+      "endTick": 4609,
+      "pitchLow": 47.5,
+      "pitchHigh": 76.5,
+      "points": [
+        {
+          "x": 0,
+          "y": 0.9,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.02799,
+          "y": 0.88,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.05599,
+          "y": 0.86,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.08398,
+          "y": 0.84,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.11197,
+          "y": 0.82,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.13996,
+          "y": 0.8,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.16796,
+          "y": 0.78,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.19595,
+          "y": 0.76,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.22394,
+          "y": 0.74,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.25193,
+          "y": 0.72,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.27993,
+          "y": 0.7,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.31192,
+          "y": 0.715,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.34391,
+          "y": 0.73,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.3759,
+          "y": 0.745,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.40789,
+          "y": 0.76,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.43989,
+          "y": 0.775,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.47188,
+          "y": 0.79,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.50387,
+          "y": 0.805,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.53586,
+          "y": 0.82,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.56785,
+          "y": 0.835,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.59984,
+          "y": 0.85,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.63983,
+          "y": 0.827,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.67982,
+          "y": 0.804,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.71981,
+          "y": 0.781,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.7598,
+          "y": 0.758,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.79979,
+          "y": 0.735,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.83978,
+          "y": 0.712,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.87977,
+          "y": 0.689,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.91976,
+          "y": 0.666,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.95975,
+          "y": 0.643,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.99974,
+          "y": 0.62,
+          "pressure": 0.5
+        }
+      ],
+      "extensions": {
+        "claude.wild-composer": {
+          "brushVersion": 1,
+          "params": {
+            "force": 0.72,
+            "glide": 0.45
+          }
+        }
+      }
+    },
+    {
+      "id": "s-8psnchhee8",
+      "trackId": "lead",
+      "brushId": "pencil",
+      "startTick": 11520,
+      "endTick": 14593,
+      "pitchLow": 47.5,
+      "pitchHigh": 76.5,
+      "points": [
+        {
+          "x": 0,
+          "y": 0.62,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.12496,
+          "y": 0.62,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.24992,
+          "y": 0.62,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.37488,
+          "y": 0.62,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.49984,
+          "y": 0.62,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.6248,
+          "y": 0.62,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.74976,
+          "y": 0.62,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.87472,
+          "y": 0.62,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.99967,
+          "y": 0.62,
+          "pressure": 0.5
+        }
+      ],
+      "extensions": {
+        "claude.wild-composer": {
+          "brushVersion": 1,
+          "params": {
+            "force": 0.72,
+            "artic": 0.94,
+            "smooth": 0.15
+          }
+        }
+      }
+    },
+    {
+      "id": "s-8psnchhke9",
+      "trackId": "lead",
+      "brushId": "spray",
+      "startTick": 5529,
+      "endTick": 7680,
+      "pitchLow": 47.5,
+      "pitchHigh": 76.5,
+      "points": [
+        {
+          "x": 0.00028,
+          "y": 0.2,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.12524,
+          "y": 0.1875,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.25021,
+          "y": 0.175,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.37517,
+          "y": 0.1625,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.50014,
+          "y": 0.15,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.6251,
+          "y": 0.1375,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.75007,
+          "y": 0.125,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.87503,
+          "y": 0.1125,
+          "pressure": 0.5
+        },
+        {
+          "x": 1,
+          "y": 0.1,
+          "pressure": 0.5
+        }
+      ],
+      "extensions": {
+        "claude.wild-composer": {
+          "brushVersion": 1,
+          "params": {
+            "density": 0.4,
+            "scatter": 0.3,
+            "grain": 0.25,
+            "force": 0.72
+          },
+          "seed": 3723806626
+        }
+      }
+    }
+  ],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  }
+}
