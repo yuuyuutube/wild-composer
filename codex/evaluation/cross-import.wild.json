@@ -1,0 +1,635 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "work-mx0b46eg-1",
+  "title": "畫室裡的兩道風",
+  "ppq": 960,
+  "tempoBpm": 96,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "第一層",
+      "patchId": "codex-wood",
+      "gain": 0.8
+    }
+  ],
+  "patches": [
+    {
+      "id": "codex-wood",
+      "name": "溫木",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.65
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.19
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.09
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.03
+          }
+        ],
+        "attackSec": 0.006,
+        "decaySec": 0.24,
+        "sustain": 0.13,
+        "releaseSec": 0.19,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "乾燥、輕巧的敲擊"
+        }
+      }
+    },
+    {
+      "id": "codex-glass",
+      "name": "玻璃微光",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.56
+          },
+          {
+            "ratio": 2.01,
+            "amplitude": 0.2
+          },
+          {
+            "ratio": 3.97,
+            "amplitude": 0.11
+          },
+          {
+            "ratio": 6.1,
+            "amplitude": 0.05
+          }
+        ],
+        "attackSec": 0.004,
+        "decaySec": 0.7,
+        "sustain": 0.1,
+        "releaseSec": 0.65,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "透明、細碎的共鳴"
+        }
+      }
+    },
+    {
+      "id": "codex-amber",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.65,
+        "sustain": 0.25,
+        "releaseSec": 0.38,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "柔軟、有彈性的琴鍵"
+        }
+      }
+    },
+    {
+      "id": "codex-mist",
+      "name": "月霧",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.37
+          },
+          {
+            "ratio": 1.004,
+            "amplitude": 0.34
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.32,
+        "decaySec": 0.7,
+        "sustain": 0.72,
+        "releaseSec": 1.2,
+        "gain": 0.65
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "緩慢浮現的長音"
+        }
+      }
+    },
+    {
+      "id": "codex-whisper",
+      "name": "低語",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 0.998,
+            "amplitude": 0.29
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.13
+          }
+        ],
+        "attackSec": 0.08,
+        "decaySec": 0.3,
+        "sustain": 0.65,
+        "releaseSec": 0.4,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "貼近耳邊的細顫"
+        }
+      }
+    },
+    {
+      "id": "codex-metal",
+      "name": "黑色金屬",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 1.414,
+            "amplitude": 0.25
+          },
+          {
+            "ratio": 2.76,
+            "amplitude": 0.14
+          },
+          {
+            "ratio": 5.4,
+            "amplitude": 0.08
+          }
+        ],
+        "attackSec": 0.003,
+        "decaySec": 0.42,
+        "sustain": 0.12,
+        "releaseSec": 0.6,
+        "gain": 0.67
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "不規則泛音、冷冽尾韻"
+        }
+      }
+    },
+    {
+      "id": "codex-rubber",
+      "name": "橡皮糖",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.45
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.25
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.16
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.08
+          },
+          {
+            "ratio": 6,
+            "amplitude": 0.03
+          }
+        ],
+        "attackSec": 0.016,
+        "decaySec": 0.16,
+        "sustain": 0.22,
+        "releaseSec": 0.12,
+        "gain": 0.75
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "圓潤、帶鼻音的彈跳"
+        }
+      }
+    },
+    {
+      "id": "codex-paper",
+      "name": "紙上顆粒",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.3
+          },
+          {
+            "ratio": 1.37,
+            "amplitude": 0.23
+          },
+          {
+            "ratio": 2.19,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3.51,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 7.13,
+            "amplitude": 0.1
+          }
+        ],
+        "attackSec": 0.003,
+        "decaySec": 0.07,
+        "sustain": 0.03,
+        "releaseSec": 0.07,
+        "gain": 0.85
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "短促、沙沙的摩擦"
+        }
+      }
+    },
+    {
+      "id": "codex-ocean",
+      "name": "深海",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 0.5,
+            "amplitude": 0.27
+          },
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.14
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.07
+          }
+        ],
+        "attackSec": 0.05,
+        "decaySec": 0.4,
+        "sustain": 0.6,
+        "releaseSec": 0.55,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "厚實低頻與柔和輪廓"
+        }
+      }
+    },
+    {
+      "id": "codex-orbit",
+      "name": "軌道琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 1.501,
+            "amplitude": 0.24
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.16
+          },
+          {
+            "ratio": 4.09,
+            "amplitude": 0.07
+          }
+        ],
+        "attackSec": 0.035,
+        "decaySec": 0.9,
+        "sustain": 0.35,
+        "releaseSec": 0.9,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "交錯漂浮的金屬弦"
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "n-mx0b4s31-4",
+      "trackId": "lead",
+      "startTick": 1920,
+      "durationTicks": 480,
+      "pitch": 52,
+      "velocity": 0.7,
+      "sourceStrokeId": "stroke-mx0b4s31-3"
+    },
+    {
+      "id": "n-mx0b4s31-6",
+      "trackId": "lead",
+      "startTick": 2400,
+      "durationTicks": 720,
+      "pitch": 55,
+      "velocity": 0.7,
+      "sourceStrokeId": "stroke-mx0b4s31-3"
+    },
+    {
+      "id": "n-mx0b4s31-9",
+      "trackId": "lead",
+      "startTick": 3120,
+      "durationTicks": 720,
+      "pitch": 57,
+      "velocity": 0.7,
+      "sourceStrokeId": "stroke-mx0b4s31-3"
+    },
+    {
+      "id": "n-mx0b4s31-c",
+      "trackId": "lead",
+      "startTick": 3840,
+      "durationTicks": 720,
+      "pitch": 60,
+      "velocity": 0.7,
+      "sourceStrokeId": "stroke-mx0b4s31-3"
+    },
+    {
+      "id": "n-mx0b4s31-f",
+      "trackId": "lead",
+      "startTick": 4560,
+      "durationTicks": 480,
+      "pitch": 62,
+      "velocity": 0.7,
+      "sourceStrokeId": "stroke-mx0b4s31-3"
+    },
+    {
+      "id": "n-mx0b4ych-i",
+      "trackId": "lead",
+      "startTick": 7885,
+      "durationTicks": 3530,
+      "pitch": 54.99310344827586,
+      "velocity": 0.7,
+      "sourceStrokeId": "stroke-mx0b4ych-h",
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 0.0009297983001914645
+        },
+        {
+          "tickOffset": 437,
+          "semitones": 1.5707482054713537
+        },
+        {
+          "tickOffset": 889,
+          "semitones": 3.061059359846446
+        },
+        {
+          "tickOffset": 1327,
+          "semitones": 4.634379562360955
+        },
+        {
+          "tickOffset": 1765,
+          "semitones": 6.207790231333433
+        },
+        {
+          "tickOffset": 2202,
+          "semitones": 7.777608638504589
+        },
+        {
+          "tickOffset": 2654,
+          "semitones": 9.267922763166752
+        },
+        {
+          "tickOffset": 3092,
+          "semitones": 10.84123999539419
+        },
+        {
+          "tickOffset": 3530,
+          "semitones": 0
+        }
+      ]
+    }
+  ],
+  "strokes": [
+    {
+      "id": "stroke-mx0b4s31-3",
+      "trackId": "lead",
+      "brushId": "pencil",
+      "startTick": 0,
+      "endTick": 15360,
+      "pitchLow": 48,
+      "pitchHigh": 72,
+      "points": [
+        {
+          "x": 0.12723355357655847,
+          "y": 0.8068965517241379,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.15205400746911807,
+          "y": 0.7517241379310344,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.17687446136167767,
+          "y": 0.7,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.2016949152542373,
+          "y": 0.6448275862068965,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.2265153691467969,
+          "y": 0.593103448275862,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.2504165469692617,
+          "y": 0.5379310344827586,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.2752370008618213,
+          "y": 0.4827586206896552,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.30005745475438095,
+          "y": 0.43103448275862066,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.32487790864694055,
+          "y": 0.3758620689655172,
+          "pressure": 0.7
+        }
+      ],
+      "extensions": {
+        "codex.paint": {
+          "seed": 570457014,
+          "assistance": {
+            "mode": "greenhouse",
+            "pitchSnap": "scale",
+            "timeSnapTicks": 240,
+            "rootPitchClass": 0,
+            "scaleIntervals": [
+              0,
+              2,
+              4,
+              7,
+              9
+            ]
+          },
+          "density": 240,
+          "scatter": 2
+        }
+      }
+    },
+    {
+      "id": "stroke-mx0b4ych-h",
+      "trackId": "lead",
+      "brushId": "ribbon",
+      "startTick": 0,
+      "endTick": 15360,
+      "pitchLow": 48,
+      "pitchHigh": 72,
+      "points": [
+        {
+          "x": 0.5133295030163746,
+          "y": 0.7086206896551724,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.5418270611893135,
+          "y": 0.6431034482758621,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.571243895432347,
+          "y": 0.5810344827586207,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.5997414536052859,
+          "y": 0.5155172413793103,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.6282390117782246,
+          "y": 0.45,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.6567365699511635,
+          "y": 0.38448275862068965,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.6861534041941971,
+          "y": 0.32241379310344825,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.7146509623671359,
+          "y": 0.25689655172413794,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.7431485205400747,
+          "y": 0.19137931034482758,
+          "pressure": 0.7
+        }
+      ],
+      "extensions": {
+        "codex.paint": {
+          "seed": 719856321,
+          "assistance": {
+            "mode": "zero-gravity",
+            "pitchSnap": "off",
+            "timeSnapTicks": 0,
+            "rootPitchClass": 0,
+            "scaleIntervals": [
+              0,
+              2,
+              4,
+              7,
+              9
+            ]
+          },
+          "density": 240,
+          "scatter": 2
+        }
+      }
+    }
+  ],
+  "assistance": {
+    "mode": "zero-gravity",
+    "pitchSnap": "off",
+    "timeSnapTicks": 0,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "codex.paint": {
+      "version": 1
+    }
+  },
+  "seed": 719856321
+}

@@ -1,0 +1,429 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Wild Music Format Melody v0.1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "wild-music"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "kind": {
+      "const": "melody"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "ppq": {
+      "const": 960
+    },
+    "tempoBpm": {
+      "type": "number",
+      "minimum": 20,
+      "maximum": 400
+    },
+    "meter": {
+      "const": [
+        4,
+        4
+      ]
+    },
+    "lengthTicks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "patchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "gain": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "extensions": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "patchId",
+          "gain"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 128
+    },
+    "patches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "portable": {
+            "type": "object",
+            "properties": {
+              "partials": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ratio": {
+                      "type": "number",
+                      "minimum": 0.01,
+                      "maximum": 64
+                    },
+                    "amplitude": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "ratio",
+                    "amplitude"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "maxItems": 32
+              },
+              "attackSec": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 20
+              },
+              "decaySec": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 20
+              },
+              "sustain": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "releaseSec": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 20
+              },
+              "gain": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "partials",
+              "attackSec",
+              "decaySec",
+              "sustain",
+              "releaseSec",
+              "gain"
+            ],
+            "additionalProperties": false
+          },
+          "extensions": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "portable"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 128
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "trackId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "startTick": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "durationTicks": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "pitch": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 127
+          },
+          "velocity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "pitchCurve": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tickOffset": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                },
+                "semitones": {
+                  "type": "number",
+                  "minimum": -127,
+                  "maximum": 127
+                }
+              },
+              "required": [
+                "tickOffset",
+                "semitones"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 4096
+          },
+          "sourceStrokeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "extensions": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "id",
+          "trackId",
+          "startTick",
+          "durationTicks",
+          "pitch",
+          "velocity"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 10000
+    },
+    "strokes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "trackId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "brushId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "startTick": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "endTick": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "pitchLow": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 127
+          },
+          "pitchHigh": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 127
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "pressure": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 100000
+          },
+          "extensions": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "id",
+          "trackId",
+          "brushId",
+          "startTick",
+          "endTick",
+          "pitchLow",
+          "pitchHigh",
+          "points"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 10000
+    },
+    "assistance": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "greenhouse",
+            "wild",
+            "zero-gravity"
+          ]
+        },
+        "pitchSnap": {
+          "enum": [
+            "scale",
+            "chromatic",
+            "off"
+          ]
+        },
+        "timeSnapTicks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "rootPitchClass": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 11
+        },
+        "scaleIntervals": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "contains": {
+            "const": 0
+          }
+        }
+      },
+      "required": [
+        "mode",
+        "pitchSnap",
+        "timeSnapTicks",
+        "rootPitchClass",
+        "scaleIntervals"
+      ],
+      "additionalProperties": false
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "kind",
+    "id",
+    "title",
+    "ppq",
+    "tempoBpm",
+    "meter",
+    "lengthTicks",
+    "tracks",
+    "patches",
+    "notes",
+    "assistance"
+  ],
+  "additionalProperties": false
+}
