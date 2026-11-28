@@ -1,0 +1,102 @@
+{
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "started": "2026-11-28T11:11:35.977Z",
+  "checks": [
+    {
+      "name": "AudioContext user activation",
+      "status": "PASS",
+      "details": {
+        "state": "running",
+        "rate": 48000
+      }
+    },
+    {
+      "name": "real Worker / offline output exact equality",
+      "status": "PASS",
+      "details": {
+        "samples": 110250,
+        "peak": 0.975070059299469
+      }
+    },
+    {
+      "name": "20 rapid play-stop requests cancel pending rendering",
+      "status": "PASS",
+      "details": {
+        "sources": 0,
+        "token": 60
+      }
+    },
+    {
+      "name": "pause freezes clock; no source remains",
+      "status": "PASS",
+      "details": {
+        "position": 331.77599999999995,
+        "frozen": 331.77599999999995,
+        "sources": 0
+      }
+    },
+    {
+      "name": "seek uses audio clock",
+      "status": "PASS",
+      "details": {
+        "position": 1209.8560000000002,
+        "ctxTime": 1.1893333333333334
+      }
+    },
+    {
+      "name": "stop resets position and releases source",
+      "status": "PASS",
+      "details": {
+        "sources": 0
+      }
+    },
+    {
+      "name": "suspended context pauses transport",
+      "status": "PASS",
+      "details": {
+        "state": "suspended"
+      }
+    },
+    {
+      "name": "30 draw/erase/undo-redo cycles stable in browser",
+      "status": "PASS",
+      "details": {
+        "notes": 20
+      }
+    },
+    {
+      "name": "IndexedDB persists exact asset",
+      "status": "PASS",
+      "details": {
+        "key": "diagnostic-1795864300093"
+      }
+    },
+    {
+      "name": "storage failure propagates rejection",
+      "status": "PASS"
+    },
+    {
+      "name": "2-minute real AudioContext loop",
+      "status": "PASS",
+      "details": {
+        "elapsedSeconds": 120,
+        "sources": 2,
+        "scheduled": 241,
+        "wrapped": 239,
+        "maxSources": 2,
+        "positionErrorTicks": 10.239999999997963,
+        "sourcesAfterStop": 0
+      }
+    }
+  ],
+  "quickComplete": true,
+  "stress": {
+    "elapsedSeconds": 120,
+    "sources": 2,
+    "scheduled": 241,
+    "wrapped": 239,
+    "maxSources": 2,
+    "positionErrorTicks": 10.239999999997963
+  },
+  "stressComplete": true
+}

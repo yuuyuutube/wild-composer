@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: time and floating pitch reference
+ok 1 - time and floating pitch reference
+  ---
+  duration_ms: 0.44375
+  type: 'test'
+  ...
+# Subtest: full lossless roundtrip fixture-reference, five times
+ok 2 - full lossless roundtrip fixture-reference, five times
+  ---
+  duration_ms: 1.796833
+  type: 'test'
+  ...
+# Subtest: full lossless roundtrip fixture-free, five times
+ok 3 - full lossless roundtrip fixture-free, five times
+  ---
+  duration_ms: 0.491916
+  type: 'test'
+  ...
+# Subtest: schema validator executes complete shared contract and rejects malformed structures
+ok 4 - schema validator executes complete shared contract and rejects malformed structures
+  ---
+  duration_ms: 3.153916
+  type: 'test'
+  ...
+# Subtest: invalid references, duplicates, curves and time cannot enter the model
+ok 5 - invalid references, duplicates, curves and time cannot enter the model
+  ---
+  duration_ms: 1.099625
+  type: 'test'
+  ...
+# Subtest: scale snap, stable lower tie and independent free time
+ok 6 - scale snap, stable lower tie and independent free time
+  ---
+  duration_ms: 0.105083
+  type: 'test'
+  ...
+# Subtest: tap, horizontal sustain, separate strokes leave rests
+ok 7 - tap, horizontal sustain, separate strokes leave rests
+  ---
+  duration_ms: 0.329375
+  type: 'test'
+  ...
+# Subtest: same geometry fast/sparse versus slow/dense gives same discrete notes
+ok 8 - same geometry fast/sparse versus slow/dense gives same discrete notes
+  ---
+  duration_ms: 0.935291
+  type: 'test'
+  ...
+# Subtest: reverse last pass wins but original point order preserved
+ok 9 - reverse last pass wins but original point order preserved
+  ---
+  duration_ms: 0.137208
+  type: 'test'
+  ...
+# Subtest: ribbon has true fractional pitch, non-grid time and exact turns
+ok 10 - ribbon has true fractional pitch, non-grid time and exact turns
+  ---
+  duration_ms: 0.116708
+  type: 'test'
+  ...
+# Subtest: three brushes differ and spray seed yields stable materialized result
+ok 11 - three brushes differ and spray seed yields stable materialized result
+  ---
+  duration_ms: 0.395042
+  type: 'test'
+  ...
+# Subtest: curve overwrite keeps both borders correctly interpolated and offsets reset
+ok 12 - curve overwrite keeps both borders correctly interpolated and offsets reset
+  ---
+  duration_ms: 0.176583
+  type: 'test'
+  ...
+# Subtest: 30 operations undo/redo preserves notes and seeded spray
+ok 13 - 30 operations undo/redo preserves notes and seeded spray
+  ---
+  duration_ms: 4.761459
+  type: 'test'
+  ...
+# Subtest: ten patch definitions valid; examples and transformed curves preserve bounds
+ok 14 - ten patch definitions valid; examples and transformed curves preserve bounds
+  ---
+  duration_ms: 0.779125
+  type: 'test'
+  ...
+# Subtest: ADSR release begins from actual current value
+ok 15 - ADSR release begins from actual current value
+  ---
+  duration_ms: 0.068417
+  type: 'test'
+  ...
+# Subtest: real sample renderer measures 440 Hz and noninteger frequency
+ok 16 - real sample renderer measures 440 Hz and noninteger frequency
+  ---
+  duration_ms: 6.126125
+  type: 'test'
+  ...
+# Subtest: actual WAV fixture-reference: timing, tails, silence, finite, headroom
+ok 17 - actual WAV fixture-reference: timing, tails, silence, finite, headroom
+  ---
+  duration_ms: 41.316667
+  type: 'test'
+  ...
+# Subtest: actual WAV fixture-free: timing, tails, silence, finite, headroom
+ok 18 - actual WAV fixture-free: timing, tails, silence, finite, headroom
+  ---
+  duration_ms: 17.698
+  type: 'test'
+  ...
+# Subtest: dense 200 notes stays finite with bounded peak; excessive export rejects
+ok 19 - dense 200 notes stays finite with bounded peak; excessive export rejects
+  ---
+  duration_ms: 307.029333
+  type: 'test'
+  ...
+# Subtest: MIDI independently parses tempo, PPQ, tracks, durations, gain, velocity and end rest
+ok 20 - MIDI independently parses tempo, PPQ, tracks, durations, gain, velocity and end rest
+  ---
+  duration_ms: 1.74025
+  type: 'test'
+  ...
+# Subtest: snapped ribbon endpoint holds last drawn pitch beyond raw x endpoint
+ok 21 - snapped ribbon endpoint holds last drawn pitch beyond raw x endpoint
+  ---
+  duration_ms: 0.092375
+  type: 'test'
+  ...
+# Subtest: descending, vertical and clip-edge gestures stay valid and bounded
+ok 22 - descending, vertical and clip-edge gestures stay valid and bounded
+  ---
+  duration_ms: 0.416583
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 430.25

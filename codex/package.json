@@ -1,0 +1,5 @@
+{
+  "name": "wild-composer-melody-paint-codex", "version": "1.0.0", "private": true,
+  "type": "module", "engines": {"node": ">=22"},
+  "scripts": {"dev": "node scripts/serve.mjs", "test": "node --test tests/*.test.mjs", "build": "node scripts/build.mjs", "evaluate": "node scripts/evaluate.mjs"}
+}
