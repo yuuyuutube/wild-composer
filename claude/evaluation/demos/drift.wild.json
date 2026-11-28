@@ -1,0 +1,1904 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "demo-drift",
+  "title": "示例：漂流",
+  "ppq": 960,
+  "tempoBpm": 84,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "主旋律",
+      "patchId": "cw-reed",
+      "gain": 0.8
+    },
+    {
+      "id": "voice-2",
+      "name": "顆粒",
+      "patchId": "cw-paper",
+      "gain": 0.5
+    },
+    {
+      "id": "voice-3",
+      "name": "鐘",
+      "patchId": "cw-metal",
+      "gain": 0.42
+    }
+  ],
+  "patches": [
+    {
+      "id": "cw-reed",
+      "name": "夢中簧",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.5
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.28
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.14
+          },
+          {
+            "ratio": 7,
+            "amplitude": 0.07
+          }
+        ],
+        "attackSec": 0.15,
+        "decaySec": 0.5,
+        "sustain": 0.72,
+        "releaseSec": 0.55,
+        "gain": 0.38
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "reed",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 68,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.6
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.35
+                  },
+                  {
+                    "ratio": 5,
+                    "amplitude": 0.2
+                  },
+                  {
+                    "ratio": 7,
+                    "amplitude": 0.12
+                  },
+                  {
+                    "ratio": 9,
+                    "amplitude": 0.06
+                  }
+                ],
+                "gain": 0.7,
+                "detune": -4
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.5
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.3
+                  }
+                ],
+                "gain": 0.25,
+                "detune": 6
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 2,
+                "q": 3,
+                "gain": 0.12
+              }
+            ],
+            "env": {
+              "a": 0.18,
+              "d": 0.5,
+              "s": 0.75,
+              "r": 0.6
+            },
+            "filter": {
+              "type": "bandpass",
+              "base": 3,
+              "q": 1.4,
+              "env": 1.6,
+              "envDecay": 0.5,
+              "keytrack": 0.4
+            },
+            "pitchEnv": {
+              "semis": -0.7,
+              "decay": 0.12
+            },
+            "vibrato": {
+              "rate": 3.1,
+              "depth": 24,
+              "delay": 0.4
+            },
+            "space": 0.4,
+            "gain": 1.35
+          }
+        }
+      }
+    },
+    {
+      "id": "cw-paper",
+      "name": "紙上顆粒",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.5
+          },
+          {
+            "ratio": 3.1,
+            "amplitude": 0.23
+          },
+          {
+            "ratio": 5.7,
+            "amplitude": 0.15
+          },
+          {
+            "ratio": 11.3,
+            "amplitude": 0.09
+          }
+        ],
+        "attackSec": 0.002,
+        "decaySec": 0.22,
+        "sustain": 0,
+        "releaseSec": 0.08,
+        "gain": 1
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "paper",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 115,
+            "layers": [
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 1,
+                "q": 16,
+                "gain": 6
+              },
+              {
+                "kind": "noise",
+                "filter": "highpass",
+                "freqRatio": 6,
+                "q": 0.7,
+                "gain": 0.12,
+                "decay": 0.03
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.3
+                  }
+                ],
+                "gain": 0.3
+              }
+            ],
+            "env": {
+              "a": 0.002,
+              "d": 0.2,
+              "s": 0,
+              "r": 0.08
+            },
+            "space": 0.2,
+            "gain": 3.1
+          }
+        }
+      }
+    },
+    {
+      "id": "cw-metal",
+      "name": "黑色金屬",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.45
+          },
+          {
+            "ratio": 2.32,
+            "amplitude": 0.25
+          },
+          {
+            "ratio": 4.25,
+            "amplitude": 0.15
+          },
+          {
+            "ratio": 6.63,
+            "amplitude": 0.08
+          }
+        ],
+        "attackSec": 0.003,
+        "decaySec": 2.5,
+        "sustain": 0.08,
+        "releaseSec": 1.2,
+        "gain": 0.34
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "metal",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 11,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.45
+                  },
+                  {
+                    "ratio": 2.32,
+                    "amplitude": 0.3,
+                    "decay": 1.6
+                  },
+                  {
+                    "ratio": 4.25,
+                    "amplitude": 0.2,
+                    "decay": 0.9
+                  },
+                  {
+                    "ratio": 6.63,
+                    "amplitude": 0.12,
+                    "decay": 0.5
+                  },
+                  {
+                    "ratio": 9.38,
+                    "amplitude": 0.06,
+                    "decay": 0.25
+                  }
+                ],
+                "gain": 0.7
+              },
+              {
+                "kind": "fm",
+                "ratio": 1.414,
+                "index": 3,
+                "indexSustain": 0.2,
+                "indexDecay": 1.2,
+                "gain": 0.3
+              }
+            ],
+            "env": {
+              "a": 0.003,
+              "d": 3,
+              "s": 0.1,
+              "r": 1.4
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 10,
+              "q": 1.1,
+              "keytrack": 1
+            },
+            "drive": 0.35,
+            "space": 0.35,
+            "gain": 0.31
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "drift-s1.0",
+      "trackId": "lead",
+      "startTick": 130,
+      "durationTicks": 7150,
+      "pitch": 62.0303,
+      "velocity": 0.676,
+      "sourceStrokeId": "drift-s1",
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 0
+        },
+        {
+          "tickOffset": 500,
+          "semitones": 1.409
+        },
+        {
+          "tickOffset": 860,
+          "semitones": 2.2314
+        },
+        {
+          "tickOffset": 1070,
+          "semitones": 2.573
+        },
+        {
+          "tickOffset": 1220,
+          "semitones": 2.7473
+        },
+        {
+          "tickOffset": 1430,
+          "semitones": 2.8822
+        },
+        {
+          "tickOffset": 1570,
+          "semitones": 2.9036
+        },
+        {
+          "tickOffset": 1840,
+          "semitones": 2.7905
+        },
+        {
+          "tickOffset": 2180,
+          "semitones": 2.3989
+        },
+        {
+          "tickOffset": 2440,
+          "semitones": 1.9607
+        },
+        {
+          "tickOffset": 3150,
+          "semitones": 0.5865
+        },
+        {
+          "tickOffset": 3510,
+          "semitones": 0.0591
+        },
+        {
+          "tickOffset": 3730,
+          "semitones": -0.1285
+        },
+        {
+          "tickOffset": 3880,
+          "semitones": -0.1892
+        },
+        {
+          "tickOffset": 4100,
+          "semitones": -0.1622
+        },
+        {
+          "tickOffset": 4240,
+          "semitones": -0.0748
+        },
+        {
+          "tickOffset": 4510,
+          "semitones": 0.2531
+        },
+        {
+          "tickOffset": 4860,
+          "semitones": 0.95
+        },
+        {
+          "tickOffset": 5200,
+          "semitones": 1.8495
+        },
+        {
+          "tickOffset": 5930,
+          "semitones": 3.9925
+        },
+        {
+          "tickOffset": 6310,
+          "semitones": 4.9018
+        },
+        {
+          "tickOffset": 6540,
+          "semitones": 5.3016
+        },
+        {
+          "tickOffset": 6760,
+          "semitones": 5.5512
+        },
+        {
+          "tickOffset": 6930,
+          "semitones": 5.6515
+        },
+        {
+          "tickOffset": 7150,
+          "semitones": 5.6632
+        }
+      ]
+    },
+    {
+      "id": "drift-s2.0",
+      "trackId": "lead",
+      "startTick": 7980,
+      "durationTicks": 6480,
+      "pitch": 70.5196,
+      "velocity": 0.676,
+      "sourceStrokeId": "drift-s2",
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 0
+        },
+        {
+          "tickOffset": 310,
+          "semitones": 0.5297
+        },
+        {
+          "tickOffset": 460,
+          "semitones": 0.6825
+        },
+        {
+          "tickOffset": 660,
+          "semitones": 0.6999
+        },
+        {
+          "tickOffset": 770,
+          "semitones": 0.6016
+        },
+        {
+          "tickOffset": 880,
+          "semitones": 0.4242
+        },
+        {
+          "tickOffset": 1010,
+          "semitones": 0.1104
+        },
+        {
+          "tickOffset": 1210,
+          "semitones": -0.5508
+        },
+        {
+          "tickOffset": 1410,
+          "semitones": -1.3772
+        },
+        {
+          "tickOffset": 1760,
+          "semitones": -2.9305
+        },
+        {
+          "tickOffset": 1980,
+          "semitones": -3.7648
+        },
+        {
+          "tickOffset": 2090,
+          "semitones": -4.0955
+        },
+        {
+          "tickOffset": 2200,
+          "semitones": -4.3553
+        },
+        {
+          "tickOffset": 2400,
+          "semitones": -4.6271
+        },
+        {
+          "tickOffset": 2550,
+          "semitones": -4.6599
+        },
+        {
+          "tickOffset": 2750,
+          "semitones": -4.5075
+        },
+        {
+          "tickOffset": 2880,
+          "semitones": -4.3128
+        },
+        {
+          "tickOffset": 3300,
+          "semitones": -3.5215
+        },
+        {
+          "tickOffset": 3520,
+          "semitones": -3.2404
+        },
+        {
+          "tickOffset": 3730,
+          "semitones": -3.1974
+        },
+        {
+          "tickOffset": 3930,
+          "semitones": -3.417
+        },
+        {
+          "tickOffset": 4080,
+          "semitones": -3.7488
+        },
+        {
+          "tickOffset": 4280,
+          "semitones": -4.3973
+        },
+        {
+          "tickOffset": 4480,
+          "semitones": -5.2147
+        },
+        {
+          "tickOffset": 4840,
+          "semitones": -6.8084
+        },
+        {
+          "tickOffset": 5050,
+          "semitones": -7.618
+        },
+        {
+          "tickOffset": 5250,
+          "semitones": -8.1829
+        },
+        {
+          "tickOffset": 5400,
+          "semitones": -8.4468
+        },
+        {
+          "tickOffset": 5600,
+          "semitones": -8.5705
+        },
+        {
+          "tickOffset": 5810,
+          "semitones": -8.4425
+        },
+        {
+          "tickOffset": 5950,
+          "semitones": -8.2441
+        },
+        {
+          "tickOffset": 6350,
+          "semitones": -7.4874
+        },
+        {
+          "tickOffset": 6480,
+          "semitones": -7.2947
+        }
+      ]
+    },
+    {
+      "id": "drift-s3.0",
+      "trackId": "voice-2",
+      "startTick": 3879,
+      "durationTicks": 80,
+      "pitch": 76.2694,
+      "velocity": 0.29,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.1",
+      "trackId": "voice-2",
+      "startTick": 4002,
+      "durationTicks": 104,
+      "pitch": 79.6185,
+      "velocity": 0.505,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.2",
+      "trackId": "voice-2",
+      "startTick": 4242,
+      "durationTicks": 83,
+      "pitch": 73.1958,
+      "velocity": 0.405,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.3",
+      "trackId": "voice-2",
+      "startTick": 4396,
+      "durationTicks": 100,
+      "pitch": 71.6295,
+      "velocity": 0.455,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.4",
+      "trackId": "voice-2",
+      "startTick": 4431,
+      "durationTicks": 70,
+      "pitch": 77.3073,
+      "velocity": 0.494,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.5",
+      "trackId": "voice-2",
+      "startTick": 4651,
+      "durationTicks": 111,
+      "pitch": 73.6848,
+      "velocity": 0.403,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.6",
+      "trackId": "voice-2",
+      "startTick": 4762,
+      "durationTicks": 70,
+      "pitch": 75.9348,
+      "velocity": 0.289,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.7",
+      "trackId": "voice-2",
+      "startTick": 4915,
+      "durationTicks": 85,
+      "pitch": 76.4891,
+      "velocity": 0.285,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.8",
+      "trackId": "voice-2",
+      "startTick": 4988,
+      "durationTicks": 100,
+      "pitch": 76.4268,
+      "velocity": 0.275,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.9",
+      "trackId": "voice-2",
+      "startTick": 5114,
+      "durationTicks": 96,
+      "pitch": 74.5419,
+      "velocity": 0.315,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.a",
+      "trackId": "voice-2",
+      "startTick": 5284,
+      "durationTicks": 104,
+      "pitch": 71.0473,
+      "velocity": 0.288,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.b",
+      "trackId": "voice-2",
+      "startTick": 5392,
+      "durationTicks": 120,
+      "pitch": 72.801,
+      "velocity": 0.442,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.c",
+      "trackId": "voice-2",
+      "startTick": 5608,
+      "durationTicks": 105,
+      "pitch": 75.2873,
+      "velocity": 0.304,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.d",
+      "trackId": "voice-2",
+      "startTick": 5793,
+      "durationTicks": 109,
+      "pitch": 74.8673,
+      "velocity": 0.43,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.e",
+      "trackId": "voice-2",
+      "startTick": 5902,
+      "durationTicks": 58,
+      "pitch": 72.9877,
+      "velocity": 0.543,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.f",
+      "trackId": "voice-2",
+      "startTick": 6051,
+      "durationTicks": 58,
+      "pitch": 78.3437,
+      "velocity": 0.293,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.g",
+      "trackId": "voice-2",
+      "startTick": 6132,
+      "durationTicks": 68,
+      "pitch": 72.9995,
+      "velocity": 0.318,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.h",
+      "trackId": "voice-2",
+      "startTick": 6251,
+      "durationTicks": 91,
+      "pitch": 74.1258,
+      "velocity": 0.364,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.i",
+      "trackId": "voice-2",
+      "startTick": 6437,
+      "durationTicks": 72,
+      "pitch": 77.5104,
+      "velocity": 0.351,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.j",
+      "trackId": "voice-2",
+      "startTick": 6580,
+      "durationTicks": 66,
+      "pitch": 73.8203,
+      "velocity": 0.382,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.k",
+      "trackId": "voice-2",
+      "startTick": 6739,
+      "durationTicks": 104,
+      "pitch": 70.702,
+      "velocity": 0.307,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.l",
+      "trackId": "voice-2",
+      "startTick": 6831,
+      "durationTicks": 62,
+      "pitch": 75.1294,
+      "velocity": 0.316,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.m",
+      "trackId": "voice-2",
+      "startTick": 6950,
+      "durationTicks": 65,
+      "pitch": 75.8259,
+      "velocity": 0.3,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.n",
+      "trackId": "voice-2",
+      "startTick": 7180,
+      "durationTicks": 62,
+      "pitch": 70.2229,
+      "velocity": 0.386,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.o",
+      "trackId": "voice-2",
+      "startTick": 7289,
+      "durationTicks": 120,
+      "pitch": 74.7126,
+      "velocity": 0.309,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.p",
+      "trackId": "voice-2",
+      "startTick": 7350,
+      "durationTicks": 114,
+      "pitch": 71.1906,
+      "velocity": 0.344,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.q",
+      "trackId": "voice-2",
+      "startTick": 7534,
+      "durationTicks": 67,
+      "pitch": 73.556,
+      "velocity": 0.427,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.r",
+      "trackId": "voice-2",
+      "startTick": 7618,
+      "durationTicks": 97,
+      "pitch": 72.6151,
+      "velocity": 0.426,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.s",
+      "trackId": "voice-2",
+      "startTick": 7780,
+      "durationTicks": 86,
+      "pitch": 71.888,
+      "velocity": 0.346,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.t",
+      "trackId": "voice-2",
+      "startTick": 7951,
+      "durationTicks": 122,
+      "pitch": 73.2277,
+      "velocity": 0.514,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.u",
+      "trackId": "voice-2",
+      "startTick": 8069,
+      "durationTicks": 85,
+      "pitch": 76.7766,
+      "velocity": 0.514,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.v",
+      "trackId": "voice-2",
+      "startTick": 8237,
+      "durationTicks": 95,
+      "pitch": 72.8248,
+      "velocity": 0.421,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.w",
+      "trackId": "voice-2",
+      "startTick": 8412,
+      "durationTicks": 88,
+      "pitch": 78.9039,
+      "velocity": 0.388,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.x",
+      "trackId": "voice-2",
+      "startTick": 8489,
+      "durationTicks": 97,
+      "pitch": 74.1658,
+      "velocity": 0.375,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.y",
+      "trackId": "voice-2",
+      "startTick": 8679,
+      "durationTicks": 62,
+      "pitch": 72.2468,
+      "velocity": 0.328,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.z",
+      "trackId": "voice-2",
+      "startTick": 8835,
+      "durationTicks": 72,
+      "pitch": 71.2571,
+      "velocity": 0.273,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.10",
+      "trackId": "voice-2",
+      "startTick": 8940,
+      "durationTicks": 90,
+      "pitch": 76.5017,
+      "velocity": 0.5,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.11",
+      "trackId": "voice-2",
+      "startTick": 9090,
+      "durationTicks": 74,
+      "pitch": 74.692,
+      "velocity": 0.285,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.12",
+      "trackId": "voice-2",
+      "startTick": 9190,
+      "durationTicks": 82,
+      "pitch": 69.8499,
+      "velocity": 0.357,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.13",
+      "trackId": "voice-2",
+      "startTick": 9378,
+      "durationTicks": 103,
+      "pitch": 74.1803,
+      "velocity": 0.335,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.14",
+      "trackId": "voice-2",
+      "startTick": 9555,
+      "durationTicks": 113,
+      "pitch": 70.4078,
+      "velocity": 0.479,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.15",
+      "trackId": "voice-2",
+      "startTick": 9571,
+      "durationTicks": 87,
+      "pitch": 73.5125,
+      "velocity": 0.358,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.16",
+      "trackId": "voice-2",
+      "startTick": 9842,
+      "durationTicks": 72,
+      "pitch": 66.5206,
+      "velocity": 0.362,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.17",
+      "trackId": "voice-2",
+      "startTick": 9862,
+      "durationTicks": 101,
+      "pitch": 73.9096,
+      "velocity": 0.29,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.18",
+      "trackId": "voice-2",
+      "startTick": 10055,
+      "durationTicks": 112,
+      "pitch": 69.926,
+      "velocity": 0.299,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.19",
+      "trackId": "voice-2",
+      "startTick": 10258,
+      "durationTicks": 96,
+      "pitch": 73.0865,
+      "velocity": 0.502,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.1a",
+      "trackId": "voice-2",
+      "startTick": 10349,
+      "durationTicks": 56,
+      "pitch": 69.8661,
+      "velocity": 0.542,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.1b",
+      "trackId": "voice-2",
+      "startTick": 10530,
+      "durationTicks": 95,
+      "pitch": 68.4465,
+      "velocity": 0.546,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.1c",
+      "trackId": "voice-2",
+      "startTick": 10620,
+      "durationTicks": 59,
+      "pitch": 70.1573,
+      "velocity": 0.479,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.1d",
+      "trackId": "voice-2",
+      "startTick": 10790,
+      "durationTicks": 119,
+      "pitch": 68.9308,
+      "velocity": 0.31,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.1e",
+      "trackId": "voice-2",
+      "startTick": 10959,
+      "durationTicks": 53,
+      "pitch": 68.5168,
+      "velocity": 0.407,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.1f",
+      "trackId": "voice-2",
+      "startTick": 10987,
+      "durationTicks": 118,
+      "pitch": 66.2938,
+      "velocity": 0.385,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.1g",
+      "trackId": "voice-2",
+      "startTick": 11228,
+      "durationTicks": 80,
+      "pitch": 68.5226,
+      "velocity": 0.446,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.1h",
+      "trackId": "voice-2",
+      "startTick": 11373,
+      "durationTicks": 89,
+      "pitch": 67.9929,
+      "velocity": 0.504,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-s3.1i",
+      "trackId": "voice-2",
+      "startTick": 11427,
+      "durationTicks": 69,
+      "pitch": 71.3386,
+      "velocity": 0.527,
+      "sourceStrokeId": "drift-s3"
+    },
+    {
+      "id": "drift-bell",
+      "trackId": "voice-3",
+      "startTick": 7460,
+      "durationTicks": 7680,
+      "pitch": 43.25,
+      "velocity": 0.55
+    }
+  ],
+  "strokes": [
+    {
+      "id": "drift-s1",
+      "trackId": "lead",
+      "brushId": "ink",
+      "startTick": 130,
+      "endTick": 7280,
+      "pitchLow": 36,
+      "pitchHigh": 84,
+      "points": [
+        {
+          "x": 0,
+          "y": 0.45833,
+          "pressure": 0.45
+        },
+        {
+          "x": 0.01692,
+          "y": 0.45074,
+          "pressure": 0.48973386615901227
+        },
+        {
+          "x": 0.03385,
+          "y": 0.44326,
+          "pressure": 0.5278836684617301
+        },
+        {
+          "x": 0.05091,
+          "y": 0.43603,
+          "pressure": 0.5629284946790071
+        },
+        {
+          "x": 0.06783,
+          "y": 0.42914,
+          "pressure": 0.5934712181799046
+        },
+        {
+          "x": 0.08476,
+          "y": 0.42272,
+          "pressure": 0.6182941969615794
+        },
+        {
+          "x": 0.10168,
+          "y": 0.41686,
+          "pressure": 0.6364078171934453
+        },
+        {
+          "x": 0.1186,
+          "y": 0.41165,
+          "pressure": 0.647089945997692
+        },
+        {
+          "x": 0.13552,
+          "y": 0.40716,
+          "pressure": 0.649914720608301
+        },
+        {
+          "x": 0.15259,
+          "y": 0.40346,
+          "pressure": 0.644769526175639
+        },
+        {
+          "x": 0.16951,
+          "y": 0.40058,
+          "pressure": 0.6318594853651364
+        },
+        {
+          "x": 0.18643,
+          "y": 0.39857,
+          "pressure": 0.6116992807639181
+        },
+        {
+          "x": 0.20336,
+          "y": 0.39743,
+          "pressure": 0.5850926361102302
+        },
+        {
+          "x": 0.22028,
+          "y": 0.39717,
+          "pressure": 0.5531002743642929
+        },
+        {
+          "x": 0.23734,
+          "y": 0.39776,
+          "pressure": 0.516997630031181
+        },
+        {
+          "x": 0.25427,
+          "y": 0.39917,
+          "pressure": 0.4782240016119734
+        },
+        {
+          "x": 0.27119,
+          "y": 0.40135,
+          "pressure": 0.438325171314484
+        },
+        {
+          "x": 0.28811,
+          "y": 0.40423,
+          "pressure": 0.39889177959463373
+        },
+        {
+          "x": 0.30503,
+          "y": 0.40773,
+          "pressure": 0.36149591134102954
+        },
+        {
+          "x": 0.3221,
+          "y": 0.41176,
+          "pressure": 0.32762842181145624
+        },
+        {
+          "x": 0.33902,
+          "y": 0.41622,
+          "pressure": 0.29863950093841435
+        },
+        {
+          "x": 0.35594,
+          "y": 0.421,
+          "pressure": 0.27568484551728234
+        },
+        {
+          "x": 0.37287,
+          "y": 0.42598,
+          "pressure": 0.2596795852220968
+        },
+        {
+          "x": 0.38979,
+          "y": 0.43105,
+          "pressure": 0.2512617992733071
+        },
+        {
+          "x": 0.40671,
+          "y": 0.43608,
+          "pressure": 0.25076707823283184
+        },
+        {
+          "x": 0.42378,
+          "y": 0.44095,
+          "pressure": 0.2582151450673723
+        },
+        {
+          "x": 0.4407,
+          "y": 0.44554,
+          "pressure": 0.2733090688559694
+        },
+        {
+          "x": 0.45762,
+          "y": 0.44975,
+          "pressure": 0.29544710248880257
+        },
+        {
+          "x": 0.47455,
+          "y": 0.45347,
+          "pressure": 0.3237466724255357
+        },
+        {
+          "x": 0.49147,
+          "y": 0.4566,
+          "pressure": 0.3570795641172485
+        },
+        {
+          "x": 0.50853,
+          "y": 0.45905,
+          "pressure": 0.39411690036021485
+        },
+        {
+          "x": 0.52545,
+          "y": 0.46076,
+          "pressure": 0.43338211943650073
+        },
+        {
+          "x": 0.54238,
+          "y": 0.46168,
+          "pressure": 0.47330984097009876
+        },
+        {
+          "x": 0.5593,
+          "y": 0.46174,
+          "pressure": 0.5123082727026755
+        },
+        {
+          "x": 0.57622,
+          "y": 0.46095,
+          "pressure": 0.5488226702277217
+        },
+        {
+          "x": 0.59329,
+          "y": 0.45927,
+          "pressure": 0.5813973197437579
+        },
+        {
+          "x": 0.61021,
+          "y": 0.45672,
+          "pressure": 0.6087335727698306
+        },
+        {
+          "x": 0.62713,
+          "y": 0.45333,
+          "pressure": 0.6297416191623254
+        },
+        {
+          "x": 0.64406,
+          "y": 0.44914,
+          "pressure": 0.6435839344062972
+        },
+        {
+          "x": 0.66098,
+          "y": 0.4442,
+          "pressure": 0.649708669074921
+        },
+        {
+          "x": 0.6779,
+          "y": 0.43858,
+          "pressure": 0.6478716493246763
+        },
+        {
+          "x": 0.69497,
+          "y": 0.43236,
+          "pressure": 0.6381461113359547
+        },
+        {
+          "x": 0.71189,
+          "y": 0.42564,
+          "pressure": 0.6209197816176562
+        },
+        {
+          "x": 0.72881,
+          "y": 0.41853,
+          "pressure": 0.5968794195748227
+        },
+        {
+          "x": 0.74573,
+          "y": 0.41113,
+          "pressure": 0.5669834385783523
+        },
+        {
+          "x": 0.76266,
+          "y": 0.40357,
+          "pressure": 0.5324236970483514
+        },
+        {
+          "x": 0.77972,
+          "y": 0.39596,
+          "pressure": 0.49457798282004956
+        },
+        {
+          "x": 0.79664,
+          "y": 0.38842,
+          "pressure": 0.45495508509067156
+        },
+        {
+          "x": 0.81357,
+          "y": 0.38108,
+          "pressure": 0.4151346437554041
+        },
+        {
+          "x": 0.83049,
+          "y": 0.37405,
+          "pressure": 0.3767041741496143
+        },
+        {
+          "x": 0.84741,
+          "y": 0.36744,
+          "pressure": 0.34119577782212607
+        },
+        {
+          "x": 0.86448,
+          "y": 0.36135,
+          "pressure": 0.3100250624812916
+        },
+        {
+          "x": 0.8814,
+          "y": 0.35588,
+          "pressure": 0.28443470618286926
+        },
+        {
+          "x": 0.89832,
+          "y": 0.35111,
+          "pressure": 0.26544491567743866
+        },
+        {
+          "x": 0.91524,
+          "y": 0.34709,
+          "pressure": 0.25381275398670167
+        },
+        {
+          "x": 0.93217,
+          "y": 0.34389,
+          "pressure": 0.2500019586898593
+        },
+        {
+          "x": 0.94909,
+          "y": 0.34155,
+          "pressure": 0.25416445416973654
+        },
+        {
+          "x": 0.96615,
+          "y": 0.34007,
+          "pressure": 0.26613429486706486
+        },
+        {
+          "x": 0.98308,
+          "y": 0.33948,
+          "pressure": 0.28543428100625823
+        },
+        {
+          "x": 1,
+          "y": 0.33974,
+          "pressure": 0.31129498304457554
+        }
+      ],
+      "extensions": {
+        "claude.wild-composer": {
+          "brushVersion": 1,
+          "params": {
+            "force": 0.7,
+            "glide": 0.6
+          }
+        }
+      }
+    },
+    {
+      "id": "drift-s2",
+      "trackId": "lead",
+      "brushId": "ink",
+      "startTick": 7980,
+      "endTick": 14460,
+      "pitchLow": 36,
+      "pitchHigh": 84,
+      "points": [
+        {
+          "x": 0,
+          "y": 0.28125,
+          "pressure": 0.45
+        },
+        {
+          "x": 0.01698,
+          "y": 0.27675,
+          "pressure": 0.48973386615901227
+        },
+        {
+          "x": 0.03395,
+          "y": 0.27262,
+          "pressure": 0.5278836684617301
+        },
+        {
+          "x": 0.05077,
+          "y": 0.26921,
+          "pressure": 0.5629284946790071
+        },
+        {
+          "x": 0.06775,
+          "y": 0.26683,
+          "pressure": 0.5934712181799046
+        },
+        {
+          "x": 0.08472,
+          "y": 0.26575,
+          "pressure": 0.6182941969615794
+        },
+        {
+          "x": 0.1017,
+          "y": 0.26616,
+          "pressure": 0.6364078171934453
+        },
+        {
+          "x": 0.11867,
+          "y": 0.26819,
+          "pressure": 0.647089945997692
+        },
+        {
+          "x": 0.13565,
+          "y": 0.27187,
+          "pressure": 0.649914720608301
+        },
+        {
+          "x": 0.15247,
+          "y": 0.27718,
+          "pressure": 0.644769526175639
+        },
+        {
+          "x": 0.16944,
+          "y": 0.28399,
+          "pressure": 0.6318594853651364
+        },
+        {
+          "x": 0.18642,
+          "y": 0.2921,
+          "pressure": 0.6116992807639181
+        },
+        {
+          "x": 0.2034,
+          "y": 0.30126,
+          "pressure": 0.5850926361102302
+        },
+        {
+          "x": 0.22037,
+          "y": 0.31115,
+          "pressure": 0.5531002743642929
+        },
+        {
+          "x": 0.23735,
+          "y": 0.32143,
+          "pressure": 0.516997630031181
+        },
+        {
+          "x": 0.25417,
+          "y": 0.33173,
+          "pressure": 0.4782240016119734
+        },
+        {
+          "x": 0.27114,
+          "y": 0.34167,
+          "pressure": 0.438325171314484
+        },
+        {
+          "x": 0.28812,
+          "y": 0.35092,
+          "pressure": 0.39889177959463373
+        },
+        {
+          "x": 0.30509,
+          "y": 0.35914,
+          "pressure": 0.36149591134102954
+        },
+        {
+          "x": 0.32207,
+          "y": 0.36608,
+          "pressure": 0.32762842181145624
+        },
+        {
+          "x": 0.33904,
+          "y": 0.37154,
+          "pressure": 0.29863950093841435
+        },
+        {
+          "x": 0.35586,
+          "y": 0.37538,
+          "pressure": 0.27568484551728234
+        },
+        {
+          "x": 0.37284,
+          "y": 0.37757,
+          "pressure": 0.2596795852220968
+        },
+        {
+          "x": 0.38981,
+          "y": 0.37813,
+          "pressure": 0.2512617992733071
+        },
+        {
+          "x": 0.40679,
+          "y": 0.37718,
+          "pressure": 0.25076707823283184
+        },
+        {
+          "x": 0.42377,
+          "y": 0.37491,
+          "pressure": 0.2582151450673723
+        },
+        {
+          "x": 0.44074,
+          "y": 0.37159,
+          "pressure": 0.2733090688559694
+        },
+        {
+          "x": 0.45756,
+          "y": 0.36751,
+          "pressure": 0.29544710248880257
+        },
+        {
+          "x": 0.47454,
+          "y": 0.36303,
+          "pressure": 0.3237466724255357
+        },
+        {
+          "x": 0.49151,
+          "y": 0.35852,
+          "pressure": 0.3570795641172485
+        },
+        {
+          "x": 0.50849,
+          "y": 0.35434,
+          "pressure": 0.39411690036021485
+        },
+        {
+          "x": 0.52546,
+          "y": 0.35085,
+          "pressure": 0.43338211943650073
+        },
+        {
+          "x": 0.54244,
+          "y": 0.34836,
+          "pressure": 0.47330984097009876
+        },
+        {
+          "x": 0.55926,
+          "y": 0.34714,
+          "pressure": 0.5123082727026755
+        },
+        {
+          "x": 0.57623,
+          "y": 0.3474,
+          "pressure": 0.5488226702277217
+        },
+        {
+          "x": 0.59321,
+          "y": 0.34927,
+          "pressure": 0.5813973197437579
+        },
+        {
+          "x": 0.61019,
+          "y": 0.3528,
+          "pressure": 0.6087335727698306
+        },
+        {
+          "x": 0.62716,
+          "y": 0.35796,
+          "pressure": 0.6297416191623254
+        },
+        {
+          "x": 0.64414,
+          "y": 0.36463,
+          "pressure": 0.6435839344062972
+        },
+        {
+          "x": 0.66096,
+          "y": 0.37263,
+          "pressure": 0.649708669074921
+        },
+        {
+          "x": 0.67793,
+          "y": 0.3817,
+          "pressure": 0.6478716493246763
+        },
+        {
+          "x": 0.69491,
+          "y": 0.39154,
+          "pressure": 0.6381461113359547
+        },
+        {
+          "x": 0.71188,
+          "y": 0.4018,
+          "pressure": 0.6209197816176562
+        },
+        {
+          "x": 0.72886,
+          "y": 0.41211,
+          "pressure": 0.5968794195748227
+        },
+        {
+          "x": 0.74583,
+          "y": 0.4221,
+          "pressure": 0.5669834385783523
+        },
+        {
+          "x": 0.76265,
+          "y": 0.43143,
+          "pressure": 0.5324236970483514
+        },
+        {
+          "x": 0.77963,
+          "y": 0.43976,
+          "pressure": 0.49457798282004956
+        },
+        {
+          "x": 0.7966,
+          "y": 0.44683,
+          "pressure": 0.45495508509067156
+        },
+        {
+          "x": 0.81358,
+          "y": 0.45244,
+          "pressure": 0.4151346437554041
+        },
+        {
+          "x": 0.83056,
+          "y": 0.45644,
+          "pressure": 0.3767041741496143
+        },
+        {
+          "x": 0.84753,
+          "y": 0.45878,
+          "pressure": 0.34119577782212607
+        },
+        {
+          "x": 0.86435,
+          "y": 0.45949,
+          "pressure": 0.3100250624812916
+        },
+        {
+          "x": 0.88133,
+          "y": 0.45868,
+          "pressure": 0.28443470618286926
+        },
+        {
+          "x": 0.8983,
+          "y": 0.45653,
+          "pressure": 0.26544491567743866
+        },
+        {
+          "x": 0.91528,
+          "y": 0.45329,
+          "pressure": 0.25381275398670167
+        },
+        {
+          "x": 0.93225,
+          "y": 0.44927,
+          "pressure": 0.2500019586898593
+        },
+        {
+          "x": 0.94923,
+          "y": 0.44482,
+          "pressure": 0.25416445416973654
+        },
+        {
+          "x": 0.96605,
+          "y": 0.44029,
+          "pressure": 0.26613429486706486
+        },
+        {
+          "x": 0.98302,
+          "y": 0.43606,
+          "pressure": 0.28543428100625823
+        },
+        {
+          "x": 1,
+          "y": 0.43249,
+          "pressure": 0.31129498304457554
+        }
+      ],
+      "extensions": {
+        "claude.wild-composer": {
+          "brushVersion": 1,
+          "params": {
+            "force": 0.7,
+            "glide": 0.6
+          }
+        }
+      }
+    },
+    {
+      "id": "drift-s3",
+      "trackId": "voice-2",
+      "brushId": "spray",
+      "startTick": 3840,
+      "endTick": 11520,
+      "pitchLow": 36,
+      "pitchHigh": 84,
+      "points": [
+        {
+          "x": 0,
+          "y": 0.20833,
+          "pressure": 0.45
+        },
+        {
+          "x": 0.03451,
+          "y": 0.20589,
+          "pressure": 0.48973386615901227
+        },
+        {
+          "x": 0.06901,
+          "y": 0.20352,
+          "pressure": 0.5278836684617301
+        },
+        {
+          "x": 0.10339,
+          "y": 0.20131,
+          "pressure": 0.5629284946790071
+        },
+        {
+          "x": 0.13789,
+          "y": 0.19933,
+          "pressure": 0.5934712181799046
+        },
+        {
+          "x": 0.1724,
+          "y": 0.19766,
+          "pressure": 0.6182941969615794
+        },
+        {
+          "x": 0.2069,
+          "y": 0.19637,
+          "pressure": 0.6364078171934453
+        },
+        {
+          "x": 0.24141,
+          "y": 0.19552,
+          "pressure": 0.647089945997692
+        },
+        {
+          "x": 0.27591,
+          "y": 0.19518,
+          "pressure": 0.649914720608301
+        },
+        {
+          "x": 0.31029,
+          "y": 0.1954,
+          "pressure": 0.644769526175639
+        },
+        {
+          "x": 0.34479,
+          "y": 0.19622,
+          "pressure": 0.6318594853651364
+        },
+        {
+          "x": 0.3793,
+          "y": 0.19769,
+          "pressure": 0.6116992807639181
+        },
+        {
+          "x": 0.4138,
+          "y": 0.19984,
+          "pressure": 0.5850926361102302
+        },
+        {
+          "x": 0.44831,
+          "y": 0.20269,
+          "pressure": 0.5531002743642929
+        },
+        {
+          "x": 0.48281,
+          "y": 0.20627,
+          "pressure": 0.516997630031181
+        },
+        {
+          "x": 0.51719,
+          "y": 0.21058,
+          "pressure": 0.4782240016119734
+        },
+        {
+          "x": 0.55169,
+          "y": 0.21562,
+          "pressure": 0.438325171314484
+        },
+        {
+          "x": 0.5862,
+          "y": 0.22139,
+          "pressure": 0.39889177959463373
+        },
+        {
+          "x": 0.6207,
+          "y": 0.22786,
+          "pressure": 0.36149591134102954
+        },
+        {
+          "x": 0.65521,
+          "y": 0.23501,
+          "pressure": 0.32762842181145624
+        },
+        {
+          "x": 0.68971,
+          "y": 0.24281,
+          "pressure": 0.29863950093841435
+        },
+        {
+          "x": 0.72409,
+          "y": 0.25122,
+          "pressure": 0.27568484551728234
+        },
+        {
+          "x": 0.75859,
+          "y": 0.26018,
+          "pressure": 0.2596795852220968
+        },
+        {
+          "x": 0.7931,
+          "y": 0.26965,
+          "pressure": 0.2512617992733071
+        },
+        {
+          "x": 0.8276,
+          "y": 0.27956,
+          "pressure": 0.25076707823283184
+        },
+        {
+          "x": 0.86211,
+          "y": 0.28985,
+          "pressure": 0.2582151450673723
+        },
+        {
+          "x": 0.89661,
+          "y": 0.30045,
+          "pressure": 0.2733090688559694
+        },
+        {
+          "x": 0.93099,
+          "y": 0.31128,
+          "pressure": 0.29544710248880257
+        },
+        {
+          "x": 0.96549,
+          "y": 0.32227,
+          "pressure": 0.3237466724255357
+        },
+        {
+          "x": 1,
+          "y": 0.33333,
+          "pressure": 0.3570795641172485
+        }
+      ],
+      "extensions": {
+        "claude.wild-composer": {
+          "brushVersion": 1,
+          "params": {
+            "density": 0.35,
+            "scatter": 0.55,
+            "grain": 0.15,
+            "force": 0.6
+          },
+          "seed": 90210
+        }
+      }
+    }
+  ],
+  "assistance": {
+    "mode": "zero-gravity",
+    "pitchSnap": "off",
+    "timeSnapTicks": 0,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "seed": 90210
+}
