@@ -1,3 +1,4 @@
+import {mixGroove,drum} from './groove.mjs';
 import {ticksToSeconds,pitchToHz,curveAt,clamp,sliceNote,clone} from './domain.mjs';
 export const SAMPLE_RATE=44100, MASTER=.28;
 export function envelope(t,d,p) {
@@ -25,11 +26,12 @@ export function renderNote(n,patch,bpm,rate=SAMPLE_RATE) {
  }
  return out;
 }
-export function renderAsset(asset,{rate=SAMPLE_RATE,master=MASTER,startTick=0,endTick=asset.lengthTicks}={}) {
+export function renderAsset(asset,{rate=SAMPLE_RATE,master=MASTER,startTick=0,endTick=asset.lengthTicks,includeGroove=false}={}) {
  const seconds=ticksToSeconds(endTick-startTick,asset.tempoBpm);
  if(seconds>180)throw Error('一次最多渲染 180 秒；請縮短片段或選取區域。');
  const patches=new Map(asset.patches.map(p=>[p.id,p])),tracks=new Map(asset.tracks.map(t=>[t.id,t]));
- const notes=asset.notes.map(n=>sliceNote(n,startTick,endTick)).filter(Boolean).map(n=>({...n,startTick:n.startTick-startTick}));
+ const solo=asset.tracks.some(t=>t.extensions?.['codex.mix']?.solo);
+ const notes=asset.notes.filter(n=>{const t=tracks.get(n.trackId),mix=t.extensions?.['codex.mix'];return !mix?.mute&&(!solo||mix?.solo);}).map(n=>sliceNote(n,startTick,endTick)).filter(Boolean).map(n=>({...n,startTick:n.startTick-startTick}));
  let duration=seconds;
  for(const n of notes)duration=Math.max(duration,ticksToSeconds(n.startTick+n.durationTicks,asset.tempoBpm)+Math.max(.004,patches.get(tracks.get(n.trackId).patchId).portable.releaseSec));
  const samples=new Float32Array(Math.ceil(duration*rate));let peak=0;
@@ -39,7 +41,8 @@ export function renderAsset(asset,{rate=SAMPLE_RATE,master=MASTER,startTick=0,en
  }
  // A documented soft knee limits dense overlapping imports; ordinary quiet notes remain linear.
  for(let i=0;i<samples.length;i++){const x=samples[i],a=Math.abs(x);if(a>.85)samples[i]=Math.sign(x)*(.85+.14*Math.tanh((a-.85)/.14));peak=Math.max(peak,Math.abs(samples[i]));}
- return {samples,rate,peak,duration:samples.length/rate,musicDuration:seconds};
+ const result={samples,rate,peak,duration:samples.length/rate,musicDuration:seconds};
+ return includeGroove?mixGroove(result,asset.extensions?.['codex.groove'],asset.tempoBpm,startTick,endTick):result;
 }
 export function wavBytes({samples,rate=SAMPLE_RATE}) {
  const b=new ArrayBuffer(44+samples.length*2),v=new DataView(b),txt=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
@@ -64,11 +67,11 @@ export class AudioEngine {
  }
  setVolume(v){this.volume=v;if(this.master)this.master.gain.setTargetAtTime(v,this.ctx.currentTime,.015);}
  position(){if(!this.playing)return this.positionTick;let elapsed=(this.ctx.currentTime-this.started)*960*this.asset.tempoBpm/60;const len=this.end-this.start;return this.start+(this.loop?((Math.max(0,elapsed)%len)+len)%len:clamp(elapsed,0,len));}
- async play(asset,{from=0,to=asset.lengthTicks,loop=false}={}) {
+ async play(asset,{from=0,to=asset.lengthTicks,loop=false,grooveOnly=false}={}) {
   this.stop(false);const token=++this.token;await this.unlock();if(token!==this.token)return;
   this.onState('正在準備聲音…');this.renderController=new AbortController();let rendered;
-  try{rendered=await renderAsync(asset,{startTick:from,endTick:to},this.renderController.signal);}catch(e){if(e.name==='AbortError')return;throw e;}if(token!==this.token)return;this.renderController=null;
-  this.asset=clone(asset);this.start=from;this.end=to;this.loop=loop;this.positionTick=from;
+  try{rendered=await renderAsync(grooveOnly?{...asset,notes:[]}:asset,{startTick:from,endTick:to,includeGroove:true},this.renderController.signal);}catch(e){if(e.name==='AbortError')return;throw e;}if(token!==this.token)return;this.renderController=null;
+  this.grooveOnly=grooveOnly;this.asset=clone(asset);this.start=from;this.end=to;this.loop=loop;this.positionTick=from;
   this.buffer=this.ctx.createBuffer(1,rendered.samples.length,rendered.rate);this.buffer.copyToChannel(rendered.samples,0);
   this.started=this.ctx.currentTime+.04;this.nextCycle=this.started;this.cycleSeconds=ticksToSeconds(to-from,asset.tempoBpm);this.nextBeat=from;
   this.playing=true;this.schedule();this.timer=setInterval(()=>this.schedule(),25);this.onState('播放中');
@@ -88,7 +91,8 @@ export class AudioEngine {
   const node=this.ctx.createBufferSource(),gain=this.ctx.createGain();node.buffer=buffer;node.connect(gain);gain.connect(this.master);const item={node,gain};pool.add(item);this.maxSources=Math.max(this.maxSources,this.sources.size);if(!preview)this.scheduled++;
   node.onended=()=>{node.disconnect();gain.disconnect();pool.delete(item);};node.start(Math.max(this.ctx.currentTime,when));
  }
- click(when){const b=this.ctx.createBuffer(1,2205,44100),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.sin(i*2*Math.PI*1000/44100)*Math.exp(-i/180)*this.metroGain;this.source(b,when);}
+ click(when){if(this.metroVoice==='visual')return;const samples=drum(this.metroVoice||'electronic',44100,this.metroGain*3);const b=this.ctx.createBuffer(1,samples.length,44100);b.copyToChannel(samples,0);this.source(b,when);}
+
  pause(){this.positionTick=this.position();this.stop(false);this.onState('已暫停');}
  stop(reset=true){++this.token;this.renderController?.abort();this.renderController=null;clearInterval(this.timer);this.playing=false;
   if(this.ctx)for(const {node,gain}of this.sources){gain.gain.cancelScheduledValues(this.ctx.currentTime);gain.gain.setTargetAtTime(0,this.ctx.currentTime,.003);try{node.stop(this.ctx.currentTime+.025);}catch{}}
