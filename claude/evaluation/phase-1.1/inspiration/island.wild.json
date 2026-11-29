@@ -1,0 +1,773 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "insp-island",
+  "title": "靈感示例：漂流的島",
+  "ppq": 960,
+  "tempoBpm": 74,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "主旋律",
+      "patchId": "cw-reed",
+      "gain": 0.8
+    },
+    {
+      "id": "voice-2",
+      "name": "背景",
+      "patchId": "cw-mist",
+      "gain": 0.62,
+      "extensions": {
+        "claude.wild-composer": {
+          "role": "bg"
+        }
+      }
+    },
+    {
+      "id": "voice-3",
+      "name": "裝飾",
+      "patchId": "cw-glass",
+      "gain": 0.55,
+      "extensions": {
+        "claude.wild-composer": {
+          "role": "deco"
+        }
+      }
+    }
+  ],
+  "patches": [
+    {
+      "id": "cw-reed",
+      "name": "夢中簧",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.5
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.28
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.14
+          },
+          {
+            "ratio": 7,
+            "amplitude": 0.07
+          }
+        ],
+        "attackSec": 0.15,
+        "decaySec": 0.5,
+        "sustain": 0.72,
+        "releaseSec": 0.55,
+        "gain": 0.38
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "reed",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 68,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.6
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.35
+                  },
+                  {
+                    "ratio": 5,
+                    "amplitude": 0.2
+                  },
+                  {
+                    "ratio": 7,
+                    "amplitude": 0.12
+                  },
+                  {
+                    "ratio": 9,
+                    "amplitude": 0.06
+                  }
+                ],
+                "gain": 0.7,
+                "detune": -4
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.5
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.3
+                  }
+                ],
+                "gain": 0.25,
+                "detune": 6
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 2,
+                "q": 3,
+                "gain": 0.12
+              }
+            ],
+            "env": {
+              "a": 0.18,
+              "d": 0.5,
+              "s": 0.75,
+              "r": 0.6
+            },
+            "filter": {
+              "type": "bandpass",
+              "base": 3,
+              "q": 1.4,
+              "env": 1.6,
+              "envDecay": 0.5,
+              "keytrack": 0.4
+            },
+            "pitchEnv": {
+              "semis": -0.7,
+              "decay": 0.12
+            },
+            "vibrato": {
+              "rate": 3.1,
+              "depth": 24,
+              "delay": 0.4
+            },
+            "space": 0.4,
+            "gain": 1.35
+          }
+        }
+      }
+    },
+    {
+      "id": "cw-mist",
+      "name": "月霧",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.45
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.2
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.12
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.07
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.04
+          }
+        ],
+        "attackSec": 0.8,
+        "decaySec": 1.2,
+        "sustain": 0.8,
+        "releaseSec": 1.5,
+        "gain": 0.62
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "mist",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 89,
+            "layers": [
+              {
+                "kind": "wave",
+                "wave": "sawtooth",
+                "detune": -9,
+                "gain": 0.3
+              },
+              {
+                "kind": "wave",
+                "wave": "sawtooth",
+                "detune": 8,
+                "gain": 0.3
+              },
+              {
+                "kind": "wave",
+                "wave": "triangle",
+                "ratio": 2,
+                "detune": 3,
+                "gain": 0.18
+              }
+            ],
+            "env": {
+              "a": 0.9,
+              "d": 1.5,
+              "s": 0.8,
+              "r": 1.6
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 2.4,
+              "q": 0.9,
+              "env": 0.7,
+              "envDecay": 1.4,
+              "keytrack": 0.6
+            },
+            "vibrato": {
+              "rate": 4.6,
+              "depth": 6,
+              "delay": 0.6
+            },
+            "space": 0.5,
+            "gain": 1.2
+          }
+        }
+      }
+    },
+    {
+      "id": "cw-glass",
+      "name": "玻璃微光",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.55
+          },
+          {
+            "ratio": 2.76,
+            "amplitude": 0.22
+          },
+          {
+            "ratio": 5.4,
+            "amplitude": 0.1
+          },
+          {
+            "ratio": 8.93,
+            "amplitude": 0.05
+          }
+        ],
+        "attackSec": 0.002,
+        "decaySec": 1.8,
+        "sustain": 0,
+        "releaseSec": 0.7,
+        "gain": 0.36
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "glass",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 14,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.55
+                  },
+                  {
+                    "ratio": 2.76,
+                    "amplitude": 0.25,
+                    "decay": 0.9
+                  },
+                  {
+                    "ratio": 5.4,
+                    "amplitude": 0.12,
+                    "decay": 0.4
+                  },
+                  {
+                    "ratio": 8.93,
+                    "amplitude": 0.06,
+                    "decay": 0.18
+                  }
+                ],
+                "gain": 0.8
+              },
+              {
+                "kind": "fm",
+                "ratio": 3.5,
+                "index": 0.7,
+                "indexSustain": 0,
+                "indexDecay": 0.3,
+                "gain": 0.16
+              }
+            ],
+            "env": {
+              "a": 0.002,
+              "d": 2.4,
+              "s": 0,
+              "r": 0.9
+            },
+            "space": 0.32,
+            "gain": 0.52
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "evald.0",
+      "trackId": "lead",
+      "startTick": 22,
+      "durationTicks": 1400,
+      "pitch": 66,
+      "velocity": 0.651,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "dice",
+            "use": "inspire",
+            "t": "wave",
+            "seed": 3141,
+            "v": 1,
+            "g": "evald"
+          }
+        }
+      }
+    },
+    {
+      "id": "evald.1",
+      "trackId": "lead",
+      "startTick": 1422,
+      "durationTicks": 470,
+      "pitch": 58,
+      "velocity": 0.644,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "dice",
+            "use": "inspire",
+            "t": "wave",
+            "seed": 3141,
+            "v": 1,
+            "g": "evald"
+          }
+        }
+      },
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 8
+        },
+        {
+          "tickOffset": 160,
+          "semitones": 0
+        }
+      ]
+    },
+    {
+      "id": "evald.2",
+      "trackId": "lead",
+      "startTick": 1907,
+      "durationTicks": 1411,
+      "pitch": 64,
+      "velocity": 0.73,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "dice",
+            "use": "inspire",
+            "t": "wave",
+            "seed": 3141,
+            "v": 1,
+            "g": "evald"
+          }
+        }
+      }
+    },
+    {
+      "id": "evald.3",
+      "trackId": "lead",
+      "startTick": 3390,
+      "durationTicks": 431,
+      "pitch": 66,
+      "velocity": 0.713,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "dice",
+            "use": "inspire",
+            "t": "wave",
+            "seed": 3141,
+            "v": 1,
+            "g": "evald"
+          }
+        }
+      }
+    },
+    {
+      "id": "evald.4",
+      "trackId": "lead",
+      "startTick": 3821,
+      "durationTicks": 1411,
+      "pitch": 68.0675,
+      "velocity": 0.772,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "dice",
+            "use": "inspire",
+            "t": "wave",
+            "seed": 3141,
+            "v": 1,
+            "g": "evald"
+          }
+        }
+      }
+    },
+    {
+      "id": "evald.5",
+      "trackId": "lead",
+      "startTick": 5296,
+      "durationTicks": 470,
+      "pitch": 59,
+      "velocity": 0.658,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "dice",
+            "use": "inspire",
+            "t": "wave",
+            "seed": 3141,
+            "v": 1,
+            "g": "evald"
+          }
+        }
+      }
+    },
+    {
+      "id": "evald.6",
+      "trackId": "lead",
+      "startTick": 5774,
+      "durationTicks": 1405,
+      "pitch": 66,
+      "velocity": 0.617,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "dice",
+            "use": "inspire",
+            "t": "wave",
+            "seed": 3141,
+            "v": 1,
+            "g": "evald"
+          }
+        }
+      }
+    },
+    {
+      "id": "evald.7",
+      "trackId": "lead",
+      "startTick": 7179,
+      "durationTicks": 470,
+      "pitch": 68,
+      "velocity": 0.539,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "dice",
+            "use": "inspire",
+            "t": "wave",
+            "seed": 3141,
+            "v": 1,
+            "g": "evald"
+          }
+        }
+      },
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": -2
+        },
+        {
+          "tickOffset": 160,
+          "semitones": 0
+        }
+      ]
+    },
+    {
+      "id": "evale.0",
+      "trackId": "lead",
+      "startTick": 9633,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.623,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "dice",
+            "use": "inspire",
+            "t": "breathe",
+            "seed": 2718,
+            "v": 1,
+            "g": "evale"
+          }
+        }
+      },
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 0
+        },
+        {
+          "tickOffset": 1152,
+          "semitones": -0.6
+        },
+        {
+          "tickOffset": 1920,
+          "semitones": -0.6
+        }
+      ]
+    },
+    {
+      "id": "evale.1",
+      "trackId": "lead",
+      "startTick": 12456,
+      "durationTicks": 960,
+      "pitch": 61,
+      "velocity": 0.549,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "dice",
+            "use": "inspire",
+            "t": "breathe",
+            "seed": 2718,
+            "v": 1,
+            "g": "evale"
+          }
+        }
+      }
+    },
+    {
+      "id": "evalf.0",
+      "trackId": "voice-2",
+      "startTick": 0,
+      "durationTicks": 1900,
+      "pitch": 52,
+      "velocity": 0.216,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "stamp",
+            "t": "tide",
+            "variant": 0,
+            "v": 1,
+            "g": "evalf"
+          }
+        }
+      }
+    },
+    {
+      "id": "evalf.1",
+      "trackId": "voice-2",
+      "startTick": 1920,
+      "durationTicks": 1900,
+      "pitch": 54,
+      "velocity": 0.36,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "stamp",
+            "t": "tide",
+            "variant": 0,
+            "v": 1,
+            "g": "evalf"
+          }
+        }
+      },
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": -2
+        },
+        {
+          "tickOffset": 220,
+          "semitones": 0
+        }
+      ]
+    },
+    {
+      "id": "evalf.2",
+      "trackId": "voice-2",
+      "startTick": 3840,
+      "durationTicks": 1900,
+      "pitch": 52,
+      "velocity": 0.446,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "stamp",
+            "t": "tide",
+            "variant": 0,
+            "v": 1,
+            "g": "evalf"
+          }
+        }
+      },
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 2
+        },
+        {
+          "tickOffset": 220,
+          "semitones": 0
+        }
+      ]
+    },
+    {
+      "id": "evalf.3",
+      "trackId": "voice-2",
+      "startTick": 5760,
+      "durationTicks": 1900,
+      "pitch": 51,
+      "velocity": 0.302,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "stamp",
+            "t": "tide",
+            "variant": 0,
+            "v": 1,
+            "g": "evalf"
+          }
+        }
+      },
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 1
+        },
+        {
+          "tickOffset": 220,
+          "semitones": 0
+        }
+      ]
+    },
+    {
+      "id": "evalg.0",
+      "trackId": "voice-3",
+      "startTick": 9873,
+      "durationTicks": 200,
+      "pitch": 76,
+      "velocity": 0.3,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "stamp",
+            "t": "ripple",
+            "variant": 0,
+            "v": 1,
+            "g": "evalg"
+          }
+        }
+      }
+    },
+    {
+      "id": "evalg.1",
+      "trackId": "voice-3",
+      "startTick": 10113,
+      "durationTicks": 200,
+      "pitch": 76,
+      "velocity": 0.198,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "stamp",
+            "t": "ripple",
+            "variant": 0,
+            "v": 1,
+            "g": "evalg"
+          }
+        }
+      }
+    },
+    {
+      "id": "evalg.2",
+      "trackId": "voice-3",
+      "startTick": 10353,
+      "durationTicks": 200,
+      "pitch": 76,
+      "velocity": 0.132,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "stamp",
+            "t": "ripple",
+            "variant": 0,
+            "v": 1,
+            "g": "evalg"
+          }
+        }
+      }
+    },
+    {
+      "id": "evalg.3",
+      "trackId": "voice-3",
+      "startTick": 10593,
+      "durationTicks": 200,
+      "pitch": 76,
+      "velocity": 0.084,
+      "extensions": {
+        "claude.wild-composer": {
+          "insp": {
+            "src": "stamp",
+            "t": "ripple",
+            "variant": 0,
+            "v": 1,
+            "g": "evalg"
+          }
+        }
+      }
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "zero-gravity",
+    "pitchSnap": "off",
+    "timeSnapTicks": 0,
+    "rootPitchClass": 4,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      6,
+      7,
+      9,
+      11
+    ]
+  },
+  "extensions": {
+    "claude.wild-composer": {
+      "groove": {
+        "preset": "floating",
+        "variant": 0,
+        "swing": null,
+        "density": 1,
+        "dynamics": 0.5,
+        "on": true,
+        "volume": 0.55,
+        "version": 1
+      }
+    }
+  }
+}
