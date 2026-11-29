@@ -17,7 +17,8 @@ import Ajv2020 from 'ajv/dist/2020.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
-const evalDir = join(root, 'evaluation');
+// OUT lets regression runs write elsewhere so the committed v1.0 baseline is never overwritten
+const evalDir = join(root, process.env.OUT ?? 'evaluation');
 const shots = join(evalDir, 'screenshots');
 const dl = join(evalDir, 'e2e');
 for (const d of [shots, dl]) mkdirSync(d, { recursive: true });
@@ -243,7 +244,7 @@ try {
   // panels & selection toolbar
   await page.getByRole('radio', { name: /選取/ }).click();
   await S(page, () => window.__studio.selectAll());
-  await page.getByRole('button', { name: '變奏' }).click();
+  await page.getByRole('button', { name: '變奏', exact: true }).click();
   const pend = await S(page, () => !!window.__studio.pending);
   await page.getByRole('button', { name: '換一個' }).click();
   await page.getByRole('button', { name: '取消' }).click();

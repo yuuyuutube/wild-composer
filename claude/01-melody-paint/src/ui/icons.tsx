@@ -59,6 +59,15 @@ const paths: Record<string, JSX.Element> = {
   octUp: <g><path d="m6.5 12.5 5.5-5.5 5.5 5.5" /><path d="m6.5 17.5 5.5-5.5 5.5 5.5" opacity=".5" /></g>,
   octDown: <g><path d="m6.5 6.5 5.5 5.5 5.5-5.5" opacity=".5" /><path d="m6.5 11.5 5.5 5.5 5.5-5.5" /></g>,
   zoomIn: <g><circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4.5 4.5M8 10.5h5M10.5 8v5" /></g>,
+  drum: <g><ellipse cx="12" cy="9" rx="7.5" ry="3" /><path d="M4.5 9v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V9" /><path d="m8 4.5 3 3.5M16 4.5l-3 3.5" /></g>,
+  stamp: <g><path d="M9.5 4.5h5v4.5l3 3H6.5l3-3z" stroke-linejoin="round" /><path d="M5 12h14v3H5z" stroke-linejoin="round" /><path d="M6 19.5h12" /></g>,
+  sketch: <g><rect x="4" y="5" width="16" height="14" rx="2" stroke-dasharray="2.5 2.5" /><path d="M10 5v14M15 5v14" opacity=".45" /></g>,
+  pin: <g><path d="M9 4.5h6l-1 5 3 3H7l3-3z" stroke-linejoin="round" /><path d="M12 12.5v7" /></g>,
+  arrowIn: <g><path d="M4 12h11" /><path d="m11 8 4 4-4 4" /><path d="M19 5v14" /></g>,
+  reply: <g><path d="M10 8 5.5 12l4.5 4" /><path d="M5.5 12H14a4.5 4.5 0 0 1 4.5 4.5V18" /></g>,
+  heart: <path d="M12 19s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 7a3.8 3.8 0 0 1 7 2.5C19 14.6 12 19 12 19z" stroke-linejoin="round" />,
+  extend: <g><path d="M4 6v12" /><path d="M8 12h11" /><path d="m15 8 4 4-4 4" /></g>,
+  save: <g><path d="M6 4.5h9.5l3 3V19a.5.5 0 0 1-.5.5H6a.5.5 0 0 1-.5-.5V5a.5.5 0 0 1 .5-.5z" stroke-linejoin="round" /><path d="M8.5 4.5v4h6v-4M8.5 19.5v-5h7v5" /></g>,
   zoomOut: <g><circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4.5 4.5M8 10.5h5" /></g>,
 };
 

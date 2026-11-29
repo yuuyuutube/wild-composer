@@ -114,6 +114,6 @@ async function all() {
 }
 
 const task = new URLSearchParams(location.search).get('task') ?? 'all';
-(task === 'loudness' ? loudness() : all())
+(task === 'loudness' ? loudness() : task === 'phase11' ? import('./phase11').then((m) => m.phase11()) : all())
   .then(() => { document.body.dataset.done = '1'; })
   .catch((e) => { log(`ERROR ${(e as Error).message}`); document.body.dataset.done = 'error'; });

@@ -1,5 +1,7 @@
 import { ticksToSec } from '../domain/music';
 import { EXT, type Note, type Patch, type Project, type Track } from '../domain/types';
+import { expandGroove, grooveById, hitsInRange, type GrooveSettings } from '../domain/grooves';
+import { newDrumState, playDrum } from './drums';
 import { recipeOf } from './patches';
 import { curveCents, isAudible } from './schedule';
 import { buildVoice, createGraph, type Graph, type Voice } from './voice';
@@ -25,6 +27,7 @@ export function scheduleNote(
   holdSec: number,
   dest: AudioNode,
   portable: boolean,
+  sendDest?: AudioNode,
 ): Voice {
   const soft = (n.extensions?.[EXT] as { soft?: number } | undefined)?.soft;
   return buildVoice(g, patch, {
@@ -35,7 +38,7 @@ export function scheduleNote(
     velocity: n.velocity,
     gain: track.gain,
     soft: typeof soft === 'number' ? Math.max(0, Math.min(1, soft)) : undefined,
-  }, dest, portable);
+  }, dest, portable, sendDest);
 }
 
 export interface RenderOptions {
@@ -46,6 +49,10 @@ export interface RenderOptions {
   masterGain?: number;
   maxTailSec?: number;
   onProgress?: (fraction: number) => void;
+  /** Mix the groove in (same pattern code as live playback). Never the metronome. */
+  groove?: { settings: GrooveSettings; volume: number } | null;
+  /** Render only the groove, no melody (A/B groove files). */
+  grooveOnly?: boolean;
 }
 
 export function renderSeconds(p: Project, opts: RenderOptions = {}): number {
@@ -60,6 +67,7 @@ export function renderSeconds(p: Project, opts: RenderOptions = {}): number {
     if (!patch) continue;
     last = Math.max(last, ticksToSec(n.startTick + n.durationTicks, p.tempoBpm) + releaseOf(patch, !!opts.portable));
   }
+  if (opts.groove) last = Math.max(last, clip + 1.2); // drum tails past the last bar
   return Math.min(Math.max(clip, last) + 0.05, clip + (opts.maxTailSec ?? 8));
 }
 
@@ -74,7 +82,19 @@ export async function renderProject(p: Project, opts: RenderOptions = {}): Promi
   const g = createGraph(ctx, opts.masterGain ?? EXPORT_MASTER);
   const tracks = new Map(p.tracks.map((t) => [t.id, t]));
   const patches = new Map(p.patches.map((x) => [x.id, x]));
-  for (const n of p.notes) {
+  if (opts.groove) {
+    const preset = grooveById(opts.groove.settings.preset);
+    if (preset) {
+      const bus = ctx.createGain();
+      bus.gain.value = opts.groove.volume;
+      bus.connect(g.input);
+      const st = newDrumState();
+      for (const h of hitsInRange(expandGroove(preset, opts.groove.settings), 0, p.lengthTicks)) {
+        playDrum(g, h.voice, ticksToSec(h.at, p.tempoBpm), h.vel, bus, st);
+      }
+    }
+  }
+  for (const n of opts.grooveOnly ? [] : p.notes) {
     const t = tracks.get(n.trackId);
     if (!t || !includeTrack(p, t, opts) || n.velocity <= 0) continue;
     const patch = patches.get(t.patchId);

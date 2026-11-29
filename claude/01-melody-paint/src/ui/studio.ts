@@ -4,7 +4,8 @@
  * drives the audio engine. Components subscribe and re-render on change.
  */
 import { useEffect, useState } from 'preact/hooks';
-import { engine, type EngineStatus } from '../audio/engine';
+import { engine, type EngineStatus, type ListenMode } from '../audio/engine';
+import { DEFAULT_GROOVE, grooveById, type GrooveSettings, type MetronomeSound } from '../domain/grooves';
 import { bufferChannels, renderProject, safetyScale } from '../audio/render';
 import { recipeOf, timbreById, timbreIdOf } from '../audio/patches';
 import { defaultParams, type BrushId, BRUSHES } from '../domain/brushes';
@@ -14,11 +15,17 @@ import { noteEnd } from '../domain/music';
 import * as ops from '../domain/ops';
 import { addTrack, duplicateProject, ensureTimbrePatch, newProject, prunePatches, removeTrack, setTrackExt, trackExt, updateTrack } from '../domain/project';
 import { MODE_DEFAULTS } from '../domain/scales';
-import { TICKS_PER_BAR, type Mode, type Note, type Project } from '../domain/types';
+import { EXT, TICKS_PER_BAR, type Mode, type Note, type Project } from '../domain/types';
 import * as db from '../storage/db';
 import { exportMidi } from '../storage/midi';
 import { encodeWav, audioStats } from '../storage/wav';
 import { exportWild, parseWild, safeFileName, type ImportResult } from '../storage/wmf';
+import { applyCandidate, buildCandidate, envKey, type Built, type CandidateSpec, type Overlap } from '../domain/inspire';
+import { DEFAULT_MAGNET, type MagnetSettings } from '../domain/magnet';
+import { DEFAULT_PHRASE_OPTIONS, type DiceUse, type PhraseOptions } from '../domain/phrase';
+import type { StampDef, StampRole } from '../domain/stamps';
+import { sectionTicks, sketchById } from '../domain/sketch';
+import { exportLibrary, importLibrary, privateToDef, stampFromSelection, stampToProject } from '../domain/privateStamps';
 
 export type Tool = 'draw' | 'select' | 'erase';
 export type SaveState = 'saved' | 'saving' | 'error' | 'idle';
@@ -36,6 +43,30 @@ export interface ConfirmRequest {
   confirm: string;
   danger?: boolean;
   resolve: (ok: boolean) => void;
+}
+
+/** Groove reference saved with a work (namespaced extension; not WMF music data). */
+export interface GrooveCfg extends GrooveSettings {
+  on: boolean;
+  volume: number;
+  version: 1;
+}
+export const DEFAULT_GROOVE_CFG: GrooveCfg = { ...DEFAULT_GROOVE, on: false, volume: 0.55, version: 1 };
+
+export function projectExt(p: Project): Record<string, unknown> {
+  return (p.extensions?.[EXT] as Record<string, unknown> | undefined) ?? {};
+}
+export function withProjectExt(p: Project, patch: Record<string, unknown>): Project {
+  return { ...p, extensions: { ...(p.extensions ?? {}), [EXT]: { ...projectExt(p), ...patch } } };
+}
+
+export interface Candidate {
+  spec: CandidateSpec;
+  built: Built;
+  key: string;
+  stale: boolean;
+  /** Candidates the user kept to compare (P1), newest last. */
+  cards: Array<{ spec: CandidateSpec; built: Built }>;
 }
 
 export interface View {
@@ -71,6 +102,11 @@ class Studio {
   confirmReq: ConfirmRequest | null = null;
   notice: { text: string; kind: 'info' | 'warn' | 'error'; id: number } | null = null;
   clipboard: Note[] = [];
+  candidate: Candidate | null = null;
+  candidateError = '';
+  diceOptions: PhraseOptions = { ...DEFAULT_PHRASE_OPTIONS };
+  diceUse: DiceUse = 'inspire';
+  private shownCache: { p: Project; b: Built; o: Overlap; out: Project } | null = null;
   ready = false;
   private listeners = new Set<Listener>();
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
@@ -78,8 +114,9 @@ class Studio {
 
   constructor() {
     engine.onStatus = (s) => { this.audio = s; this.emit(); };
+    // follow the engine both ways: a restart (seek, loop change) reports stop→play
     engine.onTransport = ({ playing }) => {
-      if (!playing && this.playing) { this.playing = false; this.emit(); }
+      if (playing !== this.playing) { this.playing = playing; this.emit(); }
     };
     const s = this.settings;
     if (s.brush && BRUSHES.some((b) => b.id === s.brush)) this.brush = s.brush as BrushId;
@@ -87,7 +124,7 @@ class Studio {
     this.layer = !!s.layer;
     engine.portable = !!s.portable;
     engine.setMaster(s.master ?? 0.7);
-    engine.setMetronome(!!s.metronome, s.metronomeVolume ?? 0.5);
+    engine.setMetronome(!!s.metronome, s.metronomeVolume ?? 0.5, (s.metronomeSound as MetronomeSound | undefined) ?? 'click');
   }
 
   // ── subscription ──
@@ -96,10 +133,268 @@ class Studio {
   get v() { return this.version; }
 
   /** What is heard and drawn: a pending preview if any, else the project. */
-  get shown(): Project { return this.pending?.project ?? this.project; }
+  get shown(): Project {
+    const c = this.candidate;
+    if (c) {
+      const sc = this.shownCache;
+      if (sc && sc.p === this.project && sc.b === c.built && sc.o === c.spec.overlap) return sc.out;
+      const out = applyCandidate(this.project, c.built, c.spec.overlap);
+      this.shownCache = { p: this.project, b: c.built, o: c.spec.overlap, out };
+      return out;
+    }
+    return this.pending?.project ?? this.project;
+  }
+
+  // ── magnetism ──
+  get magnet(): MagnetSettings {
+    return { ...DEFAULT_MAGNET, ...((projectExt(this.project).magnet as Partial<MagnetSettings> | undefined) ?? {}) };
+  }
+  setMagnet(patch: Partial<MagnetSettings>) {
+    this.amend(withProjectExt(this.project, { magnet: { ...this.magnet, ...patch } }));
+    this.checkStale();
+  }
+
+  // ── candidate controller: idle → draft → audition → accept / reroll / cancel ──
+  private buildCtx(previous?: string) {
+    return { view: { low: this.view.pitchLow, high: this.view.pitchHigh }, magnet: this.magnet, activeTrackId: this.activeTrackId, cursorTick: this.playing ? Math.round(this.playheadTick() / 960) * 960 : this.cursorTick, previousSignature: previous };
+  }
+
+  private setCandidate(spec: CandidateSpec, keepCards = true, previous?: string): boolean {
+    const r = buildCandidate(this.project, spec, this.buildCtx(previous));
+    if ('error' in r) { this.candidateError = r.error; this.say(r.error, 'warn', 4200); this.emit(); return false; }
+    this.candidateError = '';
+    const cards = keepCards && this.candidate ? this.candidate.cards : [];
+    this.pending = null;
+    this.candidate = { spec, built: r, key: envKey(this.project, this.magnet), stale: false, cards };
+    this.revealPitches(r.notes.map((n) => n.pitch));
+    this.emit();
+    return true;
+  }
+
+  /** Mark the candidate stale when its environment changed; never alter it silently. */
+  checkStale() {
+    const c = this.candidate;
+    if (!c) return;
+    const stale = envKey(this.project, this.magnet) !== c.key || !this.project.tracks.some((t) => t.id === c.built.targetTrackId || c.built.newTracks.some((n) => n.id === t.id) || c.built.newTracks.some((n) => n.id === c.built.targetTrackId));
+    if (stale !== c.stale) { this.candidate = { ...c, stale }; this.emit(); }
+  }
+
+  get selectionRef(): string[] {
+    return this.selNotes.map((n) => n.id);
+  }
+
+  async rollDice(use: DiceUse = this.diceUse) {
+    this.diceUse = use;
+    const prev = this.candidate?.spec.kind === 'dice' ? this.candidate.built.signature : undefined;
+    const spec: CandidateSpec = {
+      kind: 'dice', group: newId('g'), use, options: { ...this.diceOptions }, seed: Math.floor(Math.random() * 4294967295),
+      refIds: this.selectionRef, steps: 0, overlap: this.layer ? 'layer' : 'layer',
+    };
+    if (this.setCandidate(spec, true, prev)) await this.auditionCandidate('solo');
+  }
+
+  async startStamp(stamp: StampDef, extra: Partial<Extract<CandidateSpec, { kind: 'stamp' }>> = {}) {
+    const spec: CandidateSpec = {
+      kind: 'stamp', group: newId('g'), stamp, adapt: 'context', explicitHeight: false, stretch: 1, steps: 0,
+      mirrorTime: false, mirrorPitch: false, variant: 0, refIds: this.selectionRef, overlap: 'layer', ...extra,
+    };
+    if (this.setCandidate(spec, false)) await this.auditionCandidate('solo');
+  }
+
+  /** Reroll: dice → new seed, stamp → new variant. Only the candidate changes. */
+  async reroll() {
+    const c = this.candidate;
+    if (!c) return;
+    engine.stopPreviews();
+    if (c.spec.kind === 'dice') {
+      const spec = { ...c.spec, group: newId('g'), seed: Math.floor(Math.random() * 4294967295), options: { ...this.diceOptions }, start: undefined, steps: 0 };
+      if (this.setCandidate(spec, true, c.built.signature)) await this.auditionCandidate('solo');
+    } else {
+      const spec = { ...c.spec, group: newId('g'), variant: c.spec.variant + 1 + Math.floor(Math.random() * 1000) };
+      if (this.setCandidate(spec, true)) await this.auditionCandidate('solo');
+    }
+  }
+
+  /** Change position / height / stretch etc.; rebuilt deterministically from the same seed. */
+  adjustCandidate(patch: Record<string, unknown>) {
+    const c = this.candidate;
+    if (!c) return;
+    engine.stopPreviews();
+    this.setCandidate({ ...c.spec, ...patch } as CandidateSpec, true);
+  }
+
+  moveCandidateTo(tick: number, pitch?: number) {
+    const c = this.candidate;
+    if (!c) return;
+    if (c.spec.kind === 'dice') {
+      const m = this.magnet;
+      const unit = m.on && m.rhythm ? 960 : this.project.assistance.timeSnapTicks || 60;
+      this.adjustCandidate({ start: Math.max(0, Math.round(tick / unit) * unit) });
+    } else {
+      this.adjustCandidate({ anchorTick: tick, ...(pitch !== undefined ? { anchorPitch: pitch, explicitHeight: true } : {}) });
+    }
+  }
+
+  nudgeCandidate(beats: number, steps: number) {
+    const c = this.candidate;
+    if (!c) return;
+    if (beats) {
+      if (c.spec.kind === 'dice') this.adjustCandidate({ start: Math.max(0, c.built.start + beats * 960) });
+      else this.adjustCandidate({ anchorTick: Math.max(0, (c.spec.anchorTick ?? c.built.start) + beats * 960) });
+    }
+    if (steps && this.candidate) this.adjustCandidate({ steps: this.candidate.spec.steps + steps });
+  }
+
+  setCandidateOverlap(o: Overlap) {
+    const c = this.candidate;
+    if (!c) return;
+    this.candidate = { ...c, spec: { ...c.spec, overlap: o } };
+    this.emit();
+  }
+
+  keepCard() {
+    const c = this.candidate;
+    if (!c) return;
+    const cards = [...c.cards.filter((x) => x.built !== c.built), { spec: c.spec, built: c.built }].slice(-5);
+    this.candidate = { ...c, cards };
+    this.say('留住了這一筆，可以繼續抽，之後點卡片換回來。');
+  }
+
+  restoreCard(i: number) {
+    const c = this.candidate;
+    const card = c?.cards[i];
+    if (!c || !card) return;
+    engine.stopPreviews();
+    this.candidate = { ...c, spec: card.spec, built: card.built, key: envKey(this.project, this.magnet), stale: false };
+    this.emit();
+    this.auditionCandidate('solo');
+  }
+
+  regenerateStale() {
+    const c = this.candidate;
+    if (!c) return;
+    this.setCandidate({ ...c.spec }, true);
+  }
+
+  /** 'solo' = only the candidate; 'context' = loop its bars with the whole work (and groove) on the shared transport. */
+  async auditionCandidate(mode: 'solo' | 'context') {
+    const c = this.candidate;
+    if (!c) return;
+    if (!(await this.ensureAudio())) return;
+    if (mode === 'context') {
+      const a = Math.floor(c.built.start / 3840) * 3840;
+      const b = Math.min(this.project.lengthTicks, Math.ceil(c.built.end / 3840) * 3840);
+      this.setLoopRegion({ start: a, end: Math.max(a + 960, b) });
+      if (!this.playing) { engine.play(a, () => this.shown, this.loop); this.playing = true; }
+      this.emit();
+      return;
+    }
+    if (this.playing) return; // already heard in context on the running transport
+    engine.stopPreviews();
+    const shown = this.shown;
+    const t0 = c.built.start;
+    for (const n of c.built.notes) {
+      const tr = shown.tracks.find((t) => t.id === n.trackId);
+      const patch = tr && shown.patches.find((x) => x.id === tr.patchId);
+      if (!tr || !patch) continue;
+      engine.playNote(patch, n, tr.gain, shown.tempoBpm, ((n.startTick - t0) / 960) * (60 / shown.tempoBpm));
+    }
+  }
+
+  acceptCandidate() {
+    const c = this.candidate;
+    if (!c) return;
+    engine.stopPreviews();
+    const next = applyCandidate(this.project, c.built, c.spec.overlap);
+    const what = c.spec.kind === 'dice' ? '靈感' : `印章「${c.built.label}」`;
+    this.candidate = null;
+    this.shownCache = null;
+    this.commit(next, what);
+    this.select(c.built.notes.map((n) => n.id));
+    if (c.built.newTracks.length) this.activeTrackId = c.built.targetTrackId === this.activeTrackId ? this.activeTrackId : this.activeTrackId;
+  }
+
+  cancelCandidate() {
+    if (!this.candidate) return;
+    engine.stopPreviews();
+    this.candidate = null;
+    this.shownCache = null;
+    this.candidateError = '';
+    this.emit();
+  }
+
+  // ── music sketch (P1): guide only, never sound or notes by itself ──
+  get sketchId(): string | null { return (projectExt(this.project).sketch as string | null | undefined) ?? null; }
+  setSketch(id: string | null) { this.amend(withProjectExt(this.project, { sketch: id })); }
+  async sketchDemo(sectionIndex: number) {
+    const sk = sketchById(this.sketchId);
+    const sec = sk?.sections[sectionIndex];
+    if (!sk || !sec?.demo) return;
+    const [a, b] = sectionTicks(sec, this.project.lengthTicks);
+    const spec: CandidateSpec = {
+      kind: 'dice', group: newId('g'), use: 'inspire', seed: Math.floor(Math.random() * 4294967295), refIds: [], steps: 0, overlap: 'layer',
+      options: { ...this.diceOptions, personality: sec.demo.personality, density: sec.demo.density, bars: Math.max(0.5, Math.floor(((b - a) / 3840) * 2) / 2) },
+      start: a, region: [a, b], sketch: `${sk.id}:${sectionIndex}`, voice: sec.demo.role,
+    };
+    if (this.setCandidate(spec, false)) await this.auditionCandidate('solo');
+  }
+
+  // ── private stamps (P1) ──
+  privateStamps: db.PrivateStamp[] = [];
+  async refreshStamps() {
+    try { this.privateStamps = await db.listStamps(); } catch (e) { this.say(`印章庫無法讀取：${(e as Error).message}`, 'error'); }
+    this.emit();
+  }
+  async saveSelectionAsStamp(name: string, role: StampRole) {
+    const notes = this.selNotes;
+    if (!notes.length) { this.say('先選取想收藏的音。', 'warn'); return; }
+    try {
+      await db.saveStamp(stampFromSelection(this.project, notes, name, role));
+      await this.refreshStamps();
+      this.say(`已收藏「${name}」，在印章的「我的」裡。`);
+    } catch (e) { this.say(`收藏失敗：${(e as Error).message}`, 'error'); }
+  }
+  async placePrivate(st: db.PrivateStamp, adapt: 'exact' | 'context') {
+    await this.startStamp(privateToDef(st), { adapt, exact: st.events, sourceId: st.id });
+  }
+  async renameStamp(st: db.PrivateStamp, name: string) { await db.saveStamp({ ...st, name: name.slice(0, 40) }); await this.refreshStamps(); }
+  async duplicateStamp(st: db.PrivateStamp) { await db.saveStamp({ ...structuredClone(st), id: newId('stamp'), name: `${st.name} 副本`, createdAt: Date.now() }); await this.refreshStamps(); }
+  async removeStamp(st: db.PrivateStamp) {
+    const ok = await this.confirm({ title: '刪除印章', body: `「${st.name}」會從印章庫刪除，已經蓋在作品裡的音符不受影響。`, confirm: '刪除', danger: true });
+    if (!ok) return;
+    await db.deleteStamp(st.id);
+    await this.refreshStamps();
+  }
+  exportStampLibrary(): { name: string; blob: Blob } {
+    return { name: 'melody-paint-stamps.json', blob: new Blob([exportLibrary(this.privateStamps)], { type: 'application/json' }) };
+  }
+  async importStampLibrary(text: string) {
+    const r = importLibrary(text);
+    if (!r.ok) { this.say(r.error, 'error'); return; }
+    for (const st of r.stamps) await db.saveStamp(st);
+    await this.refreshStamps();
+    this.say(`匯入了 ${r.stamps.length} 個印章。`);
+  }
+  shareStamp(st: db.PrivateStamp): { name: string; blob: Blob } {
+    return { name: safeFileName(st.name, '.wild.json'), blob: new Blob([exportWild(stampToProject(st))], { type: 'application/json' }) };
+  }
+
+  extendClipForCandidate() {
+    const bars = this.project.lengthTicks / TICKS_PER_BAR;
+    const next = CLIP_BAR_OPTIONS.find((b) => b > bars);
+    if (!next) { this.say('片段已經是最長的 8 小節。', 'warn'); return; }
+    this.commit(ops.setLength(this.project, next * TICKS_PER_BAR), '延長片段');
+    if (this.candidate) this.setCandidate({ ...this.candidate.spec }, true);
+  }
 
   // ── persistence ──
-  async init() {
+  private initPromise: Promise<void> | null = null;
+  /** Load the last work once; every project action awaits this so startup can't overwrite it. */
+  init(): Promise<void> {
+    if (!this.initPromise) this.initPromise = this.doInit();
+    return this.initPromise;
+  }
+  private async doInit() {
     try {
       const key = this.settings.lastProjectKey;
       const loaded = key ? await db.loadProject(key) : null;
@@ -127,11 +422,56 @@ class Studio {
     this.history.clear();
     this.sel.clear();
     this.pending = null;
+    this.candidate = null;
+    this.shownCache = null;
     this.activeTrackId = p.tracks[0].id;
     this.cursorTick = 0;
     this.loopRegion = null;
     this.fitView(p);
+    this.applyGrooveFromProject();
     this.updateSettings({ lastProjectKey: key });
+  }
+
+  // ── groove companion ──
+  get grooveCfg(): GrooveCfg {
+    const g = projectExt(this.project).groove as Partial<GrooveCfg> | undefined;
+    const cfg = { ...DEFAULT_GROOVE_CFG, ...(g ?? {}) };
+    if (!grooveById(cfg.preset)) cfg.preset = DEFAULT_GROOVE_CFG.preset;
+    return cfg;
+  }
+
+  private applyGrooveFromProject() {
+    const c = this.grooveCfg;
+    // never starts sound by itself: only sets what the next Play will use
+    engine.setGroove(c.on, { preset: c.preset, variant: c.variant, swing: c.swing, density: c.density, dynamics: c.dynamics });
+    engine.setGrooveVolume(c.volume);
+  }
+
+  setGroove(patch: Partial<GrooveCfg>): number | null {
+    const next = { ...this.grooveCfg, ...patch };
+    this.amend(withProjectExt(this.project, { groove: next }));
+    const at = engine.setGroove(next.on, { preset: next.preset, variant: next.variant, swing: next.swing, density: next.density, dynamics: next.dynamics });
+    engine.setGrooveVolume(next.volume);
+    this.emit();
+    return at;
+  }
+
+  /** Card tap: choose a style and hear it right away (starts the shared transport if stopped). */
+  async auditionGroove(preset: string) {
+    this.setGroove({ preset, on: true });
+    if (!this.playing) await this.togglePlay();
+  }
+
+  get listen(): ListenMode { return engine.listen; }
+  setListen(m: ListenMode) { engine.setListen(m); this.emit(); }
+
+  setMetronome(patch: { on?: boolean; volume?: number; sound?: MetronomeSound }) {
+    const on = patch.on ?? !!this.settings.metronome;
+    const volume = patch.volume ?? this.settings.metronomeVolume ?? 0.5;
+    const sound = patch.sound ?? (this.settings.metronomeSound as MetronomeSound | undefined) ?? 'click';
+    engine.setMetronome(on, volume, sound);
+    this.updateSettings({ metronome: on, metronomeVolume: volume, metronomeSound: sound });
+    this.emit();
   }
 
   /** Fit visible register around existing notes (keeps default if empty). */
@@ -188,6 +528,7 @@ class Studio {
     const ids = new Set(next.notes.map((n) => n.id));
     for (const id of [...this.sel]) if (!ids.has(id)) this.sel.delete(id);
     this.scheduleSave();
+    this.checkStale();
     this.emit();
   }
 
@@ -195,10 +536,12 @@ class Studio {
   amend(next: Project) {
     this.project = next;
     this.scheduleSave();
+    this.checkStale();
     this.emit();
   }
 
   undo() {
+    if (this.candidate) { this.cancelCandidate(); return; }
     if (this.pending) { this.cancelPending(); return; }
     const p = this.history.undo(this.project);
     if (p) { this.project = p; this.pruneSel(); this.ensureActiveTrack(); this.scheduleSave(); this.emit(); }
@@ -280,6 +623,16 @@ class Studio {
     low = Math.max(0, Math.min(127 - span, low));
     this.view = { ...this.view, pitchLow: low, pitchHigh: low + span };
     this.emit();
+  }
+  /** Shift (and if needed widen) the visible register so these pitches are on screen. */
+  revealPitches(ps: number[]) {
+    if (!ps.length) return;
+    const lo = Math.floor(Math.min(...ps)) - 2;
+    const hi = Math.ceil(Math.max(...ps)) + 2;
+    const { pitchLow, pitchHigh } = this.view;
+    if (lo >= pitchLow && hi <= pitchHigh) return;
+    // widen to the union so nothing already visible leaves the screen
+    this.view = { ...this.view, pitchLow: Math.max(0, Math.min(lo, pitchLow)), pitchHigh: Math.min(127, Math.max(hi, pitchHigh)) };
   }
   setZoom(z: number) { this.view = { ...this.view, zoom: Math.max(1, Math.min(8, z)) }; this.emit(); }
 
@@ -388,7 +741,7 @@ class Studio {
     void ids;
     this.emit();
   }
-  reroll() {
+  rerollPending() {
     if (!this.pending?.reroll) return;
     const p = this.pending.reroll();
     this.pending = { ...this.pending, project: p };
@@ -496,6 +849,7 @@ class Studio {
 
   // ── projects ──
   async newWork() {
+    await this.init();
     await this.saveNow();
     this.stop();
     const p = newProject();
@@ -505,6 +859,7 @@ class Studio {
   }
 
   async openWork(key: string) {
+    await this.init();
     if (key === this.localKey) return;
     await this.saveNow();
     this.stop();
@@ -520,6 +875,7 @@ class Studio {
   }
 
   async duplicateWork() {
+    await this.init();
     await this.saveNow();
     const p = duplicateProject(this.project);
     const key = newId('local');
@@ -547,6 +903,7 @@ class Studio {
   }
 
   async loadAsNew(p: Project, label?: string) {
+    await this.init();
     await this.saveNow();
     this.stop();
     this.setLoaded(newId('local'), structuredClone(p));
@@ -571,6 +928,11 @@ class Studio {
     if (r.ok && r.project) {
       const foreign = r.project.patches.filter((x) => !recipeOf(x)).map((x) => x.name);
       if (foreign.length) r.warnings.push(`這些音色會用可攜近似版本播放，聽起來可能和原作不同：${foreign.join('、')}`);
+      // drum settings from other implementations are kept verbatim but can't be played here
+      const ext = r.project.extensions ?? {};
+      const drumLike = Object.entries(ext).filter(([k, v]) => k !== EXT && /groove|drum|rhythm|beat|percussion|鼓/i.test(k + JSON.stringify(v).slice(0, 4000)));
+      if (drumLike.length) r.warnings.push('此檔有額外的鼓點設定，目前無法還原；旋律可以正常播放，設定會原封不動保留。');
+      if ((ext[EXT] as { groove?: { on?: boolean } } | undefined)?.groove) r.warnings.push('此檔帶有本工具的律動設定，開啟後不會自動播放。');
     }
     return r;
   }
@@ -590,8 +952,10 @@ class Studio {
     return { name: safeFileName(this.project.title, '.mid'), blob: new Blob([bytes.slice().buffer as ArrayBuffer], { type: 'audio/midi' }) };
   }
 
-  async exportWavFile(trackIds: Set<string> | undefined, onProgress: (f: number) => void): Promise<{ name: string; blob: Blob; peak: number; seconds: number; scaled: number }> {
-    const buf = await renderProject(this.project, { portable: engine.portable, trackIds, onProgress });
+  async exportWavFile(trackIds: Set<string> | undefined, onProgress: (f: number) => void, withGroove = false): Promise<{ name: string; blob: Blob; peak: number; seconds: number; scaled: number }> {
+    const g = this.grooveCfg;
+    const groove = withGroove ? { settings: { preset: g.preset, variant: g.variant, swing: g.swing, density: g.density, dynamics: g.dynamics }, volume: g.volume } : null;
+    const buf = await renderProject(this.project, { portable: engine.portable, trackIds, onProgress, groove });
     const chs = bufferChannels(buf);
     const scaled = safetyScale(chs);
     const st = audioStats(chs, buf.sampleRate);

@@ -1,0 +1,259 @@
+{
+  "when": "2026-11-29T06:35:23.767Z",
+  "browser": "Google Chrome (system) via Playwright 1.65.1, headless",
+  "url": "http://localhost:5182/sub/melody-paint/",
+  "results": [
+    {
+      "id": "G01",
+      "name": "opens straight to a drawable canvas with a short hint, no login/tutorial",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G01",
+      "name": "first pointer gesture starts audio",
+      "ok": true,
+      "detail": "running"
+    },
+    {
+      "id": "G02",
+      "name": "rising line → rising pitches",
+      "ok": true,
+      "detail": "[55,57,60,62,64,67]"
+    },
+    {
+      "id": "G02",
+      "name": "horizontal line → one long note",
+      "ok": true,
+      "detail": "[[4320,2482,62,\"s-u6bdgsp7c4\"]]"
+    },
+    {
+      "id": "G02",
+      "name": "falling line → falling pitches",
+      "ok": true,
+      "detail": "[67,64,62,60,57,55]"
+    },
+    {
+      "id": "G02",
+      "name": "tap → one short note",
+      "ok": true,
+      "detail": "[[12240,226,64,\"s-u6bdgspdg6\"]]"
+    },
+    {
+      "id": "G03",
+      "name": "gap between strokes stays silent; clip not shortened",
+      "ok": true,
+      "detail": "gap 3106→4320, last end 12466/15360"
+    },
+    {
+      "id": "G04",
+      "name": "window resize does not change note events",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G10",
+      "name": "playhead follows the audio clock",
+      "ok": true,
+      "detail": "926 ticks in 0.6 s (expected ≈922)"
+    },
+    {
+      "id": "G10",
+      "name": "stop silences and returns to start",
+      "ok": true,
+      "detail": "{\"playing\":false,\"eng\":false,\"pos\":0}"
+    },
+    {
+      "id": "G10",
+      "name": "20 rapid play/pause presses leave a sane state",
+      "ok": true,
+      "detail": "{\"playing\":false,\"voices\":0}"
+    },
+    {
+      "id": "G10",
+      "name": "tempo change during playback re-anchors without stopping",
+      "ok": true,
+      "detail": "{\"playing\":true,\"bpm\":140}"
+    },
+    {
+      "id": "G05",
+      "name": "switching mode does not change existing events",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G05",
+      "name": "zero gravity + ink → fractional pitch with a curve",
+      "ok": true,
+      "detail": "{\"pitch\":50.4378,\"curve\":7,\"frac\":true}"
+    },
+    {
+      "id": "G05",
+      "name": "wild mode keeps integer semitones (outside the palette allowed)",
+      "ok": true,
+      "detail": "59"
+    },
+    {
+      "id": "G06",
+      "name": "pencil makes discrete notes, ink makes curves",
+      "ok": true,
+      "detail": "{\"pencil\":0,\"ink\":1}"
+    },
+    {
+      "id": "G06",
+      "name": "spray makes many short grains and stores its seed",
+      "ok": true,
+      "detail": "{\"brush\":\"spray\",\"seed\":3679626273,\"notes\":16}"
+    },
+    {
+      "id": "G09",
+      "name": "undo → redo restores the random brush result without re-sampling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G08",
+      "name": "drag moves the selected note in time and pitch (snapped)",
+      "ok": true,
+      "detail": "{\"from\":{\"id\":\"s-u6bdgssel8.0\",\"start\":11520,\"pitch\":59,\"dur\":2933},\"to\":{\"start\":12000,\"pitch\":60,\"sel\":[\"s-u6bdgssel8.0\"]}}"
+    },
+    {
+      "id": "G08",
+      "name": "keyboard edit touches only the selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G08",
+      "name": "eraser cuts a hole in the middle of a long note (two pieces remain)",
+      "ok": true,
+      "detail": "26 → 27 (1)"
+    },
+    {
+      "id": "G08",
+      "name": "pointercancel commits nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G09",
+      "name": "22 operations undo and redo exactly",
+      "ok": true,
+      "detail": "{\"u\":22,\"mid\":0,\"same\":true}"
+    },
+    {
+      "id": "G17",
+      "name": "keyboard: arrows move a cursor, Enter inserts (splitting a note it lands on), Tab selects, Delete removes",
+      "ok": true,
+      "detail": "27→29→28; live: 第 1 小節第 1 拍，G3，這裡有音符"
+    },
+    {
+      "id": "P1",
+      "name": "variation previews, rerolls and cancels back to the original",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G07",
+      "name": "choosing a timbre changes the track patch (saved in the project)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G11",
+      "name": "autosave survives reload",
+      "ok": true,
+      "detail": "{\"saved\":{\"state\":\"saved\",\"n\":28},\"reopened\":{\"title\":\"e2e 測試作品\",\"n\":28}}"
+    },
+    {
+      "id": "G13",
+      "name": "exported .wild.json passes the shared JSON Schema",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "G16",
+      "name": "exported MIDI is a Standard MIDI File",
+      "ok": true,
+      "detail": "334 bytes"
+    },
+    {
+      "id": "G15",
+      "name": "WAV: 44.1 kHz 16-bit stereo, ≥ clip length, non-silent, no clipping",
+      "ok": true,
+      "detail": "12.20 s (clip 10.00 s), peak 0.646"
+    },
+    {
+      "id": "G14",
+      "name": "corrupt / unknown-version files are rejected and the current work is untouched",
+      "ok": true,
+      "detail": "不支援的版本「9.0.0」。目前只能開啟 0.1.0；原檔不會被修改，請保留備份。"
+    },
+    {
+      "id": "G12",
+      "name": "fixture melody-reference imports with all tracks, notes, curves, extension",
+      "ok": true,
+      "detail": "{\"tracks\":2,\"notes\":9,\"curves\":0,\"ext\":\"這個未知 extension 必須原樣保留\"}"
+    },
+    {
+      "id": "G12",
+      "name": "fixture melody-reference plays (both voices scheduled)",
+      "ok": true,
+      "detail": "{\"playing\":true,\"voices\":2}"
+    },
+    {
+      "id": "G12",
+      "name": "fixture free-pitch imports with all tracks, notes, curves, extension",
+      "ok": true,
+      "detail": "{\"tracks\":2,\"notes\":4,\"curves\":2,\"ext\":\"這個未知 extension 必須原樣保留\"}"
+    },
+    {
+      "id": "G12",
+      "name": "fixture free-pitch plays (both voices scheduled)",
+      "ok": true,
+      "detail": "{\"playing\":true,\"voices\":2}"
+    },
+    {
+      "id": "G11",
+      "name": "duplicate then delete (with confirmation) works",
+      "ok": true,
+      "detail": "共同旋律：漂浮的金屬 副本"
+    },
+    {
+      "id": "G20-prep",
+      "name": "cross-import.wild.json made via the UI: titled, schema-valid, strokes, off-grid, microtones, 2 voices, portable + extensions",
+      "ok": true,
+      "detail": "notes 38, strokes 4, off-grid 35, microtonal 35"
+    },
+    {
+      "id": "G19",
+      "name": "no console errors on desktop (built app under a sub-path)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G17",
+      "name": "touch drawing creates notes on a phone",
+      "ok": true,
+      "detail": "5 notes"
+    },
+    {
+      "id": "G17",
+      "name": "touch scrolls the page outside the canvas; on the canvas it draws instead",
+      "ok": true,
+      "detail": "outside 0 → 125; on canvas scrollY 0, drew: true"
+    },
+    {
+      "id": "G18",
+      "name": "phone: no console errors, reduced motion honoured",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G18",
+      "name": "tablet: demo loads, no console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

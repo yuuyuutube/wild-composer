@@ -6,12 +6,14 @@ import { DEMOS } from '../domain/demos';
 import { ticksToSec } from '../domain/music';
 import { trackExt } from '../domain/project';
 import { NOTE_NAMES, PALETTES, paletteFor, paletteMotif } from '../domain/scales';
+import { grooveById } from '../domain/grooves';
 import { TICKS_PER_BAR, type Project } from '../domain/types';
 import * as db from '../storage/db';
 import { midiLosses } from '../storage/midi';
 import type { ImportResult } from '../storage/wmf';
 import { Dialog, IconButton, Panel, Pill, Segmented, Slider, Switch, TextField } from './controls';
 import { Icon } from './icons';
+import { BarsGlyph, ExportGlyph, PitchSnapGlyph, RangeGlyph, TimbreGlyph, TimeGridGlyph, ZoomGlyph } from './artGlyphs';
 import { download, studio, useStudio } from './studio';
 import { pigment } from './theme';
 
@@ -116,8 +118,11 @@ export function TimbrePanel({ open, onClose }: { open: boolean; onClose: () => v
         {TIMBRES.map((t) => (
           <div class={`timbre-row${tid === t.id && !foreign ? ' is-active' : ''}`}>
             <button type="button" class="timbre-pick" aria-pressed={tid === t.id} onClick={() => { s.setTimbre(t.id); tryTimbre(t.id); }}>
-              <span class="timbre-name">{t.name}</span>
-              <span class="timbre-feel">{t.feel}</span>
+              <TimbreGlyph t={t} />
+              <span class="timbre-text">
+                <span class="timbre-name">{t.name}</span>
+                <span class="timbre-feel">{t.feel}</span>
+              </span>
             </button>
             <IconButton icon="play" label={`試聽「${t.name}」`} size="sm" onClick={() => tryTimbre(t.id)} />
           </div>
@@ -198,28 +203,26 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
     <Panel open={open} onClose={onClose} title="更多設定" class="panel-settings">
       <section>
         <h3>片段</h3>
-        <Segmented label="片段長度" value={Number.isInteger(bars) ? bars : 0} options={s.clipBarOptions.map((b) => ({ value: b, label: `${b} 小節` }))} onChange={(v) => s.setClipBars(v)} />
+        <Segmented label="片段長度" class="seg-art seg-stack" value={Number.isInteger(bars) ? bars : 0} options={s.clipBarOptions.map((b) => ({ value: b, label: `${b} 小節`, art: <BarsGlyph bars={b} max={8} /> }))} onChange={(v) => s.setClipBars(v)} />
         <div class="row-2">
           <span class="row-label">音域</span>
           <IconButton icon="down" label="音域往下" size="sm" onClick={() => s.shiftRegister(-5)} />
           <IconButton icon="up" label="音域往上" size="sm" onClick={() => s.shiftRegister(5)} />
-          <Segmented label="可見音域" value={span <= 22 ? 20 : span <= 30 ? 28 : 40} options={[{ value: 20, label: '窄' }, { value: 28, label: '中' }, { value: 40, label: '寬' }]} onChange={(v) => s.setRange(v)} />
+          <Segmented label="可見音域" class="seg-art" value={span <= 22 ? 20 : span <= 30 ? 28 : 40} options={[{ value: 20, label: '窄', art: <RangeGlyph span={20} /> }, { value: 28, label: '中', art: <RangeGlyph span={28} /> }, { value: 40, label: '寬', art: <RangeGlyph span={40} /> }]} onChange={(v) => s.setRange(v)} />
         </div>
         <div class="row-2">
           <span class="row-label">放大</span>
-          <Segmented label="橫向放大" value={s.view.zoom} options={[{ value: 1, label: '全部' }, { value: 2, label: '×2' }, { value: 4, label: '×4' }]} onChange={(v) => s.setZoom(v)} />
+          <Segmented label="橫向放大" class="seg-art" value={s.view.zoom} options={[{ value: 1, label: '全部', art: <ZoomGlyph zoom={1} /> }, { value: 2, label: '×2', art: <ZoomGlyph zoom={2} /> }, { value: 4, label: '×4', art: <ZoomGlyph zoom={4} /> }]} onChange={(v) => s.setZoom(v)} />
         </div>
       </section>
       <section>
         <h3>吸附</h3>
-        <Segmented label="音高吸附" value={a.pitchSnap} options={[{ value: 'scale', label: '色票的音' }, { value: 'chromatic', label: '半音' }, { value: 'off', label: '不吸附' }]} onChange={(v) => s.setAssist({ pitchSnap: v })} />
-        <Segmented label="時間格" value={a.timeSnapTicks} options={[{ value: 480, label: '粗' }, { value: 240, label: '中' }, { value: 120, label: '細' }, { value: 60, label: '極細' }, { value: 0, label: '不吸附' }]} onChange={(v) => s.setAssist({ timeSnapTicks: v })} />
+        <Segmented label="音高吸附" class="seg-art seg-stack" value={a.pitchSnap} options={[{ value: 'scale', label: '色票的音', art: <PitchSnapGlyph snap="scale" /> }, { value: 'chromatic', label: '半音', art: <PitchSnapGlyph snap="chromatic" /> }, { value: 'off', label: '不吸附', art: <PitchSnapGlyph snap="off" /> }]} onChange={(v) => s.setAssist({ pitchSnap: v })} />
+        <Segmented label="時間格" class="seg-art seg-stack" value={a.timeSnapTicks} options={([[480, '粗'], [240, '中'], [120, '細'], [60, '極細'], [0, '不吸附']] as const).map(([v, l]) => ({ value: v as number, label: l, art: <TimeGridGlyph ticks={v} /> }))} onChange={(v) => s.setAssist({ timeSnapTicks: v })} />
       </section>
       <section>
         <h3>聆聽</h3>
         <Slider label="總音量" value={st.master ?? 0.7} min={0} max={1} step={0.01} onInput={(v) => { engine.setMaster(v); set({ master: v }); }} />
-        <Switch checked={!!st.metronome} label="節拍器" hint="只在試聽時出現，不會匯出。" onChange={(v) => { engine.setMetronome(v, st.metronomeVolume ?? 0.5); set({ metronome: v }); }} />
-        {st.metronome && <Slider label="節拍器音量" value={st.metronomeVolume ?? 0.5} min={0} max={1} step={0.01} onInput={(v) => { engine.setMetronome(true, v); set({ metronomeVolume: v }); }} />}
         <Switch checked={st.livePreview !== false} label="畫的時候即時發聲" onChange={(v) => set({ livePreview: v })} />
         <Switch checked={!!st.auditionAfterDraw} label="畫完自動試聽那一段" onChange={(v) => set({ auditionAfterDraw: v })} />
       </section>
@@ -281,6 +284,7 @@ export function ExportDialog({ open, onClose }: { open: boolean; onClose: () => 
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState('');
   const [onlyAudible, setOnlyAudible] = useState(true);
+  const [withGroove, setWithGroove] = useState(false);
   const p = s.project;
   const hasMute = p.tracks.some((t) => trackExt(t).mute || trackExt(t).solo);
   const audible = p.tracks.filter((t) => { const anySolo = p.tracks.some((x) => trackExt(x).solo); return anySolo ? trackExt(t).solo : !trackExt(t).mute; }).map((t) => t.id);
@@ -290,7 +294,7 @@ export function ExportDialog({ open, onClose }: { open: boolean; onClose: () => 
   const wav = async () => {
     setBusy('wav'); setProgress(0); setResult('');
     try {
-      const r = await s.exportWavFile(hasMute && !onlyAudible ? new Set(p.tracks.map((t) => t.id)) : undefined, setProgress);
+      const r = await s.exportWavFile(hasMute && !onlyAudible ? new Set(p.tracks.map((t) => t.id)) : undefined, setProgress, withGroove);
       download(r.name, r.blob);
       setResult(`已匯出 ${r.name}（${r.seconds.toFixed(1)} 秒，峰值 ${r.peak.toFixed(2)}${r.scaled < 1 ? '，已自動降低音量避免破音' : ''}）`);
     } catch (e) {
@@ -305,17 +309,21 @@ export function ExportDialog({ open, onClose }: { open: boolean; onClose: () => 
       )}
       <div class="export-grid">
         <div class="export-card">
+          <ExportGlyph kind="wav" />
           <h3>WAV 聲音檔</h3>
           <p>直接能聽、能分享。44.1 kHz、16-bit、立體聲，約 {sec.toFixed(1)} 秒加上自然的尾音。不含節拍器。</p>
+          <Switch checked={withGroove} label="包含目前鼓點" hint={`預設只有你的音樂。打開會把「${grooveById(s.grooveCfg.preset)?.name}」照目前的音量、鬆緊一起混進去。`} onChange={setWithGroove} />
           <button type="button" class="btn btn-ink" disabled={!!busy} onClick={wav}><Icon name="download" size={18} /><span>{busy === 'wav' ? `渲染中 ${Math.round(progress * 100)}%` : '下載 WAV'}</span></button>
         </div>
         <div class="export-card">
+          <ExportGlyph kind="midi" />
           <h3>MIDI</h3>
           <p>給其他作曲軟體繼續編曲。</p>
           <ul class="loss">{losses.map((l) => <li>{l}</li>)}</ul>
           <button type="button" class="btn" disabled={!!busy} onClick={() => { const f = s.exportMidiFile(hasMute && onlyAudible ? audible : undefined); download(f.name, f.blob); setResult(`已匯出 ${f.name}`); }}><Icon name="download" size={18} /><span>下載 MIDI</span></button>
         </div>
         <div class="export-card">
+          <ExportGlyph kind="wild" />
           <h3>.wild.json</h3>
           <p>完整保存筆觸、音符、滑音與音色，之後可以在野生作曲家的工具裡繼續編輯。也是最好的備份。</p>
           <button type="button" class="btn" disabled={!!busy} onClick={() => { const f = s.exportWildFile(); download(f.name, f.blob); setResult(`已匯出 ${f.name}`); }}><Icon name="download" size={18} /><span>下載 .wild.json</span></button>

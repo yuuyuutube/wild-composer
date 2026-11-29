@@ -27,3 +27,25 @@
 2. An optional background drone / root reference (P1), clearly marked as practice-only.
 3. Velocity shaping along a stroke (needs either note splitting or a WMF expression field, which would be a contract proposal, not a private change).
 4. Real-device pass on iPad + Pencil and iPhone Safari.
+
+## 2026-11-29 — Phase 1.1 (creative inspiration)
+
+**User feedback that started it**: greenhouse is safe, but scribbling has no direction; wants dice/cards, template strokes to stack, and drums/metronome.
+
+**My working hypothesis**: what's missing is a *next move* she can hear and then refuse or keep. So one candidate at a time (dice / stamp / sketch demo), always previewed, always editable, never auto-filling the canvas. A groove gives her time and body, and the magnets make stacked material sit together without changing what she already has.
+
+**Found while building (engineering, not listening):**
+
+- Startup race: a work action before the last work finished loading was overwritten by it. All project actions now await startup.
+- A background stamp (地平線) landed below the visible register, so the candidate was invisible. The view now widens to show candidates.
+- The candidate bar covered the low part of the canvas, exactly where backgrounds go. It now sits under the canvas.
+- Stacking stamps: accepted notes stay selected, and background stamps defaulted to *after* the selection, so each next stamp moved right until it fell off the clip. Background and decoration now accompany the selection, and a late default spot is pulled back inside.
+- First drum mix spread 21 dB (Midnight Jazz −42 dB vs Cinematic −21 dB). Rebalanced: dense styles −23…−29, sparse −32…−37, all under the melody.
+- Stop left a loud taiko's reverb tail ringing (0.027 after 120 ms). Stop now ducks the reverb return, and previews and Play restore it.
+
+**Hypotheses for the next listening session (unverified):**
+
+- Do the 12 groove names match what she hears? Velvet Groove as the Neo Soul direction is the most important one to check.
+- Is one candidate at a time (plus 「留住」 cards) better than seeing three cards at once?
+- Does 「柔和搭配」 harmony help, or does it make stacks too polite? Compare with 「更多意外」.
+- Do background stamps on a 深海 voice sound too heavy under a bright lead? Maybe 月霧 should be the default.

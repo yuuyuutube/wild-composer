@@ -9,10 +9,14 @@ import { IconButton, Segmented, Slider, TextField } from './controls';
 import { Icon } from './icons';
 import { MusicCanvas } from './MusicCanvas';
 import { BrushPanel, ConfirmDialog, ExportDialog, ImportDialog, PalettePanel, ScaleRing, SettingsPanel, TimbrePanel, TracksPanel, WorksPanel } from './panels';
+import { GroovePanel } from './groovePanel';
+import { ModeGlyph } from './artGlyphs';
+import { CandidateBar, DicePanel, SketchPanel, StampPanel } from './inspirePanels';
+import { grooveById } from '../domain/grooves';
 import { studio, useStudio } from './studio';
 import { pigment } from './theme';
 
-type PanelId = 'palette' | 'timbre' | 'tracks' | 'settings' | 'works' | 'brush' | null;
+type PanelId = 'palette' | 'timbre' | 'tracks' | 'settings' | 'works' | 'brush' | 'groove' | 'dice' | 'stamps' | 'sketch' | null;
 
 const BRUSH_ICON: Record<BrushId, string> = { pencil: 'pencil', ink: 'ink', spray: 'spray', wash: 'wash', stardust: 'stardust', echo: 'echo', twin: 'twin' };
 
@@ -57,6 +61,15 @@ export function App() {
       if (mod && k === 's') { e.preventDefault(); studio.saveNow(); return; }
       if (mod || e.altKey) return;
       const target = e.target as HTMLElement;
+      if (studio.candidate && !target.closest('[role=slider], [role=radio]')) {
+        if (e.key === 'Escape') { e.preventDefault(); studio.cancelCandidate(); return; }
+        if (e.key === 'Enter' && !target.closest('button')) { e.preventDefault(); if (!studio.candidate.stale) studio.acceptCandidate(); return; }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); studio.nudgeCandidate(-1, 0); return; }
+        if (e.key === 'ArrowRight') { e.preventDefault(); studio.nudgeCandidate(1, 0); return; }
+        if (e.key === 'ArrowUp') { e.preventDefault(); studio.nudgeCandidate(0, 1); return; }
+        if (e.key === 'ArrowDown') { e.preventDefault(); studio.nudgeCandidate(0, -1); return; }
+        if (k === 'r') { e.preventDefault(); studio.reroll(); return; }
+      }
       const onControl = target.closest('button, [role=slider], [role=radio], [role=switch]');
       if (e.key === ' ' && (!onControl || (pointerMode && target.tagName === 'BUTTON' && !target.closest('.dialog')))) { e.preventDefault(); studio.togglePlay(); return; }
       if ((e.key === 'Delete' || e.key === 'Backspace') && studio.sel.size) { e.preventDefault(); studio.deleteSel(); return; }
@@ -72,6 +85,7 @@ export function App() {
       else if (k === 'v') studio.setTool('select');
       else if (k === 'e') studio.setTool('erase');
       else if (/^[1-7]$/.test(e.key)) studio.setBrush(BRUSHES[Number(e.key) - 1].id);
+      else if (k === 'd') studio.rollDice();
     };
     window.addEventListener('keydown', onKey);
     window.addEventListener('pointerdown', onPtr, true);
@@ -146,6 +160,25 @@ export function App() {
             ))}
           </div>
           <div class="rail-sep" />
+          <div class="rail-group">
+            <button type="button" class={`rail-btn${s.candidate?.spec.kind === 'dice' ? ' is-chosen' : ''}`} onClick={() => s.rollDice()} title="給我靈感（D）：骰出一筆短句">
+              <Icon name="dice" />
+              <span>靈感</span>
+            </button>
+            <button type="button" data-panel-toggle class={`rail-btn${panel === 'dice' ? ' is-active' : ''}`} onClick={() => toggle('dice')} title="骰子的用途、性格與磁力">
+              <Icon name="sliders" />
+              <span>骰子設定</span>
+            </button>
+            <button type="button" data-panel-toggle class={`rail-btn${panel === 'stamps' ? ' is-active' : s.candidate?.spec.kind === 'stamp' ? ' is-chosen' : ''}`} onClick={() => toggle('stamps')} title="旋律印章">
+              <Icon name="stamp" />
+              <span>印章</span>
+            </button>
+            <button type="button" data-panel-toggle class={`rail-btn${panel === 'sketch' ? ' is-active' : s.sketchId ? ' is-chosen' : ''}`} onClick={() => toggle('sketch')} title="音樂底稿">
+              <Icon name="sketch" />
+              <span>底稿</span>
+            </button>
+          </div>
+          <div class="rail-sep" />
           <div class="rail-group brushes" role="radiogroup" aria-label="筆刷">
             {BRUSHES.map((b, i) => {
               const active = s.brush === b.id && s.tool === 'draw';
@@ -173,18 +206,35 @@ export function App() {
 
         <main class="stage">
           <MusicCanvas />
-          {(selCount > 0 || s.pending) && (
+          {s.shown.notes.length === 0 && !s.candidate && s.ready && (
+            <div class="entry" role="group" aria-label="開始">
+              <p>由左往右畫，聽聽你的線條。</p>
+              <div class="entry-row">
+                <button type="button" class="pill" onClick={() => { s.setTool('draw'); document.querySelector<HTMLElement>('.canvas-scroll')?.focus(); }}><Icon name="draw" size={16} /> 畫一筆</button>
+                <button type="button" class="pill" onClick={() => s.rollDice('inspire')}><Icon name="dice" size={16} /> 給我靈感</button>
+                <button type="button" class="pill" data-panel-toggle onClick={() => setPanel('stamps')}><Icon name="stamp" size={16} /> 蓋個印章</button>
+              </div>
+            </div>
+          )}
+          {s.candidate && <CandidateBar onAdjust={() => setPanel(s.candidate?.spec.kind === 'stamp' ? 'stamps' : 'dice')} />}
+          {!s.candidate && (selCount > 0 || s.pending) && (
             <div class="selbar" role="toolbar" aria-label="選取的音符">
               {s.pending ? (
                 <>
                   <span class="selbar-label">{s.pending.label}・預覽中</span>
-                  {s.pending.reroll && <button type="button" class="chip" onClick={() => s.reroll()}><Icon name="dice" size={18} /><span>換一個</span></button>}
+                  {s.pending.reroll && <button type="button" class="chip" onClick={() => s.rerollPending()}><Icon name="dice" size={18} /><span>換一個</span></button>}
                   <button type="button" class="chip" onClick={() => s.cancelPending()}><Icon name="close" size={18} /><span>取消</span></button>
                   <button type="button" class="chip chip-ink" onClick={() => s.applyPending()}><Icon name="check" size={18} /><span>套用</span></button>
                 </>
               ) : (
                 <>
                   <span class="selbar-label">{selCount} 個音</span>
+                  <button type="button" class="chip" onClick={() => s.rollDice('continue')}><Icon name="arrowIn" size={18} /><span>接下一句</span></button>
+                  <button type="button" class="chip" onClick={() => s.rollDice('answer')}><Icon name="reply" size={18} /><span>回應我</span></button>
+                  <button type="button" class="chip" onClick={() => s.rollDice('ornament')}><Icon name="sparkle" size={18} /><span>裝飾</span></button>
+                  <button type="button" class="chip" onClick={() => s.rollDice('vary')}><Icon name="dice" size={18} /><span>變奏骰</span></button>
+                  <button type="button" class="chip" onClick={() => s.saveSelectionAsStamp(`我的印章 ${s.privateStamps.length + 1}`, 'lead')}><Icon name="save" size={18} /><span>收藏</span></button>
+                  <span class="candbar-sep" />
                   <button type="button" class="chip" onClick={() => s.commit(ops.transposeSel(p, ids(), 1, a), '往上')}><Icon name="up" size={18} /><span>高</span></button>
                   <button type="button" class="chip" onClick={() => s.commit(ops.transposeSel(p, ids(), -1, a), '往下')}><Icon name="down" size={18} /><span>低</span></button>
                   <button type="button" class="chip" onClick={() => s.preview('stretch', '拉長', (b) => ops.stretchSel(b, ids(), 2))}><Icon name="stretch" size={18} /><span>拉長</span></button>
@@ -206,6 +256,9 @@ export function App() {
           )}
         </main>
         <BrushPanel open={panel === 'brush'} onClose={() => setPanel(null)} />
+        <DicePanel open={panel === 'dice'} onClose={() => setPanel(null)} />
+        <StampPanel open={panel === 'stamps'} onClose={() => setPanel(null)} />
+        <SketchPanel open={panel === 'sketch'} onClose={() => setPanel(null)} />
       </div>
 
       <footer class="dock">
@@ -213,6 +266,9 @@ export function App() {
           <IconButton icon={s.playing ? 'pause' : 'play'} label={s.playing ? '暫停（空白鍵）' : '播放（空白鍵）'} size="lg" class="play-btn" onClick={() => s.togglePlay()} />
           <IconButton icon="stop" label="停止並回到開頭" onClick={() => s.stop()} />
           <IconButton icon="loop" label={s.loopOn ? '循環：開' : '循環：關'} pressed={s.loopOn} active={s.loopOn} onClick={() => s.setLoopOn(!s.loopOn)} />
+          <IconButton icon="drum" label={s.grooveCfg.on ? '鼓點：開' : '鼓點：關'} pressed={s.grooveCfg.on} active={s.grooveCfg.on} onClick={() => s.setGroove({ on: !s.grooveCfg.on })} />
+          {s.playing && (p.notes.length === 0 || s.listen === 'groove') && s.grooveCfg.on && <span class="transport-state">只有律動</span>}
+          {s.playing && s.listen === 'melody' && <span class="transport-state">只聽旋律</span>}
         </div>
         <div class="tempo">
           <Slider
@@ -235,9 +291,9 @@ export function App() {
           value={a.mode}
           onChange={(m: Mode) => s.setMode(m)}
           options={[
-            { value: 'greenhouse', label: '溫室', hint: '音會落在色票的音上，容易找到彼此搭配的聲音' },
-            { value: 'wild', label: '野生', hint: '所有半音都能用，時間更自由' },
-            { value: 'zero-gravity', label: '無重力', hint: '音高連續、不吸附：滑音與微分音' },
+            { value: 'greenhouse', label: '溫室', hint: '音會落在色票的音上，容易找到彼此搭配的聲音', art: <ModeGlyph mode="greenhouse" /> },
+            { value: 'wild', label: '野生', hint: '所有半音都能用，時間更自由', art: <ModeGlyph mode="wild" /> },
+            { value: 'zero-gravity', label: '無重力', hint: '音高連續、不吸附：滑音與微分音', art: <ModeGlyph mode="zero-gravity" /> },
           ]}
         />
         <div class="dock-chips">
@@ -253,12 +309,17 @@ export function App() {
             <span class="swatches" aria-hidden="true">{p.tracks.map((t, i) => <span class={`swatch-sm${t.id === track.id ? ' is-active' : ''}${trackExt(t).mute ? ' is-muted' : ''}`} style={{ background: pigment(trackExt(t).color ?? i) }} />)}</span>
             <span>{track.name}</span>
           </button>
+          <button type="button" data-panel-toggle class={`dock-chip${panel === 'groove' ? ' is-open' : ''}`} onClick={() => toggle('groove')} aria-expanded={panel === 'groove'} title="律動與節拍器">
+            <Icon name="drum" size={20} />
+            <span>{s.grooveCfg.on ? grooveById(s.grooveCfg.preset)?.name : '律動'}</span>
+          </button>
           <span data-panel-toggle><IconButton icon="sliders" label="更多設定" active={panel === 'settings'} onClick={() => toggle('settings')} /></span>
         </div>
         <PalettePanel open={panel === 'palette'} onClose={() => setPanel(null)} />
         <TimbrePanel open={panel === 'timbre'} onClose={() => setPanel(null)} />
         <TracksPanel open={panel === 'tracks'} onClose={() => setPanel(null)} />
         <SettingsPanel open={panel === 'settings'} onClose={() => setPanel(null)} />
+        <GroovePanel open={panel === 'groove'} onClose={() => setPanel(null)} />
       </footer>
       <WorksPanel open={panel === 'works'} onClose={() => setPanel(null)} />
       <ExportDialog open={exportOpen} onClose={() => setExportOpen(false)} />

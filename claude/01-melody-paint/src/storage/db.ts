@@ -6,6 +6,9 @@ import type { Project } from '../domain/types';
 
 const DB = 'wild-composer-claude-01';
 const STORE = 'projects';
+const STAMPS = 'stamps';
+/** v1: projects. v2 (Phase 1.1): + private stamps. Upgrades only add stores; works are never touched. */
+const DB_VERSION = 2;
 const SETTINGS = 'wild-composer-claude-01:settings';
 
 /** `key` is the local record key; it is NOT the WMF asset id (imports keep their id). */
@@ -23,10 +26,11 @@ function open(): Promise<IDBDatabase> {
   if (dbp) return dbp;
   dbp = new Promise((resolve, reject) => {
     if (typeof indexedDB === 'undefined') { reject(new Error('此瀏覽器無法使用本機儲存（IndexedDB）')); return; }
-    const req = indexedDB.open(DB, 1);
+    const req = indexedDB.open(DB, DB_VERSION);
     req.onupgradeneeded = () => {
       const db = req.result;
       if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: 'key' }).createIndex('updatedAt', 'updatedAt');
+      if (!db.objectStoreNames.contains(STAMPS)) db.createObjectStore(STAMPS, { keyPath: 'id' });
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error ?? new Error('無法開啟本機儲存'));
@@ -36,10 +40,10 @@ function open(): Promise<IDBDatabase> {
   return dbp;
 }
 
-function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T> | void): Promise<T> {
+function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T> | void, store = STORE): Promise<T> {
   return open().then((db) => new Promise<T>((resolve, reject) => {
-    const t = db.transaction(STORE, mode);
-    const s = t.objectStore(STORE);
+    const t = db.transaction(store, mode);
+    const s = t.objectStore(store);
     const r = fn(s);
     let result: T;
     if (r) r.onsuccess = () => { result = r.result; };
@@ -85,6 +89,7 @@ export interface Settings {
   layer?: boolean;
   hintDismissed?: boolean;
   proScale?: boolean;
+  metronomeSound?: string;
 }
 
 export function loadSettings(): Settings {
@@ -98,4 +103,34 @@ export function loadSettings(): Settings {
 
 export function saveSettings(s: Settings): void {
   try { localStorage.setItem(SETTINGS, JSON.stringify(s)); } catch { /* settings are a convenience */ }
+}
+
+// ── private stamps (Phase 1.1) ──────────────────────────────────────────
+
+export interface PrivateStamp {
+  id: string;
+  name: string;
+  role: 'lead' | 'bg' | 'deco' | 'form';
+  createdAt: number;
+  /** Includes trailing rest up to the end of the selection's last bar. */
+  lengthTicks: number;
+  /** Exact snapshot, relative to the first note: tick offset, length, absolute pitch, velocity, curve. */
+  events: Array<{ t: number; d: number; p: number; v: number; curve?: Array<{ tickOffset: number; semitones: number }> }>;
+  /** Palette it was made in (for the "follow the current music" version). */
+  rootPitchClass: number;
+  scaleIntervals: number[];
+  timbre?: string;
+  source?: { title: string; noteIds: string[]; at: number };
+  version: 1;
+}
+
+export async function listStamps(): Promise<PrivateStamp[]> {
+  const all = await tx<PrivateStamp[]>('readonly', (s) => s.getAll(), STAMPS);
+  return all.sort((a, b) => b.createdAt - a.createdAt);
+}
+export async function saveStamp(st: PrivateStamp): Promise<void> {
+  await tx('readwrite', (s) => s.put(st), STAMPS);
+}
+export async function deleteStamp(id: string): Promise<void> {
+  await tx('readwrite', (s) => s.delete(id), STAMPS);
 }

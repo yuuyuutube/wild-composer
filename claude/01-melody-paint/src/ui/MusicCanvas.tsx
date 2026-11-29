@@ -17,6 +17,7 @@ import { EXT, TICKS_PER_BAR, type Note, type Project, type Stroke } from '../dom
 import type { Voice } from '../audio/voice';
 import { studio, useStudio } from './studio';
 import { pigment } from './theme';
+import { sectionTicks, sketchById } from '../domain/sketch';
 
 interface Pt { tick: number; pitch: number; pressure: number }
 
@@ -117,6 +118,30 @@ export function MusicCanvas() {
       g.lineWidth = 1;
       g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke();
     }
+    // music sketch: quiet bands with a short label; "rest" sections are hatched
+    const sk = sketchById(studio.sketchId);
+    if (sk) {
+      g.font = '12px -apple-system, "Helvetica Neue", "PingFang TC", sans-serif';
+      for (const sec of sk.sections) {
+        const [a0, b0] = sectionTicks(sec, len);
+        const x0 = tickToX(a0);
+        const x1 = tickToX(b0);
+        if (sec.kind === 'rest') {
+          g.save();
+          g.beginPath(); g.rect(x0, 0, x1 - x0, H); g.clip();
+          g.strokeStyle = 'rgba(30,28,26,0.05)';
+          g.lineWidth = 6;
+          for (let x = x0 - H; x < x1; x += 22) { g.beginPath(); g.moveTo(x, H); g.lineTo(x + H, 0); g.stroke(); }
+          g.restore();
+        }
+        g.strokeStyle = 'rgba(229,72,47,0.35)';
+        g.setLineDash([2, 5]);
+        g.beginPath(); g.moveTo(Math.round(x0) + 0.5, 0); g.lineTo(Math.round(x0) + 0.5, H); g.stroke();
+        g.setLineDash([]);
+        g.fillStyle = 'rgba(229,72,47,0.75)';
+        g.fillText(sec.label, x0 + 6, 16);
+      }
+    }
     if (s.settings.proScale) {
       g.fillStyle = 'rgba(30,28,26,0.45)';
       g.font = '10px -apple-system, "Helvetica Neue", "PingFang TC", sans-serif';
@@ -155,14 +180,33 @@ export function MusicCanvas() {
       for (const n of studio.project.notes) if (studio.sel.has(n.id)) outlineNote(g, n);
       g.setLineDash([]);
     }
+    const cand = studio.candidate ? new Set(studio.candidate.built.notes.map((n) => n.id)) : null;
     for (const t of order) {
       const idx = tracks.indexOf(t);
       const color = pigment(trackExt(t).color ?? idx);
       const active = t.id === s.activeTrackId;
       const audible = isAudibleTrack(proj, t.id);
       for (const n of proj.notes) {
-        if (n.trackId !== t.id) continue;
+        if (n.trackId !== t.id || cand?.has(n.id)) continue;
         drawNote(g, n, color, active ? 1 : 0.42, studio.sel.has(n.id), !audible);
+      }
+    }
+    if (cand && studio.candidate) {
+      // candidate: translucent pigment with a dashed ink outline — clearly "not yet yours"
+      const b = studio.candidate.built;
+      const ti = tracks.findIndex((t) => t.id === b.targetTrackId);
+      const color = pigment(ti >= 0 ? trackExt(tracks[ti]).color ?? ti : tracks.length);
+      g.fillStyle = 'rgba(30,28,26,0.045)';
+      g.fillRect(tickToX(b.start), 0, tickToX(b.end) - tickToX(b.start), H);
+      for (const n of b.notes) {
+        g.globalAlpha = 0.5;
+        drawGhost(g, n, color);
+        g.globalAlpha = 1;
+        g.setLineDash([3, 3]);
+        g.strokeStyle = 'rgba(30,28,26,0.75)';
+        g.lineWidth = 1.2;
+        outlineNote(g, n);
+        g.setLineDash([]);
       }
     }
   };
@@ -344,6 +388,12 @@ export function MusicCanvas() {
     const g = c.getContext('2d')!;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, W, RH);
+    // visual beat (metronome "只看" or any metronome while playing)
+    const beat = studio.settings.metronome ? engine.beat() : null;
+    if (beat) {
+      const a = Math.max(0, 1 - beat.phase * 4) * (beat.index === 0 ? 0.42 : 0.2);
+      if (a > 0.01) { g.fillStyle = `rgba(229,72,47,${a})`; g.fillRect(0, 0, W, RH); }
+    }
     const lp = studio.loop;
     if (lp && (studio.loopRegion || studio.loopOn)) {
       g.fillStyle = studio.loopRegion ? 'rgba(30,28,26,0.14)' : 'rgba(30,28,26,0.05)';
@@ -512,6 +562,12 @@ export function MusicCanvas() {
     const tool = studio.tool;
     if (studio.pending) studio.cancelPending();
 
+    if (studio.candidate) {
+      gesture.current = { kind: 'marquee', id: e.pointerId, x0: x, y0: y, x1: x, y1: y, add: false };
+      (gesture.current as { candTap?: boolean }).candTap = true;
+      return;
+    }
+
     if (tool === 'draw') {
       const pt = toPt(e);
       const seed = randomSeed();
@@ -662,6 +718,16 @@ export function MusicCanvas() {
       const t = temp.current;
       temp.current = null;
       if (ge.moved && t) studio.commit(t, '改變長短'); else drawBase();
+    } else if (ge.kind === 'marquee' && (ge as { candTap?: boolean }).candTap) {
+      // tap = move the candidate here (start + height); a drag moves it by the drag distance
+      if (Math.hypot(ge.x1 - ge.x0, ge.y1 - ge.y0) < 6) studio.moveCandidateTo(xToTick(ge.x0), yToPitch(ge.y0));
+      else {
+        const c = studio.candidate!;
+        const dt = xToTick(ge.x1) - xToTick(ge.x0);
+        const steps = Math.round((yToPitch(ge.y1) - yToPitch(ge.y0)) / 2);
+        studio.moveCandidateTo(c.built.start + dt);
+        if (steps) studio.nudgeCandidate(0, steps);
+      }
     } else if (ge.kind === 'marquee') {
       const x0 = Math.min(ge.x0, ge.x1);
       const x1 = Math.max(ge.x0, ge.x1);
@@ -703,6 +769,7 @@ export function MusicCanvas() {
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (studio.candidate) return; // candidate keys are handled globally
     const a = studio.project.assistance;
     const step = gridStep();
     const sel = studio.sel;
@@ -800,7 +867,6 @@ export function MusicCanvas() {
     studio.seek(Math.round(t / 240) * 240);
   };
 
-  const empty = s.shown.notes.length === 0 && !gesture.current;
   const cursorClass = s.tool === 'select' ? 'is-select' : s.tool === 'erase' ? 'is-erase' : 'is-draw';
 
   return (
@@ -840,7 +906,6 @@ export function MusicCanvas() {
               onContextMenu={(e) => e.preventDefault()}
               aria-hidden="true"
             />
-            {empty && s.tool === 'draw' && <p class="canvas-hint" style={{ left: `${size.vw / 2}px` }}>由左往右畫，聽聽你的線條。</p>}
           </div>
         </div>
       </div>

@@ -17,6 +17,10 @@ export interface Graph {
   ctx: BaseAudioContext;
   input: GainNode; // everything goes here (pre master)
   master: GainNode;
+  /** Limiter output = what reaches the speakers (for measurement). */
+  out: AudioNode;
+  /** Reverb return, ducked on Stop so the room tail doesn't linger. */
+  wet: GainNode;
   reverbIn: GainNode;
   noise: AudioBuffer;
   waves: Map<string, PeriodicWave>;
@@ -41,7 +45,7 @@ export function createGraph(ctx: BaseAudioContext, masterGain: number): Graph {
   const wet = ctx.createGain();
   wet.gain.value = 0.85;
   reverbIn.connect(conv).connect(wet).connect(master);
-  return { ctx, input, master, reverbIn, noise: makeNoise(ctx, 2, 7), waves: new Map() };
+  return { ctx, input, master, out: limiter, wet, reverbIn, noise: makeNoise(ctx, 2, 7), waves: new Map() };
 }
 
 /** Deterministic stereo room impulse (seeded noise, exponential decay, early dark → bright tail filtered). */
@@ -143,7 +147,7 @@ function scheduleEnv(param: AudioParam, on: number, hold: number | null, e: EnvS
 
 const highAtten = (pitch: number) => (pitch > 84 ? 2 ** (-(pitch - 84) / 24) : 1);
 
-export function buildVoice(g: Graph, patch: Patch, spec: VoiceSpec, dest: AudioNode, portableOnly: boolean): Voice {
+export function buildVoice(g: Graph, patch: Patch, spec: VoiceSpec, dest: AudioNode, portableOnly: boolean, sendDest: AudioNode = g.reverbIn): Voice {
   const ctx = g.ctx;
   const recipe = portableOnly ? null : recipeOf(patch);
   const on = Math.max(spec.on, ctx.currentTime);
@@ -259,7 +263,7 @@ export function buildVoice(g: Graph, patch: Patch, spec: VoiceSpec, dest: AudioN
     if (r.space) {
       const send = track(ctx.createGain());
       send.gain.value = r.space;
-      killer.connect(send).connect(g.reverbIn);
+      killer.connect(send).connect(sendDest);
     }
   }
   if (spec.sustainFloor !== undefined) {

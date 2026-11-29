@@ -20,3 +20,18 @@ None of these depend on the DOM; the audio ones need a `BaseAudioContext` only.
 | `storage/wav.ts` | `encodeWav, decodeWav, audioStats` | |
 
 To reuse them, move `domain/`, `audio/` and `storage/` into a track-local `core/` folder when 02 starts. They don't import anything from `ui/`.
+
+## Added in Phase 1.1 (all pure unless noted)
+
+| Module | Exports | Notes |
+|---|---|---|
+| `domain/phrase.ts` (phrase generator) | `generatePhrase(options, context, seed)`, `generateFromReference({use, reference, …}, seed)`, `PERSONALITIES`, `DICE_USES` | Motif/rhythm/contour, bounded search (12 candidates), deterministic. Reusable by MELODY GARDEN (variation) and CHORD PALETTE (top-line suggestions). |
+| `domain/stamps.ts` (stamp library) | `STAMPS`, `realizeStamp(stamp, placement)` | Relative events in degrees/semitones + role. Never touches a project. |
+| `domain/privateStamps.ts` | `stampFromSelection`, `privateToDef`, `stampToProject`, `exportLibrary`, `importLibrary` | Library format `claude.wild-composer/stamp-library` v1 (not a WMF kind). |
+| `domain/magnet.ts` (context assistance) | `registerFor`, `placePhrase`, `freeSpans`, `nearbyNotes`, `harmonize`, `thinAgainst`, `alignStart`, `fitRegister` | Reads existing notes, only shapes new candidates. |
+| `domain/inspire.ts` (candidate builder) | `buildCandidate(project, spec, ctx)`, `applyCandidate(project, built, overlap)`, `envKey` | Spec → notes + new voice/patch; `applyCandidate` is the single atomic change committed on accept. |
+| `domain/grooves.ts` (groove patterns) | `GROOVES`, `expandGroove(preset, settings)`, `hitsInRange(expansion, a, b)`, `METRONOME_SOUNDS` | Pattern data + deterministic expansion; phase locked to clip ticks. RHYTHM STAMP can reuse the hit model `{tick, voice, vel}`. |
+| `domain/sketch.ts` | `SKETCHES`, `sectionTicks` | Composition guides. |
+| `audio/drums.ts` (BaseAudioContext) | `playDrum(graph, voice, when, vel, dest, state)`, `playClick(...)` | Same code live and offline. |
+| `audio/engine.ts` | `setGroove`, `setGrooveVolume`, `setListen`, `beat()`, `setMetronome(on, vol, sound)` | Drums share the one transport/scheduler. |
+| `ui/studio.ts` (candidate controller) | `rollDice`, `startStamp`, `reroll`, `adjustCandidate`, `moveCandidateTo`, `nudgeCandidate`, `auditionCandidate`, `acceptCandidate`, `cancelCandidate`, `keepCard`, `restoreCard`, `sketchDemo` | UI layer; depends on the pure modules above. |

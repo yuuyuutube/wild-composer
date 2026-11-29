@@ -1,0 +1,175 @@
+{
+  "when": "2026-11-29T06:36:08.206Z",
+  "browser": "Google Chrome (system) via Playwright 1.65.1, headless",
+  "url": "http://localhost:5183/sub/melody-paint/",
+  "results": [
+    {
+      "id": "I01",
+      "name": "one click on an empty canvas → audible phrase with a contour; project/history untouched",
+      "ok": true,
+      "detail": "{\"cand\":8,\"notes\":0,\"undo\":false,\"distinct\":6,\"audio\":\"running\"}"
+    },
+    {
+      "id": "I02",
+      "name": "10 rerolls give different contour/rhythm; previews do not pile up",
+      "ok": true,
+      "detail": "10/10 distinct, extra live preview voices 0"
+    },
+    {
+      "id": "I03",
+      "name": "accept = one undo step; redo restores identical notes and ids (no re-sampling)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "I04",
+      "name": "Esc cancels (work unchanged, previews stopped); a palette change marks the candidate stale and blocks silent accept",
+      "ok": true,
+      "detail": "{\"escCand\":false,\"escSame\":true,\"live\":0,\"stale\":true,\"acceptDisabled\":true}"
+    },
+    {
+      "id": "I05",
+      "name": "near the end: stays inside the clip; no room: says so and offers layer/replace/extend instead of overwriting",
+      "ok": true,
+      "detail": "fits | 這個聲部沒有足夠的空位：它會和原本的音重疊。可以選「疊加／取代」、移動它，或延長"
+    },
+    {
+      "id": "I06",
+      "name": "≥16 stamps, ≥4 per role, realised as notes (not audio)",
+      "ok": true,
+      "detail": "{\"主角\":8,\"背景\":8,\"裝飾\":6,\"結構\":7}"
+    },
+    {
+      "id": "I07",
+      "name": "stamp stretched ×2 and raised before accepting; placed twice",
+      "ok": true,
+      "detail": "{\"span\":6720,\"notes\":5,\"first\":64,\"track\":\"lead\"}"
+    },
+    {
+      "id": "I08",
+      "name": "lead + background + decoration on separate voices with their own timbres; lead untouched",
+      "ok": true,
+      "detail": "[[\"主旋律\",\"cw-amber\"],[\"背景\",\"cw-deep\"],[\"裝飾\",\"cw-glass\"]]"
+    },
+    {
+      "id": "I07",
+      "name": "stamped notes edit like hand-drawn ones (keyboard move / lengthen)",
+      "ok": true,
+      "detail": "改變長短"
+    },
+    {
+      "id": "I09",
+      "name": "same seed/spot with magnetism on vs off gives a different candidate; existing events unchanged",
+      "ok": true,
+      "detail": "{\"differ\":true,\"same\":true,\"staleAfterToggle\":true,\"on\":[48,0.446],\"off\":[52,0.62]}"
+    },
+    {
+      "id": "I10",
+      "name": "zero gravity keeps fractional pitch / slides; greenhouse stays in the palette",
+      "ok": true,
+      "detail": "fractional 19, curves 31"
+    },
+    {
+      "id": "I11",
+      "name": "four audible metronome sounds + a silent visual mode, on the shared clock",
+      "ok": true,
+      "detail": "{\"電子\":{\"peak\":0.201,\"beat\":true},\"木魚\":{\"peak\":0.296,\"beat\":true},\"心跳\":{\"peak\":0.336,\"beat\":true},\"彈指\":{\"peak\":0.212,\"beat\":true},\"只看\":{\"peak\":0,\"beat\":true}}"
+    },
+    {
+      "id": "I12",
+      "name": "12 groove cards; choosing one plays it",
+      "ok": true,
+      "detail": "12 cards, peak 0.29"
+    },
+    {
+      "id": "I13",
+      "name": "groove alone on an empty canvas, draw and roll dice while it plays, one transport",
+      "ok": true,
+      "detail": "{\"only\":\"只有律動\",\"playing\":true,\"sessionGrooves\":1,\"notes\":5,\"shownHasCand\":true,\"preset\":\"velvet\"}"
+    },
+    {
+      "id": "I14",
+      "name": "tempo/seek/pause/resume/20 style switches stay in sync; Stop leaves no drum or preview sound",
+      "ok": true,
+      "detail": "segments 3, after-stop peak 0.0000"
+    },
+    {
+      "id": "I15",
+      "name": "a 1.5-bar loop never runs past its end and wraps on time",
+      "ok": true,
+      "detail": "max 5746, wraps 2 (expected ≈2)"
+    },
+    {
+      "id": "I16",
+      "name": "dense layers + loud groove + metronome: no clipping or NaN; Stop silences fast",
+      "ok": true,
+      "detail": "peak 0.876, after stop 0.0009 (474 ms)"
+    },
+    {
+      "id": "I17",
+      "name": "groove choice, variant, volume, swing and accepted notes survive reopening; nothing starts playing",
+      "ok": true,
+      "detail": "{\"preset\":\"bossa\",\"variant\":1,\"swing\":0.2,\"density\":1,\"dynamics\":0.5,\"on\":true,\"volume\":0.42,\"version\":1,\"playing\":false}"
+    },
+    {
+      "id": "I19",
+      "name": "new material exports as schema-valid WMF with real notes, voices and provenance in namespaced extensions",
+      "ok": true,
+      "detail": "6 notes, 1 voices"
+    },
+    {
+      "id": "I20",
+      "name": "default WAV has no groove (quieter than the opt-in groove version); MIDI parses with melody tracks only",
+      "ok": true,
+      "detail": "plain rms 0.085 vs with groove 0.130, MIDI tracks 2"
+    },
+    {
+      "id": "I19",
+      "name": "a foreign drum extension is reported and kept verbatim",
+      "ok": true,
+      "detail": "此檔有額外的鼓點設定，目前無法還原；旋律可以正常播放，設定會原封不動保留。"
+    },
+    {
+      "id": "I18",
+      "name": "fixtures still import intact; a v1 database upgrades to v2 and the old work opens unchanged",
+      "ok": true,
+      "detail": "{\"fx\":{\"notes\":4,\"ext\":\"這個未知 extension 必須原樣保留\",\"curves\":2},\"oldOk\":{\"title\":\"第一階段的舊作品\",\"pitch\":64.5,\"stamps\":0}}"
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors on desktop",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "I27-prep",
+      "name": "cross-import made with dice + stamp + ornament via the UI: valid, multi-voice, rests, portable patches, provenance, groove extension",
+      "ok": true,
+      "detail": "27 notes, 3 voices, off-grid 5, microtonal/curved 4"
+    },
+    {
+      "id": "I25",
+      "name": "sketch shows guides only; a demo is a candidate; accepting adds notes; closing the sketch keeps them",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "I24",
+      "name": "private stamp survives deleting its source and reopening; exact version keeps intervals, context version available",
+      "ok": true,
+      "detail": "{\"exactRel\":[0,-2,-5],\"ctxN\":3,\"n\":3}"
+    },
+    {
+      "id": "I21",
+      "name": "phone: dice by tap, tap the canvas to move the candidate, tap to cancel; touch targets ≥ 40px; no hover needed",
+      "ok": true,
+      "detail": "moved 0→11520, chip 46px"
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors on phone",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

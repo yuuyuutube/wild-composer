@@ -43,7 +43,7 @@ export function Pill(props: { children: ComponentChildren; onClick?: () => void;
 
 export function Segmented<T extends string | number>(props: {
   value: T;
-  options: Array<{ value: T; label: string; icon?: string; hint?: string }>;
+  options: Array<{ value: T; label: string; icon?: string; hint?: string; art?: JSX.Element }>;
   onChange: (v: T) => void;
   label: string;
   class?: string;
@@ -71,6 +71,7 @@ export function Segmented<T extends string | number>(props: {
           title={o.hint ?? o.label}
           onClick={() => props.onChange(o.value)}
         >
+          {o.art}
           {o.icon && <Icon name={o.icon} size={18} />}
           <span>{o.label}</span>
         </button>

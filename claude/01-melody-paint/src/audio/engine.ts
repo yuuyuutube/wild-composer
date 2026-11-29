@@ -6,7 +6,9 @@
  * on every tick and only commits notes ~0.12 s ahead, so edits are heard
  * within that window. A sounding note that was deleted or changed fades in 15 ms.
  */
+import { expandGroove, grooveById, hitsInRange, type GrooveSettings, type Hit, type MetronomeSound, DEFAULT_GROOVE } from '../domain/grooves';
 import { ticksToSec, secToTicks } from '../domain/music';
+import { newDrumState, playClick, playDrum, type DrumState } from './drums';
 import type { Note, Patch, Project, Track } from '../domain/types';
 import { scheduleNote } from './render';
 import { isAudible } from './schedule';
@@ -24,7 +26,15 @@ interface Session {
   bus: GainNode;
   voices: Array<{ v: Voice; note: Note; key: string }>;
   metro: GainNode;
+  drums: GainNode;
+  /** Melody reverb sends: muted together with the melody in 「只聽鼓點」. */
+  sends: GainNode;
+  drumState: DrumState;
+  /** Groove segments in elapsed ticks; a style change starts a new segment at a bar line. */
+  grooves: Array<{ from: number; exp: { lengthTicks: number; hits: Hit[] } | null }>;
 }
+
+export type ListenMode = 'all' | 'groove' | 'melody';
 
 const LOOKAHEAD = 0.12;
 const HIDDEN_LOOKAHEAD = 1.4;
@@ -39,6 +49,13 @@ export class AudioEngine {
   portable = false;
   metronome = false;
   metronomeVolume = 0.5;
+  metronomeSound: MetronomeSound = 'click';
+  grooveOn = false;
+  groove: GrooveSettings = { ...DEFAULT_GROOVE };
+  grooveVolume = 0.55;
+  listen: ListenMode = 'all';
+  /** Clip tick where a pending groove change takes effect (for the UI), or null. */
+  grooveSwitchAt: number | null = null;
   private masterValue = 0.7;
   private muted = false;
   private session: Session | null = null;
@@ -113,6 +130,14 @@ export class AudioEngine {
     const metro = this.ctx.createGain();
     metro.gain.value = this.metronomeVolume * 0.5;
     metro.connect(this.graph.master);
+    const drums = this.ctx.createGain();
+    drums.connect(this.graph.input);
+    this.wetOn();
+    bus.gain.value = this.listen === 'groove' ? 0 : 1;
+    const sends = this.ctx.createGain();
+    sends.gain.value = bus.gain.value;
+    sends.connect(this.graph.reverbIn);
+    drums.gain.value = this.listen === 'melody' ? 0 : this.grooveVolume;
     const start = loop && (fromTick < loop.start || fromTick >= loop.end) ? loop.start : Math.min(fromTick, p.lengthTicks - 1);
     this.session = {
       t0: this.ctx.currentTime + 0.05,
@@ -124,7 +149,12 @@ export class AudioEngine {
       bus,
       voices: [],
       metro,
+      drums,
+      sends,
+      drumState: newDrumState(),
+      grooves: [{ from: 0, exp: this.grooveOn ? this.expandCurrent() : null }],
     };
+    this.grooveSwitchAt = null;
     this.tick();
     this.timer = setInterval(() => this.tick(), 25);
     this.onTransport({ playing: true });
@@ -158,10 +188,19 @@ export class AudioEngine {
     s.bus.gain.setValueAtTime(s.bus.gain.value, t);
     s.bus.gain.linearRampToValueAtTime(0, t + (immediate ? 0.01 : 0.025));
     s.metro.gain.setValueAtTime(0, t + 0.01);
+    s.drums.gain.cancelScheduledValues(t);
+    s.drums.gain.setValueAtTime(s.drums.gain.value, t);
+    s.drums.gain.linearRampToValueAtTime(0, t + 0.02);
+    for (const d of s.drumState.live) d.stop(t + 0.01);
     for (const { v } of s.voices) v.kill(t + 0.02);
+    // Stop means quiet: duck the room tail too (restored on the next Play)
+    if (!immediate) { this.graph!.wet.gain.cancelScheduledValues(t); this.graph!.wet.gain.setTargetAtTime(0, t, 0.03); }
     const bus = s.bus;
     const metro = s.metro;
-    setTimeout(() => { try { bus.disconnect(); metro.disconnect(); } catch { /* */ } }, 200);
+    const drums = s.drums;
+    const sends = s.sends;
+    this.grooveSwitchAt = null;
+    setTimeout(() => { try { bus.disconnect(); metro.disconnect(); drums.disconnect(); sends.disconnect(); } catch { /* */ } }, 200);
     this.session = null;
     this.onTransport({ playing: false });
   }
@@ -213,6 +252,11 @@ export class AudioEngine {
     const now = this.ctx.currentTime;
     for (const x of s.voices) if (x.v.start > now + 0.005) x.v.kill(now);
     s.voices = s.voices.filter((x) => x.v.start <= now + 0.005);
+    for (const d of s.drumState.live) if (d.start > now + 0.005) d.stop(now);
+    s.drumState.live = s.drumState.live.filter((d) => d.start <= now + 0.005);
+    // the newest groove segment carries on from the new anchor
+    s.grooves = [{ from: 0, exp: s.grooves[s.grooves.length - 1].exp }];
+    this.grooveSwitchAt = null;
     s.t0 = now + 0.02;
     s.startTick = atTick;
     s.schedEnd = 0;
@@ -263,10 +307,11 @@ export class AudioEngine {
         const clipEnd = s.loop ? s.loop.end : p.lengthTicks;
         const holdTicks = Math.min(n.durationTicks, Math.max(1, clipEnd - n.startTick));
         this.capVoices(s, now);
-        const v = scheduleNote(g, p, n, t, patch, when, ticksToSec(holdTicks, s.bpm), s.bus, this.portable);
+        const v = scheduleNote(g, p, n, t, patch, when, ticksToSec(holdTicks, s.bpm), s.bus, this.portable, s.sends);
         s.voices.push({ v, note: n, key: `${piece.iter}:${n.id}` });
       }
       if (this.metronome) this.scheduleClicks(s, piece);
+      this.scheduleDrums(s, piece);
     }
     s.schedEnd = eTo;
   }
@@ -284,22 +329,93 @@ export class AudioEngine {
     for (let k = Math.ceil(piece.a / beat) * beat; k < piece.b; k += beat) {
       const when = s.t0 + ticksToSec(k + piece.eOff, s.bpm);
       if (when < ctx.currentTime) continue;
-      const o = ctx.createOscillator();
-      const gn = ctx.createGain();
-      o.frequency.value = k % 3840 === 0 ? 1760 : 1320;
-      gn.gain.setValueAtTime(0, when);
-      gn.gain.linearRampToValueAtTime(0.5, when + 0.002);
-      gn.gain.exponentialRampToValueAtTime(0.001, when + 0.04);
-      o.connect(gn).connect(s.metro);
-      o.start(when);
-      o.stop(when + 0.05);
-      o.onended = () => { o.disconnect(); gn.disconnect(); };
+      playClick(this.graph!, this.metronomeSound, when, k % 3840 === 0, s.metro);
     }
   }
 
-  setMetronome(on: boolean, volume = this.metronomeVolume) {
+  private scheduleDrums(s: Session, piece: { a: number; b: number; eOff: number }) {
+    const ctx = this.ctx!;
+    // each groove segment covers elapsed [from, nextFrom)
+    for (let i = 0; i < s.grooves.length; i++) {
+      const seg = s.grooves[i];
+      if (!seg.exp) continue;
+      const segEnd = i + 1 < s.grooves.length ? s.grooves[i + 1].from : Infinity;
+      for (const h of hitsInRange(seg.exp, piece.a, piece.b)) {
+        const e = h.at + piece.eOff;
+        if (e < seg.from || e >= segEnd) continue;
+        const when = s.t0 + ticksToSec(e, s.bpm);
+        if (when < ctx.currentTime - 0.005) continue;
+        playDrum(this.graph!, h.voice, when, h.vel, s.drums, s.drumState);
+      }
+    }
+  }
+
+  private expandCurrent() {
+    const preset = grooveById(this.groove.preset) ?? grooveById('velvet')!;
+    return expandGroove(preset, this.groove);
+  }
+
+  /**
+   * Turn the groove on/off or change its style. While playing, a change starts
+   * at the next bar line (or the loop start, whichever comes first); turning it
+   * off is immediate. Returns the clip tick where it takes effect.
+   */
+  setGroove(on: boolean, settings?: Partial<GrooveSettings>): number | null {
+    if (settings) this.groove = { ...this.groove, ...settings };
+    this.grooveOn = on;
+    const s = this.session;
+    if (!s || !this.ctx) return null;
+    const exp = on ? this.expandCurrent() : null;
+    if (!on) {
+      const t = this.ctx.currentTime;
+      for (const d of s.drumState.live) if (d.end > t) d.stop(t);
+      s.drumState.live = [];
+      s.grooves.push({ from: s.schedEnd, exp: null });
+      this.grooveSwitchAt = null;
+      return null;
+    }
+    // next bar line after what is already scheduled
+    const clipAt = this.mapElapsed(s, s.schedEnd);
+    const loopEnd = s.loop ? s.loop.end : s.lengthTicks;
+    const nextBar = Math.ceil(clipAt / 3840 - 1e-9) * 3840;
+    const delta = Math.min(nextBar, loopEnd) - clipAt;
+    const from = s.schedEnd + Math.max(0, delta);
+    s.grooves = s.grooves.filter((g) => g.from < from);
+    s.grooves.push({ from, exp });
+    this.grooveSwitchAt = Math.min(nextBar, loopEnd) >= loopEnd && s.loop ? s.loop.start : Math.min(nextBar, loopEnd);
+    return this.grooveSwitchAt;
+  }
+
+  setGrooveVolume(v: number) {
+    this.grooveVolume = v;
+    this.applyListen();
+  }
+
+  setListen(mode: ListenMode) {
+    this.listen = mode;
+    this.applyListen();
+  }
+
+  private applyListen() {
+    const s = this.session;
+    if (!s || !this.ctx) return;
+    const t = this.ctx.currentTime;
+    s.bus.gain.setTargetAtTime(this.listen === 'groove' ? 0 : 1, t, 0.015);
+    s.sends.gain.setTargetAtTime(this.listen === 'groove' ? 0 : 1, t, 0.015);
+    s.drums.gain.setTargetAtTime(this.listen === 'melody' ? 0 : this.grooveVolume, t, 0.015);
+  }
+
+  /** Visual metronome / beat display: beat index inside the bar and phase 0..1. */
+  beat(): { index: number; phase: number } | null {
+    if (!this.session) return null;
+    const p = this.position();
+    return { index: Math.floor((p % 3840) / 960), phase: (p % 960) / 960 };
+  }
+
+  setMetronome(on: boolean, volume = this.metronomeVolume, sound: MetronomeSound = this.metronomeSound) {
     this.metronome = on;
     this.metronomeVolume = volume;
+    this.metronomeSound = sound;
     if (this.session && this.ctx) this.session.metro.gain.setTargetAtTime(volume * 0.5, this.ctx.currentTime, 0.02);
   }
 
@@ -307,10 +423,19 @@ export class AudioEngine {
 
   private previewLevel() { return this.session ? 0.45 : 0.9; }
 
+  /** Bring the room back (it is ducked by Stop). */
+  private wetOn() {
+    if (!this.ctx || !this.graph) return;
+    const g = this.graph.wet.gain;
+    g.cancelScheduledValues(this.ctx.currentTime);
+    g.setTargetAtTime(0.85, this.ctx.currentTime, 0.01);
+  }
+
   /** Continuous drag preview: one voice per gesture, re-pitched on the audio clock. */
   startPreview(patch: Patch, track: Track, pitch: number, velocity: number): Voice | null {
     if (!this.ctx || !this.graph || !this.previewBus || !this.running) return null;
     this.previewBus.gain.setTargetAtTime(this.previewLevel(), this.ctx.currentTime, 0.02);
+    this.wetOn();
     return buildVoice(this.graph, patch, { pitch, curve: [], on: this.ctx.currentTime + 0.005, hold: null, velocity, gain: track.gain, sustainFloor: 0.55 }, this.previewBus, this.portable);
   }
 
@@ -318,6 +443,7 @@ export class AudioEngine {
   playNote(patch: Patch, note: Pick<Note, 'pitch' | 'durationTicks' | 'velocity' | 'pitchCurve'>, gain: number, bpm: number, delaySec = 0): Voice | null {
     if (!this.ctx || !this.graph || !this.previewBus || !this.running) return null;
     this.previewBus.gain.setTargetAtTime(this.previewLevel(), this.ctx.currentTime, 0.02);
+    this.wetOn();
     this.oneShots = this.oneShots.filter((v) => v.end > this.ctx!.currentTime);
     while (this.oneShots.length > 24) this.oneShots.shift()?.kill(this.ctx.currentTime);
     const v = buildVoice(this.graph, patch, {
