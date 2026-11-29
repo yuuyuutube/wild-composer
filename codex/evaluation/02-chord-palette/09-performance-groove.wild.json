@@ -1,0 +1,728 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "evaluation-performance-ensemble",
+  "title": "未命名的配色",
+  "ppq": 960,
+  "tempoBpm": 96,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "region-mx1i57b6-w-upper",
+      "name": "琥珀・上方",
+      "patchId": "region-mx1i57b6-w-upper-patch",
+      "gain": 0.44,
+      "extensions": {
+        "codex.harmony": {
+          "role": "upper",
+          "regionId": "region-mx1i57b6-w"
+        }
+      }
+    },
+    {
+      "id": "region-mx1i57b6-w-bass",
+      "name": "琥珀・底色",
+      "patchId": "region-mx1i57b6-w-bass-patch",
+      "gain": 0.25,
+      "extensions": {
+        "codex.harmony": {
+          "role": "bass",
+          "regionId": "region-mx1i57b6-w"
+        }
+      }
+    },
+    {
+      "id": "region-mx1i57b6-x-upper",
+      "name": "午後・上方",
+      "patchId": "region-mx1i57b6-x-upper-patch",
+      "gain": 0.44,
+      "extensions": {
+        "codex.harmony": {
+          "role": "upper",
+          "regionId": "region-mx1i57b6-x"
+        }
+      }
+    },
+    {
+      "id": "region-mx1i57b6-x-bass",
+      "name": "午後・底色",
+      "patchId": "region-mx1i57b6-x-bass-patch",
+      "gain": 0.25,
+      "extensions": {
+        "codex.harmony": {
+          "role": "bass",
+          "regionId": "region-mx1i57b6-x"
+        }
+      }
+    },
+    {
+      "id": "region-mx1i57b6-y-upper",
+      "name": "星體・上方",
+      "patchId": "region-mx1i57b6-y-upper-patch",
+      "gain": 0.44,
+      "extensions": {
+        "codex.harmony": {
+          "role": "upper",
+          "regionId": "region-mx1i57b6-y"
+        }
+      }
+    },
+    {
+      "id": "region-mx1i57b6-y-bass",
+      "name": "星體・底色",
+      "patchId": "region-mx1i57b6-y-bass-patch",
+      "gain": 0.25,
+      "extensions": {
+        "codex.harmony": {
+          "role": "bass",
+          "regionId": "region-mx1i57b6-y"
+        }
+      }
+    },
+    {
+      "id": "region-mx1i57b6-z-upper",
+      "name": "未說完・上方",
+      "patchId": "region-mx1i57b6-z-upper-patch",
+      "gain": 0.44,
+      "extensions": {
+        "codex.harmony": {
+          "role": "upper",
+          "regionId": "region-mx1i57b6-z"
+        }
+      }
+    },
+    {
+      "id": "region-mx1i57b6-z-bass",
+      "name": "未說完・底色",
+      "patchId": "region-mx1i57b6-z-bass-patch",
+      "gain": 0.25,
+      "extensions": {
+        "codex.harmony": {
+          "role": "bass",
+          "regionId": "region-mx1i57b6-z"
+        }
+      }
+    }
+  ],
+  "patches": [
+    {
+      "id": "region-mx1i57b6-w-upper-patch",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.65,
+        "sustain": 0.25,
+        "releaseSec": 0.38,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "柔軟、有彈性的琴鍵"
+        }
+      }
+    },
+    {
+      "id": "region-mx1i57b6-w-bass-patch",
+      "name": "低語",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 0.998,
+            "amplitude": 0.29
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.13
+          }
+        ],
+        "attackSec": 0.08,
+        "decaySec": 0.3,
+        "sustain": 0.65,
+        "releaseSec": 0.4,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "貼近耳邊的細顫"
+        }
+      }
+    },
+    {
+      "id": "region-mx1i57b6-x-upper-patch",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.65,
+        "sustain": 0.25,
+        "releaseSec": 0.38,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "柔軟、有彈性的琴鍵"
+        }
+      }
+    },
+    {
+      "id": "region-mx1i57b6-x-bass-patch",
+      "name": "低語",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 0.998,
+            "amplitude": 0.29
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.13
+          }
+        ],
+        "attackSec": 0.08,
+        "decaySec": 0.3,
+        "sustain": 0.65,
+        "releaseSec": 0.4,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "貼近耳邊的細顫"
+        }
+      }
+    },
+    {
+      "id": "region-mx1i57b6-y-upper-patch",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.65,
+        "sustain": 0.25,
+        "releaseSec": 0.38,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "柔軟、有彈性的琴鍵"
+        }
+      }
+    },
+    {
+      "id": "region-mx1i57b6-y-bass-patch",
+      "name": "低語",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 0.998,
+            "amplitude": 0.29
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.13
+          }
+        ],
+        "attackSec": 0.08,
+        "decaySec": 0.3,
+        "sustain": 0.65,
+        "releaseSec": 0.4,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "貼近耳邊的細顫"
+        }
+      }
+    },
+    {
+      "id": "region-mx1i57b6-z-upper-patch",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.65,
+        "sustain": 0.25,
+        "releaseSec": 0.38,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "柔軟、有彈性的琴鍵"
+        }
+      }
+    },
+    {
+      "id": "region-mx1i57b6-z-bass-patch",
+      "name": "低語",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 0.998,
+            "amplitude": 0.29
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.13
+          }
+        ],
+        "attackSec": 0.08,
+        "decaySec": 0.3,
+        "sustain": 0.65,
+        "releaseSec": 0.4,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "貼近耳邊的細顫"
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "region-mx1i57b6-w-n0",
+      "startTick": 0,
+      "durationTicks": 840,
+      "pitch": 36,
+      "velocity": 0.4113108313672276,
+      "trackId": "region-mx1i57b6-w-bass"
+    },
+    {
+      "id": "region-mx1i57b6-w-n1",
+      "startTick": 960,
+      "durationTicks": 720,
+      "pitch": 48,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-w-upper"
+    },
+    {
+      "id": "region-mx1i57b6-w-n2",
+      "startTick": 960,
+      "durationTicks": 720,
+      "pitch": 51,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-w-upper"
+    },
+    {
+      "id": "region-mx1i57b6-w-n3",
+      "startTick": 960,
+      "durationTicks": 720,
+      "pitch": 55,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-w-upper"
+    },
+    {
+      "id": "region-mx1i57b6-w-n4",
+      "startTick": 960,
+      "durationTicks": 720,
+      "pitch": 58,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-w-upper"
+    },
+    {
+      "id": "region-mx1i57b6-w-n5",
+      "startTick": 960,
+      "durationTicks": 720,
+      "pitch": 62,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-w-upper"
+    },
+    {
+      "id": "region-mx1i57b6-w-n6",
+      "startTick": 1920,
+      "durationTicks": 840,
+      "pitch": 36,
+      "velocity": 0.4113108313672276,
+      "trackId": "region-mx1i57b6-w-bass"
+    },
+    {
+      "id": "region-mx1i57b6-w-n7",
+      "startTick": 2880,
+      "durationTicks": 720,
+      "pitch": 48,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-w-upper"
+    },
+    {
+      "id": "region-mx1i57b6-w-n8",
+      "startTick": 2880,
+      "durationTicks": 720,
+      "pitch": 51,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-w-upper"
+    },
+    {
+      "id": "region-mx1i57b6-w-n9",
+      "startTick": 2880,
+      "durationTicks": 720,
+      "pitch": 55,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-w-upper"
+    },
+    {
+      "id": "region-mx1i57b6-w-n10",
+      "startTick": 2880,
+      "durationTicks": 720,
+      "pitch": 58,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-w-upper"
+    },
+    {
+      "id": "region-mx1i57b6-w-n11",
+      "startTick": 2880,
+      "durationTicks": 720,
+      "pitch": 62,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-w-upper"
+    },
+    {
+      "id": "region-mx1i57b6-x-n0",
+      "startTick": 3840,
+      "durationTicks": 840,
+      "pitch": 41,
+      "velocity": 0.4113108313672276,
+      "trackId": "region-mx1i57b6-x-bass"
+    },
+    {
+      "id": "region-mx1i57b6-x-n1",
+      "startTick": 4800,
+      "durationTicks": 720,
+      "pitch": 53,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-x-upper"
+    },
+    {
+      "id": "region-mx1i57b6-x-n2",
+      "startTick": 4800,
+      "durationTicks": 720,
+      "pitch": 57,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-x-upper"
+    },
+    {
+      "id": "region-mx1i57b6-x-n3",
+      "startTick": 4800,
+      "durationTicks": 720,
+      "pitch": 60,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-x-upper"
+    },
+    {
+      "id": "region-mx1i57b6-x-n4",
+      "startTick": 4800,
+      "durationTicks": 720,
+      "pitch": 62,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-x-upper"
+    },
+    {
+      "id": "region-mx1i57b6-x-n5",
+      "startTick": 4800,
+      "durationTicks": 720,
+      "pitch": 67,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-x-upper"
+    },
+    {
+      "id": "region-mx1i57b6-x-n6",
+      "startTick": 5760,
+      "durationTicks": 840,
+      "pitch": 41,
+      "velocity": 0.4113108313672276,
+      "trackId": "region-mx1i57b6-x-bass"
+    },
+    {
+      "id": "region-mx1i57b6-x-n7",
+      "startTick": 6720,
+      "durationTicks": 720,
+      "pitch": 53,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-x-upper"
+    },
+    {
+      "id": "region-mx1i57b6-x-n8",
+      "startTick": 6720,
+      "durationTicks": 720,
+      "pitch": 57,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-x-upper"
+    },
+    {
+      "id": "region-mx1i57b6-x-n9",
+      "startTick": 6720,
+      "durationTicks": 720,
+      "pitch": 60,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-x-upper"
+    },
+    {
+      "id": "region-mx1i57b6-x-n10",
+      "startTick": 6720,
+      "durationTicks": 720,
+      "pitch": 62,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-x-upper"
+    },
+    {
+      "id": "region-mx1i57b6-x-n11",
+      "startTick": 6720,
+      "durationTicks": 720,
+      "pitch": 67,
+      "velocity": 0.39303034997312863,
+      "trackId": "region-mx1i57b6-x-upper"
+    },
+    {
+      "id": "region-mx1i57b6-y-n0",
+      "startTick": 7680,
+      "durationTicks": 840,
+      "pitch": 38,
+      "velocity": 0.531,
+      "trackId": "region-mx1i57b6-y-bass"
+    },
+    {
+      "id": "region-mx1i57b6-y-n1",
+      "startTick": 8640,
+      "durationTicks": 720,
+      "pitch": 50,
+      "velocity": 0.5074,
+      "trackId": "region-mx1i57b6-y-upper"
+    },
+    {
+      "id": "region-mx1i57b6-y-n2",
+      "startTick": 8640,
+      "durationTicks": 720,
+      "pitch": 55,
+      "velocity": 0.5074,
+      "trackId": "region-mx1i57b6-y-upper"
+    },
+    {
+      "id": "region-mx1i57b6-y-n3",
+      "startTick": 8640,
+      "durationTicks": 720,
+      "pitch": 60,
+      "velocity": 0.5074,
+      "trackId": "region-mx1i57b6-y-upper"
+    },
+    {
+      "id": "region-mx1i57b6-y-n4",
+      "startTick": 9600,
+      "durationTicks": 840,
+      "pitch": 38,
+      "velocity": 0.531,
+      "trackId": "region-mx1i57b6-y-bass"
+    },
+    {
+      "id": "region-mx1i57b6-y-n5",
+      "startTick": 10560,
+      "durationTicks": 720,
+      "pitch": 50,
+      "velocity": 0.5074,
+      "trackId": "region-mx1i57b6-y-upper"
+    },
+    {
+      "id": "region-mx1i57b6-y-n6",
+      "startTick": 10560,
+      "durationTicks": 720,
+      "pitch": 55,
+      "velocity": 0.5074,
+      "trackId": "region-mx1i57b6-y-upper"
+    },
+    {
+      "id": "region-mx1i57b6-y-n7",
+      "startTick": 10560,
+      "durationTicks": 720,
+      "pitch": 60,
+      "velocity": 0.5074,
+      "trackId": "region-mx1i57b6-y-upper"
+    },
+    {
+      "id": "region-mx1i57b6-z-n0",
+      "startTick": 11520,
+      "durationTicks": 840,
+      "pitch": 43,
+      "velocity": 0.45985948940953697,
+      "trackId": "region-mx1i57b6-z-bass"
+    },
+    {
+      "id": "region-mx1i57b6-z-n1",
+      "startTick": 12480,
+      "durationTicks": 720,
+      "pitch": 55,
+      "velocity": 0.43942128988022416,
+      "trackId": "region-mx1i57b6-z-upper"
+    },
+    {
+      "id": "region-mx1i57b6-z-n2",
+      "startTick": 12480,
+      "durationTicks": 720,
+      "pitch": 60,
+      "velocity": 0.43942128988022416,
+      "trackId": "region-mx1i57b6-z-upper"
+    },
+    {
+      "id": "region-mx1i57b6-z-n3",
+      "startTick": 12480,
+      "durationTicks": 720,
+      "pitch": 62,
+      "velocity": 0.43942128988022416,
+      "trackId": "region-mx1i57b6-z-upper"
+    },
+    {
+      "id": "region-mx1i57b6-z-n4",
+      "startTick": 12480,
+      "durationTicks": 720,
+      "pitch": 65,
+      "velocity": 0.43942128988022416,
+      "trackId": "region-mx1i57b6-z-upper"
+    },
+    {
+      "id": "region-mx1i57b6-z-n5",
+      "startTick": 13440,
+      "durationTicks": 840,
+      "pitch": 43,
+      "velocity": 0.45985948940953697,
+      "trackId": "region-mx1i57b6-z-bass"
+    },
+    {
+      "id": "region-mx1i57b6-z-n6",
+      "startTick": 14400,
+      "durationTicks": 720,
+      "pitch": 55,
+      "velocity": 0.43942128988022416,
+      "trackId": "region-mx1i57b6-z-upper"
+    },
+    {
+      "id": "region-mx1i57b6-z-n7",
+      "startTick": 14400,
+      "durationTicks": 720,
+      "pitch": 60,
+      "velocity": 0.43942128988022416,
+      "trackId": "region-mx1i57b6-z-upper"
+    },
+    {
+      "id": "region-mx1i57b6-z-n8",
+      "startTick": 14400,
+      "durationTicks": 720,
+      "pitch": 62,
+      "velocity": 0.43942128988022416,
+      "trackId": "region-mx1i57b6-z-upper"
+    },
+    {
+      "id": "region-mx1i57b6-z-n9",
+      "startTick": 14400,
+      "durationTicks": 720,
+      "pitch": 65,
+      "velocity": 0.43942128988022416,
+      "trackId": "region-mx1i57b6-z-upper"
+    }
+  ],
+  "assistance": {
+    "mode": "zero-gravity",
+    "pitchSnap": "off",
+    "timeSnapTicks": 0,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  }
+}

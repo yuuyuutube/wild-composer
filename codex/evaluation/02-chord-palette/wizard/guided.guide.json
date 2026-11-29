@@ -1,0 +1,461 @@
+{
+  "format": "codex-harmony-guide",
+  "version": 1,
+  "route": "guided",
+  "step": 6,
+  "slot": 3,
+  "seed": 713,
+  "project": {
+    "format": "codex-harmony-project",
+    "version": 1,
+    "id": "harmony-mx1ijzgj-5",
+    "title": "一步一步的窗景",
+    "source": {
+      "format": "wild-music",
+      "version": "0.1.0",
+      "kind": "melody",
+      "id": "fixture-reference",
+      "title": "共同旋律：雨後的窗",
+      "ppq": 960,
+      "tempoBpm": 96,
+      "meter": [
+        4,
+        4
+      ],
+      "lengthTicks": 7680,
+      "tracks": [
+        {
+          "id": "lead",
+          "name": "Lead",
+          "patchId": "ref-soft",
+          "gain": 0.8
+        },
+        {
+          "id": "reply",
+          "name": "Reply",
+          "patchId": "ref-bell",
+          "gain": 0.65
+        }
+      ],
+      "patches": [
+        {
+          "id": "ref-soft",
+          "name": "Reference Soft",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.65
+              },
+              {
+                "ratio": 2,
+                "amplitude": 0.2
+              },
+              {
+                "ratio": 3,
+                "amplitude": 0.05
+              }
+            ],
+            "attackSec": 0.012,
+            "decaySec": 0.22,
+            "sustain": 0.44,
+            "releaseSec": 0.18,
+            "gain": 0.28
+          }
+        },
+        {
+          "id": "ref-bell",
+          "name": "Reference Bell",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.56
+              },
+              {
+                "ratio": 2.4,
+                "amplitude": 0.18
+              },
+              {
+                "ratio": 3.1,
+                "amplitude": 0.08
+              }
+            ],
+            "attackSec": 0.005,
+            "decaySec": 0.45,
+            "sustain": 0.15,
+            "releaseSec": 0.3,
+            "gain": 0.24
+          }
+        }
+      ],
+      "notes": [
+        {
+          "id": "n1",
+          "trackId": "lead",
+          "startTick": 480,
+          "durationTicks": 480,
+          "pitch": 60,
+          "velocity": 0.7,
+          "sourceStrokeId": "s1"
+        },
+        {
+          "id": "n2",
+          "trackId": "lead",
+          "startTick": 960,
+          "durationTicks": 720,
+          "pitch": 64,
+          "velocity": 0.85,
+          "sourceStrokeId": "s1"
+        },
+        {
+          "id": "n3",
+          "trackId": "lead",
+          "startTick": 1920,
+          "durationTicks": 480,
+          "pitch": 67,
+          "velocity": 0.6
+        },
+        {
+          "id": "n4",
+          "trackId": "lead",
+          "startTick": 2640,
+          "durationTicks": 960,
+          "pitch": 62,
+          "velocity": 0.7
+        },
+        {
+          "id": "n5",
+          "trackId": "reply",
+          "startTick": 3000,
+          "durationTicks": 600,
+          "pitch": 72,
+          "velocity": 0.5
+        },
+        {
+          "id": "n6",
+          "trackId": "lead",
+          "startTick": 3840,
+          "durationTicks": 420,
+          "pitch": 64,
+          "velocity": 0.65
+        },
+        {
+          "id": "n7",
+          "trackId": "lead",
+          "startTick": 4320,
+          "durationTicks": 420,
+          "pitch": 67,
+          "velocity": 0.8
+        },
+        {
+          "id": "n8",
+          "trackId": "lead",
+          "startTick": 4800,
+          "durationTicks": 1200,
+          "pitch": 60,
+          "velocity": 0.6
+        },
+        {
+          "id": "n9",
+          "trackId": "reply",
+          "startTick": 5400,
+          "durationTicks": 720,
+          "pitch": 69,
+          "velocity": 0.55
+        }
+      ],
+      "strokes": [
+        {
+          "id": "s1",
+          "trackId": "lead",
+          "brushId": "pencil",
+          "startTick": 0,
+          "endTick": 3840,
+          "pitchLow": 48,
+          "pitchHigh": 72,
+          "points": [
+            {
+              "x": 0.125,
+              "y": 0.5,
+              "pressure": 0.7
+            },
+            {
+              "x": 0.25,
+              "y": 0.333333,
+              "pressure": 0.85
+            }
+          ]
+        }
+      ],
+      "assistance": {
+        "mode": "greenhouse",
+        "pitchSnap": "scale",
+        "timeSnapTicks": 240,
+        "rootPitchClass": 0,
+        "scaleIntervals": [
+          0,
+          2,
+          4,
+          7,
+          9
+        ]
+      },
+      "extensions": {
+        "fixture.example": {
+          "preserve": "這個未知 extension 必須原樣保留"
+        }
+      }
+    },
+    "regions": [
+      {
+        "id": "region-mx1ijzgj-6",
+        "startTick": 0,
+        "durationTicks": 1920,
+        "name": "晨光",
+        "color": "#edbd68",
+        "swatchId": "swatch-0",
+        "seed": 1,
+        "pitches": [
+          48,
+          52,
+          55
+        ],
+        "settings": {
+          "spread": "close",
+          "density": "original",
+          "inversion": 0,
+          "bassOn": true,
+          "bassPitch": 36,
+          "bassGain": 0.25,
+          "gain": 0.44,
+          "velocity": 0.59,
+          "patchId": "codex-amber",
+          "performance": "flow"
+        },
+        "notes": [
+          {
+            "id": "region-mx1ijzgj-6-n0",
+            "role": "upper",
+            "startTick": 0,
+            "durationTicks": 1100,
+            "pitch": 48,
+            "velocity": 0.59
+          },
+          {
+            "id": "region-mx1ijzgj-6-n1",
+            "role": "upper",
+            "startTick": 480,
+            "durationTicks": 1100,
+            "pitch": 52,
+            "velocity": 0.531
+          },
+          {
+            "id": "region-mx1ijzgj-6-n2",
+            "role": "upper",
+            "startTick": 960,
+            "durationTicks": 960,
+            "pitch": 55,
+            "velocity": 0.59
+          },
+          {
+            "id": "region-mx1ijzgj-6-n3",
+            "role": "upper",
+            "startTick": 1440,
+            "durationTicks": 480,
+            "pitch": 48,
+            "velocity": 0.531
+          },
+          {
+            "id": "region-mx1ijzgj-6-n4",
+            "role": "bass",
+            "startTick": 0,
+            "durationTicks": 1632,
+            "pitch": 36,
+            "velocity": 0.472
+          }
+        ]
+      },
+      {
+        "id": "region-mx1ik7cj-a",
+        "startTick": 1920,
+        "durationTicks": 1920,
+        "name": "未說完",
+        "color": "#bda4c6",
+        "swatchId": "swatch-16",
+        "seed": 713,
+        "pitches": [
+          50,
+          55,
+          57,
+          60
+        ],
+        "settings": {
+          "spread": "close",
+          "density": "original",
+          "inversion": 0,
+          "bassOn": true,
+          "bassPitch": 38,
+          "bassGain": 0.25,
+          "gain": 0.44,
+          "velocity": 0.59,
+          "patchId": "codex-amber",
+          "performance": "flow"
+        },
+        "notes": [
+          {
+            "id": "region-mx1ik7cj-a-n0",
+            "role": "upper",
+            "startTick": 1920,
+            "durationTicks": 1100,
+            "pitch": 50,
+            "velocity": 0.5109549882328188
+          },
+          {
+            "id": "region-mx1ik7cj-a-n1",
+            "role": "upper",
+            "startTick": 2400,
+            "durationTicks": 1100,
+            "pitch": 55,
+            "velocity": 0.45985948940953697
+          },
+          {
+            "id": "region-mx1ik7cj-a-n2",
+            "role": "upper",
+            "startTick": 2880,
+            "durationTicks": 960,
+            "pitch": 57,
+            "velocity": 0.5109549882328188
+          },
+          {
+            "id": "region-mx1ik7cj-a-n3",
+            "role": "upper",
+            "startTick": 3360,
+            "durationTicks": 480,
+            "pitch": 60,
+            "velocity": 0.45985948940953697
+          },
+          {
+            "id": "region-mx1ik7cj-a-n4",
+            "role": "bass",
+            "startTick": 1920,
+            "durationTicks": 1632,
+            "pitch": 38,
+            "velocity": 0.40876399058625507
+          }
+        ]
+      },
+      {
+        "id": "region-mx1ikhgg-7",
+        "startTick": 3840,
+        "durationTicks": 1920,
+        "name": "呼吸",
+        "color": "#e5e0d8",
+        "swatchId": "swatch-23",
+        "seed": 1,
+        "pitches": [],
+        "settings": {
+          "spread": "close",
+          "density": "original",
+          "inversion": 0,
+          "bassOn": true,
+          "bassPitch": 36,
+          "bassGain": 0.25,
+          "gain": 0.44,
+          "velocity": 0.59,
+          "patchId": "codex-amber",
+          "performance": "flow"
+        },
+        "notes": []
+      },
+      {
+        "id": "region-mx1ikhrb-a",
+        "startTick": 5760,
+        "durationTicks": 1920,
+        "name": "霧玻璃",
+        "color": "#b2b6b4",
+        "swatchId": "swatch-11",
+        "seed": 713,
+        "pitches": [
+          50,
+          53,
+          57,
+          60,
+          67
+        ],
+        "settings": {
+          "spread": "close",
+          "density": "original",
+          "inversion": 0,
+          "bassOn": true,
+          "bassPitch": 38,
+          "bassGain": 0.25,
+          "gain": 0.44,
+          "velocity": 0.59,
+          "patchId": "codex-amber",
+          "performance": "flow"
+        },
+        "notes": [
+          {
+            "id": "region-mx1ikhrb-a-n0",
+            "role": "upper",
+            "startTick": 5760,
+            "durationTicks": 1100,
+            "pitch": 50,
+            "velocity": 0.45701203485247516
+          },
+          {
+            "id": "region-mx1ikhrb-a-n1",
+            "role": "upper",
+            "startTick": 6240,
+            "durationTicks": 1100,
+            "pitch": 53,
+            "velocity": 0.4113108313672276
+          },
+          {
+            "id": "region-mx1ikhrb-a-n2",
+            "role": "upper",
+            "startTick": 6720,
+            "durationTicks": 960,
+            "pitch": 57,
+            "velocity": 0.45701203485247516
+          },
+          {
+            "id": "region-mx1ikhrb-a-n3",
+            "role": "upper",
+            "startTick": 7200,
+            "durationTicks": 480,
+            "pitch": 60,
+            "velocity": 0.4113108313672276
+          },
+          {
+            "id": "region-mx1ikhrb-a-n4",
+            "role": "bass",
+            "startTick": 5760,
+            "durationTicks": 1632,
+            "pitch": 38,
+            "velocity": 0.36560962788198015
+          }
+        ]
+      }
+    ],
+    "selectedTick": 0,
+    "mode": "greenhouse",
+    "magnet": true,
+    "pitchSnap": "off",
+    "timeSnapTicks": 240,
+    "seed": 713,
+    "groove": null,
+    "versions": [],
+    "privateSwatches": []
+  },
+  "options": [],
+  "pending": null,
+  "performance": "flow",
+  "grooveId": "off",
+  "returnToReview": false,
+  "done": true,
+  "sourceChoice": "demo",
+  "sourceChoiceApplied": "demo",
+  "sourceReady": true
+}

@@ -1,0 +1,176 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "evaluation-voicing-ensemble",
+  "title": "未命名的配色",
+  "ppq": 960,
+  "tempoBpm": 96,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 7680,
+  "tracks": [
+    {
+      "id": "same-chord-upper",
+      "name": "混合的顏色・上方",
+      "patchId": "same-chord-upper-patch",
+      "gain": 0.32,
+      "extensions": {
+        "codex.harmony": {
+          "role": "upper",
+          "regionId": "same-chord"
+        }
+      }
+    },
+    {
+      "id": "same-chord-bass",
+      "name": "混合的顏色・底色",
+      "patchId": "same-chord-bass-patch",
+      "gain": 0.25,
+      "extensions": {
+        "codex.harmony": {
+          "role": "bass",
+          "regionId": "same-chord"
+        }
+      }
+    }
+  ],
+  "patches": [
+    {
+      "id": "same-chord-upper-patch",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.65,
+        "sustain": 0.25,
+        "releaseSec": 0.38,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "柔軟、有彈性的琴鍵"
+        }
+      }
+    },
+    {
+      "id": "same-chord-bass-patch",
+      "name": "低語",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 0.998,
+            "amplitude": 0.29
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.13
+          }
+        ],
+        "attackSec": 0.08,
+        "decaySec": 0.3,
+        "sustain": 0.65,
+        "releaseSec": 0.4,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "貼近耳邊的細顫"
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "same-chord-n0",
+      "startTick": 480,
+      "durationTicks": 5414,
+      "pitch": 48,
+      "velocity": 0.45701203485247516,
+      "trackId": "same-chord-upper"
+    },
+    {
+      "id": "same-chord-n1",
+      "startTick": 480,
+      "durationTicks": 5414,
+      "pitch": 52,
+      "velocity": 0.45701203485247516,
+      "trackId": "same-chord-upper"
+    },
+    {
+      "id": "same-chord-n2",
+      "startTick": 480,
+      "durationTicks": 5414,
+      "pitch": 55,
+      "velocity": 0.45701203485247516,
+      "trackId": "same-chord-upper"
+    },
+    {
+      "id": "same-chord-n3",
+      "startTick": 480,
+      "durationTicks": 5414,
+      "pitch": 59,
+      "velocity": 0.45701203485247516,
+      "trackId": "same-chord-upper"
+    },
+    {
+      "id": "same-chord-n4",
+      "startTick": 480,
+      "durationTicks": 5414,
+      "pitch": 62,
+      "velocity": 0.45701203485247516,
+      "trackId": "same-chord-upper"
+    },
+    {
+      "id": "same-chord-n5",
+      "startTick": 480,
+      "durationTicks": 5184,
+      "pitch": 36,
+      "velocity": 0.39303034997312863,
+      "trackId": "same-chord-bass"
+    }
+  ],
+  "assistance": {
+    "mode": "zero-gravity",
+    "pitchSnap": "off",
+    "timeSnapTicks": 0,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  }
+}
