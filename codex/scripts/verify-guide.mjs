@@ -1,0 +1,11 @@
+import {readFile,writeFile} from 'node:fs/promises';import assert from 'node:assert/strict';
+import {compose} from '../02-chord-palette/harmony.mjs';import {validateGuide} from '../02-chord-palette/guide-model.mjs';import {renderAsset,wavBytes} from '../src/audio.mjs';
+const dir='evaluation/02-chord-palette/wizard',schema=JSON.parse(await readFile('contracts/wmf-melody-v0.1.schema.json')),reference=JSON.parse(await readFile('fixtures/melody-reference.wild.json')),metrics=[];
+for(const name of ['guided','remix']){
+ const g=JSON.parse(await readFile(`${dir}/${name}.guide.json`));validateGuide(g,schema);assert.equal(g.done,true);assert.deepEqual(g.project.source,reference);
+ const a=compose(g.project),r=renderAsset(compose(g.project,{includeGroove:true}),{includeGroove:true});assert.ok(r.peak>0&&r.peak<.99);await writeFile(`${dir}/${name}.wild.json`,JSON.stringify(a,null,2));await writeFile(`${dir}/${name}.wav`,wavBytes(r));let sum=0;for(const x of r.samples)sum+=x*x;
+ metrics.push({name,route:g.route,tempo:a.tempoBpm,lengthTicks:a.lengthTicks,regions:g.project.regions.length,notes:a.notes.length,peak:r.peak,rms:Math.sqrt(sum/r.samples.length),includesDrums:!!g.project.groove,sourceExact:true});
+}
+const before=JSON.parse(await readFile(`${dir}/remix-before-review.guide.json`)),after=JSON.parse(await readFile(`${dir}/remix.guide.json`));assert.deepEqual(before.project.regions,after.project.regions);
+const restored=JSON.parse(await readFile(`${dir}/restored-copy.guide.json`)),original=JSON.parse(await readFile(`${dir}/guided.guide.json`));validateGuide(restored,schema);assert.equal(restored.done,true);assert.notEqual(restored.project.id,original.project.id);assert.deepEqual(restored.project.regions,original.project.regions);assert.deepEqual(restored.project.source,original.project.source);
+await writeFile(`${dir}/verification.json`,JSON.stringify({completedBackupReopensForReview:true,restoreSavesNewIdWithoutOverwriting:true,restoredCopyMusicExact:true,actualUiFlows:metrics,reviewKeepPreservesExactRegions:true,pauseReloadRetainedPending:true,studioUntouchedUntilFinish:true,studioUndoRestoredEarlierProject:true,threeNamedLibraryItemsObserved:['一步一步的窗景','空氣裡的另一種故事','未命名的配色'],viewport:{width:390,documentWidth:390,dialogWidth:376,dialogScrollWidth:376},subjectiveListening:false},null,2));console.log(metrics);

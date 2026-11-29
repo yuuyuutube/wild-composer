@@ -1,0 +1,316 @@
+TAP version 13
+# Subtest: time and floating pitch reference
+ok 1 - time and floating pitch reference
+  ---
+  duration_ms: 0.399042
+  type: 'test'
+  ...
+# Subtest: full lossless roundtrip fixture-reference, five times
+ok 2 - full lossless roundtrip fixture-reference, five times
+  ---
+  duration_ms: 1.629833
+  type: 'test'
+  ...
+# Subtest: full lossless roundtrip fixture-free, five times
+ok 3 - full lossless roundtrip fixture-free, five times
+  ---
+  duration_ms: 0.670083
+  type: 'test'
+  ...
+# Subtest: schema validator executes complete shared contract and rejects malformed structures
+ok 4 - schema validator executes complete shared contract and rejects malformed structures
+  ---
+  duration_ms: 3.513583
+  type: 'test'
+  ...
+# Subtest: invalid references, duplicates, curves and time cannot enter the model
+ok 5 - invalid references, duplicates, curves and time cannot enter the model
+  ---
+  duration_ms: 1.265
+  type: 'test'
+  ...
+# Subtest: scale snap, stable lower tie and independent free time
+ok 6 - scale snap, stable lower tie and independent free time
+  ---
+  duration_ms: 0.116333
+  type: 'test'
+  ...
+# Subtest: tap, horizontal sustain, separate strokes leave rests
+ok 7 - tap, horizontal sustain, separate strokes leave rests
+  ---
+  duration_ms: 0.381584
+  type: 'test'
+  ...
+# Subtest: same geometry fast/sparse versus slow/dense gives same discrete notes
+ok 8 - same geometry fast/sparse versus slow/dense gives same discrete notes
+  ---
+  duration_ms: 0.880167
+  type: 'test'
+  ...
+# Subtest: reverse last pass wins but original point order preserved
+ok 9 - reverse last pass wins but original point order preserved
+  ---
+  duration_ms: 0.114875
+  type: 'test'
+  ...
+# Subtest: ribbon has true fractional pitch, non-grid time and exact turns
+ok 10 - ribbon has true fractional pitch, non-grid time and exact turns
+  ---
+  duration_ms: 0.116875
+  type: 'test'
+  ...
+# Subtest: three brushes differ and spray seed yields stable materialized result
+ok 11 - three brushes differ and spray seed yields stable materialized result
+  ---
+  duration_ms: 0.371542
+  type: 'test'
+  ...
+# Subtest: curve overwrite keeps both borders correctly interpolated and offsets reset
+ok 12 - curve overwrite keeps both borders correctly interpolated and offsets reset
+  ---
+  duration_ms: 0.14175
+  type: 'test'
+  ...
+# Subtest: 30 operations undo/redo preserves notes and seeded spray
+ok 13 - 30 operations undo/redo preserves notes and seeded spray
+  ---
+  duration_ms: 5.076666
+  type: 'test'
+  ...
+# Subtest: ten patch definitions valid; examples and transformed curves preserve bounds
+ok 14 - ten patch definitions valid; examples and transformed curves preserve bounds
+  ---
+  duration_ms: 0.792459
+  type: 'test'
+  ...
+# Subtest: ADSR release begins from actual current value
+ok 15 - ADSR release begins from actual current value
+  ---
+  duration_ms: 0.056917
+  type: 'test'
+  ...
+# Subtest: real sample renderer measures 440 Hz and noninteger frequency
+ok 16 - real sample renderer measures 440 Hz and noninteger frequency
+  ---
+  duration_ms: 6.307792
+  type: 'test'
+  ...
+# Subtest: actual WAV fixture-reference: timing, tails, silence, finite, headroom
+ok 17 - actual WAV fixture-reference: timing, tails, silence, finite, headroom
+  ---
+  duration_ms: 23.019667
+  type: 'test'
+  ...
+# Subtest: actual WAV fixture-free: timing, tails, silence, finite, headroom
+ok 18 - actual WAV fixture-free: timing, tails, silence, finite, headroom
+  ---
+  duration_ms: 18.350209
+  type: 'test'
+  ...
+# Subtest: dense 200 notes stays finite with bounded peak; excessive export rejects
+ok 19 - dense 200 notes stays finite with bounded peak; excessive export rejects
+  ---
+  duration_ms: 305.821417
+  type: 'test'
+  ...
+# Subtest: MIDI independently parses tempo, PPQ, tracks, durations, gain, velocity and end rest
+ok 20 - MIDI independently parses tempo, PPQ, tracks, durations, gain, velocity and end rest
+  ---
+  duration_ms: 0.448375
+  type: 'test'
+  ...
+# Subtest: snapped ribbon endpoint holds last drawn pitch beyond raw x endpoint
+ok 21 - snapped ribbon endpoint holds last drawn pitch beyond raw x endpoint
+  ---
+  duration_ms: 0.077583
+  type: 'test'
+  ...
+# Subtest: descending, vertical and clip-edge gestures stay valid and bounded
+ok 22 - descending, vertical and clip-edge gestures stay valid and bounded
+  ---
+  duration_ms: 0.439959
+  type: 'test'
+  ...
+# Subtest: all ten deterministic personalities and 16 role stamps validate in all modes without changing original
+ok 23 - all ten deterministic personalities and 16 role stamps validate in all modes without changing original
+  ---
+  duration_ms: 13.023792
+  type: 'test'
+  ...
+# Subtest: draft never mutates official data; atomic undo includes new track and patch; redo preserves ids
+ok 24 - draft never mutates official data; atomic undo includes new track and patch; redo preserves ids
+  ---
+  duration_ms: 0.440667
+  type: 'test'
+  ...
+# Subtest: stale drafts, edge bounds and unknown patches reject instead of overwrite
+ok 25 - stale drafts, edge bounds and unknown patches reject instead of overwrite
+  ---
+  duration_ms: 0.489209
+  type: 'test'
+  ...
+# Subtest: space magnetism changes new background without altering existing music
+ok 26 - space magnetism changes new background without altering existing music
+  ---
+  duration_ms: 0.247167
+  type: 'test'
+  ...
+# Subtest: new patch never replaces timbre of old notes
+ok 27 - new patch never replaces timbre of old notes
+  ---
+  duration_ms: 0.162167
+  type: 'test'
+  ...
+# Subtest: fractional pitches and curves survive adoption and WMF roundtrip
+ok 28 - fractional pitches and curves survive adoption and WMF roundtrip
+  ---
+  duration_ms: 0.48375
+  type: 'test'
+  ...
+# Subtest: contextual variation preserves identity through rhythm and uses selected material
+ok 29 - contextual variation preserves identity through rhythm and uses selected material
+  ---
+  duration_ms: 1.411
+  type: 'test'
+  ...
+# Subtest: six grooves differ, seek/partial loop reset phase, every hit within range
+ok 30 - six grooves differ, seek/partial loop reset phase, every hit within range
+  ---
+  duration_ms: 0.204625
+  type: 'test'
+  ...
+# Subtest: drum DSP distinct and finite, six rendered WAVs have 10-second musical length and headroom
+ok 31 - drum DSP distinct and finite, six rendered WAVs have 10-second musical length and headroom
+  ---
+  duration_ms: 178.636875
+  type: 'test'
+  ...
+# Subtest: context transforms rescale free curves without dropping them
+ok 32 - context transforms rescale free curves without dropping them
+  ---
+  duration_ms: 0.964542
+  type: 'test'
+  ...
+# Subtest: 30 rerolls and 20 atomic history operations remain reproducible
+ok 33 - 30 rerolls and 20 atomic history operations remain reproducible
+  ---
+  duration_ms: 12.239042
+  type: 'test'
+  ...
+# Subtest: default exports ignore drum metadata and guide; mute/solo affect actual mix
+ok 34 - default exports ignore drum metadata and guide; mute/solo affect actual mix
+  ---
+  duration_ms: 39.255625
+  type: 'test'
+  ...
+# Subtest: H02 all 25 swatches materialize bounded actual events; five categories, extensions and rest
+ok 35 - H02 all 25 swatches materialize bounded actual events; five categories, extensions and rest
+  ---
+  duration_ms: 16.488875
+  type: 'test'
+  ...
+# Subtest: H04 H12 H13 H23 untouched fixtures roundtrip exactly; merged keeps original records and unknown metadata
+ok 36 - H04 H12 H13 H23 untouched fixtures roundtrip exactly; merged keeps original records and unknown metadata
+  ---
+  duration_ms: 0.734833
+  type: 'test'
+  ...
+# Subtest: H03 H05 move copy resize and local replacement do not regenerate neighbors; atomic undo/redo
+ok 37 - H03 H05 move copy resize and local replacement do not regenerate neighbors; atomic undo/redo
+  ---
+  duration_ms: 0.885625
+  type: 'test'
+  ...
+# Subtest: H04 arbitrary short non-bar length preserves exact end, rest and fractional original curves
+ok 38 - H04 arbitrary short non-bar length preserves exact end, rest and fractional original curves
+  ---
+  duration_ms: 0.517875
+  type: 'test'
+  ...
+# Subtest: H06 drafts are pure, stale context cannot match changed data; accepted concrete snapshots survive serialization
+ok 39 - H06 drafts are pure, stale context cannot match changed data; accepted concrete snapshots survive serialization
+  ---
+  duration_ms: 2.836292
+  type: 'test'
+  ...
+# Subtest: H07 H18 seven performances have different onsets/durations/velocities and stay within tiny regions
+ok 40 - H07 H18 seven performances have different onsets/durations/velocities and stay within tiny regions
+  ---
+  duration_ms: 8.493167
+  type: 'test'
+  ...
+# Subtest: H07 bass independent from upper voices; close/open/inversion genuinely change pitch distributions
+ok 41 - H07 bass independent from upper voices; close/open/inversion genuinely change pitch distributions
+  ---
+  duration_ms: 0.217917
+  type: 'test'
+  ...
+# Subtest: H08 actual common/add/swap/remove; absent common tones are not invented
+ok 42 - H08 actual common/add/swap/remove; absent common tones are not invented
+  ---
+  duration_ms: 0.237792
+  type: 'test'
+  ...
+# Subtest: H10 H11 deterministic candidate pitches differ with melody and with previous/next harmony, deduplicated real recipes
+ok 43 - H10 H11 deterministic candidate pitches differ with melody and with previous/next harmony, deduplicated real recipes
+  ---
+  duration_ms: 8.452709
+  type: 'test'
+  ...
+# Subtest: H15 H16 mode and magnets do not rewrite accepted snapshots; exact free pitch stays fractional
+ok 44 - H15 H16 mode and magnets do not rewrite accepted snapshots; exact free pitch stays fractional
+  ---
+  duration_ms: 0.27275
+  type: 'test'
+  ...
+# Subtest: H17 all eight sketches are real, distinguishable, deterministic, valid at non-bar end and reroll actual material
+ok 45 - H17 all eight sketches are real, distinguishable, deterministic, valid at non-bar end and reroll actual material
+  ---
+  duration_ms: 2.482959
+  type: 'test'
+  ...
+# Subtest: H09 H22 private fixed swatch is independent and survives validated project restore
+ok 46 - H09 H22 private fixed swatch is independent and survives validated project restore
+  ---
+  duration_ms: 0.555375
+  type: 'test'
+  ...
+# Subtest: H26 new harmony IDs avoid malicious source collisions without modifying original references
+ok 47 - H26 new harmony IDs avoid malicious source collisions without modifying original references
+  ---
+  duration_ms: 0.319333
+  type: 'test'
+  ...
+# Subtest: H26 invalid backup and generated over-limit merge reject; invalid JSON does not enter project
+ok 48 - H26 invalid backup and generated over-limit merge reject; invalid JSON does not enter project
+  ---
+  duration_ms: 0.732792
+  type: 'test'
+  ...
+# Subtest: H21 H27 H28 actual polyphony render finite, conservative headroom, WAV header and MIDI nonempty; preview never exported
+ok 49 - H21 H27 H28 actual polyphony render finite, conservative headroom, WAV header and MIDI nonempty; preview never exported
+  ---
+  duration_ms: 34.400583
+  type: 'test'
+  ...
+# Subtest: source groove metadata survives merged exports while audition drum enablement stays independent
+ok 50 - source groove metadata survives merged exports while audition drum enablement stays independent
+  ---
+  duration_ms: 0.231083
+  type: 'test'
+  ...
+# Subtest: manual exact pitch is not clamped to preset playing range; curve trim keeps interpolated endpoint
+ok 51 - manual exact pitch is not clamped to preset playing range; curve trim keeps interpolated endpoint
+  ---
+  duration_ms: 0.101542
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 411.462417
