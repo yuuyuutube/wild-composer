@@ -1,0 +1,42 @@
+✔ time and floating pitch reference (0.412292ms)
+✔ full lossless roundtrip fixture-reference, five times (2.078625ms)
+✔ full lossless roundtrip fixture-free, five times (0.532792ms)
+✔ schema validator executes complete shared contract and rejects malformed structures (3.21875ms)
+✔ invalid references, duplicates, curves and time cannot enter the model (0.943041ms)
+✔ scale snap, stable lower tie and independent free time (0.095583ms)
+✔ tap, horizontal sustain, separate strokes leave rests (0.343833ms)
+✔ same geometry fast/sparse versus slow/dense gives same discrete notes (0.88425ms)
+✔ reverse last pass wins but original point order preserved (0.101084ms)
+✔ ribbon has true fractional pitch, non-grid time and exact turns (0.103833ms)
+✔ three brushes differ and spray seed yields stable materialized result (0.411ms)
+✔ curve overwrite keeps both borders correctly interpolated and offsets reset (0.16925ms)
+✔ 30 operations undo/redo preserves notes and seeded spray (4.954917ms)
+✔ ten patch definitions valid; examples and transformed curves preserve bounds (0.816417ms)
+✔ ADSR release begins from actual current value (0.059417ms)
+✔ real sample renderer measures 440 Hz and noninteger frequency (6.2275ms)
+✔ actual WAV fixture-reference: timing, tails, silence, finite, headroom (22.216792ms)
+✔ actual WAV fixture-free: timing, tails, silence, finite, headroom (17.7705ms)
+✔ dense 200 notes stays finite with bounded peak; excessive export rejects (300.575083ms)
+✔ MIDI independently parses tempo, PPQ, tracks, durations, gain, velocity and end rest (0.516875ms)
+✔ snapped ribbon endpoint holds last drawn pitch beyond raw x endpoint (0.077375ms)
+✔ descending, vertical and clip-edge gestures stay valid and bounded (0.377125ms)
+✔ all ten deterministic personalities and 16 role stamps validate in all modes without changing original (13.131667ms)
+✔ draft never mutates official data; atomic undo includes new track and patch; redo preserves ids (0.493542ms)
+✔ stale drafts, edge bounds and unknown patches reject instead of overwrite (0.577291ms)
+✔ space magnetism changes new background without altering existing music (0.283875ms)
+✔ new patch never replaces timbre of old notes (0.162917ms)
+✔ fractional pitches and curves survive adoption and WMF roundtrip (0.470375ms)
+✔ contextual variation preserves identity through rhythm and uses selected material (1.384666ms)
+✔ six grooves differ, seek/partial loop reset phase, every hit within range (0.2075ms)
+✔ drum DSP distinct and finite, six rendered WAVs have 10-second musical length and headroom (173.912542ms)
+✔ context transforms rescale free curves without dropping them (1.019583ms)
+✔ 30 rerolls and 20 atomic history operations remain reproducible (12.212083ms)
+✔ default exports ignore drum metadata and guide; mute/solo affect actual mix (39.021917ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 404.115708
