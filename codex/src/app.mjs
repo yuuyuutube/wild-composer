@@ -1,3 +1,6 @@
+import {installChoiceControls} from './choice-controls.mjs';
+import {candidate as makeVisualCandidate,acceptCandidate as adoptVisualCandidate,stamps as visualStamps} from './creative.mjs';
+import {grooves as visualGrooves} from './groove.mjs';
 import {installCreative} from './creative-ui.mjs';
 import {blank,presets,scales,uid,clone,clamp,snapPitch,compileStroke,eraseRange,History,curveAt,sliceNote,ticksToSeconds,transformNotes} from './domain.mjs';
 import {importWild,exportWild,validateAsset} from './validation.mjs';
@@ -154,11 +157,11 @@ on('listen-note','click',async()=>{const n=asset.notes.find(n=>n.id===selected[0
 on('delete-note','click',()=>change(a=>a.notes=a.notes.filter(n=>!selected.includes(n.id))));on('deselect','click',()=>{selected=[];syncEditor();draw();});on('all-track','click',()=>{selected=asset.notes.filter(n=>n.trackId===trackId).map(n=>n.id);syncEditor();draw();});
 on('copy-notes','click',()=>{const ns=asset.notes.filter(n=>selected.includes(n.id));const span=Math.max(...ns.map(n=>n.startTick+n.durationTicks))-Math.min(...ns.map(n=>n.startTick));if(ns.some(n=>n.startTick+span+n.durationTicks>asset.lengthTicks))throw Error('後方留白不足；請先延長片段。');change(a=>a.notes.push(...ns.map(n=>({...clone(n),id:uid(),startTick:n.startTick+span}))));});
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
-function modal(title,description=''){engine.endPreview();const box=$('dialog-content');box.replaceChildren(el('h2',title));if(description)box.append(el('p',description));if(!$('dialog').open)$('dialog').showModal();return box;}
+function modal(title,description=''){engine.endPreview();$('dialog').dataset.tone=/刪除|清空|縮短/.test(title)?'caution':'default';$('dialog').setAttribute('aria-labelledby','dialog-title');const box=$('dialog-content');const heading=el('h2',title);heading.id='dialog-title';box.replaceChildren(heading);$('dialog').removeAttribute('aria-describedby');if(description){const desc=el('p',description);desc.id='dialog-description';box.append(desc);$('dialog').setAttribute('aria-describedby',desc.id);}if(!$('dialog').open)$('dialog').showModal();return box;}
 function closeModal(){if(variation){engine.stop();variation=null;syncTransport();}$('dialog').close();}
 on('close-dialog','click',closeModal);$('dialog').addEventListener('cancel',()=>{if(variation){engine.stop();variation=null;syncTransport();}});
 function action(parent,label,fn,cls=''){const b=el('button',label,cls);b.addEventListener('click',safe(fn));parent.append(b);return b;}
-function confirmAction(title,text,fn){const box=modal(title,text),row=el('div',undefined,'dialog-actions');box.append(row);action(row,'確認',async()=>{closeModal();await fn();},'dark');action(row,'取消',()=>{$('dialog').close();sync();});}
+function confirmAction(title,text,fn){const box=modal(title,text),row=el('div',undefined,'dialog-actions');box.append(row);action(row,'確認',async()=>{closeModal();await fn();},'dark');const cancelButton=action(row,'取消',()=>{$('dialog').close();sync();});queueMicrotask(()=>cancelButton.focus());}
 function trackSettings(t){const box=modal('圖層設定','各層音量會保存在 WMF；音量設為 0 的圖層仍保留所有音符。');const name=el('input');name.value=t.name;name.maxLength=200;name.setAttribute('aria-label','圖層名稱');const label=el('label','圖層音量 '),gain=el('input');gain.type='range';gain.min=0;gain.max=100;gain.value=t.gain*100;label.append(gain);box.append(name,label);const mute=el('input'),solo=el('input');mute.type=solo.type='checkbox';mute.checked=!!t.extensions?.['codex.mix']?.mute;solo.checked=!!t.extensions?.['codex.mix']?.solo;const ml=el('label',' 靜音 '),sl=el('label',' 獨奏 ');ml.prepend(mute);sl.prepend(solo);box.append(ml,sl);const row=el('div',undefined,'dialog-actions');box.append(row);action(row,'套用',()=>{change(a=>{const track=a.tracks.find(x=>x.id===t.id);(track.extensions??={})['codex.mix']={mute:mute.checked,solo:solo.checked};track.name=name.value.trim()||'圖層';track.gain=+gain.value/100;});closeModal();},'dark');}
 on('tracks','contextmenu',e=>{e.preventDefault();trackSettings(currentTrack());});
 const layerSettings=el('button','圖層設定');layerSettings.id='track-settings';layerSettings.onclick=()=>trackSettings(currentTrack());$('add-track').after(layerSettings);
@@ -207,3 +210,12 @@ window.addEventListener('pagehide',()=>engine.stop());
 try{db=await openStore();const projects=(await listProjects(db)).sort((a,b)=>b.updated-a.updated);if(projects.length){validateAsset(projects[0].asset,schema);asset=projects[0].asset;projectKey=projects[0].key;trackId=asset.tracks[0].id;}$('save-state').textContent='已存於本機';}catch(e){$('save-state').textContent='儲存不可用 · 請下載 WMF';message(e.message);}
 creativeUI=installCreative({get:()=>asset,commit,engine,message,draw,overlay:d=>{creativeOverlay=d;$('empty-hint').hidden=!!d||asset.notes.length>0;draw();},cursor:()=>engine.positionTick||0,track:()=>trackId,reference:()=>asset.notes.filter(n=>selected.includes(n.id))});
 sync();if(db)await persist();
+
+installChoiceControls({stopPreview:()=>{engine.stop();syncTransport();message('參考試聽已結束，作品未改。');},preview:async(id,value)=>{
+ engine.stop();
+ if(id==='creative-patch'){const p=presets.find(p=>p.id===value);if(p)await engine.audition(64,p);}
+ else if(id==='groove-choice'){const a=clone(asset);a.notes=[];(a.extensions??={})['codex.groove']={...clone(visualGrooves.find(g=>g.id===value)),version:1,enabled:true,volume:.35};await engine.play(a,{from:0,to:Math.min(a.lengthTicks,3840)});}
+ else if(id==='metro-voice'){await engine.unlock();const prior=engine.metroVoice;engine.metroVoice=value;engine.click(engine.ctx.currentTime);engine.metroVoice=prior;}
+ else {const a=clone(asset);let options={seed:777,trackId,anchor:60,lengthTicks:Math.min(3840,a.lengthTicks)};if(id==='dice-character')options.character=+value;if(id==='stamp-choice')options.stamp=visualStamps.find(s=>s.id===value);if(id==='scale')a.assistance.scaleIntervals=clone(scales[+value][1]);const d=makeVisualCandidate(a,options),sample=adoptVisualCandidate(a,d);sample.notes=clone(d.notes);if(sample.extensions)delete sample.extensions['codex.groove'];await engine.play(sample,{from:0,to:Math.min(3840,sample.lengthTicks)});}
+
+}});

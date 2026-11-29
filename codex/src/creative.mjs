@@ -51,3 +51,6 @@ export function acceptCandidate(asset,draft,mode='疊加'){
  if(mode==='取代')a.notes=eraseRange(a.notes,draft.trackId,draft.startTick,draft.endTick);
  a.notes.push(...clone(draft.notes));return a;
 }
+
+export const characterShapes=contours;
+export const characterRhythms=rhythms;
