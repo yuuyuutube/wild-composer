@@ -75,3 +75,14 @@ Accepted notes carry `extensions['claude.wild-composer'].insp = { src, use?, t (
 - P2 accompaniment partner (drone / bass), adaptive rhythm and hardware, as the brief asks: P0/P1 first.
 - Velocity curves inside one note (WMF has no field for it).
 - Percussion MIDI export.
+
+## Guided mode (精靈), added 2026-11-30 at the user's request
+
+**Why**: with every tool available she still didn't know where to start. The wizard asks one question at a time and is a separate entry point. Nothing in the editor was changed.
+
+- **Order**: feel first (groove/tempo → palette → lead voice), then melody (phrase 1 = bars 1–2, phrase 2 = bar 3), then layers (floor, sparkle), then the ending (bar 4). A 4-bar loop, because it's short enough to finish in a few minutes and long enough to have a beginning, a turn and an end.
+- **Three options per step** plus 換一批 (3 batches where it makes sense) and 跳過. Each card has an illustration made from the real result (groove glyph, colour ring, timbre shape, the actual phrase contour) and **plays when tapped**. Melodic options show as the usual translucent candidate and loop the whole piece with the groove, so they're heard in context. 「下一步」 commits the picked one.
+- **Built from the existing parts**: grooves, palettes, timbres, `buildCandidate` (dice with `start`/`region`, stamps), `applyCandidate`. The floor is one stamp per bar on a small bass motion (home, two palette steps down, one step down, home). In the wizard, 星空 is treated as decoration (a bright voice above), not as part of the low floor. The ending replaces whatever is in bar 4 (`overlap: replace`, bar 4 only).
+- **Undo-safe**: the work is snapshotted at the start of each step; 「上一步」 restores that snapshot exactly (an ordinary undoable commit). The wizard never deletes the work you came from: starting it from a work that has notes opens a new work.
+- **Leaving** at any point (「離開」 / 「自己繼續改」) just closes the panel. The work is an ordinary, saved, fully editable project.
+- **Layout**: a card under the canvas (the canvas stays visible, so choices connect to the notes that appear). On phones, 「下一步」 gets its own full-width row and the canvas keeps a fixed 300 px.

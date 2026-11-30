@@ -31,7 +31,7 @@ export function ScaleRing({ intervals, size = 26 }: { intervals: number[]; size?
   );
 }
 
-function playMotif(root: number, intervals: number[]) {
+export function playMotif(root: number, intervals: number[]) {
   studio.ensureAudio().then((ok) => {
     if (!ok) return;
     const patch = studio.project.patches.find((x) => x.id === studio.activeTrack.patchId)!;
@@ -256,6 +256,7 @@ export function WorksPanel({ open, onClose }: { open: boolean; onClose: () => vo
         <button type="button" class="wide-btn" onClick={async () => { await s.newWork(); onClose(); }}><Icon name="plus" size={18} /><span>新作品</span></button>
         <button type="button" class="wide-btn" onClick={async () => { await s.duplicateWork(); refresh(); }}><Icon name="copy" size={18} /><span>複製這份</span></button>
       </div>
+      <button type="button" class="btn btn-ink wide" onClick={async () => { const { startWizard } = await import('./wizard'); await startWizard(s); onClose(); }}><Icon name="sparkle" size={18} /><span>用精靈一步步做一首</span></button>
       {err && <p class="panel-note warn">本機儲存無法使用：{err}。請用「匯出」保存 .wild.json。</p>}
       <ul class="works-list">
         {list.map((w) => (

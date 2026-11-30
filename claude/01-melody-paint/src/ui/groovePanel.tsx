@@ -6,7 +6,7 @@ import { ListenGlyph, MetroGlyph } from './artGlyphs';
 import { useStudio } from './studio';
 
 /** Tiny rhythm picture: one row of dots per drum voice, size = velocity. */
-function GrooveGlyph({ preset, variant }: { preset: GroovePreset; variant: number }) {
+export function GrooveGlyph({ preset, variant }: { preset: GroovePreset; variant: number }) {
   const exp = expandGroove(preset, { variant, swing: null, density: 1, dynamics: 0.5 });
   const voices = [...new Set(exp.hits.map((h) => h.voice))];
   const W = 96;

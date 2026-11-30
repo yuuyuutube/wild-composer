@@ -1,5 +1,5 @@
 {
-  "when": "2026-11-29T06:35:23.767Z",
+  "when": "2026-11-30T14:40:13.024Z",
   "browser": "Google Chrome (system) via Playwright 1.65.1, headless",
   "url": "http://localhost:5182/sub/melody-paint/",
   "results": [
@@ -25,7 +25,7 @@
       "id": "G02",
       "name": "horizontal line → one long note",
       "ok": true,
-      "detail": "[[4320,2482,62,\"s-u6bdgsp7c4\"]]"
+      "detail": "[[4320,2482,62,\"s-pgdodk13z4\"]]"
     },
     {
       "id": "G02",
@@ -37,7 +37,7 @@
       "id": "G02",
       "name": "tap → one short note",
       "ok": true,
-      "detail": "[[12240,226,64,\"s-u6bdgspdg6\"]]"
+      "detail": "[[12240,226,64,\"s-pgdodk1a86\"]]"
     },
     {
       "id": "G03",
@@ -103,7 +103,7 @@
       "id": "G06",
       "name": "spray makes many short grains and stores its seed",
       "ok": true,
-      "detail": "{\"brush\":\"spray\",\"seed\":3679626273,\"notes\":16}"
+      "detail": "{\"brush\":\"spray\",\"seed\":4030756659,\"notes\":15}"
     },
     {
       "id": "G09",
@@ -115,7 +115,7 @@
       "id": "G08",
       "name": "drag moves the selected note in time and pitch (snapped)",
       "ok": true,
-      "detail": "{\"from\":{\"id\":\"s-u6bdgssel8.0\",\"start\":11520,\"pitch\":59,\"dur\":2933},\"to\":{\"start\":12000,\"pitch\":60,\"sel\":[\"s-u6bdgssel8.0\"]}}"
+      "detail": "{\"from\":{\"id\":\"s-pgdodk4cl8.0\",\"start\":11520,\"pitch\":59,\"dur\":2933},\"to\":{\"start\":12000,\"pitch\":60,\"sel\":[\"s-pgdodk4cl8.0\"]}}"
     },
     {
       "id": "G08",
@@ -127,7 +127,7 @@
       "id": "G08",
       "name": "eraser cuts a hole in the middle of a long note (two pieces remain)",
       "ok": true,
-      "detail": "26 → 27 (1)"
+      "detail": "25 → 26 (1)"
     },
     {
       "id": "G08",
@@ -145,7 +145,7 @@
       "id": "G17",
       "name": "keyboard: arrows move a cursor, Enter inserts (splitting a note it lands on), Tab selects, Delete removes",
       "ok": true,
-      "detail": "27→29→28; live: 第 1 小節第 1 拍，G3，這裡有音符"
+      "detail": "26→28→27; live: 第 1 小節第 1 拍，G3，這裡有音符"
     },
     {
       "id": "P1",
@@ -163,7 +163,7 @@
       "id": "G11",
       "name": "autosave survives reload",
       "ok": true,
-      "detail": "{\"saved\":{\"state\":\"saved\",\"n\":28},\"reopened\":{\"title\":\"e2e 測試作品\",\"n\":28}}"
+      "detail": "{\"saved\":{\"state\":\"saved\",\"n\":27},\"reopened\":{\"title\":\"e2e 測試作品\",\"n\":27}}"
     },
     {
       "id": "G13",
@@ -175,13 +175,13 @@
       "id": "G16",
       "name": "exported MIDI is a Standard MIDI File",
       "ok": true,
-      "detail": "334 bytes"
+      "detail": "326 bytes"
     },
     {
       "id": "G15",
       "name": "WAV: 44.1 kHz 16-bit stereo, ≥ clip length, non-silent, no clipping",
       "ok": true,
-      "detail": "12.20 s (clip 10.00 s), peak 0.646"
+      "detail": "12.20 s (clip 10.00 s), peak 0.668"
     },
     {
       "id": "G14",
@@ -199,7 +199,7 @@
       "id": "G12",
       "name": "fixture melody-reference plays (both voices scheduled)",
       "ok": true,
-      "detail": "{\"playing\":true,\"voices\":2}"
+      "detail": "{\"playing\":true,\"voices\":1}"
     },
     {
       "id": "G12",

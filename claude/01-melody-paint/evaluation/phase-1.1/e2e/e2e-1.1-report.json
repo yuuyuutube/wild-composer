@@ -1,5 +1,5 @@
 {
-  "when": "2026-11-29T06:36:08.206Z",
+  "when": "2026-11-30T14:39:53.917Z",
   "browser": "Google Chrome (system) via Playwright 1.65.1, headless",
   "url": "http://localhost:5183/sub/melody-paint/",
   "results": [
@@ -7,7 +7,7 @@
       "id": "I01",
       "name": "one click on an empty canvas → audible phrase with a contour; project/history untouched",
       "ok": true,
-      "detail": "{\"cand\":8,\"notes\":0,\"undo\":false,\"distinct\":6,\"audio\":\"running\"}"
+      "detail": "{\"cand\":8,\"notes\":0,\"undo\":false,\"distinct\":5,\"audio\":\"running\"}"
     },
     {
       "id": "I02",
@@ -67,19 +67,19 @@
       "id": "I10",
       "name": "zero gravity keeps fractional pitch / slides; greenhouse stays in the palette",
       "ok": true,
-      "detail": "fractional 19, curves 31"
+      "detail": "fractional 20, curves 24"
     },
     {
       "id": "I11",
       "name": "four audible metronome sounds + a silent visual mode, on the shared clock",
       "ok": true,
-      "detail": "{\"電子\":{\"peak\":0.201,\"beat\":true},\"木魚\":{\"peak\":0.296,\"beat\":true},\"心跳\":{\"peak\":0.336,\"beat\":true},\"彈指\":{\"peak\":0.212,\"beat\":true},\"只看\":{\"peak\":0,\"beat\":true}}"
+      "detail": "{\"電子\":{\"peak\":0.199,\"beat\":true},\"木魚\":{\"peak\":0.296,\"beat\":true},\"心跳\":{\"peak\":0.336,\"beat\":true},\"彈指\":{\"peak\":0.212,\"beat\":true},\"只看\":{\"peak\":0,\"beat\":true}}"
     },
     {
       "id": "I12",
       "name": "12 groove cards; choosing one plays it",
       "ok": true,
-      "detail": "12 cards, peak 0.29"
+      "detail": "12 cards, peak 0.43"
     },
     {
       "id": "I13",
@@ -91,19 +91,19 @@
       "id": "I14",
       "name": "tempo/seek/pause/resume/20 style switches stay in sync; Stop leaves no drum or preview sound",
       "ok": true,
-      "detail": "segments 3, after-stop peak 0.0000"
+      "detail": "segments 4, after-stop peak 0.0000"
     },
     {
       "id": "I15",
       "name": "a 1.5-bar loop never runs past its end and wraps on time",
       "ok": true,
-      "detail": "max 5746, wraps 2 (expected ≈2)"
+      "detail": "max 5720, wraps 2 (expected ≈2)"
     },
     {
       "id": "I16",
       "name": "dense layers + loud groove + metronome: no clipping or NaN; Stop silences fast",
       "ok": true,
-      "detail": "peak 0.876, after stop 0.0009 (474 ms)"
+      "detail": "peak 0.865, after stop 0.0007 (470 ms)"
     },
     {
       "id": "I17",
@@ -115,13 +115,13 @@
       "id": "I19",
       "name": "new material exports as schema-valid WMF with real notes, voices and provenance in namespaced extensions",
       "ok": true,
-      "detail": "6 notes, 1 voices"
+      "detail": "8 notes, 1 voices"
     },
     {
       "id": "I20",
       "name": "default WAV has no groove (quieter than the opt-in groove version); MIDI parses with melody tracks only",
       "ok": true,
-      "detail": "plain rms 0.085 vs with groove 0.130, MIDI tracks 2"
+      "detail": "plain rms 0.092 vs with groove 0.134, MIDI tracks 2"
     },
     {
       "id": "I19",
@@ -145,7 +145,7 @@
       "id": "I27-prep",
       "name": "cross-import made with dice + stamp + ornament via the UI: valid, multi-voice, rests, portable patches, provenance, groove extension",
       "ok": true,
-      "detail": "27 notes, 3 voices, off-grid 5, microtonal/curved 4"
+      "detail": "20 notes, 3 voices, off-grid 6, microtonal/curved 4"
     },
     {
       "id": "I25",
@@ -157,7 +157,7 @@
       "id": "I24",
       "name": "private stamp survives deleting its source and reopening; exact version keeps intervals, context version available",
       "ok": true,
-      "detail": "{\"exactRel\":[0,-2,-5],\"ctxN\":3,\"n\":3}"
+      "detail": "{\"exactRel\":[0,2,7],\"ctxN\":3,\"n\":3}"
     },
     {
       "id": "I21",

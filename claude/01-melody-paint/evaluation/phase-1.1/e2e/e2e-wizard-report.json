@@ -1,0 +1,77 @@
+{
+  "when": "2026-11-30T14:40:32.901Z",
+  "results": [
+    {
+      "id": "W1",
+      "name": "starting the wizard opens a fresh 4-bar work and keeps the previous work",
+      "ok": true,
+      "detail": "{\"wiz\":0,\"key\":\"local-pdsddklry7\",\"len\":15360,\"notes\":0,\"mode\":\"greenhouse\"}"
+    },
+    {
+      "id": "W2",
+      "name": "groove, colour and voice steps apply and advance",
+      "ok": true,
+      "detail": "{\"step\":3,\"groove\":true,\"bpm\":86}"
+    },
+    {
+      "id": "W3",
+      "name": "tapping a card only previews (translucent candidate, work unchanged)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W4",
+      "name": "換一批 shows a different set and clears the preview",
+      "ok": true,
+      "detail": "3 → 3 cards"
+    },
+    {
+      "id": "W5",
+      "name": "「我自己畫一句」: next waits until you have drawn in the first two bars",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W6",
+      "name": "上一步 returns to the previous step with the work exactly as it was",
+      "ok": true,
+      "detail": "step 4"
+    },
+    {
+      "id": "W7",
+      "name": "跳過 moves on without adding anything",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W8",
+      "name": "the finished piece: inside 4 bars, several voices, playing in a loop, saved, valid WMF",
+      "ok": true,
+      "detail": "22 notes, 3 voices"
+    },
+    {
+      "id": "W9",
+      "name": "「自己繼續改」 closes the wizard; the work and the editor stay as they are",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W9",
+      "name": "離開 mid-way closes the wizard and keeps what was chosen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors (desktop)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W10",
+      "name": "phone: the whole flow works by tapping; cards are large touch targets",
+      "ok": true,
+      "detail": "165×98 px"
+    }
+  ]
+}

@@ -69,6 +69,18 @@ export interface Candidate {
   cards: Array<{ spec: CandidateSpec; built: Built }>;
 }
 
+export interface WizardState {
+  step: number;
+  /** Which batch of options ("換一批"). */
+  page: number;
+  /** Seed for this step's generated options (stable while the step is shown). */
+  seed: number;
+  /** Option the user has listened to / picked on this step. */
+  picked: string | null;
+  /** Project at the start of each step, for "上一步". */
+  snapshots: Project[];
+}
+
 export interface View {
   pitchLow: number;
   pitchHigh: number;
@@ -103,6 +115,8 @@ class Studio {
   notice: { text: string; kind: 'info' | 'warn' | 'error'; id: number } | null = null;
   clipboard: Note[] = [];
   candidate: Candidate | null = null;
+  /** Guided mode (wizard). Null when not active. The work itself is an ordinary project. */
+  wizard: WizardState | null = null;
   candidateError = '';
   diceOptions: PhraseOptions = { ...DEFAULT_PHRASE_OPTIONS };
   diceUse: DiceUse = 'inspire';
@@ -169,6 +183,18 @@ class Studio {
     this.revealPitches(r.notes.map((n) => n.pitch));
     this.emit();
     return true;
+  }
+
+  /** Build context for candidates made outside the dice/stamp panels (wizard). */
+  candidateContext() { return this.buildCtx(); }
+
+  /** Show an already built candidate (wizard previews use several stamps at once). */
+  showBuilt(spec: CandidateSpec, built: Built) {
+    engine.stopPreviews();
+    this.pending = null;
+    this.candidate = { spec, built, key: envKey(this.project, this.magnet), stale: false, cards: [] };
+    this.revealPitches(built.notes.map((n) => n.pitch));
+    this.emit();
   }
 
   /** Mark the candidate stale when its environment changed; never alter it silently. */

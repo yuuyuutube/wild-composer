@@ -12,6 +12,7 @@ import { BrushPanel, ConfirmDialog, ExportDialog, ImportDialog, PalettePanel, Sc
 import { GroovePanel } from './groovePanel';
 import { ModeGlyph } from './artGlyphs';
 import { CandidateBar, DicePanel, SketchPanel, StampPanel } from './inspirePanels';
+import { startWizard, WizardPanel } from './wizard';
 import { grooveById } from '../domain/grooves';
 import { studio, useStudio } from './studio';
 import { pigment } from './theme';
@@ -204,11 +205,12 @@ export function App() {
           </button>
         </nav>
 
-        <main class="stage">
+        <main class={`stage${s.wizard ? ' has-wizard' : ''}`}>
           <MusicCanvas />
-          {s.shown.notes.length === 0 && !s.candidate && s.ready && (
+          {s.shown.notes.length === 0 && !s.candidate && !s.wizard && s.ready && (
             <div class="entry" role="group" aria-label="開始">
               <p>由左往右畫，聽聽你的線條。</p>
+              <button type="button" class="btn btn-ink entry-wizard" onClick={() => startWizard(s)}><Icon name="sparkle" size={18} /><span>帶我一步步做</span></button>
               <div class="entry-row">
                 <button type="button" class="pill" onClick={() => { s.setTool('draw'); document.querySelector<HTMLElement>('.canvas-scroll')?.focus(); }}><Icon name="draw" size={16} /> 畫一筆</button>
                 <button type="button" class="pill" onClick={() => s.rollDice('inspire')}><Icon name="dice" size={16} /> 給我靈感</button>
@@ -216,8 +218,9 @@ export function App() {
               </div>
             </div>
           )}
-          {s.candidate && <CandidateBar onAdjust={() => setPanel(s.candidate?.spec.kind === 'stamp' ? 'stamps' : 'dice')} />}
-          {!s.candidate && (selCount > 0 || s.pending) && (
+          {s.wizard && <WizardPanel onExport={() => setExportOpen(true)} />}
+          {s.candidate && !s.wizard && <CandidateBar onAdjust={() => setPanel(s.candidate?.spec.kind === 'stamp' ? 'stamps' : 'dice')} />}
+          {!s.candidate && !s.wizard && (selCount > 0 || s.pending) && (
             <div class="selbar" role="toolbar" aria-label="選取的音符">
               {s.pending ? (
                 <>
@@ -267,7 +270,7 @@ export function App() {
           <IconButton icon="stop" label="停止並回到開頭" onClick={() => s.stop()} />
           <IconButton icon="loop" label={s.loopOn ? '循環：開' : '循環：關'} pressed={s.loopOn} active={s.loopOn} onClick={() => s.setLoopOn(!s.loopOn)} />
           <IconButton icon="drum" label={s.grooveCfg.on ? '鼓點：開' : '鼓點：關'} pressed={s.grooveCfg.on} active={s.grooveCfg.on} onClick={() => s.setGroove({ on: !s.grooveCfg.on })} />
-          {s.playing && (p.notes.length === 0 || s.listen === 'groove') && s.grooveCfg.on && <span class="transport-state">只有律動</span>}
+          {s.playing && (s.shown.notes.length === 0 || s.listen === 'groove') && s.grooveCfg.on && <span class="transport-state">只有律動</span>}
           {s.playing && s.listen === 'melody' && <span class="transport-state">只聽旋律</span>}
         </div>
         <div class="tempo">
