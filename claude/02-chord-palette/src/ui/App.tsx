@@ -18,7 +18,8 @@ export function App() {
   const [dlg, setDlg] = useState<null | 'works' | 'import' | 'export' | 'wizard'>(null);
   const [tab, setTab] = useState<MobileTab>('lib');
 
-  useEffect(() => { void palette.init(); }, []);
+  // ./#guide (the homepage's 「引導創作」 link) opens 「帶我一步步做」
+  useEffect(() => { void palette.init().then(() => { if (location.hash === '#guide') setDlg('wizard'); }); }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;

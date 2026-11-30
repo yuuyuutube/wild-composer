@@ -42,7 +42,8 @@ export function App() {
   const tempoBase = useRef<typeof s.project | null>(null);
   const toggle = (id: PanelId) => setPanel((p) => (p === id ? null : id));
 
-  useEffect(() => { studio.init(); }, []);
+  // ./#guide (the homepage's 「引導創作」 link) opens the wizard's 「從哪裡開始？」 page
+  useEffect(() => { void studio.init().then(() => { if (location.hash === '#guide') void startWizard(studio); }); }, []);
 
   // global shortcuts
   useEffect(() => {
