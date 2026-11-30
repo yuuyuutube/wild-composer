@@ -19,7 +19,12 @@ export function App() {
   const [tab, setTab] = useState<MobileTab>('lib');
 
   // ./#guide (the homepage's 「引導創作」 link) opens 「帶我一步步做」
-  useEffect(() => { void palette.init().then(() => { if (location.hash === '#guide') setDlg('wizard'); }); }, []);
+  useEffect(() => {
+    const guide = () => { if (location.hash === '#guide' && !palette.wizard) setDlg('wizard'); };
+    void palette.init().then(guide);
+    window.addEventListener('hashchange', guide);
+    return () => window.removeEventListener('hashchange', guide);
+  }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;

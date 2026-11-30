@@ -43,7 +43,12 @@ export function App() {
   const toggle = (id: PanelId) => setPanel((p) => (p === id ? null : id));
 
   // ./#guide (the homepage's 「引導創作」 link) opens the wizard's 「從哪裡開始？」 page
-  useEffect(() => { void studio.init().then(() => { if (location.hash === '#guide') void startWizard(studio); }); }, []);
+  useEffect(() => {
+    const guide = () => { if (location.hash === '#guide' && !studio.wizard) void startWizard(studio); };
+    void studio.init().then(guide);
+    window.addEventListener('hashchange', guide);
+    return () => window.removeEventListener('hashchange', guide);
+  }, []);
 
   // global shortcuts
   useEffect(() => {
