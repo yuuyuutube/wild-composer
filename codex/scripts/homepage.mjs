@@ -1,0 +1,10 @@
+// Group product entrances while retaining links belonging to other implementations.
+export function groupHomepage(home){
+ const main=home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);if(!main)throw Error('首頁缺少 main，未覆寫原首頁');
+ const other=new Map();for(const match of main[1].matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>[\s\S]*?<\/a>/gi)){if(!/^\.?\/?codex(?:\/|$)/.test(match[1]))other.set(match[1],match[0]);}
+ const one=[],two=[];for(const [href,anchor]of other)(/02|chord/i.test(href)?two:one).push(anchor);
+ const card=(href,title)=>`<a href="${href}"><strong>${title}</strong><span>Codex 版</span></a>`;
+ const section=(id,title,cards)=>`<section aria-labelledby="${id}" style="margin-top:24px"><h2 id="${id}" style="font-size:19px;margin:0 0 14px">${title}</h2><div class="grid">${cards.join('')}</div></section>`;
+ const body='<h1>WILD COMPOSER</h1>'+section('project-01','01 · MELODY PAINT 旋律畫布',[card('./codex/','自由創作'),card('./codex/#guide','Wizard 引導創作'),...one])+section('project-02','02 · CHORD PALETTE 和聲調色盤',[card('./codex/02-chord-palette/','自由創作'),card('./codex/02-chord-palette/#guide','Wizard 引導創作'),...two]);
+ return home.replace(main[0],main[0].slice(0,main[0].indexOf('>')+1)+body+'</main>');
+}
