@@ -48,7 +48,7 @@ Date: 2026-12-01. macOS (Darwin 25.5), Node 24.12, Google Chrome 158 (Playwright
 | G30 | ✅ | Reload: backing, guide strength and regions are back (e2e). Old works have no backing → guide off. |
 | G31 | ◐ | Phone emulation: choose and apply a backing by tapping, cards 189×102 px, no sideways scroll (e2e). Strengths, roles and fits are keyboard-operable custom controls. **No screen-reader pass.** |
 | G32 | ✅ | 12 rapid previews / cancels / stop → no session, no pending (e2e). |
-| G33 | — | P1 improvisation recording **not built**. |
+| G33 | ◐ | Wizard 即興 step: a take is timed by the audio clock, one pass of the loop, cancelled safely on blur/leave/back, kept as ONE undo step (e2e WE7/WE7b). **Not built**: recording in the free editor, count-in, overdub onto new voices, latency compensation. |
 | G34 | — | P1 local re-shaping tool **not built** (only 跟著和聲分段／滑). |
 
 ## Listening files (`evaluation/01-phase-1.2/`, details in `manifest.json`)
@@ -76,3 +76,22 @@ Notes chosen per strength (bar starts in ticks): strong `3840:68 (G♯) … 1152
 ## Not verified
 
 How any of it sounds; real phones/tablets; Safari; screen readers; long-run stability with a backing in 01 specifically; cross-track files.
+
+## STEP 4 · wizard with Phase 1.2 entries
+
+`npm run e2e:wizard-1.2` → **18 / 18** (report `evaluation/01-phase-1.2/e2e/wizard-report.json`). The original wizard suite was updated to pick 「從空白開始」 on the new entry page and still passes **12 / 12**. After this step: 01 unit 170/170, v1 42/42, 1.1 28/28, 1.2 21/21.
+
+| ID | What was checked |
+|---|---|
+| WE1 | seven entries; starting keeps the previous work |
+| WE2 | 骰子 route opens on dice phrases; a complete, saved, valid piece |
+| WE3 | 印章 route opens on stamp shapes; previews don't write |
+| WE4 | 律動 route: the backing step previews without writing; the backing stays locked; 14/14 held notes on chord tones |
+| WE5 | 和聲底色 route: an 8-chord card fitted to 4 bars; 上一步 removes it exactly; 跳過 adds nothing; completes |
+| WE6 | 02 作品 route: a file 02 exported (2 bars) loops under a 4-bar piece as a locked backing with a known guide; completes |
+| WE7 | 即興: a recorded pass becomes one card; 6/6 notes are tones of the chord sounding at the press; listening changes nothing; keeping is one undo step; the route completes |
+| WE8 | 空白 route is the original 8 steps; 地板 offers whole backings; one chosen there goes under the existing melody |
+| WE9 | 離開 keeps backing and melody as an ordinary work |
+| WE10 | phone: the 即興 route by tapping; pads 50×44 px; no sideways scroll |
+
+Pieces made by those walks (scripted, not a person): `evaluation/01-phase-1.2/wizard/*.wav|.wild.json` + `manifest.json`. The 即興 take was played by the test with timed synthetic presses.

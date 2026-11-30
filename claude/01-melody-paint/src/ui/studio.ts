@@ -84,6 +84,11 @@ export interface WizardState {
   picked: string | null;
   /** Project at the start of each step, for "上一步". */
   snapshots: Project[];
+  /** Phase 1.2 wizard: where it started and the steps it walks (ids from the step library). */
+  entry?: string;
+  route?: string[];
+  /** Showing the 「從哪裡開始？」 page. */
+  choosing?: boolean;
 }
 
 export interface View {
@@ -198,9 +203,9 @@ class Studio {
   }
   get backingCards(): BackingCard[] { return BACKINGS; }
   /** A blank canvas takes the card's length; a work with a melody keeps its own length (the card repeats or is cut). */
-  private backingFor(card: BackingCard, base = this.project): Project {
+  private backingFor(card: BackingCard, base = this.project, lengthTicks?: number): Project {
     const hasMelody = base.notes.some((n) => !backingTrackIds(base).has(n.trackId));
-    const len = hasMelody ? base.lengthTicks : cardLength(card);
+    const len = lengthTicks ?? (hasMelody ? base.lengthTicks : cardLength(card));
     const perf = harmonyOf(base)?.regions[0]?.perf ?? 'held';
     return applyBacking(base, card, { lengthTicks: len, perf });
   }
@@ -215,11 +220,11 @@ class Studio {
     return `${cb} 小節，作品只有 ${wb} 小節：只用前 ${wb} 格`;
   }
   /** Tap a card: hear it under the work (looping); nothing changes until 套用. */
-  async previewBacking(id: string) {
+  async previewBacking(id: string, lengthTicks?: number) {
     const card = backingById(id);
     if (!card) return;
     this.cancelCandidate();
-    this.preview('backing', `伴奏：${card.name}`, () => this.backingFor(card));
+    this.preview('backing', `伴奏：${card.name}`, () => this.backingFor(card, this.project, lengthTicks));
     this.recentBackings = [id, ...this.recentBackings.filter((x) => x !== id)].slice(0, 3);
     await this.playFromTop();
   }
@@ -230,11 +235,11 @@ class Studio {
     const pick = (pool.length ? pool : BACKINGS)[Math.floor(Math.random() * (pool.length || BACKINGS.length))];
     await this.previewBacking(pick.id);
   }
-  applyBackingNow(id: string) {
+  applyBackingNow(id: string, lengthTicks?: number) {
     const card = backingById(id);
     if (!card) return;
     this.pending = null;
-    this.commit(this.backingFor(card), `伴奏：${card.name}`);
+    this.commit(this.backingFor(card, this.project, lengthTicks), `伴奏：${card.name}`);
     if (isLockedTrack(this.project, this.activeTrackId)) this.activeTrackId = (this.project.tracks.find((t) => !isLockedTrack(this.project, t.id)) ?? this.project.tracks[0]).id;
     this.emit();
   }
@@ -596,6 +601,8 @@ class Studio {
     this.pending = null;
     this.candidate = null;
     this.shownCache = null;
+    // another work is open: the guided mode belonged to the previous one (a route sets it again after this)
+    this.wizard = null;
     this.activeTrackId = (p.tracks.find((t) => !isLockedTrack(p, t.id)) ?? p.tracks[0]).id;
     this.cursorTick = 0;
     this.loopRegion = null;

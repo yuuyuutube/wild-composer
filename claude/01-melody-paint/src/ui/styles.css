@@ -510,3 +510,12 @@ h2, h3 { margin: 0; font-weight: 600; }
 .role-name { display: flex; flex-direction: column; font-weight: 600; }
 .role-name small { font-weight: 400; color: var(--ink-3); font-size: 12px; }
 .pill-solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* ── Phase 1.2 wizard: entries and improvisation pads ── */
+.wizard-entries { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.improv { display: flex; flex-direction: column; gap: 10px; }
+.improv-pads { display: flex; align-items: flex-end; gap: 8px; }
+.improv-pad { flex: 1; min-width: 44px; border: 0; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); cursor: pointer; display: flex; align-items: flex-start; justify-content: center; padding-top: 8px; font-size: 12px; color: var(--ink-3); touch-action: none; user-select: none; -webkit-user-select: none; }
+.improv-pad:active { background: var(--vermilion); color: #fff; transform: translateY(1px); }
+.improv-ctl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--vermilion); display: inline-block; }

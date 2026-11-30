@@ -5,9 +5,13 @@
  *
  * Steps: 身體感 → 顏色 → 主角的聲音 → 第一句 → 第二句 → 地板 → 點綴 → 結尾 → 完成
  * The piece is 4 bars: phrase 1 = bars 1–2, phrase 2 = bar 3, ending = bar 4.
+ *
+ * Phase 1.2: several ways in (blank, dice, stamp, groove, backing, a 02 work,
+ * improvisation). Each way in is a ROUTE through one step library, so every
+ * route is built from the same tested steps; 「從空白開始」 is the original flow.
  */
 import type { JSX } from 'preact';
-import { useMemo } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { engine } from '../audio/engine';
 import { patchFromTimbre, timbreById, TIMBRES } from '../audio/patches';
 import { grooveById } from '../domain/grooves';
@@ -23,6 +27,11 @@ import { GrooveGlyph } from './groovePanel';
 import { Icon } from './icons';
 import { ScaleRing } from './panels';
 import { studio, useStudio, type Studio } from './studio';
+import { backingById } from '../harmony/backings';
+import { CardStrip } from './backingPanel';
+import { improv } from './improv';
+import { harmonyOf } from '../harmony/model';
+import { asNewWork, mergeIntoWork, suggestRoles } from '../harmony/importBacking';
 
 const BAR = TICKS_PER_BAR;
 
@@ -143,6 +152,21 @@ function playPalette(s: Studio, intervals: number[]) {
 
 // ── the steps ──────────────────────────────────────────────────────────
 
+const BACKING_PAGES = [['pop-loop', 'nostalgic', 'city-night'], ['royal', 'return-home', 'minor-start'], ['canon-variant', 'city-night', 'pop-loop']];
+const STAMP_PAGES = [['hill', 'stairs', 'swing'], ['question', 'whisper', 'declare'], ['reply', 'meteor', 'hill']];
+
+/** Backing cards as wizard options: tap = hear it under the work (looping), 下一步 = keep it. Always 4 bars here. */
+function backingOptions(s: Studio, page: number): Option[] {
+  return BACKING_PAGES[page % BACKING_PAGES.length].map((id) => {
+    const c = backingById(id)!;
+    return {
+      id: `backing:${id}`, name: c.name, hint: c.hint, art: <CardStrip card={c} w={96} h={20} />,
+      preview: async () => { await s.previewBacking(id, 4 * BAR); },
+      choose: () => s.applyBackingNow(id, 4 * BAR),
+    };
+  });
+}
+
 const GROOVE_PAGES: Array<Array<[string, string, string]>> = [
   [['lazy', '慢慢走', '鬆鬆的、悶悶的鼓'], ['velvet', '輕輕晃', '有彈性、小鼓晚一點'], ['funk', '跳起來', '密密的、很有精神']],
   [['dream', '飄著走', '很多空間的半速感'], ['bossa', '散步', '輕巧交錯的節奏'], ['jazz', '深夜', '搖擺的 ride 與刷子']],
@@ -153,8 +177,8 @@ const TIMBRE_PAGES = [['amber', 'breath', 'glass'], ['wood', 'whisper', 'reed'],
 const PHRASE_PAGES: Personality[][] = [['hop', 'sigh', 'gaze'], ['wave', 'wander', 'hesitate'], ['unfinished', 'breathe', 'run']];
 const PERS_NAME: Record<Personality, string> = { hop: '小跳步', sigh: '嘆息', gaze: '仰望', wander: '徘徊', wave: '水波', hesitate: '猶豫', run: '奔跑', fall: '墜落', breathe: '呼吸', unfinished: '未完待續' };
 
-export const STEPS: StepDef[] = [
-  {
+const LIB: Record<string, StepDef> = {
+  feel: {
     title: '身體感', question: '想要什麼樣的步伐？', pages: GROOVE_PAGES.length,
     options: (s, page) => [
       ...GROOVE_PAGES[page].map(([id, name, hint]) => {
@@ -173,7 +197,7 @@ export const STEPS: StepDef[] = [
       },
     ],
   },
-  {
+  palette: {
     title: '顏色', question: '哪一種顏色比較像你？', pages: PALETTE_PAGES.length,
     options: (s, page) => PALETTE_PAGES[page].map((id) => {
       const pl = PALETTES.find((x) => x.id === id)!;
@@ -184,14 +208,14 @@ export const STEPS: StepDef[] = [
       };
     }),
   },
-  {
+  timbre: {
     title: '主角的聲音', question: '誰來唱這段旋律？', pages: TIMBRE_PAGES.length,
     options: (s, page) => TIMBRE_PAGES[page].map((id) => {
       const t = TIMBRES.find((x) => x.id === id)!;
       return { id, name: t.name, hint: t.feel, art: <TimbreGlyph t={t} />, preview: () => playScaleWith(s, id), choose: () => s.setTimbre(id, s.project.tracks[0].id) };
     }),
   },
-  {
+  phrase1: {
     title: '第一句', question: '哪一句最像你想說的？', pages: PHRASE_PAGES.length,
     options: (s, page, seed) => PHRASE_PAGES[page]
       .map((p, i) => candidateOption(s, p, PERS_NAME[p], [dice('inspire', p, 2, seed + i * 101, { start: 0 })], undefined, [0, 2 * BAR]))
@@ -202,7 +226,7 @@ export const STEPS: StepDef[] = [
       </button>
     ),
   },
-  {
+  phrase2: {
     title: '第二句', question: '接下來想怎麼說？', pages: 2,
     options: (s, page, seed) => {
       const ref = leadNotes(s, 0, BAR).map((n) => n.id);
@@ -222,9 +246,11 @@ export const STEPS: StepDef[] = [
       return list.filter((o): o is Option => !!o);
     },
   },
-  {
-    title: '地板', question: '要不要在下面墊一個底？', pages: 1,
-    options: (s) => {
+  floor: {
+    title: '地板', question: '要不要在下面墊一個底？', pages: 3,
+    options: (s, page) => {
+      // Phase 1.2: the later pages offer a whole backing (chords + bass) instead of a single low line
+      if (page > 0) return backingOptions(s, page - 1);
       // a little bass line under the 4 bars: home, down, a step up, home
       const steps = [0, -2, -1, 0];
       const under = (id: string) => steps.map((st, b) => stamp(id, b * BAR, { steps: st }));
@@ -236,7 +262,7 @@ export const STEPS: StepDef[] = [
       ].filter((o): o is Option => !!o);
     },
   },
-  {
+  sparkle: {
     title: '點綴', question: '要不要一點光？', pages: 1,
     options: (s) => {
       const longest = [...leadNotes(s)].sort((a, b) => b.durationTicks - a.durationTicks).slice(0, 1).map((n) => n.id);
@@ -249,7 +275,7 @@ export const STEPS: StepDef[] = [
       ].filter((o): o is Option => !!o);
     },
   },
-  {
+  ending: {
     title: '結尾', question: '最後怎麼結束？', pages: 1,
     options: (s) => [
       candidateOption(s, 'period', '句點', [stamp('period', 3 * BAR, { overlap: 'replace' })], '清楚地停下來'),
@@ -257,47 +283,119 @@ export const STEPS: StepDef[] = [
       candidateOption(s, 'suspense', '懸念', [stamp('suspense', 3 * BAR, { overlap: 'replace' })], '停在還沒說完的地方，適合一直循環'),
     ].filter((o): o is Option => !!o),
   },
-];
+  // ── Phase 1.2 steps ──
+  backing: {
+    title: '和聲底色', question: '想在什麼樣的和聲上作畫？', pages: BACKING_PAGES.length,
+    options: (s, page) => backingOptions(s, page),
+  },
+  stamp1: {
+    title: '第一句', question: '從哪一個形狀開始？', pages: STAMP_PAGES.length,
+    options: (s, page) => STAMP_PAGES[page].map((id) => {
+      const st = STAMPS.find((x) => x.id === id)!;
+      return candidateOption(s, id, st.name, [stamp(id, 0), ...(st.lengthTicks <= BAR ? [stamp(id, BAR, { variant: 1 })] : [])], st.hint, [0, 2 * BAR]);
+    }).filter((o): o is Option => !!o),
+  },
+  improv: {
+    title: '即興', question: '跟著伴奏按按看，錄一輪下來', pages: 1,
+    options: (s) => improv.takes.map((t, i): Option => ({
+      id: t.id, name: `第 ${i + 1} 次`, hint: `${t.notes.length} 個音`,
+      art: <PhraseGlyph events={t.notes.map((n) => ({ tick: n.startTick, dur: n.durationTicks, pitch: n.pitch, vel: n.velocity }))} length={s.project.lengthTicks} w={84} h={28} />,
+      preview: async () => { s.preview('improv', `即興：第 ${i + 1} 次`, (b) => ({ ...b, notes: [...b.notes, ...t.notes] })); await playWhole(s); },
+      choose: () => { if (s.pending?.kind === 'improv' && s.pending.label === `即興：第 ${i + 1} 次`) s.applyPending(); else s.commit({ ...s.project, notes: [...s.project.notes, ...t.notes] }, '即興'); },
+    })),
+    extra: (s) => <ImprovPads s={s} />,
+  },
+};
 
-export const LAST_STEP = STEPS.length; // the "done" page
+/** The ways in. Each is a route through the library above (the last page, 「完成」, is added after). */
+export const ENTRIES: Array<{ id: string; name: string; hint: string; icon: string; route: string[] }> = [
+  { id: 'blank', name: '從空白開始', hint: '一步一步：步伐、顏色、聲音、兩句旋律、底、光、結尾', icon: 'plus', route: ['feel', 'palette', 'timbre', 'phrase1', 'phrase2', 'floor', 'sparkle', 'ending'] },
+  { id: 'dice', name: '從靈感骰子開始', hint: '先聽幾句骰出來的旋律，挑一句喜歡的', icon: 'dice', route: ['phrase1', 'feel', 'timbre', 'phrase2', 'floor', 'sparkle', 'ending'] },
+  { id: 'stamp', name: '從旋律印章開始', hint: '先挑一個旋律的形狀', icon: 'stamp', route: ['stamp1', 'feel', 'timbre', 'phrase2', 'floor', 'sparkle', 'ending'] },
+  { id: 'groove', name: '從律動與鼓點開始', hint: '先找到身體的步伐，再墊上和聲', icon: 'drum', route: ['feel', 'backing', 'timbre', 'phrase1', 'phrase2', 'sparkle', 'ending'] },
+  { id: 'backing', name: '從和聲底色開始', hint: '先挑一組和聲，旋律會跟著它', icon: 'chords', route: ['backing', 'feel', 'timbre', 'phrase1', 'phrase2', 'sparkle', 'ending'] },
+  { id: 'from02', name: '從 02 的作品開始', hint: '帶入在和聲調色盤做的和聲，在上面寫旋律', icon: 'upload', route: ['feel', 'timbre', 'phrase1', 'phrase2', 'sparkle', 'ending'] },
+  { id: 'improv', name: '從即興演奏開始', hint: '伴奏循環播放，你按著和聲裡的音即興', icon: 'hand', route: ['backing', 'feel', 'timbre', 'improv', 'sparkle', 'ending'] },
+];
+const routeOf = (w: { route?: string[] }) => w.route ?? ENTRIES[0].route;
+export const stepOf = (w: { step: number; route?: string[] }): StepDef | undefined => LIB[routeOf(w)[w.step]];
+export const lastStep = (w: { route?: string[] }) => routeOf(w).length; // the "done" page
 
 // ── controller ─────────────────────────────────────────────────────────
 
 const newSeed = () => Math.floor(Math.random() * 1_000_000);
 
-export async function startWizard(s: Studio) {
+/** Open the wizard on its 「從哪裡開始？」 page (or straight into a route). */
+export async function startWizard(s: Studio, entry?: string) {
+  if (!entry) {
+    s.cancelCandidate(); s.cancelPending(); improv.reset();
+    s.wizard = { step: 0, page: 0, seed: newSeed(), picked: null, snapshots: [s.project], choosing: true };
+    s.emit();
+    return;
+  }
+  await beginRoute(s, entry);
+}
+
+/** A fresh 4-bar work (the work you came from is kept in 作品) and the chosen route. */
+export async function beginRoute(s: Studio, entry: string, prepared?: (s: Studio) => Promise<boolean>) {
+  const e = ENTRIES.find((x) => x.id === entry) ?? ENTRIES[0];
+  improv.reset();
   if (s.project.notes.length) await s.newWork();
   s.cancelCandidate();
+  s.cancelPending();
   s.clearSel();
   if (s.playing) s.stop();
   const a = s.project.assistance;
   s.amend({ ...s.project, title: '我的小曲', lengthTicks: 4 * BAR, assistance: { ...a, mode: 'greenhouse', ...MODE_DEFAULTS.greenhouse } });
   s.setLoopRegion(null);
-  s.wizard = { step: 0, page: 0, seed: newSeed(), picked: null, snapshots: [s.project] };
+  if (prepared && !(await prepared(s))) { s.wizard = null; s.emit(); return; }
+  s.wizard = { step: 0, page: 0, seed: newSeed(), picked: null, snapshots: [s.project], entry: e.id, route: e.route };
   s.emit();
 }
+
+/** 「從 02 的作品開始」: a 02 file (harmony-only or melody + harmony) becomes the locked backing of a 4-bar work. */
+export async function beginFrom02(s: Studio, text: string | ArrayBuffer) {
+  const r = s.readImport(text);
+  if (!r.ok || !r.project) { s.say(`不能開啟：${r.errors.slice(0, 2).join('；')}`, 'error', 5200); return; }
+  const src = r.project;
+  if (!harmonyOf(src)) { s.say('這個檔案沒有 02 的和聲。可以改用「從空白開始」，或在「和聲」面板指定哪個聲部是伴奏。', 'warn', 6000); return; }
+  await beginRoute(s, 'from02', async (st) => {
+    const roles = suggestRoles(src);
+    // melody voices from 02 come along as melody (editable), never as chords
+    if (src.lengthTicks === 4 * BAR) { await st.loadAsNew({ ...asNewWork(src, roles), title: '我的小曲' }); return true; }
+    const res = mergeIntoWork(st.project, src, roles, src.lengthTicks < 4 * BAR ? 'loop' : 'cut');
+    if ('error' in res) { st.say(res.error, 'warn'); return false; }
+    st.commit(res.project, '從 02 帶來');
+    if (res.note) st.say(`${res.note}。原檔不變。`, 'info', 6000);
+    return true;
+  });
+}
+
 
 function goTo(s: Studio, step: number) {
   const w = s.wizard!;
   const snaps = w.snapshots.slice(0, step);
   snaps[step] = s.project;
-  s.wizard = { step, page: 0, seed: newSeed(), picked: null, snapshots: snaps };
+  s.wizard = { ...w, step, page: 0, seed: newSeed(), picked: null, snapshots: snaps };
   s.emit();
 }
 
 export async function wizardNext(s: Studio, opt: Option | undefined) {
   const w = s.wizard;
   if (!w) return;
+  improv.cancel(s);
   if (opt) await opt.choose();
-  else s.cancelCandidate();
+  else { s.cancelCandidate(); s.cancelPending(); }
   goTo(s, w.step + 1);
-  if (w.step + 1 === LAST_STEP) { s.cancelCandidate(); await playWhole(s); }
+  if (w.step + 1 === lastStep(w)) { s.cancelCandidate(); await playWhole(s); }
 }
 
 export function wizardBack(s: Studio) {
   const w = s.wizard;
   if (!w || w.step === 0) return;
   s.cancelCandidate();
+  s.cancelPending();
+  improv.cancel(s);
   const prev = w.snapshots[w.step - 1];
   if (prev && prev !== s.project) s.commit(prev, '精靈：上一步');
   s.wizard = { ...w, step: w.step - 1, page: 0, seed: newSeed(), picked: null, snapshots: w.snapshots.slice(0, w.step) };
@@ -306,6 +404,8 @@ export function wizardBack(s: Studio) {
 
 export function wizardExit(s: Studio) {
   s.cancelCandidate();
+  s.cancelPending();
+  improv.cancel(s);
   s.wizard = null;
   s.emit();
 }
@@ -315,10 +415,12 @@ export function wizardExit(s: Studio) {
 export function WizardPanel({ onExport }: { onExport: () => void }) {
   const s = useStudio();
   const w = s.wizard;
-  const step = w ? STEPS[w.step] : undefined;
-  // options are built from the work as it is when the step (or batch) is shown
-  const options = useMemo(() => (w && step ? step.options(s, w.page % step.pages, w.seed) : []), [w?.step, w?.page, w?.seed]);
+  const step = w && !w.choosing ? stepOf(w) : undefined;
+  // options are built from the work as it is when the step (or batch) is shown (improv: also when a take is added)
+  const options = useMemo(() => (w && step ? step.options(s, w.page % step.pages, w.seed) : []), [w?.step, w?.page, w?.seed, w?.route, w?.choosing, improv.takes.length]);
   if (!w) return null;
+  if (w.choosing) return <EntryPage />;
+  const LAST_STEP = lastStep(w);
   const picked = options.find((o) => o.id === w.picked);
   const drewOwn = w.picked === 'draw' && leadNotes(s, 0, 2 * BAR).length > 0;
 
@@ -364,7 +466,7 @@ export function WizardPanel({ onExport }: { onExport: () => void }) {
       {step!.extra?.(s)}
       <div class="wizard-foot">
         <button type="button" class="btn" disabled={w.step === 0} onClick={() => wizardBack(s)}><Icon name="left" size={16} /><span>上一步</span></button>
-        {step!.pages > 1 && <button type="button" class="btn" onClick={() => { s.cancelCandidate(); s.wizard = { ...w, page: w.page + 1, seed: newSeed(), picked: null }; s.emit(); }}><Icon name="dice" size={16} /><span>換一批</span></button>}
+        {step!.pages > 1 && <button type="button" class="btn" onClick={() => { s.cancelCandidate(); s.cancelPending(); s.wizard = { ...w, page: w.page + 1, seed: newSeed(), picked: null }; s.emit(); }}><Icon name="dice" size={16} /><span>換一批</span></button>}
         <button type="button" class="btn" onClick={() => wizardNext(s, undefined)}><span>跳過</span></button>
         <button type="button" class="btn btn-ink" disabled={!picked && !drewOwn} onClick={() => wizardNext(s, w.picked === 'draw' ? undefined : picked)}><span>下一步</span><Icon name="right" size={16} /></button>
       </div>
@@ -373,9 +475,76 @@ export function WizardPanel({ onExport }: { onExport: () => void }) {
 }
 
 function Dots({ step }: { step: number }) {
+  const LAST_STEP = studio.wizard ? lastStep(studio.wizard) : 8;
   return (
     <span class="wizard-dots" aria-label={`第 ${Math.min(step + 1, LAST_STEP + 1)} 步，共 ${LAST_STEP + 1} 步`}>
       {Array.from({ length: LAST_STEP + 1 }, (_, i) => <span class={`wd${i < step ? ' is-done' : i === step ? ' is-now' : ''}`} />)}
     </span>
+  );
+}
+
+/** 「從哪裡開始？」 */
+function EntryPage() {
+  const s = useStudio();
+  const fileRef = useRef<HTMLInputElement>(null);
+  return (
+    <section class="wizard" aria-label="精靈：從哪裡開始">
+      <div class="wizard-head">
+        <span class="wizard-title">從哪裡開始？</span>
+        <button type="button" class="wizard-exit" onClick={() => wizardExit(s)}><Icon name="close" size={16} /><span>離開</span></button>
+      </div>
+      <div class="wizard-options wizard-entries">
+        {ENTRIES.map((e) => (
+          <button type="button" class="wizard-card" data-entry={e.id} onClick={() => { if (e.id === 'from02') fileRef.current?.click(); else void beginRoute(s, e.id); }}>
+            <span class="wizard-art"><Icon name={e.icon} size={26} /></span>
+            <span class="wizard-name-row">{e.name}</span>
+            <small>{e.hint}</small>
+          </button>
+        ))}
+      </div>
+      <input ref={fileRef} type="file" accept=".json,.wild.json,application/json" class="sr-only" tabIndex={-1} aria-hidden="true" data-from02
+        onChange={async (e) => { const f = (e.currentTarget as HTMLInputElement).files?.[0]; (e.currentTarget as HTMLInputElement).value = ''; if (f) await beginFrom02(s, await f.arrayBuffer()); }} />
+      <p class="wizard-note">每一種開始都會做出一段 4 小節、可以一直循環的小曲；你現在的作品會留在「作品」裡。</p>
+    </section>
+  );
+}
+
+/** The pads for 「即興」: tones of the chord sounding now; hold for longer notes; one pass = one take. */
+function ImprovPads({ s }: { s: Studio }) {
+  useStudio();
+  const pitches = improv.padPitches(s);
+  const [, force] = useState(0);
+  useEffect(() => {
+    // the pads follow the chord under the playhead
+    let raf = 0;
+    let last = '';
+    const loop = () => { const key = improv.padPitches(s).join(','); if (key !== last) { last = key; force((x) => x + 1); } raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+    const keys = '123456';
+    const down = (e: KeyboardEvent) => { const i = keys.indexOf(e.key); if (i >= 0 && !e.repeat && !(e.target as HTMLElement).closest('input')) { e.preventDefault(); improv.press(s, i); } };
+    const up = (e: KeyboardEvent) => { const i = keys.indexOf(e.key); if (i >= 0) improv.release(s, i); };
+    window.addEventListener('keydown', down);
+    window.addEventListener('keyup', up);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); improv.cancel(s); };
+  }, []);
+  return (
+    <div class="improv">
+      <div class="improv-pads" role="group" aria-label="即興墊：按住發聲（鍵盤 1–6）">
+        {pitches.map((p, i) => (
+          <button type="button" class="improv-pad" aria-label={`第 ${i + 1} 個音`} style={{ height: `${44 + i * 8}px` }} data-pad={i} data-pitch={p}
+            onPointerDown={(e) => { e.preventDefault(); try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); } catch { /* capture is a nicety */ } improv.press(s, i); }}
+            onPointerUp={() => improv.release(s, i)} onPointerCancel={() => improv.release(s, i)} onLostPointerCapture={() => improv.release(s, i)}>
+            <span>{i + 1}</span>
+          </button>
+        ))}
+      </div>
+      <div class="improv-ctl">
+        {improv.recording
+          ? <button type="button" class="btn btn-ink" onClick={() => improv.stop(s)}><Icon name="stop" size={16} /><span>停止（{improv.pending} 個音）</span></button>
+          : <button type="button" class="btn btn-ink" onClick={() => void improv.start(s)}><span class="rec-dot" aria-hidden="true" /><span>錄一輪</span></button>}
+        <button type="button" class={`pill${improv.quantize ? ' is-active' : ''}`} aria-pressed={improv.quantize} onClick={() => { improv.quantize = !improv.quantize; s.emit(); }}>對齊拍子</button>
+      </div>
+      <p class="wizard-note">伴奏會一直循環。按住久一點，音就長一點；錄完一輪會變成上面的一張卡片，可以先聽再決定要不要。也可以用鍵盤 1–6。</p>
+    </div>
   );
 }

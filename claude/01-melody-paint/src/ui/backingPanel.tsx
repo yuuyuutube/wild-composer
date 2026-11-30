@@ -18,7 +18,7 @@ import { TICKS_PER_BAR } from '../domain/types';
 const Q_COLOR: Record<string, string> = { maj: 'dawn', min: 'rain', maj7: 'photo', m7: 'letter', '7': 'question' };
 
 /** The card's chords as a row of painted strips (inversions get a small foot). */
-function CardStrip({ card, w = 132, h = 18 }: { card: BackingCard; w?: number; h?: number }) {
+export function CardStrip({ card, w = 132, h = 18 }: { card: BackingCard; w?: number; h?: number }) {
   const n = card.chords.length;
   const cw = w / n;
   return (

@@ -78,9 +78,39 @@ From the panel's 「從 02 帶進來」, or 匯入 → 「當伴奏，在上面�
 
 ## Deliberately not done (P1 / P2)
 
-- **Real improvisation recording** (Y = pitch on the audio-clock tick, takes, overdub, count-in): the most important P1 item, not built yet.
+- **Improvisation recording in the free editor** (Y = pitch, count-in, overdub onto new voices). A first version exists only inside the wizard's 即興 step (see below).
 - **Local 「試試其他走法」** for a selected passage (lock some notes, several candidates).
 - **Hand-editing region boundaries.** Regions come from the strips or estimation only.
 - **Saved "scenes"** (backing + groove + guide + timbre).
 - **Time-stretching / transposing an imported backing.**
 - **Adaptive accompaniment** (P2).
+
+## Wizard 2.0 (STEP 4, 2026-12-01)
+
+**Ways in.** The wizard opens on 「從哪裡開始？」 with seven entries:
+
+- 空白, 靈感骰子, 旋律印章, 律動與鼓點, 和聲底色, 02 的作品, 即興演奏.
+- Each is a **route through one step library**, so every route is built from the same tested steps.
+- `ENTRIES` (id, words, icon, route) and `LIB` (step definitions) are plain data, so a story version can reword or reorder them without touching the steps.
+- 「從空白開始」 is the original 8-step flow, unchanged. Its 地板 step now offers whole backings on its next pages, so the melody she already wrote can get chords under it.
+
+**Backing step.** Three cards per page. Tapping plays the card looping under the work (a preview; nothing changes). 下一步 keeps it.
+
+- The wizard always works in 4 bars. An 8-chord card (小小旅程) uses its first 4 chords.
+- 上一步 removes it exactly (snapshot); 跳過 adds nothing.
+- Phrases chosen after a backing follow it through the same guide as the free editor: in the e2e, 14/14 held notes landed on chord tones.
+
+**From a 02 work.** Opens a file 02 exported. Its harmony voices become the locked backing; any melody voices come along as editable melody.
+
+- 2 bars → looped to 4.
+- Longer → only the first 4 bars, said so; the source file is unchanged.
+- A file without 02 harmony is refused with a pointer to the panel, where she can assign roles herself.
+
+**Improvisation (即興墊).** The backing loops; up to six pads show the tones of **the chord sounding now** (re-read from the guide at the audio clock's tick, so the pads change with the chords). Holding a pad sounds a note and records it at the transport's real tick.
+
+- **Takes.** A take is one pass of the loop (or until 停止) and becomes a card. Listening to it is a preview; keeping it adds all its notes as **one** undo step. Losing focus, 上一步, 離開 or the next step throws an unfinished take away and releases every voice.
+- **對齊拍子** (default on) rounds to an eighth. It never moves a note into the next chord: a note pressed just before a bar line is rounded back instead. The e2e found this: one note had landed under the wrong chord.
+- **Keyboard.** Keys 1–6 play the pads.
+- **Not claimed.** No latency compensation (the press time is the audio clock's position when the event arrives), no count-in, and takes don't overdub onto separate voices.
+
+**Shared work.** Opening another work closes the wizard (it belonged to the previous one); every entry keeps the work you came from in 作品. Leaving at any point keeps an ordinary work, backing included.

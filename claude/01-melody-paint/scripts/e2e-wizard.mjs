@@ -45,6 +45,7 @@ try {
   const oldKey = await S(page, async () => { const s = window.__studio; await s.newWork(); s.rename('舊的作品'); await s.rollDice(); s.acceptCandidate(); await s.saveNow(); return s.localKey; });
   await btn(page, '作品').click();
   await page.getByRole('button', { name: '用精靈一步步做一首' }).click();
+  await page.locator('[data-entry="blank"]').click();
   await page.waitForTimeout(300);
   const started = await S(page, async () => { const s = window.__studio; return { wiz: s.wizard?.step, key: s.localKey, len: s.project.lengthTicks, notes: s.project.notes.length, mode: s.project.assistance.mode }; });
   check('W1', 'starting the wizard opens a fresh 4-bar work and keeps the previous work', started.wiz === 0 && started.key !== oldKey && started.len === 15360 && started.notes === 0 && started.mode === 'greenhouse', JSON.stringify(started));
@@ -129,6 +130,7 @@ try {
   // leaving mid-way
   await btn(page, '作品').click();
   await page.getByRole('button', { name: '用精靈一步步做一首' }).click();
+  await page.locator('[data-entry="blank"]').click();
   await page.waitForTimeout(200);
   await page.locator('.wizard-card').first().click();
   await btn(page, '下一步').click();
@@ -144,6 +146,7 @@ try {
   await mp.waitForFunction(() => window.__studio?.ready === true);
   await S(mp, () => window.__studio.newWork());
   await mp.getByRole('button', { name: '帶我一步步做' }).tap();
+  await mp.locator('[data-entry="blank"]').tap();
   await mp.waitForTimeout(200);
   for (let i = 0; i < 4; i++) { await mp.locator('.wizard-card').first().tap(); await mp.waitForTimeout(300); await mp.getByRole('button', { name: '下一步', exact: true }).tap(); await mp.waitForTimeout(200); }
   await mp.locator('.wizard').scrollIntoViewIfNeeded();
