@@ -1,0 +1,1594 @@
+{
+  "generatedAt": "2026-11-30T16:03:11.800Z",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Claude/6.28899.6 Chrome/156.0.8078.100 Safari/537.36",
+  "format": "WAV PCM 16-bit, 44.1 kHz, stereo",
+  "files": [
+    {
+      "file": "00-reference-original.wav",
+      "title": "共同旋律：雨後的窗",
+      "tempoBpm": 96,
+      "lengthTicks": 7680,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "Lead",
+          "timbre": "Reference Soft",
+          "rich": false
+        },
+        {
+          "track": "Reply",
+          "timbre": "Reference Bell",
+          "rich": false
+        }
+      ],
+      "renderMode": "portable (WMF additive patches)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 5.05,
+        "peakDb": -13.49,
+        "rmsDb": -27.01,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "source": "starter kit fixtures/melody-reference.wild.json, unchanged",
+      "masterGain": 0.8,
+      "tail": "release tails up to 1.8s after the last note; lengthTicks unchanged"
+    },
+    {
+      "file": "01-reference-clear.wav",
+      "title": "參考旋律 · 清澈",
+      "tempoBpm": 96,
+      "lengthTicks": 7680,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "Lead",
+          "timbre": "Reference Soft",
+          "rich": false
+        },
+        {
+          "track": "Reply",
+          "timbre": "Reference Bell",
+          "rich": false
+        },
+        {
+          "track": "和聲",
+          "timbre": "氈毯琴",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 8.475,
+        "peakDb": -9.41,
+        "rmsDb": -24.38,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "source": "melody-reference.wild.json + 02 harmony (chips placed bar by bar; roots set as listed)",
+      "story": "清澈",
+      "why": "add9、sus2、空五度、三和弦：少張力、空間大，最後落在明亮的三和弦上。",
+      "regions": [
+        {
+          "start": 0,
+          "dur": 1920,
+          "swatch": "開窗",
+          "root": 0,
+          "upper": [
+            52,
+            55,
+            60,
+            62
+          ],
+          "bass": 36,
+          "perf": "rain",
+          "seed": 11,
+          "source": "swatch"
+        },
+        {
+          "start": 1920,
+          "dur": 1920,
+          "swatch": "水面",
+          "root": 7,
+          "upper": [
+            55,
+            57,
+            62
+          ],
+          "bass": 43,
+          "perf": "rain",
+          "seed": 1931,
+          "source": "swatch"
+        },
+        {
+          "start": 3840,
+          "dur": 1920,
+          "swatch": "透明",
+          "root": 9,
+          "upper": [
+            57,
+            64
+          ],
+          "bass": 45,
+          "perf": "rain",
+          "seed": 3851,
+          "source": "swatch"
+        },
+        {
+          "start": 5760,
+          "dur": 1920,
+          "swatch": "晨光",
+          "root": 5,
+          "upper": [
+            57,
+            60,
+            65
+          ],
+          "bass": 41,
+          "perf": "rain",
+          "seed": 5771,
+          "source": "swatch"
+        }
+      ],
+      "melodyUnchanged": true,
+      "fixed": "harmony timbre 氈毯琴, bass 圓木低音, performance 雨落, half-bar spans, same track gains",
+      "wmf": "01-reference-clear.wild.json",
+      "harmonyOnly": "01-reference-clear-harmony.wild.json"
+    },
+    {
+      "file": "02-reference-tender.wav",
+      "title": "參考旋律 · 溫柔曖昧",
+      "tempoBpm": 96,
+      "lengthTicks": 7680,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "Lead",
+          "timbre": "Reference Soft",
+          "rich": false
+        },
+        {
+          "track": "Reply",
+          "timbre": "Reference Bell",
+          "rich": false
+        },
+        {
+          "track": "和聲",
+          "timbre": "氈毯琴",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 8.475,
+        "peakDb": -9.41,
+        "rmsDb": -24.57,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "source": "melody-reference.wild.json + 02 harmony (chips placed bar by bar; roots set as listed)",
+      "story": "溫柔曖昧",
+      "why": "maj7、m7、m9、maj9：每個顏色都帶一點延伸音，柔軟但不完全說清楚。",
+      "regions": [
+        {
+          "start": 0,
+          "dur": 1920,
+          "swatch": "舊照片",
+          "root": 0,
+          "upper": [
+            52,
+            55,
+            59,
+            60
+          ],
+          "bass": 36,
+          "perf": "rain",
+          "seed": 11,
+          "source": "swatch"
+        },
+        {
+          "start": 1920,
+          "dur": 1920,
+          "swatch": "未寄出的信",
+          "root": 2,
+          "upper": [
+            53,
+            57,
+            60,
+            62
+          ],
+          "bass": 38,
+          "perf": "rain",
+          "seed": 1931,
+          "source": "swatch"
+        },
+        {
+          "start": 3840,
+          "dur": 1920,
+          "swatch": "琥珀",
+          "root": 9,
+          "upper": [
+            52,
+            55,
+            57,
+            60,
+            71
+          ],
+          "bass": 45,
+          "perf": "rain",
+          "seed": 3851,
+          "source": "swatch"
+        },
+        {
+          "start": 5760,
+          "dur": 1920,
+          "swatch": "漂浮",
+          "root": 5,
+          "upper": [
+            52,
+            57,
+            60,
+            65,
+            67
+          ],
+          "bass": 41,
+          "perf": "rain",
+          "seed": 5771,
+          "source": "swatch"
+        }
+      ],
+      "melodyUnchanged": true,
+      "fixed": "harmony timbre 氈毯琴, bass 圓木低音, performance 雨落, half-bar spans, same track gains",
+      "wmf": "02-reference-tender.wild.json",
+      "harmonyOnly": "02-reference-tender-harmony.wild.json"
+    },
+    {
+      "file": "03-reference-unresolved.wav",
+      "title": "參考旋律 · 懸而未決",
+      "tempoBpm": 96,
+      "lengthTicks": 7680,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "Lead",
+          "timbre": "Reference Soft",
+          "rich": false
+        },
+        {
+          "track": "Reply",
+          "timbre": "Reference Bell",
+          "rich": false
+        },
+        {
+          "track": "和聲",
+          "timbre": "氈毯琴",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 8.475,
+        "peakDb": -9.65,
+        "rmsDb": -24.57,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "source": "melody-reference.wild.json + 02 harmony (chips placed bar by bar; roots set as listed)",
+      "story": "懸而未決",
+      "why": "#11、半減七、明暗同在的藍窗，最後停在 7sus4：刻意不回家。不是一般的四三和弦循環。",
+      "regions": [
+        {
+          "start": 0,
+          "dur": 1920,
+          "swatch": "月光邊緣",
+          "root": 0,
+          "upper": [
+            52,
+            55,
+            59,
+            60,
+            66
+          ],
+          "bass": 36,
+          "perf": "rain",
+          "seed": 11,
+          "source": "swatch"
+        },
+        {
+          "start": 1920,
+          "dur": 1920,
+          "swatch": "暗門",
+          "root": 2,
+          "upper": [
+            53,
+            56,
+            60,
+            62
+          ],
+          "bass": 38,
+          "perf": "rain",
+          "seed": 1931,
+          "source": "swatch"
+        },
+        {
+          "start": 3840,
+          "dur": 1920,
+          "swatch": "藍窗",
+          "root": 4,
+          "upper": [
+            52,
+            56,
+            62,
+            67
+          ],
+          "bass": 40,
+          "perf": "rain",
+          "seed": 3851,
+          "source": "swatch"
+        },
+        {
+          "start": 5760,
+          "dur": 1920,
+          "swatch": "未說完",
+          "root": 2,
+          "upper": [
+            57,
+            60,
+            62,
+            67
+          ],
+          "bass": 38,
+          "perf": "rain",
+          "seed": 5771,
+          "source": "swatch"
+        }
+      ],
+      "melodyUnchanged": true,
+      "fixed": "harmony timbre 氈毯琴, bass 圓木低音, performance 雨落, half-bar spans, same track gains",
+      "wmf": "03-reference-unresolved.wild.json",
+      "harmonyOnly": "03-reference-unresolved-harmony.wild.json"
+    },
+    {
+      "file": "04-voicing-close.wav",
+      "title": "排列比較 · 靠近",
+      "tempoBpm": 84,
+      "lengthTicks": 7680,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "主旋律",
+          "timbre": "琥珀琴",
+          "rich": true
+        },
+        {
+          "track": "和聲",
+          "timbre": "氈毯琴",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 9.189,
+        "peakDb": -6.42,
+        "rmsDb": -22.38,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "compare": "baseline: close spread, bass on the root",
+      "regions": [
+        {
+          "swatch": "未寄出的信",
+          "root": 2,
+          "upper": [
+            57,
+            60,
+            62,
+            65
+          ],
+          "bass": 38
+        },
+        {
+          "swatch": "舊照片",
+          "root": 5,
+          "upper": [
+            57,
+            60,
+            64,
+            65
+          ],
+          "bass": 41
+        }
+      ]
+    },
+    {
+      "file": "05-voicing-open.wav",
+      "title": "排列比較 · 展開",
+      "tempoBpm": 84,
+      "lengthTicks": 7680,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "主旋律",
+          "timbre": "琥珀琴",
+          "rich": true
+        },
+        {
+          "track": "和聲",
+          "timbre": "氈毯琴",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 9.189,
+        "peakDb": -5.62,
+        "rmsDb": -22.33,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "compare": "only the spread changed (drop-2 open): same pitch classes, same bass",
+      "regions": [
+        {
+          "swatch": "未寄出的信",
+          "root": 2,
+          "upper": [
+            53,
+            60,
+            62,
+            69
+          ],
+          "bass": 38
+        },
+        {
+          "swatch": "舊照片",
+          "root": 5,
+          "upper": [
+            53,
+            60,
+            64,
+            69
+          ],
+          "bass": 41
+        }
+      ]
+    },
+    {
+      "file": "06-voicing-bass.wav",
+      "title": "排列比較 · 換底色",
+      "tempoBpm": 84,
+      "lengthTicks": 7680,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "主旋律",
+          "timbre": "琥珀琴",
+          "rich": true
+        },
+        {
+          "track": "和聲",
+          "timbre": "氈毯琴",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 9.189,
+        "peakDb": -7.81,
+        "rmsDb": -22.38,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "compare": "close as 04; only the bass changed (third in the bass)",
+      "regions": [
+        {
+          "swatch": "未寄出的信",
+          "root": 2,
+          "upper": [
+            57,
+            60,
+            62,
+            65
+          ],
+          "bass": 41
+        },
+        {
+          "swatch": "舊照片",
+          "root": 5,
+          "upper": [
+            57,
+            60,
+            64,
+            65
+          ],
+          "bass": 45
+        }
+      ]
+    },
+    {
+      "file": "07-performance-held.wav",
+      "title": "演奏比較 · 平塗",
+      "tempoBpm": 88,
+      "lengthTicks": 15360,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "主旋律",
+          "timbre": "琥珀琴",
+          "rich": true
+        },
+        {
+          "track": "和聲",
+          "timbre": "氈毯琴",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 14.384,
+        "peakDb": -6.41,
+        "rmsDb": -21.34,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "compare": "平塗: chords held for the whole bar",
+      "regions": [
+        {
+          "swatch": "午後",
+          "root": 0,
+          "upper": [
+            55,
+            57,
+            60,
+            64,
+            74
+          ],
+          "bass": 48
+        },
+        {
+          "swatch": "未寄出的信",
+          "root": 9,
+          "upper": [
+            55,
+            57,
+            60,
+            64
+          ],
+          "bass": 45
+        },
+        {
+          "swatch": "未說完",
+          "root": 7,
+          "upper": [
+            55,
+            60,
+            62,
+            65
+          ],
+          "bass": 43
+        },
+        {
+          "swatch": "舊照片",
+          "root": 5,
+          "upper": [
+            57,
+            60,
+            64,
+            65
+          ],
+          "bass": 41
+        }
+      ]
+    },
+    {
+      "file": "08-performance-flow.wav",
+      "title": "演奏比較 · 雨落",
+      "tempoBpm": 88,
+      "lengthTicks": 15360,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "主旋律",
+          "timbre": "琥珀琴",
+          "rich": true
+        },
+        {
+          "track": "和聲",
+          "timbre": "氈毯琴",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 14.384,
+        "peakDb": -9.05,
+        "rmsDb": -21.03,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "compare": "雨落: low → high arpeggio, same pitches",
+      "regions": [
+        {
+          "swatch": "午後",
+          "root": 0,
+          "upper": [
+            55,
+            57,
+            60,
+            64,
+            74
+          ],
+          "bass": 48
+        },
+        {
+          "swatch": "未寄出的信",
+          "root": 9,
+          "upper": [
+            55,
+            57,
+            60,
+            64
+          ],
+          "bass": 45
+        },
+        {
+          "swatch": "未說完",
+          "root": 7,
+          "upper": [
+            55,
+            60,
+            62,
+            65
+          ],
+          "bass": 43
+        },
+        {
+          "swatch": "舊照片",
+          "root": 5,
+          "upper": [
+            57,
+            60,
+            64,
+            65
+          ],
+          "bass": 41
+        }
+      ]
+    },
+    {
+      "file": "09-performance-groove.wav",
+      "title": "演奏比較 · 搖擺",
+      "tempoBpm": 88,
+      "lengthTicks": 15360,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "主旋律",
+          "timbre": "琥珀琴",
+          "rich": true
+        },
+        {
+          "track": "和聲",
+          "timbre": "氈毯琴",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 14.216,
+        "peakDb": -8.5,
+        "rmsDb": -21.7,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "compare": "搖擺: bass on 1 and 3, chord answers on 2 and 4 (no drums)",
+      "regions": [
+        {
+          "swatch": "午後",
+          "root": 0,
+          "upper": [
+            55,
+            57,
+            60,
+            64,
+            74
+          ],
+          "bass": 48
+        },
+        {
+          "swatch": "未寄出的信",
+          "root": 9,
+          "upper": [
+            55,
+            57,
+            60,
+            64
+          ],
+          "bass": 45
+        },
+        {
+          "swatch": "未說完",
+          "root": 7,
+          "upper": [
+            55,
+            60,
+            62,
+            65
+          ],
+          "bass": 43
+        },
+        {
+          "swatch": "舊照片",
+          "root": 5,
+          "upper": [
+            57,
+            60,
+            64,
+            65
+          ],
+          "bass": 41
+        }
+      ]
+    },
+    {
+      "file": "09-performance-groove-with-drums.wav",
+      "title": "演奏比較 · 搖擺",
+      "tempoBpm": 88,
+      "lengthTicks": 15360,
+      "drums": true,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "主旋律",
+          "timbre": "琥珀琴",
+          "rich": true
+        },
+        {
+          "track": "和聲",
+          "timbre": "氈毯琴",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 14.216,
+        "peakDb": -4.35,
+        "rmsDb": -20.63,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "compare": "same as 09 plus the Velvet Groove (for fun; not part of the controlled comparison)"
+    },
+    {
+      "file": "10-free-pitch.wav",
+      "title": "共同旋律：漂浮的金屬 · 和聲",
+      "tempoBpm": 96,
+      "lengthTicks": 7680,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "Lead",
+          "timbre": "Reference Soft",
+          "rich": false
+        },
+        {
+          "track": "Reply",
+          "timbre": "Reference Bell",
+          "rich": false
+        },
+        {
+          "track": "和聲",
+          "timbre": "氈毯琴",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 8.449,
+        "peakDb": -9.64,
+        "rmsDb": -24.22,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "source": "fixtures/free-pitch.wild.json + zero-gravity suggestion per bar (fractional roots kept)",
+      "regions": [
+        {
+          "start": 0,
+          "dur": 3840,
+          "swatch": "漂浮",
+          "root": 0.88,
+          "upper": [
+            52.88,
+            55.88,
+            59.88,
+            60.88,
+            62.88
+          ],
+          "bass": 36.88,
+          "perf": "breath",
+          "seed": 21,
+          "source": "context"
+        },
+        {
+          "start": 3840,
+          "dur": 3840,
+          "swatch": "薄冰",
+          "root": 8,
+          "upper": [
+            56,
+            61,
+            63
+          ],
+          "bass": 44,
+          "perf": "breath",
+          "seed": 3861,
+          "source": "context"
+        }
+      ],
+      "wmf": "10-free-pitch.wild.json",
+      "harmonyOnly": "10-free-pitch-harmony.wild.json"
+    },
+    {
+      "file": "10-free-pitch-roundtrip.wild.json",
+      "note": "the unmodified fixture after import → export",
+      "semanticEqualToFixture": true
+    },
+    {
+      "file": "originals/original-1-sparse.wav",
+      "title": "留白的房間",
+      "tempoBpm": 72,
+      "lengthTicks": 15360,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "主旋律",
+          "timbre": "琥珀琴",
+          "rich": true
+        },
+        {
+          "track": "和聲",
+          "timbre": "絲絨",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 18.183,
+        "peakDb": -4.95,
+        "rmsDb": -19.78,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "how": "手寫原創旋律（D Dorian 色票）；色票：透明 → 呼吸 → 遠山 → 呼吸 → 薄冰，全部用「留白」演奏、展開排列、絲絨音色。休止是真正的空白（沒有 notes）。",
+      "regions": [
+        {
+          "start": 0,
+          "dur": 3840,
+          "swatch": "透明",
+          "root": 2,
+          "upper": [
+            57,
+            62
+          ],
+          "bass": 38,
+          "perf": "sparse",
+          "seed": 11,
+          "source": "swatch"
+        },
+        {
+          "start": 3840,
+          "dur": 3840,
+          "swatch": "呼吸",
+          "root": 7,
+          "upper": [],
+          "bass": null,
+          "perf": "sparse",
+          "seed": 3851,
+          "source": "swatch"
+        },
+        {
+          "start": 7680,
+          "dur": 3840,
+          "swatch": "遠山",
+          "root": 2,
+          "upper": [
+            50,
+            57,
+            64,
+            71
+          ],
+          "bass": 38,
+          "perf": "sparse",
+          "seed": 7691,
+          "source": "swatch"
+        },
+        {
+          "start": 11520,
+          "dur": 1920,
+          "swatch": "呼吸",
+          "root": 7,
+          "upper": [],
+          "bass": null,
+          "perf": "sparse",
+          "seed": 11531,
+          "source": "swatch"
+        },
+        {
+          "start": 13440,
+          "dur": 1920,
+          "swatch": "薄冰",
+          "root": 2,
+          "upper": [
+            50,
+            57,
+            67
+          ],
+          "bass": 38,
+          "perf": "sparse",
+          "seed": 13451,
+          "source": "swatch"
+        }
+      ],
+      "madeBy": "scripted tool operations (src/eval/assets.ts); not a human play session",
+      "wmf": "originals/original-1-sparse.wild.json"
+    },
+    {
+      "file": "originals/original-2-extended.wav",
+      "title": "藍窗後面",
+      "tempoBpm": 76,
+      "lengthTicks": 15360,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "主旋律",
+          "timbre": "琥珀琴",
+          "rich": true
+        },
+        {
+          "track": "和聲",
+          "timbre": "紙燈籠",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 15.797,
+        "peakDb": -2.35,
+        "rmsDb": -17.96,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "how": "手寫原創旋律（野生模式）；每小節按「找搭配」，依序採用第 2、1、3、1 個候選；第 3 小節再和「藍窗」混色（加入 B 的一個聲音），紙燈籠音色。",
+      "regions": [
+        {
+          "start": 0,
+          "dur": 3840,
+          "swatch": "琥珀",
+          "root": 9,
+          "upper": [
+            52,
+            55,
+            57,
+            60,
+            71
+          ],
+          "bass": 45,
+          "perf": "rain",
+          "seed": 300,
+          "source": "context"
+        },
+        {
+          "start": 3840,
+          "dur": 3840,
+          "swatch": "霧玻璃",
+          "root": 11,
+          "upper": [
+            50,
+            54,
+            57,
+            59,
+            64
+          ],
+          "bass": 35,
+          "perf": "ripple",
+          "seed": 301,
+          "source": "context"
+        },
+        {
+          "start": 7680,
+          "dur": 3840,
+          "swatch": "裂縫",
+          "root": 0,
+          "upper": [
+            54,
+            57,
+            60,
+            63,
+            67
+          ],
+          "bass": 36,
+          "perf": "rain",
+          "seed": 302,
+          "source": "mix"
+        },
+        {
+          "start": 11520,
+          "dur": 3840,
+          "swatch": "霧玻璃",
+          "root": 9,
+          "upper": [
+            52,
+            55,
+            57,
+            60,
+            62
+          ],
+          "bass": 45,
+          "perf": "ripple",
+          "seed": 303,
+          "source": "context"
+        }
+      ],
+      "madeBy": "scripted tool operations (src/eval/assets.ts); not a human play session",
+      "wmf": "originals/original-2-extended.wild.json"
+    },
+    {
+      "file": "wizard/wizard-a.wav",
+      "title": "精靈 A",
+      "tempoBpm": 86,
+      "lengthTicks": 15360,
+      "drums": true,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "主旋律",
+          "timbre": "琥珀琴",
+          "rich": true
+        },
+        {
+          "track": "和聲",
+          "timbre": "氈毯琴",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 14.638,
+        "peakDb": -2.94,
+        "rmsDb": -20.39,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "how": "guided flow (src/wizard/flow.ts), one card per step",
+      "path": [
+        "身體感：Velvet Groove",
+        "聲音：felt",
+        "第 1 格：舊照片",
+        "第 2 格：雨滴",
+        "第 3 格：未寄出的信",
+        "調一格：散開一點",
+        "演奏：平塗",
+        "結尾：回家"
+      ],
+      "regions": [
+        {
+          "start": 0,
+          "dur": 3840,
+          "swatch": "舊照片",
+          "root": 0,
+          "upper": [
+            55,
+            60,
+            64,
+            71
+          ],
+          "bass": 48,
+          "perf": "held",
+          "seed": 103,
+          "source": "swatch"
+        },
+        {
+          "start": 3840,
+          "dur": 3840,
+          "swatch": "雨滴",
+          "root": 4,
+          "upper": [
+            59,
+            64,
+            67
+          ],
+          "bass": 40,
+          "perf": "held",
+          "seed": 104,
+          "source": "context"
+        },
+        {
+          "start": 7680,
+          "dur": 3840,
+          "swatch": "未寄出的信",
+          "root": 9,
+          "upper": [
+            60,
+            64,
+            67,
+            69
+          ],
+          "bass": 45,
+          "perf": "held",
+          "seed": 105,
+          "source": "context"
+        },
+        {
+          "start": 11520,
+          "dur": 3840,
+          "swatch": "晨光",
+          "root": 0,
+          "upper": [
+            60,
+            64,
+            67
+          ],
+          "bass": 48,
+          "perf": "held",
+          "seed": 108,
+          "source": "context"
+        }
+      ],
+      "madeBy": "scripted walk through the wizard steps; not a human session",
+      "wmf": "wizard/wizard-a.wild.json"
+    },
+    {
+      "file": "wizard/wizard-b.wav",
+      "title": "精靈 B",
+      "tempoBpm": 72,
+      "lengthTicks": 15360,
+      "drums": true,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "主旋律",
+          "timbre": "琥珀琴",
+          "rich": true
+        },
+        {
+          "track": "和聲",
+          "timbre": "絲絨",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 18.181,
+        "peakDb": -2.63,
+        "rmsDb": -19.03,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "how": "guided flow (src/wizard/flow.ts), one card per step",
+      "path": [
+        "身體感：Floating",
+        "聲音：velvet",
+        "第 1 格：晨光",
+        "第 2 格：未說完",
+        "第 3 格：未說完",
+        "調一格：厚一點",
+        "演奏：雨落",
+        "結尾：懸著"
+      ],
+      "regions": [
+        {
+          "start": 0,
+          "dur": 3840,
+          "swatch": "晨光",
+          "root": 0,
+          "upper": [
+            55,
+            60,
+            64,
+            67
+          ],
+          "bass": 48,
+          "perf": "rain",
+          "seed": 204,
+          "source": "swatch"
+        },
+        {
+          "start": 3840,
+          "dur": 3840,
+          "swatch": "未說完",
+          "root": 4,
+          "upper": [
+            59,
+            62,
+            64,
+            69
+          ],
+          "bass": 40,
+          "perf": "rain",
+          "seed": 205,
+          "source": "context"
+        },
+        {
+          "start": 7680,
+          "dur": 3840,
+          "swatch": "未說完",
+          "root": 9,
+          "upper": [
+            62,
+            64,
+            67,
+            69
+          ],
+          "bass": 45,
+          "perf": "rain",
+          "seed": 206,
+          "source": "context"
+        },
+        {
+          "start": 11520,
+          "dur": 3840,
+          "swatch": "玻璃碎片",
+          "root": 7,
+          "upper": [
+            62,
+            67,
+            68
+          ],
+          "bass": 43,
+          "perf": "rain",
+          "seed": 209,
+          "source": "context"
+        }
+      ],
+      "madeBy": "scripted walk through the wizard steps; not a human session",
+      "wmf": "wizard/wizard-b.wild.json"
+    },
+    {
+      "file": "wizard/wizard-c.wav",
+      "title": "精靈 C",
+      "tempoBpm": 72,
+      "lengthTicks": 15360,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "主旋律",
+          "timbre": "琥珀琴",
+          "rich": true
+        },
+        {
+          "track": "和聲",
+          "timbre": "琥珀琴",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 13.383,
+        "peakDb": -9.26,
+        "rmsDb": -22.2,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "how": "guided flow (src/wizard/flow.ts), one card per step",
+      "path": [
+        "身體感：不要鼓，慢一點",
+        "聲音：amber",
+        "第 1 格：雨滴",
+        "第 2 格：暗門",
+        "第 3 格：未寄出的信",
+        "調一格：換一個底色",
+        "演奏：搖擺",
+        "結尾：安靜"
+      ],
+      "regions": [
+        {
+          "start": 0,
+          "dur": 3840,
+          "swatch": "雨滴",
+          "root": 0,
+          "upper": [
+            60,
+            63,
+            67
+          ],
+          "bass": 39,
+          "perf": "swing",
+          "seed": 305,
+          "source": "swatch"
+        },
+        {
+          "start": 3840,
+          "dur": 3840,
+          "swatch": "暗門",
+          "root": 9,
+          "upper": [
+            60,
+            63,
+            67,
+            69
+          ],
+          "bass": 45,
+          "perf": "swing",
+          "seed": 306,
+          "source": "context"
+        },
+        {
+          "start": 7680,
+          "dur": 3840,
+          "swatch": "未寄出的信",
+          "root": 4,
+          "upper": [
+            59,
+            62,
+            64,
+            67
+          ],
+          "bass": 40,
+          "perf": "swing",
+          "seed": 307,
+          "source": "context"
+        },
+        {
+          "start": 11520,
+          "dur": 3840,
+          "swatch": "呼吸",
+          "root": 0,
+          "upper": [],
+          "bass": null,
+          "perf": "held",
+          "seed": 1,
+          "source": "swatch"
+        }
+      ],
+      "madeBy": "scripted walk through the wizard steps; not a human session",
+      "wmf": "wizard/wizard-c.wild.json"
+    },
+    {
+      "file": "wizard/wizard-reference-melody.wav",
+      "title": "參考旋律 · 精靈",
+      "tempoBpm": 78,
+      "lengthTicks": 7680,
+      "drums": true,
+      "metronome": false,
+      "voices": [
+        {
+          "track": "Lead",
+          "timbre": "Reference Soft",
+          "rich": false
+        },
+        {
+          "track": "Reply",
+          "timbre": "Reference Bell",
+          "rich": false
+        },
+        {
+          "track": "和聲",
+          "timbre": "氈毯琴",
+          "rich": true
+        },
+        {
+          "track": "低音",
+          "timbre": "圓木低音",
+          "rich": true
+        }
+      ],
+      "renderMode": "rich (patch extension recipe; patches without one play their portable version)",
+      "audio": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bits": 16,
+        "seconds": 9.629,
+        "peakDb": -3.02,
+        "rmsDb": -20.44,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "tested": "rendered offline in Chrome and checked numerically (peak / RMS / non-finite); not listened to by the developer",
+      "how": "guided flow (src/wizard/flow.ts), one card per step",
+      "path": [
+        "身體感：Lazy Afternoon",
+        "聲音：felt",
+        "第 1 格：開窗",
+        "調一格：換一個底色",
+        "演奏：雨落",
+        "結尾：回家"
+      ],
+      "regions": [
+        {
+          "start": 0,
+          "dur": 3840,
+          "swatch": "開窗",
+          "root": 0,
+          "upper": [
+            52,
+            55,
+            60,
+            62
+          ],
+          "bass": 40,
+          "perf": "rain",
+          "seed": 406,
+          "source": "context"
+        },
+        {
+          "start": 3840,
+          "dur": 3840,
+          "swatch": "春風",
+          "root": 0,
+          "upper": [
+            52,
+            55,
+            57,
+            60
+          ],
+          "bass": 36,
+          "perf": "rain",
+          "seed": 409,
+          "source": "context"
+        }
+      ],
+      "madeBy": "scripted walk through the wizard steps; not a human session",
+      "wmf": "wizard/wizard-reference-melody.wild.json"
+    }
+  ]
+}
