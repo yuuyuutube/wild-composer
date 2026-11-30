@@ -1,5 +1,5 @@
 {
-  "when": "2026-11-30T16:02:24.033Z",
+  "when": "2026-11-30T16:25:00.657Z",
   "results": [
     {
       "id": "H01",
@@ -23,7 +23,7 @@
       "id": "H10",
       "name": "three suggestions with different real pitches and different categories",
       "ok": true,
-      "detail": "48|60,67  40|62,64,69  43|62,67,68"
+      "detail": "45|60,64,69  40|62,64,69  40|60,64,68"
     },
     {
       "id": "H06b",
@@ -59,19 +59,19 @@
       "id": "H13",
       "name": "with harmony added, original tracks, patches and notes compare equal one by one",
       "ok": true,
-      "detail": "21 harmony notes"
+      "detail": "20 harmony notes"
     },
     {
       "id": "H24a",
       "name": "merged and harmony-only exports pass the shared schema",
       "ok": true,
-      "detail": "harmony-only: 21 notes"
+      "detail": "harmony-only: 20 notes"
     },
     {
       "id": "H14",
       "name": "原旋律／和聲／合奏 switch what is heard while playing",
       "ok": true,
-      "detail": "{\"melody\":{\"notes\":9},\"harmony\":{\"notes\":21},\"mix\":{\"notes\":30}}"
+      "detail": "{\"melody\":{\"notes\":9},\"harmony\":{\"notes\":20},\"mix\":{\"notes\":29}}"
     },
     {
       "id": "H17",
@@ -125,7 +125,7 @@
       "id": "H24b",
       "name": "both exports open in 01 with every voice and play; the chord timbres are known there",
       "ok": true,
-      "detail": "[{\"t\":4,\"n\":30},{\"t\":2,\"n\":21}]"
+      "detail": "[{\"t\":4,\"n\":29},{\"t\":2,\"n\":20}]"
     },
     {
       "id": "H25",

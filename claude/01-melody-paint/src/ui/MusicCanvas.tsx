@@ -18,6 +18,8 @@ import type { Voice } from '../audio/voice';
 import { studio, useStudio } from './studio';
 import { pigment } from './theme';
 import { sectionTicks, sketchById } from '../domain/sketch';
+import { harmonyOf } from '../harmony/model';
+import { backingOf } from '../harmony/backings';
 
 interface Pt { tick: number; pitch: number; pressure: number }
 
@@ -85,6 +87,41 @@ export function MusicCanvas() {
     g.fillStyle = PAPER;
     g.fillRect(0, 0, W, H);
     const a = proj.assistance;
+    // Phase 1.2 harmony guide: where the backing's tones sit (strong tint = chord tones, faint = colour tones).
+    const guide = studio.guideCfg.show ? studio.guide : null;
+    if (guide) {
+      for (const r of guide.regions) {
+        const x0 = tickToX(r.startTick);
+        const x1 = tickToX(r.endTick);
+        if (x1 < 0 || x0 > W) continue;
+        const paint = r.paint ?? '#7F9BB5';
+        const est = r.confidence !== 'known';
+        for (let pp = s.view.pitchLow; pp <= s.view.pitchHigh; pp++) {
+          const pc = ((pp % 12) + 12) % 12;
+          const core = r.core.includes(pc);
+          if (!core && !r.color.includes(pc)) continue;
+          g.globalAlpha = core ? (est ? 0.16 : 0.24) : 0.08;
+          g.fillStyle = paint;
+          const y = pitchToY(pp);
+          g.fillRect(x0 + 1, y - rowH * 0.42, x1 - x0 - 2, rowH * 0.84);
+        }
+        g.globalAlpha = 1;
+        if (est) {
+          // estimated: a dashed edge says "this is a guess"
+          g.strokeStyle = 'rgba(30,28,26,0.18)'; g.setLineDash([2, 4]); g.lineWidth = 1;
+          g.beginPath(); g.moveTo(Math.round(x0) + 0.5, 0); g.lineTo(Math.round(x0) + 0.5, H); g.stroke(); g.setLineDash([]);
+        }
+      }
+      // spots with no harmony are left plain and say so
+      const hh = harmonyOf(proj);
+      const bk = backingOf(proj);
+      if (bk) {
+        g.font = '12px -apple-system, "Helvetica Neue", "PingFang TC", sans-serif';
+        g.fillStyle = 'rgba(30,28,26,0.32)';
+        for (const r of hh?.regions ?? []) if (!r.upper.length && r.bass === null) g.fillText('此處留白', tickToX(r.start) + 8, H - 10);
+        for (const r of guide.regions) if (r.confidence === 'unknown') g.fillText('自由音群', tickToX(r.startTick) + 8, H - 10);
+      }
+    }
     // pitch rows
     for (let pp = s.view.pitchLow; pp <= s.view.pitchHigh; pp++) {
       const y = Math.round(pitchToY(pp)) + 0.5;
@@ -181,13 +218,18 @@ export function MusicCanvas() {
       g.setLineDash([]);
     }
     const cand = studio.candidate ? new Set(studio.candidate.built.notes.map((n) => n.id)) : null;
-    for (const t of order) {
+    // a locked backing is drawn as a faint ghost first: the melody stays the main subject
+    const locked = studio.lockedTracks;
+    const backFirst = [...order].sort((x, y) => (locked.has(y.id) ? 1 : 0) - (locked.has(x.id) ? 1 : 0));
+    for (const t of backFirst) {
       const idx = tracks.indexOf(t);
       const color = pigment(trackExt(t).color ?? idx);
       const active = t.id === s.activeTrackId;
       const audible = isAudibleTrack(proj, t.id);
+      const ghost = locked.has(t.id);
       for (const n of proj.notes) {
         if (n.trackId !== t.id || cand?.has(n.id)) continue;
+        if (ghost) { g.globalAlpha = audible ? 0.2 : 0.08; drawGhost(g, n, '#5E5850'); g.globalAlpha = 1; continue; }
         drawNote(g, n, color, active ? 1 : 0.42, studio.sel.has(n.id), !audible);
       }
     }
@@ -410,6 +452,23 @@ export function MusicCanvas() {
         g.fillText(String(t / TICKS_PER_BAR + 1), x + 4, 15);
       }
     }
+    // Phase 1.2: the colour band, the region under the playhead lit up
+    const gd = studio.guideCfg.show ? studio.guide : null;
+    if (gd) {
+      for (const r of gd.regions) {
+        const now = ph >= r.startTick && ph < r.endTick && studio.playing;
+        g.globalAlpha = r.confidence === 'unknown' ? 0.15 : now ? 1 : 0.55;
+        g.fillStyle = r.paint ?? '#7F9BB5';
+        const bh = now ? 8 : 5;
+        g.beginPath(); g.roundRect(tickToX(r.startTick) + 1, RH - bh - 1, tickToX(r.endTick) - tickToX(r.startTick) - 2, bh, 2); g.fill();
+        if (s.settings.proScale && r.label && tickToX(r.endTick) - tickToX(r.startTick) > 30) {
+          g.globalAlpha = 0.8; g.fillStyle = '#1E1C1A';
+          g.font = '10px -apple-system, "Helvetica Neue", sans-serif';
+          g.fillText(r.label, tickToX(r.startTick) + 4, RH - 12);
+        }
+      }
+      g.globalAlpha = 1;
+    }
     const x = tickToX(ph);
     g.fillStyle = '#1E1C1A';
     g.beginPath(); g.moveTo(x - 5, 4); g.lineTo(x + 5, 4); g.lineTo(x, 11); g.closePath(); g.fill();
@@ -443,9 +502,10 @@ export function MusicCanvas() {
     const { x, y } = local(e);
     return { tick: clamp(xToTick(x), 0, len), pitch: clamp(yToPitch(y), bottom, top), pressure: pressureOf(e) };
   };
-  const auditionPitch = (raw: number) => {
+  const auditionPitch = (raw: number, tick = 0) => {
     const a = studio.project.assistance;
-    return a.pitchSnap === 'off' ? raw : snapPitch(raw, a);
+    if (a.pitchSnap === 'off') return raw;
+    return studio.guidePicker()?.(raw, tick, 240) ?? snapPitch(raw, a);
   };
   const activePatch = () => studio.project.patches.find((x) => x.id === studio.activeTrack.patchId)!;
 
@@ -455,8 +515,10 @@ export function MusicCanvas() {
     const slopY = noteH / 2 + (gesture.current ? 4 : 7);
     let best: Note | null = null;
     let bestD = Infinity;
+    const locked = studio.lockedTracks;
     for (const n of proj.notes) {
       if (trackFilter && n.trackId !== trackFilter) continue;
+      if (locked.has(n.trackId)) continue;
       const x0 = tickToX(n.startTick) - slopX;
       const x1 = Math.max(tickToX(n.startTick) + noteH * 0.6, tickToX(noteEnd(n))) + slopX;
       if (x < x0 || x > x1) continue;
@@ -482,9 +544,11 @@ export function MusicCanvas() {
     params: studio.brushParams[studio.brush],
     seed,
     secondTrackId: secondTrackId(),
+    // Phase 1.2: the harmony at the tick where each note lands (undefined without a backing)
+    guide: studio.guidePicker(),
   });
 
-  const secondTrackId = () => studio.project.tracks.find((t) => t.id !== studio.activeTrackId)?.id ?? '__twin__';
+  const secondTrackId = () => studio.project.tracks.find((t) => t.id !== studio.activeTrackId && !studio.lockedTracks.has(t.id))?.id ?? '__twin__';
 
   const buildStroke = (pts: Pt[], id: string): Stroke => {
     let lo = Infinity;
@@ -571,7 +635,7 @@ export function MusicCanvas() {
     if (tool === 'draw') {
       const pt = toPt(e);
       const seed = randomSeed();
-      const ge: Gesture = { kind: 'draw', id: e.pointerId, pts: [pt], voice: null, lastSnap: auditionPitch(pt.pitch), ghost: [], t0: performance.now(), seed, ghostDirty: true };
+      const ge: Gesture = { kind: 'draw', id: e.pointerId, pts: [pt], voice: null, lastSnap: auditionPitch(pt.pitch, pt.tick), ghost: [], t0: performance.now(), seed, ghostDirty: true };
       gesture.current = ge;
       ge.ghost = ghostFor(ge);
       drawOverlay();
@@ -629,7 +693,7 @@ export function MusicCanvas() {
       const evs = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [];
       for (const ce of evs.length ? evs : [e]) ge.pts.push(toPt(ce));
       const last = ge.pts[ge.pts.length - 1];
-      const sp = auditionPitch(last.pitch);
+      const sp = auditionPitch(last.pitch, last.tick);
       if (ge.voice && Math.abs(sp - ge.lastSnap) > 1e-6) {
         const now = engine.now();
         const glide = studio.brush === 'ink' ? 0.035 : studio.project.assistance.pitchSnap === 'off' ? 0.01 : 0.004;

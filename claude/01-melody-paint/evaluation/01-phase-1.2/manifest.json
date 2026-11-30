@@ -1,0 +1,686 @@
+{
+  "generatedAt": "2026-11-30T16:26:49.585Z",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Claude/6.28899.6 Chrome/156.0.8078.100 Safari/537.36",
+  "format": "WAV PCM 16-bit 44.1 kHz stereo",
+  "strengthsDiffer": 4,
+  "files": [
+    {
+      "file": "reference-plain",
+      "tempoBpm": 96,
+      "lengthTicks": 7680,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        "Lead: Reference Soft",
+        "Reply: Reference Bell"
+      ],
+      "render": "portable",
+      "backing": null,
+      "audio": {
+        "seconds": 5.05,
+        "peakDb": -13.49,
+        "rmsDb": -27.01,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "how": "fixtures/melody-reference.wild.json, unchanged"
+    },
+    {
+      "file": "reference-pop",
+      "tempoBpm": 96,
+      "lengthTicks": 7680,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        "Lead: Reference Soft",
+        "Reply: Reference Bell",
+        "和聲: 氈毯琴",
+        "低音: 圓木低音"
+      ],
+      "render": "rich (portable where a patch has no recipe)",
+      "backing": {
+        "card": "pop-loop",
+        "source": "preset",
+        "title": "開窗"
+      },
+      "audio": {
+        "seconds": 8.475,
+        "peakDb": -9.83,
+        "rmsDb": -25.29,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "how": "reference + backing card pop-loop; the 4-bar card is cut to the fixture's 2 bars (first two chords), the melody is not touched",
+      "melodyUnchanged": true,
+      "fixed": "backing 氈毯琴 + 圓木低音, held, same gains (0.22 / 0.26) in all three"
+    },
+    {
+      "file": "reference-royal",
+      "tempoBpm": 96,
+      "lengthTicks": 7680,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        "Lead: Reference Soft",
+        "Reply: Reference Bell",
+        "和聲: 氈毯琴",
+        "低音: 圓木低音"
+      ],
+      "render": "rich (portable where a patch has no recipe)",
+      "backing": {
+        "card": "royal",
+        "source": "preset",
+        "title": "青春的陰影"
+      },
+      "audio": {
+        "seconds": 8.475,
+        "peakDb": -9.81,
+        "rmsDb": -25.39,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "how": "reference + backing card royal; the 4-bar card is cut to the fixture's 2 bars (first two chords), the melody is not touched",
+      "melodyUnchanged": true,
+      "fixed": "backing 氈毯琴 + 圓木低音, held, same gains (0.22 / 0.26) in all three"
+    },
+    {
+      "file": "reference-city",
+      "tempoBpm": 96,
+      "lengthTicks": 7680,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        "Lead: Reference Soft",
+        "Reply: Reference Bell",
+        "和聲: 氈毯琴",
+        "低音: 圓木低音"
+      ],
+      "render": "rich (portable where a patch has no recipe)",
+      "backing": {
+        "card": "city-night",
+        "source": "preset",
+        "title": "深夜散步"
+      },
+      "audio": {
+        "seconds": 8.475,
+        "peakDb": -10,
+        "rmsDb": -25.1,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "how": "reference + backing card city-night; the 4-bar card is cut to the fixture's 2 bars (first two chords), the melody is not touched",
+      "melodyUnchanged": true,
+      "fixed": "backing 氈毯琴 + 圓木低音, held, same gains (0.22 / 0.26) in all three"
+    },
+    {
+      "file": "backing-city-night.wild.json",
+      "note": "backing only (harmony + bass voices with 02 strips), 84 BPM, 4 bars — open in 02 or in 01 as a backing"
+    },
+    {
+      "file": "guide-strong",
+      "tempoBpm": 84,
+      "lengthTicks": 15360,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        "主旋律: 琥珀琴",
+        "和聲: 氈毯琴",
+        "低音: 圓木低音"
+      ],
+      "render": "rich (portable where a patch has no recipe)",
+      "backing": {
+        "card": "city-night",
+        "source": "preset",
+        "title": "深夜散步"
+      },
+      "audio": {
+        "seconds": 14.904,
+        "peakDb": -3.23,
+        "rmsDb": -18.78,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "gesture": "g1 rising curve (bar 1) · g2 hovering near G♯ 68.2 (E7) · g3 held 64.1 across bar 2→3 · gap (bar 3, 2nd half) · g4 falling from B♭ 70.2 (C7)",
+      "strength": "strong",
+      "notes": [
+        [
+          0,
+          1579,
+          60
+        ],
+        [
+          1680,
+          677,
+          64
+        ],
+        [
+          2400,
+          1128,
+          65
+        ],
+        [
+          3840,
+          2707,
+          68
+        ],
+        [
+          6720,
+          2482,
+          64
+        ],
+        [
+          11520,
+          2256,
+          70
+        ],
+        [
+          13920,
+          1128,
+          67
+        ]
+      ]
+    },
+    {
+      "file": "guide-flow",
+      "tempoBpm": 84,
+      "lengthTicks": 15360,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        "主旋律: 琥珀琴",
+        "和聲: 氈毯琴",
+        "低音: 圓木低音"
+      ],
+      "render": "rich (portable where a patch has no recipe)",
+      "backing": {
+        "card": "city-night",
+        "source": "preset",
+        "title": "深夜散步"
+      },
+      "audio": {
+        "seconds": 14.904,
+        "peakDb": -3.23,
+        "rmsDb": -18.27,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "gesture": "g1 rising curve (bar 1) · g2 hovering near G♯ 68.2 (E7) · g3 held 64.1 across bar 2→3 · gap (bar 3, 2nd half) · g4 falling from B♭ 70.2 (C7)",
+      "strength": "flow",
+      "notes": [
+        [
+          0,
+          226,
+          60
+        ],
+        [
+          240,
+          1579,
+          62
+        ],
+        [
+          1920,
+          451,
+          64
+        ],
+        [
+          2400,
+          1128,
+          65
+        ],
+        [
+          3840,
+          2707,
+          68
+        ],
+        [
+          6720,
+          2482,
+          64
+        ],
+        [
+          11520,
+          1128,
+          70
+        ],
+        [
+          12720,
+          1354,
+          69
+        ],
+        [
+          14160,
+          677,
+          67
+        ],
+        [
+          14880,
+          226,
+          69
+        ]
+      ]
+    },
+    {
+      "file": "guide-wild",
+      "tempoBpm": 84,
+      "lengthTicks": 15360,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        "主旋律: 琥珀琴",
+        "和聲: 氈毯琴",
+        "低音: 圓木低音"
+      ],
+      "render": "rich (portable where a patch has no recipe)",
+      "backing": {
+        "card": "city-night",
+        "source": "preset",
+        "title": "深夜散步"
+      },
+      "audio": {
+        "seconds": 14.904,
+        "peakDb": -3.23,
+        "rmsDb": -18.6,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "gesture": "g1 rising curve (bar 1) · g2 hovering near G♯ 68.2 (E7) · g3 held 64.1 across bar 2→3 · gap (bar 3, 2nd half) · g4 falling from B♭ 70.2 (C7)",
+      "strength": "wild",
+      "notes": [
+        [
+          0,
+          226,
+          60
+        ],
+        [
+          240,
+          226,
+          61
+        ],
+        [
+          480,
+          1128,
+          62
+        ],
+        [
+          1680,
+          226,
+          63
+        ],
+        [
+          1920,
+          451,
+          64
+        ],
+        [
+          2400,
+          1128,
+          65
+        ],
+        [
+          3840,
+          677,
+          69
+        ],
+        [
+          4560,
+          2030,
+          68
+        ],
+        [
+          6720,
+          2482,
+          64
+        ],
+        [
+          11520,
+          902,
+          70
+        ],
+        [
+          12480,
+          1354,
+          69
+        ],
+        [
+          13920,
+          1128,
+          68
+        ]
+      ]
+    },
+    {
+      "file": "guide-free",
+      "tempoBpm": 84,
+      "lengthTicks": 15360,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        "主旋律: 琥珀琴",
+        "和聲: 氈毯琴",
+        "低音: 圓木低音"
+      ],
+      "render": "rich (portable where a patch has no recipe)",
+      "backing": {
+        "card": "city-night",
+        "source": "preset",
+        "title": "深夜散步"
+      },
+      "audio": {
+        "seconds": 14.904,
+        "peakDb": -2.73,
+        "rmsDb": -18.44,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "gesture": "g1 rising curve (bar 1) · g2 hovering near G♯ 68.2 (E7) · g3 held 64.1 across bar 2→3 · gap (bar 3, 2nd half) · g4 falling from B♭ 70.2 (C7)",
+      "strength": "free",
+      "notes": [
+        [
+          0,
+          226,
+          60
+        ],
+        [
+          240,
+          1579,
+          62
+        ],
+        [
+          1920,
+          451,
+          64
+        ],
+        [
+          2400,
+          1128,
+          65
+        ],
+        [
+          3840,
+          1128,
+          69
+        ],
+        [
+          5040,
+          1128,
+          67
+        ],
+        [
+          6240,
+          451,
+          69
+        ],
+        [
+          6720,
+          2482,
+          64
+        ],
+        [
+          11520,
+          677,
+          71
+        ],
+        [
+          12240,
+          1805,
+          69
+        ],
+        [
+          14160,
+          902,
+          67
+        ]
+      ]
+    },
+    {
+      "file": "guide-raw-baseline",
+      "tempoBpm": 84,
+      "lengthTicks": 15360,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        "主旋律: 琥珀琴",
+        "和聲: 氈毯琴",
+        "低音: 圓木低音"
+      ],
+      "render": "rich (portable where a patch has no recipe)",
+      "backing": {
+        "card": "city-night",
+        "source": "preset",
+        "title": "深夜散步"
+      },
+      "audio": {
+        "seconds": 14.904,
+        "peakDb": -2.73,
+        "rmsDb": -18.44,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "strength": "none (1.1 compiler, palette snapping only)",
+      "notes": [
+        [
+          0,
+          226,
+          60
+        ],
+        [
+          240,
+          1579,
+          62
+        ],
+        [
+          1920,
+          451,
+          64
+        ],
+        [
+          2400,
+          1128,
+          65
+        ],
+        [
+          3840,
+          1128,
+          69
+        ],
+        [
+          5040,
+          1128,
+          67
+        ],
+        [
+          6240,
+          451,
+          69
+        ],
+        [
+          6720,
+          2482,
+          64
+        ],
+        [
+          11520,
+          677,
+          71
+        ],
+        [
+          12240,
+          1805,
+          69
+        ],
+        [
+          14160,
+          902,
+          67
+        ]
+      ]
+    },
+    {
+      "file": "guide-zero-gravity",
+      "tempoBpm": 84,
+      "lengthTicks": 15360,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        "主旋律: 琥珀琴",
+        "和聲: 氈毯琴",
+        "低音: 圓木低音"
+      ],
+      "render": "rich (portable where a patch has no recipe)",
+      "backing": {
+        "card": "city-night",
+        "source": "preset",
+        "title": "深夜散步"
+      },
+      "audio": {
+        "seconds": 14.904,
+        "peakDb": -3.74,
+        "rmsDb": -19.24,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "strength": "strong requested, but zero gravity never snaps: continuous pitch and curves are kept",
+      "fractional": 4,
+      "notes": [
+        [
+          0,
+          3600,
+          60.0215,
+          "curve"
+        ],
+        [
+          3840,
+          2760,
+          68.7919,
+          "curve"
+        ],
+        [
+          6720,
+          2580,
+          64.0999
+        ],
+        [
+          11520,
+          3480,
+          70.3653,
+          "curve"
+        ]
+      ]
+    },
+    {
+      "file": "groove-off",
+      "tempoBpm": 84,
+      "lengthTicks": 15360,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        "主旋律: 琥珀琴",
+        "和聲: 氈毯琴",
+        "低音: 圓木低音"
+      ],
+      "render": "rich (portable where a patch has no recipe)",
+      "backing": {
+        "card": "city-night",
+        "source": "preset",
+        "title": "深夜散步"
+      },
+      "audio": {
+        "seconds": 14.904,
+        "peakDb": -3.23,
+        "rmsDb": -18.27,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "how": "guide-flow piece, backing only"
+    },
+    {
+      "file": "groove-on",
+      "tempoBpm": 84,
+      "lengthTicks": 15360,
+      "drums": true,
+      "metronome": false,
+      "voices": [
+        "主旋律: 琥珀琴",
+        "和聲: 氈毯琴",
+        "低音: 圓木低音"
+      ],
+      "render": "rich (portable where a patch has no recipe)",
+      "backing": {
+        "card": "city-night",
+        "source": "preset",
+        "title": "深夜散步"
+      },
+      "audio": {
+        "seconds": 14.904,
+        "peakDb": -1.95,
+        "rmsDb": -17.88,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "how": "guide-flow piece + Velvet Groove at volume 0.5 (metronome never included)"
+    },
+    {
+      "file": "roundtrip/",
+      "source": "claude/evaluation/02-chord-palette/01-reference-clear-harmony.wild.json (exported by 02)",
+      "sourceNotes": 15,
+      "everySourceNoteUnchanged": true,
+      "addedMelodyNotes": 12,
+      "exportValidAndReadable": true,
+      "stripsKept": true,
+      "crossTrack": "not tested (the other track was not read)"
+    },
+    {
+      "file": "originals/sparse-return-home",
+      "tempoBpm": 76,
+      "lengthTicks": 15360,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        "主旋律: 琥珀琴",
+        "和聲: 氈毯琴",
+        "低音: 圓木低音"
+      ],
+      "render": "rich (portable where a patch has no recipe)",
+      "backing": {
+        "card": "return-home",
+        "source": "preset",
+        "title": "回家的路"
+      },
+      "audio": {
+        "seconds": 16.074,
+        "peakDb": -4.45,
+        "rmsDb": -21.68,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "how": "回家的路 backing played 呼吸 (breath); four short strokes with long silences between them, 自由穿梭"
+    },
+    {
+      "file": "originals/glide-city-night",
+      "tempoBpm": 84,
+      "lengthTicks": 15360,
+      "drums": false,
+      "metronome": false,
+      "voices": [
+        "主旋律: 琥珀琴",
+        "和聲: 氈毯琴",
+        "低音: 圓木低音"
+      ],
+      "render": "rich (portable where a patch has no recipe)",
+      "backing": {
+        "card": "city-night",
+        "source": "preset",
+        "title": "深夜散步"
+      },
+      "audio": {
+        "seconds": 14.904,
+        "peakDb": -4.89,
+        "rmsDb": -20.33,
+        "nonFinite": 0,
+        "safetyScale": 1
+      },
+      "how": "深夜散步 backing (E7 with G♯, C7 with B♭); two zero-gravity ink glides crossing chord changes, kept continuous (no snapping)",
+      "fractional": 2
+    }
+  ]
+}

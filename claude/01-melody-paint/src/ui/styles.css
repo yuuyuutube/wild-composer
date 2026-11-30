@@ -492,3 +492,21 @@ h2, h3 { margin: 0; font-weight: 600; }
   .wizard-foot .btn-ink { grid-column: 1 / -1; order: -1; }
   .wizard-q { font-size: 16px; }
 }
+
+/* ── Phase 1.2: harmony backing ─────────────────────── */
+.panel-backing { width: 420px; }
+.backing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.backing-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; border: 1px solid var(--line-2); background: var(--card); border-radius: 14px; padding: 9px 10px; cursor: pointer; }
+.backing-card:hover { border-color: var(--ink-3); }
+.backing-card.is-active { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.backing-card.is-on .backing-name::after { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--vermilion); margin-left: 6px; vertical-align: middle; }
+.backing-name { font-size: 14px; font-weight: 600; }
+.backing-feel { font-size: 11px; color: var(--ink-2); }
+.backing-len { font-size: 11px; color: var(--ink-3); }
+.layer-row { display: flex; align-items: center; gap: 4px; }
+.layer-row .slider-row { flex: 1; }
+.role-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.role-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.role-name { display: flex; flex-direction: column; font-weight: 600; }
+.role-name small { font-weight: 400; color: var(--ink-3); font-size: 12px; }
+.pill-solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }

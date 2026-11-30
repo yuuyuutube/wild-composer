@@ -9,6 +9,9 @@ import { noteEnd } from './music';
 import { addTrack } from './project';
 import * as ops from './ops';
 import { generateFromReference, generatePhrase, PHRASE_VERSION, type DiceUse, type PhraseEvent, type PhraseOptions } from './phrase';
+import { guideEvents, type GuideProvider, type GuideStrength } from '../harmony/guide';
+import { backingOf } from '../harmony/backings';
+import { harmonyOf } from '../harmony/model';
 import { alignStart, anchorAt, fitRegister, harmonize, nearbyNotes, placePhrase, registerFor, ROLE_VELOCITY, roleOf, thinAgainst, type MagnetSettings, type VoiceRole } from './magnet';
 import { stepPitch } from './scales';
 import { realizeStamp, ROLE_TRACK, STAMP_VERSION, type StampDef } from './stamps';
@@ -64,6 +67,8 @@ export interface BuildCtx {
   activeTrackId: string;
   cursorTick: number;
   previousSignature?: string;
+  /** Phase 1.2: the backing's harmony; new material leans on it (only when the harmony magnet is on). */
+  guide?: { provider: GuideProvider; strength: GuideStrength } | null;
 }
 
 export interface Built {
@@ -235,6 +240,7 @@ function buildDice(p: Project, spec: DiceSpec, ctx: BuildCtx, ref: Note[]): Buil
   evs = shiftSteps(evs, spec.steps, a);
   const others = nearbyNotes(work, start, start + length, target);
   evs = harmonize(evs, others, a, m);
+  if (ctx.guide && m.on && m.harmony && a.pitchSnap !== 'off') evs = guideEvents(evs, ctx.guide.provider, ctx.guide.strength);
   evs = thinAgainst(evs, others, role, m);
   const velScale = m.on && m.space ? ROLE_VELOCITY[role] : 1;
   const notes = toNotes(evs, target, spec.group, { src: 'dice', use: spec.use, t: personality ?? 'any', seed: spec.seed, v: PHRASE_VERSION }, p.lengthTicks, velScale);
@@ -291,6 +297,7 @@ function buildStamp(p: Project, spec: StampSpec, ctx: BuildCtx, ref: Note[]): Bu
   if (!spec.explicitHeight && m.on && m.space && !(st.relative && ref.length)) evs = fitRegister(evs, reg);
   const others = nearbyNotes(work, anchorTick, anchorTick + len, target);
   if (spec.adapt !== 'exact') evs = harmonize(evs, others, a, m);
+  if (spec.adapt !== 'exact' && ctx.guide && m.on && m.harmony && a.pitchSnap !== 'off') evs = guideEvents(evs, ctx.guide.provider, ctx.guide.strength);
   evs = thinAgainst(evs, others, role, m);
   const velScale = m.on && m.space ? ROLE_VELOCITY[role] : 1;
   const notes = toNotes(evs, target, spec.group, { src: spec.sourceId ? 'private-stamp' : 'stamp', t: st.id, variant: spec.variant, v: STAMP_VERSION, ...(spec.sourceId ? { from: spec.sourceId } : {}) }, p.lengthTicks, velScale);
@@ -314,5 +321,7 @@ export function applyCandidate(p: Project, b: Built, overlap: Overlap): Project 
 
 /** Everything a candidate depends on; when it changes the candidate is stale. */
 export function envKey(p: Project, m: MagnetSettings): string {
-  return JSON.stringify([p.tempoBpm, p.lengthTicks, p.assistance, m]);
+  // the backing is part of the environment: changing it makes an open candidate stale (Phase 1.2)
+  const h = harmonyOf(p);
+  return JSON.stringify([p.tempoBpm, p.lengthTicks, p.assistance, m, backingOf(p)?.card ?? backingOf(p)?.title ?? null, h ? h.regions.map((r) => `${r.start}:${r.upper.join(',')}`) : null]);
 }

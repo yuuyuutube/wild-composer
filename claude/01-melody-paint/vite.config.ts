@@ -38,6 +38,8 @@ function evaluationWriter(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [preact(), evaluationWriter()],
+  // dev only: the Phase 1.2 evaluation reads files 02 actually exported (../evaluation/02-chord-palette)
+  server: { fs: { allow: [resolve(__dirname, '..')] } },
   build: {
     target: 'es2022',
     rollupOptions: {

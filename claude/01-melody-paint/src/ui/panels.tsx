@@ -1,3 +1,6 @@
+import { backingOf } from '../harmony/backings';
+import { harmonyOf } from '../harmony/model';
+import { suggestRoles } from '../harmony/importBacking';
 import { useEffect, useState } from 'preact/hooks';
 import { engine } from '../audio/engine';
 import { timbreById, timbreIdOf, TIMBRES } from '../audio/patches';
@@ -286,16 +289,24 @@ export function ExportDialog({ open, onClose }: { open: boolean; onClose: () => 
   const [result, setResult] = useState('');
   const [onlyAudible, setOnlyAudible] = useState(true);
   const [withGroove, setWithGroove] = useState(false);
+  const [scope, setScope] = useState<'all' | 'melody'>('all');
   const p = s.project;
+  const backingIds = new Set(backingOf(p)?.trackIds ?? []);
+  const hasBacking = backingIds.size > 0;
   const hasMute = p.tracks.some((t) => trackExt(t).mute || trackExt(t).solo);
-  const audible = p.tracks.filter((t) => { const anySolo = p.tracks.some((x) => trackExt(x).solo); return anySolo ? trackExt(t).solo : !trackExt(t).mute; }).map((t) => t.id);
-  const losses = midiLosses(p, hasMute && onlyAudible ? audible : undefined);
+  const audibleAll = p.tracks.filter((t) => { const anySolo = p.tracks.some((x) => trackExt(x).solo); return anySolo ? trackExt(t).solo : !trackExt(t).mute; }).map((t) => t.id);
+  const inScope = (ids: string[]) => (scope === 'melody' ? ids.filter((id) => !backingIds.has(id)) : ids);
+  const audible = inScope(audibleAll);
+  const scoped = hasBacking && scope === 'melody';
+  const midiIds = hasMute && onlyAudible ? audible : scoped ? inScope(p.tracks.map((t) => t.id)) : undefined;
+  const losses = midiLosses(p, midiIds);
   useEffect(() => { if (open) { setResult(''); setBusy(null); } }, [open]);
   const sec = ticksToSec(p.lengthTicks, p.tempoBpm);
   const wav = async () => {
     setBusy('wav'); setProgress(0); setResult('');
     try {
-      const r = await s.exportWavFile(hasMute && !onlyAudible ? new Set(p.tracks.map((t) => t.id)) : undefined, setProgress, withGroove);
+      const ids = hasMute && !onlyAudible ? inScope(p.tracks.map((t) => t.id)) : scoped ? audible : undefined;
+      const r = await s.exportWavFile(ids ? new Set(ids) : undefined, setProgress, withGroove);
       download(r.name, r.blob);
       setResult(`已匯出 ${r.name}（${r.seconds.toFixed(1)} 秒，峰值 ${r.peak.toFixed(2)}${r.scaled < 1 ? '，已自動降低音量避免破音' : ''}）`);
     } catch (e) {
@@ -305,6 +316,9 @@ export function ExportDialog({ open, onClose }: { open: boolean; onClose: () => 
   };
   return (
     <Dialog open={open} title="帶走這段旋律" onClose={onClose} wide actions={<button type="button" class="btn" onClick={onClose}>完成</button>}>
+      {hasBacking && (
+        <Segmented label="要帶走什麼" value={scope} options={[{ value: 'all', label: '旋律＋伴奏' }, { value: 'melody', label: '只有旋律' }]} onChange={setScope} />
+      )}
       {hasMute && (
         <Segmented label="匯出哪些聲部" value={onlyAudible ? 'aud' : 'all'} options={[{ value: 'aud', label: '只有聽得到的聲部' }, { value: 'all', label: '全部聲部' }]} onChange={(v) => setOnlyAudible(v === 'aud')} />
       )}
@@ -321,13 +335,13 @@ export function ExportDialog({ open, onClose }: { open: boolean; onClose: () => 
           <h3>MIDI</h3>
           <p>給其他作曲軟體繼續編曲。</p>
           <ul class="loss">{losses.map((l) => <li>{l}</li>)}</ul>
-          <button type="button" class="btn" disabled={!!busy} onClick={() => { const f = s.exportMidiFile(hasMute && onlyAudible ? audible : undefined); download(f.name, f.blob); setResult(`已匯出 ${f.name}`); }}><Icon name="download" size={18} /><span>下載 MIDI</span></button>
+          <button type="button" class="btn" disabled={!!busy} onClick={() => { const f = s.exportMidiFile(midiIds); download(f.name, f.blob); setResult(`已匯出 ${f.name}`); }}><Icon name="download" size={18} /><span>下載 MIDI</span></button>
         </div>
         <div class="export-card">
           <ExportGlyph kind="wild" />
           <h3>.wild.json</h3>
           <p>完整保存筆觸、音符、滑音與音色，之後可以在野生作曲家的工具裡繼續編輯。也是最好的備份。</p>
-          <button type="button" class="btn" disabled={!!busy} onClick={() => { const f = s.exportWildFile(); download(f.name, f.blob); setResult(`已匯出 ${f.name}`); }}><Icon name="download" size={18} /><span>下載 .wild.json</span></button>
+          <button type="button" class="btn" disabled={!!busy} onClick={() => { const f = s.exportWildFile(scoped ? 'melody' : 'all'); download(f.name, f.blob); setResult(`已匯出 ${f.name}${scoped ? '（只有旋律，不含伴奏）' : ''}`); }}><Icon name="download" size={18} /><span>下載 .wild.json</span></button>
         </div>
       </div>
       {result && <p class="export-result" role="status">{result}</p>}
@@ -353,6 +367,7 @@ export function ImportDialog({ result, onClose }: { result: ImportResult | null;
       <>
         <button type="button" class="btn" onClick={onClose}>取消</button>
         <button type="button" class="btn" onClick={() => { s.replaceCurrent(p); onClose(); }}>取代目前作品</button>
+        {harmonyOf(p) && !backingOf(p) && <button type="button" class="btn" title="和聲聲部鎖住當伴奏，其他聲部照原樣當旋律" onClick={() => { void s.importBacking(p, suggestRoles(p), 'new'); onClose(); }}>當伴奏，在上面畫</button>}
         <button type="button" class="btn btn-ink" onClick={() => { s.loadAsNew(p, `已開啟「${p.title}」`); onClose(); }}>開成新作品</button>
       </>
     }>
@@ -362,6 +377,7 @@ export function ImportDialog({ result, onClose }: { result: ImportResult | null;
         <div><dt>筆觸</dt><dd>{(p.strokes ?? []).length} 筆</dd></div>
       </dl>
       {result.warnings.map((w) => <p class="panel-note warn">{w}</p>)}
+      {harmonyOf(p) && !backingOf(p) && <p class="panel-note">這個檔案有 02 的和聲。選「當伴奏，在上面畫」：和聲會鎖住、循環播放，畫布上會出現導引色帶。也可以在「和聲」面板把它加進目前的作品。</p>}
       <p class="panel-note">「取代」可以用復原找回原本的內容。</p>
     </Dialog>
   );

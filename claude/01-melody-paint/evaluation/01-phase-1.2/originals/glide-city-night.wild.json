@@ -1,0 +1,4555 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "melody-an9ghdhub1g",
+  "title": "玻璃上的城市",
+  "ppq": 960,
+  "tempoBpm": 84,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "主旋律",
+      "patchId": "cw-amber",
+      "gain": 0.8
+    },
+    {
+      "id": "harmony",
+      "name": "和聲",
+      "patchId": "cw-felt",
+      "gain": 0.42
+    },
+    {
+      "id": "bass",
+      "name": "低音",
+      "patchId": "cw-roundbass",
+      "gain": 0.45
+    }
+  ],
+  "patches": [
+    {
+      "id": "cw-amber",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.22
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.08
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.04
+          }
+        ],
+        "attackSec": 0.005,
+        "decaySec": 1.2,
+        "sustain": 0.32,
+        "releaseSec": 0.4,
+        "gain": 0.36
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "amber",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 4,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.7
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.16
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.04
+                  }
+                ],
+                "gain": 0.55
+              },
+              {
+                "kind": "fm",
+                "ratio": 1,
+                "index": 2.4,
+                "indexSustain": 0.3,
+                "indexDecay": 0.8,
+                "gain": 0.38
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 7.02,
+                    "amplitude": 1,
+                    "decay": 0.09
+                  }
+                ],
+                "gain": 0.05
+              }
+            ],
+            "env": {
+              "a": 0.004,
+              "d": 1.6,
+              "s": 0.34,
+              "r": 0.45
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 7,
+              "q": 0.6,
+              "env": 2.2,
+              "envDecay": 0.45,
+              "keytrack": 1
+            },
+            "velToBright": 0.6,
+            "space": 0.18,
+            "gain": 0.57
+          }
+        }
+      }
+    },
+    {
+      "id": "cw-felt",
+      "name": "氈毯琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.62
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.24
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.08
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.04
+          }
+        ],
+        "attackSec": 0.006,
+        "decaySec": 2,
+        "sustain": 0.2,
+        "releaseSec": 0.6,
+        "gain": 0.34
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "felt",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 0,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.72
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.22,
+                    "decay": 1.4
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.07,
+                    "decay": 0.7
+                  },
+                  {
+                    "ratio": 4.01,
+                    "amplitude": 0.03,
+                    "decay": 0.35
+                  }
+                ],
+                "gain": 0.78
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 1
+                  }
+                ],
+                "gain": 0.16,
+                "detune": 4
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 2,
+                "q": 1.5,
+                "gain": 0.05,
+                "decay": 0.03
+              }
+            ],
+            "env": {
+              "a": 0.006,
+              "d": 2.6,
+              "s": 0.16,
+              "r": 0.65
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 4,
+              "q": 0.5,
+              "env": 2,
+              "envDecay": 0.5,
+              "keytrack": 1
+            },
+            "velToBright": 0.5,
+            "space": 0.26,
+            "gain": 0.5
+          }
+        }
+      }
+    },
+    {
+      "id": "cw-roundbass",
+      "name": "圓木低音",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.78
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.16
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.05
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.9,
+        "sustain": 0.55,
+        "releaseSec": 0.3,
+        "gain": 0.42
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "roundbass",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 33,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.85
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.2,
+                    "decay": 0.5
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.06,
+                    "decay": 0.2
+                  }
+                ],
+                "gain": 0.85
+              },
+              {
+                "kind": "wave",
+                "wave": "triangle",
+                "gain": 0.18
+              },
+              {
+                "kind": "noise",
+                "filter": "lowpass",
+                "freqRatio": 4,
+                "q": 0.7,
+                "gain": 0.04,
+                "decay": 0.02
+              }
+            ],
+            "env": {
+              "a": 0.01,
+              "d": 1,
+              "s": 0.58,
+              "r": 0.32
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 2.6,
+              "q": 0.8,
+              "env": 1.6,
+              "envDecay": 0.25,
+              "keytrack": 0.3
+            },
+            "drive": 0.08,
+            "space": 0.1,
+            "gain": 0.48
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "hr-an9ghdhub1h.0",
+      "trackId": "bass",
+      "startTick": 0,
+      "durationTicks": 3840,
+      "pitch": 41,
+      "velocity": 0.592
+    },
+    {
+      "id": "hr-an9ghdhub1h.1",
+      "trackId": "harmony",
+      "startTick": 0,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.43
+    },
+    {
+      "id": "hr-an9ghdhub1h.2",
+      "trackId": "harmony",
+      "startTick": 0,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.43
+    },
+    {
+      "id": "hr-an9ghdhub1h.3",
+      "trackId": "harmony",
+      "startTick": 0,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.43
+    },
+    {
+      "id": "hr-an9ghdhub1h.4",
+      "trackId": "harmony",
+      "startTick": 0,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.43
+    },
+    {
+      "id": "hr-an9ghdhub1i.0",
+      "trackId": "bass",
+      "startTick": 3840,
+      "durationTicks": 3840,
+      "pitch": 40,
+      "velocity": 0.592
+    },
+    {
+      "id": "hr-an9ghdhub1i.1",
+      "trackId": "harmony",
+      "startTick": 3840,
+      "durationTicks": 3840,
+      "pitch": 56,
+      "velocity": 0.43
+    },
+    {
+      "id": "hr-an9ghdhub1i.2",
+      "trackId": "harmony",
+      "startTick": 3840,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.43
+    },
+    {
+      "id": "hr-an9ghdhub1i.3",
+      "trackId": "harmony",
+      "startTick": 3840,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.43
+    },
+    {
+      "id": "hr-an9ghdhub1i.4",
+      "trackId": "harmony",
+      "startTick": 3840,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.43
+    },
+    {
+      "id": "hr-an9ghdhub1j.0",
+      "trackId": "bass",
+      "startTick": 7680,
+      "durationTicks": 3840,
+      "pitch": 45,
+      "velocity": 0.592
+    },
+    {
+      "id": "hr-an9ghdhub1j.1",
+      "trackId": "harmony",
+      "startTick": 7680,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.43
+    },
+    {
+      "id": "hr-an9ghdhub1j.2",
+      "trackId": "harmony",
+      "startTick": 7680,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.43
+    },
+    {
+      "id": "hr-an9ghdhub1j.3",
+      "trackId": "harmony",
+      "startTick": 7680,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.43
+    },
+    {
+      "id": "hr-an9ghdhub1j.4",
+      "trackId": "harmony",
+      "startTick": 7680,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.43
+    },
+    {
+      "id": "hr-an9ghdhub1k.0",
+      "trackId": "bass",
+      "startTick": 11520,
+      "durationTicks": 3840,
+      "pitch": 48,
+      "velocity": 0.592
+    },
+    {
+      "id": "hr-an9ghdhub1k.1",
+      "trackId": "harmony",
+      "startTick": 11520,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.43
+    },
+    {
+      "id": "hr-an9ghdhub1k.2",
+      "trackId": "harmony",
+      "startTick": 11520,
+      "durationTicks": 3840,
+      "pitch": 58,
+      "velocity": 0.43
+    },
+    {
+      "id": "hr-an9ghdhub1k.3",
+      "trackId": "harmony",
+      "startTick": 11520,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.43
+    },
+    {
+      "id": "hr-an9ghdhub1k.4",
+      "trackId": "harmony",
+      "startTick": 11520,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.43
+    },
+    {
+      "id": "z1.0",
+      "trackId": "lead",
+      "startTick": 0,
+      "durationTicks": 7400,
+      "pitch": 63.3269,
+      "velocity": 0.72,
+      "sourceStrokeId": "z1",
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 0
+        },
+        {
+          "tickOffset": 210,
+          "semitones": 1.0348
+        },
+        {
+          "tickOffset": 370,
+          "semitones": 1.635
+        },
+        {
+          "tickOffset": 510,
+          "semitones": 1.9686
+        },
+        {
+          "tickOffset": 830,
+          "semitones": 2.4163
+        },
+        {
+          "tickOffset": 980,
+          "semitones": 2.7348
+        },
+        {
+          "tickOffset": 1130,
+          "semitones": 3.2168
+        },
+        {
+          "tickOffset": 1460,
+          "semitones": 4.5199
+        },
+        {
+          "tickOffset": 1550,
+          "semitones": 4.7956
+        },
+        {
+          "tickOffset": 1630,
+          "semitones": 4.9732
+        },
+        {
+          "tickOffset": 1730,
+          "semitones": 5.0969
+        },
+        {
+          "tickOffset": 1830,
+          "semitones": 5.1169
+        },
+        {
+          "tickOffset": 2180,
+          "semitones": 4.8107
+        },
+        {
+          "tickOffset": 2320,
+          "semitones": 4.7725
+        },
+        {
+          "tickOffset": 2450,
+          "semitones": 4.85
+        },
+        {
+          "tickOffset": 2750,
+          "semitones": 5.1964
+        },
+        {
+          "tickOffset": 2910,
+          "semitones": 5.2065
+        },
+        {
+          "tickOffset": 3020,
+          "semitones": 5.0597
+        },
+        {
+          "tickOffset": 3130,
+          "semitones": 4.7838
+        },
+        {
+          "tickOffset": 3490,
+          "semitones": 3.4412
+        },
+        {
+          "tickOffset": 3650,
+          "semitones": 2.9581
+        },
+        {
+          "tickOffset": 3790,
+          "semitones": 2.6858
+        },
+        {
+          "tickOffset": 4100,
+          "semitones": 2.2869
+        },
+        {
+          "tickOffset": 4260,
+          "semitones": 1.9136
+        },
+        {
+          "tickOffset": 4430,
+          "semitones": 1.2583
+        },
+        {
+          "tickOffset": 4780,
+          "semitones": -0.5394
+        },
+        {
+          "tickOffset": 4950,
+          "semitones": -1.2467
+        },
+        {
+          "tickOffset": 5120,
+          "semitones": -1.6954
+        },
+        {
+          "tickOffset": 5450,
+          "semitones": -2.19
+        },
+        {
+          "tickOffset": 5600,
+          "semitones": -2.5283
+        },
+        {
+          "tickOffset": 5750,
+          "semitones": -3.0323
+        },
+        {
+          "tickOffset": 6070,
+          "semitones": -4.3519
+        },
+        {
+          "tickOffset": 6210,
+          "semitones": -4.7827
+        },
+        {
+          "tickOffset": 6320,
+          "semitones": -4.9796
+        },
+        {
+          "tickOffset": 6440,
+          "semitones": -5.0486
+        },
+        {
+          "tickOffset": 6800,
+          "semitones": -4.8153
+        },
+        {
+          "tickOffset": 6950,
+          "semitones": -4.8134
+        },
+        {
+          "tickOffset": 7070,
+          "semitones": -4.9161
+        },
+        {
+          "tickOffset": 7400,
+          "semitones": -5.3481
+        }
+      ]
+    },
+    {
+      "id": "z2.0",
+      "trackId": "lead",
+      "startTick": 7900,
+      "durationTicks": 7100,
+      "pitch": 69.5974,
+      "velocity": 0.72,
+      "sourceStrokeId": "z2",
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 0
+        },
+        {
+          "tickOffset": 7100,
+          "semitones": -3.7316
+        }
+      ]
+    }
+  ],
+  "strokes": [
+    {
+      "id": "z1",
+      "trackId": "lead",
+      "brushId": "ink",
+      "startTick": 0,
+      "endTick": 7400,
+      "pitchLow": 47.5,
+      "pitchHigh": 76.5,
+      "points": [
+        {
+          "x": 0,
+          "y": 0.45517,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.0027,
+          "y": 0.45147,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.00541,
+          "y": 0.44778,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.00811,
+          "y": 0.44411,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.01081,
+          "y": 0.44049,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.01351,
+          "y": 0.4369,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.01622,
+          "y": 0.43338,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.01892,
+          "y": 0.42993,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.02162,
+          "y": 0.42656,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.02432,
+          "y": 0.42328,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.02703,
+          "y": 0.4201,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.02973,
+          "y": 0.41702,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.03243,
+          "y": 0.41406,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.03514,
+          "y": 0.41121,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.03784,
+          "y": 0.40849,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.04054,
+          "y": 0.4059,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.04324,
+          "y": 0.40343,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.04595,
+          "y": 0.4011,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.04865,
+          "y": 0.3989,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.05135,
+          "y": 0.39683,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.05405,
+          "y": 0.39489,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.05676,
+          "y": 0.39308,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.05946,
+          "y": 0.39139,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.06216,
+          "y": 0.38981,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.06486,
+          "y": 0.38835,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.06757,
+          "y": 0.38699,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.07027,
+          "y": 0.38573,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.07297,
+          "y": 0.38456,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.07568,
+          "y": 0.38347,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.07838,
+          "y": 0.38244,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.08108,
+          "y": 0.38147,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.08378,
+          "y": 0.38056,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.08649,
+          "y": 0.37967,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.08919,
+          "y": 0.37881,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.09189,
+          "y": 0.37797,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.09459,
+          "y": 0.37713,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.0973,
+          "y": 0.37627,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.1,
+          "y": 0.3754,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.1027,
+          "y": 0.3745,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.10541,
+          "y": 0.37355,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.10811,
+          "y": 0.37255,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.11081,
+          "y": 0.37149,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.11351,
+          "y": 0.37036,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.11622,
+          "y": 0.36916,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.11892,
+          "y": 0.36787,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.12162,
+          "y": 0.36648,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.12432,
+          "y": 0.365,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.12703,
+          "y": 0.36343,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.12973,
+          "y": 0.36175,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.13243,
+          "y": 0.35996,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.13514,
+          "y": 0.35807,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.13784,
+          "y": 0.35607,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.14054,
+          "y": 0.35397,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.14324,
+          "y": 0.35177,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.14595,
+          "y": 0.34947,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.14865,
+          "y": 0.34708,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.15135,
+          "y": 0.3446,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.15405,
+          "y": 0.34205,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.15676,
+          "y": 0.33942,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.15946,
+          "y": 0.33672,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.16216,
+          "y": 0.33397,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.16486,
+          "y": 0.33118,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.16757,
+          "y": 0.32835,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.17027,
+          "y": 0.3255,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.17297,
+          "y": 0.32264,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.17568,
+          "y": 0.31978,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.17838,
+          "y": 0.31694,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.18108,
+          "y": 0.31411,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.18378,
+          "y": 0.31133,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.18649,
+          "y": 0.30859,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.18919,
+          "y": 0.30592,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.19189,
+          "y": 0.30331,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.19459,
+          "y": 0.30079,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.1973,
+          "y": 0.29837,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.2,
+          "y": 0.29605,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.2027,
+          "y": 0.29384,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.20541,
+          "y": 0.29175,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.20811,
+          "y": 0.28979,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.21081,
+          "y": 0.28797,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.21351,
+          "y": 0.28629,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.21622,
+          "y": 0.28475,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.21892,
+          "y": 0.28337,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.22162,
+          "y": 0.28214,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.22432,
+          "y": 0.28106,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.22703,
+          "y": 0.28013,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.22973,
+          "y": 0.27935,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.23243,
+          "y": 0.27873,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.23514,
+          "y": 0.27825,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.23784,
+          "y": 0.27792,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.24054,
+          "y": 0.27772,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.24324,
+          "y": 0.27766,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.24595,
+          "y": 0.27771,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.24865,
+          "y": 0.27789,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.25135,
+          "y": 0.27817,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.25405,
+          "y": 0.27855,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.25676,
+          "y": 0.27901,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.25946,
+          "y": 0.27955,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.26216,
+          "y": 0.28016,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.26486,
+          "y": 0.28082,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.26757,
+          "y": 0.28152,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.27027,
+          "y": 0.28226,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.27297,
+          "y": 0.28301,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.27568,
+          "y": 0.28377,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.27838,
+          "y": 0.28452,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.28108,
+          "y": 0.28526,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.28378,
+          "y": 0.28597,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.28649,
+          "y": 0.28665,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.28919,
+          "y": 0.28728,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.29189,
+          "y": 0.28786,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.29459,
+          "y": 0.28837,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.2973,
+          "y": 0.28881,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.3,
+          "y": 0.28917,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.3027,
+          "y": 0.28945,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.30541,
+          "y": 0.28965,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.30811,
+          "y": 0.28975,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.31081,
+          "y": 0.28977,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.31351,
+          "y": 0.28969,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.31622,
+          "y": 0.28952,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.31892,
+          "y": 0.28925,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.32162,
+          "y": 0.2889,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.32432,
+          "y": 0.28846,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.32703,
+          "y": 0.28794,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.32973,
+          "y": 0.28734,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.33243,
+          "y": 0.28667,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.33514,
+          "y": 0.28594,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.33784,
+          "y": 0.28516,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.34054,
+          "y": 0.28433,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.34324,
+          "y": 0.28347,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.34595,
+          "y": 0.28258,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.34865,
+          "y": 0.28167,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.35135,
+          "y": 0.28077,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.35405,
+          "y": 0.27987,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.35676,
+          "y": 0.27899,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.35946,
+          "y": 0.27815,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.36216,
+          "y": 0.27734,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.36486,
+          "y": 0.2766,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.36757,
+          "y": 0.27592,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.37027,
+          "y": 0.27532,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.37297,
+          "y": 0.2748,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.37568,
+          "y": 0.27439,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.37838,
+          "y": 0.27408,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.38108,
+          "y": 0.27389,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.38378,
+          "y": 0.27383,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.38649,
+          "y": 0.2739,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.38919,
+          "y": 0.27411,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.39189,
+          "y": 0.27446,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.39459,
+          "y": 0.27496,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.3973,
+          "y": 0.27561,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.4,
+          "y": 0.27641,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.4027,
+          "y": 0.27737,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.40541,
+          "y": 0.27848,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.40811,
+          "y": 0.27975,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.41081,
+          "y": 0.28117,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.41351,
+          "y": 0.28273,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.41622,
+          "y": 0.28443,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.41892,
+          "y": 0.28627,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.42162,
+          "y": 0.28824,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.42432,
+          "y": 0.29033,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.42703,
+          "y": 0.29254,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.42973,
+          "y": 0.29485,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.43243,
+          "y": 0.29725,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.43514,
+          "y": 0.29973,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.43784,
+          "y": 0.30229,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.44054,
+          "y": 0.30491,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.44324,
+          "y": 0.30758,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.44595,
+          "y": 0.31029,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.44865,
+          "y": 0.31302,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.45135,
+          "y": 0.31576,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.45405,
+          "y": 0.31851,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.45676,
+          "y": 0.32124,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.45946,
+          "y": 0.32395,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.46216,
+          "y": 0.32663,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.46486,
+          "y": 0.32926,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.46757,
+          "y": 0.33184,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.47027,
+          "y": 0.33436,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.47297,
+          "y": 0.3368,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.47568,
+          "y": 0.33917,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.47838,
+          "y": 0.34145,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.48108,
+          "y": 0.34364,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.48378,
+          "y": 0.34573,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.48649,
+          "y": 0.34772,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.48919,
+          "y": 0.34961,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.49189,
+          "y": 0.3514,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.49459,
+          "y": 0.35308,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.4973,
+          "y": 0.35466,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.5,
+          "y": 0.35613,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.5027,
+          "y": 0.35751,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.50541,
+          "y": 0.3588,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.50811,
+          "y": 0.36,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.51081,
+          "y": 0.36111,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.51351,
+          "y": 0.36215,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.51622,
+          "y": 0.36313,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.51892,
+          "y": 0.36404,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.52162,
+          "y": 0.3649,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.52432,
+          "y": 0.36573,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.52703,
+          "y": 0.36652,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.52973,
+          "y": 0.3673,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.53243,
+          "y": 0.36807,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.53514,
+          "y": 0.36885,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.53784,
+          "y": 0.36964,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.54054,
+          "y": 0.37046,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.54324,
+          "y": 0.37132,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.54595,
+          "y": 0.37223,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.54865,
+          "y": 0.37321,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.55135,
+          "y": 0.37425,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.55405,
+          "y": 0.37537,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.55676,
+          "y": 0.37659,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.55946,
+          "y": 0.3779,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.56216,
+          "y": 0.37932,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.56486,
+          "y": 0.38086,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.56757,
+          "y": 0.38251,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.57027,
+          "y": 0.38429,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.57297,
+          "y": 0.3862,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.57568,
+          "y": 0.38824,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.57838,
+          "y": 0.39041,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.58108,
+          "y": 0.39272,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.58378,
+          "y": 0.39516,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.58649,
+          "y": 0.39774,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.58919,
+          "y": 0.40044,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.59189,
+          "y": 0.40326,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.59459,
+          "y": 0.40621,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.5973,
+          "y": 0.40927,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.6,
+          "y": 0.41244,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.6027,
+          "y": 0.41571,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.60541,
+          "y": 0.41907,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.60811,
+          "y": 0.42251,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.61081,
+          "y": 0.42602,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.61351,
+          "y": 0.4296,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.61622,
+          "y": 0.43322,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.61892,
+          "y": 0.43688,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.62162,
+          "y": 0.44056,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.62432,
+          "y": 0.44426,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.62703,
+          "y": 0.44796,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.62973,
+          "y": 0.45164,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.63243,
+          "y": 0.45531,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.63514,
+          "y": 0.45893,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.63784,
+          "y": 0.46251,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.64054,
+          "y": 0.46604,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.64324,
+          "y": 0.46949,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.64595,
+          "y": 0.47286,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.64865,
+          "y": 0.47615,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.65135,
+          "y": 0.47933,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.65405,
+          "y": 0.48242,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.65676,
+          "y": 0.48539,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.65946,
+          "y": 0.48824,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.66216,
+          "y": 0.49098,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.66486,
+          "y": 0.49358,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.66757,
+          "y": 0.49606,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.67027,
+          "y": 0.49841,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.67297,
+          "y": 0.50063,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.67568,
+          "y": 0.50272,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.67838,
+          "y": 0.50468,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.68108,
+          "y": 0.50652,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.68378,
+          "y": 0.50823,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.68649,
+          "y": 0.50984,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.68919,
+          "y": 0.51133,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.69189,
+          "y": 0.51272,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.69459,
+          "y": 0.51402,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.6973,
+          "y": 0.51523,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.7,
+          "y": 0.51637,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.7027,
+          "y": 0.51744,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.70541,
+          "y": 0.51845,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.70811,
+          "y": 0.51942,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.71081,
+          "y": 0.52036,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.71351,
+          "y": 0.52128,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.71622,
+          "y": 0.52218,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.71892,
+          "y": 0.52309,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.72162,
+          "y": 0.52401,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.72432,
+          "y": 0.52495,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.72703,
+          "y": 0.52592,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.72973,
+          "y": 0.52694,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.73243,
+          "y": 0.52802,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.73514,
+          "y": 0.52916,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.73784,
+          "y": 0.53037,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.74054,
+          "y": 0.53166,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.74324,
+          "y": 0.53304,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.74595,
+          "y": 0.53451,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.74865,
+          "y": 0.53608,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.75135,
+          "y": 0.53775,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.75405,
+          "y": 0.53953,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.75676,
+          "y": 0.54141,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.75946,
+          "y": 0.5434,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.76216,
+          "y": 0.54549,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.76486,
+          "y": 0.5477,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.76757,
+          "y": 0.55,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.77027,
+          "y": 0.5524,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.77297,
+          "y": 0.5549,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.77568,
+          "y": 0.55748,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.77838,
+          "y": 0.56014,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.78108,
+          "y": 0.56288,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.78378,
+          "y": 0.56568,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.78649,
+          "y": 0.56854,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.78919,
+          "y": 0.57144,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.79189,
+          "y": 0.57438,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.79459,
+          "y": 0.57734,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.7973,
+          "y": 0.58031,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.8,
+          "y": 0.58328,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.8027,
+          "y": 0.58624,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.80541,
+          "y": 0.58917,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.80811,
+          "y": 0.59207,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.81081,
+          "y": 0.59491,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.81351,
+          "y": 0.5977,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.81622,
+          "y": 0.60041,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.81892,
+          "y": 0.60304,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.82162,
+          "y": 0.60558,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.82432,
+          "y": 0.60802,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.82703,
+          "y": 0.61034,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.82973,
+          "y": 0.61254,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.83243,
+          "y": 0.61461,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.83514,
+          "y": 0.61654,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.83784,
+          "y": 0.61834,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.84054,
+          "y": 0.61999,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.84324,
+          "y": 0.62149,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.84595,
+          "y": 0.62284,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.84865,
+          "y": 0.62404,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.85135,
+          "y": 0.62508,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.85405,
+          "y": 0.62598,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.85676,
+          "y": 0.62672,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.85946,
+          "y": 0.62732,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.86216,
+          "y": 0.62778,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.86486,
+          "y": 0.6281,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.86757,
+          "y": 0.62829,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.87027,
+          "y": 0.62836,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.87297,
+          "y": 0.62832,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.87568,
+          "y": 0.62817,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.87838,
+          "y": 0.62792,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.88108,
+          "y": 0.62759,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.88378,
+          "y": 0.62718,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.88649,
+          "y": 0.62671,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.88919,
+          "y": 0.62619,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.89189,
+          "y": 0.62563,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.89459,
+          "y": 0.62504,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.8973,
+          "y": 0.62443,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.9,
+          "y": 0.62382,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.9027,
+          "y": 0.62321,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.90541,
+          "y": 0.62262,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.90811,
+          "y": 0.62206,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.91081,
+          "y": 0.62153,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.91351,
+          "y": 0.62105,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.91622,
+          "y": 0.62063,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.91892,
+          "y": 0.62028,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.92162,
+          "y": 0.61999,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.92432,
+          "y": 0.61978,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.92703,
+          "y": 0.61966,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.92973,
+          "y": 0.61962,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.93243,
+          "y": 0.61967,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.93514,
+          "y": 0.61982,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.93784,
+          "y": 0.62006,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.94054,
+          "y": 0.62039,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.94324,
+          "y": 0.62081,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.94595,
+          "y": 0.62132,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.94865,
+          "y": 0.62192,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.95135,
+          "y": 0.6226,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.95405,
+          "y": 0.62335,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.95676,
+          "y": 0.62418,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.95946,
+          "y": 0.62506,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.96216,
+          "y": 0.626,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.96486,
+          "y": 0.62698,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.96757,
+          "y": 0.628,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.97027,
+          "y": 0.62904,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.97297,
+          "y": 0.63009,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.97568,
+          "y": 0.63115,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.97838,
+          "y": 0.63219,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.98108,
+          "y": 0.63322,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.98378,
+          "y": 0.63421,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.98649,
+          "y": 0.63515,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.98919,
+          "y": 0.63604,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.99189,
+          "y": 0.63686,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.99459,
+          "y": 0.6376,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.9973,
+          "y": 0.63825,
+          "pressure": 0.5
+        },
+        {
+          "x": 1,
+          "y": 0.6388,
+          "pressure": 0.5
+        }
+      ],
+      "extensions": {
+        "claude.wild-composer": {
+          "brushVersion": 1
+        }
+      }
+    },
+    {
+      "id": "z2",
+      "trackId": "lead",
+      "brushId": "ink",
+      "startTick": 7900,
+      "endTick": 15000,
+      "pitchLow": 47.5,
+      "pitchHigh": 76.5,
+      "points": [
+        {
+          "x": 0,
+          "y": 0.23793,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.00282,
+          "y": 0.23829,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.00563,
+          "y": 0.23866,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.00845,
+          "y": 0.23902,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.01127,
+          "y": 0.23938,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.01408,
+          "y": 0.23975,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.0169,
+          "y": 0.24011,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.01972,
+          "y": 0.24047,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.02254,
+          "y": 0.24083,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.02535,
+          "y": 0.2412,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.02817,
+          "y": 0.24156,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.03099,
+          "y": 0.24192,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.0338,
+          "y": 0.24229,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.03662,
+          "y": 0.24265,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.03944,
+          "y": 0.24301,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.04225,
+          "y": 0.24338,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.04507,
+          "y": 0.24374,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.04789,
+          "y": 0.2441,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.0507,
+          "y": 0.24446,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.05352,
+          "y": 0.24483,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.05634,
+          "y": 0.24519,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.05915,
+          "y": 0.24555,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.06197,
+          "y": 0.24592,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.06479,
+          "y": 0.24628,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.06761,
+          "y": 0.24664,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.07042,
+          "y": 0.24701,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.07324,
+          "y": 0.24737,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.07606,
+          "y": 0.24773,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.07887,
+          "y": 0.24809,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.08169,
+          "y": 0.24846,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.08451,
+          "y": 0.24882,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.08732,
+          "y": 0.24918,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.09014,
+          "y": 0.24955,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.09296,
+          "y": 0.24991,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.09577,
+          "y": 0.25027,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.09859,
+          "y": 0.25064,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.10141,
+          "y": 0.251,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.10423,
+          "y": 0.25136,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.10704,
+          "y": 0.25172,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.10986,
+          "y": 0.25209,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.11268,
+          "y": 0.25245,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.11549,
+          "y": 0.25281,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.11831,
+          "y": 0.25318,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.12113,
+          "y": 0.25354,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.12394,
+          "y": 0.2539,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.12676,
+          "y": 0.25426,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.12958,
+          "y": 0.25463,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.13239,
+          "y": 0.25499,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.13521,
+          "y": 0.25535,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.13803,
+          "y": 0.25572,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.14085,
+          "y": 0.25608,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.14366,
+          "y": 0.25644,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.14648,
+          "y": 0.25681,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.1493,
+          "y": 0.25717,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.15211,
+          "y": 0.25753,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.15493,
+          "y": 0.25789,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.15775,
+          "y": 0.25826,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.16056,
+          "y": 0.25862,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.16338,
+          "y": 0.25898,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.1662,
+          "y": 0.25935,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.16901,
+          "y": 0.25971,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.17183,
+          "y": 0.26007,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.17465,
+          "y": 0.26044,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.17746,
+          "y": 0.2608,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.18028,
+          "y": 0.26116,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.1831,
+          "y": 0.26152,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.18592,
+          "y": 0.26189,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.18873,
+          "y": 0.26225,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.19155,
+          "y": 0.26261,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.19437,
+          "y": 0.26298,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.19718,
+          "y": 0.26334,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.2,
+          "y": 0.2637,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.20282,
+          "y": 0.26407,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.20563,
+          "y": 0.26443,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.20845,
+          "y": 0.26479,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.21127,
+          "y": 0.26515,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.21408,
+          "y": 0.26552,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.2169,
+          "y": 0.26588,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.21972,
+          "y": 0.26624,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.22254,
+          "y": 0.26661,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.22535,
+          "y": 0.26697,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.22817,
+          "y": 0.26733,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.23099,
+          "y": 0.2677,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.2338,
+          "y": 0.26806,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.23662,
+          "y": 0.26842,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.23944,
+          "y": 0.26878,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.24225,
+          "y": 0.26915,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.24507,
+          "y": 0.26951,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.24789,
+          "y": 0.26987,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.2507,
+          "y": 0.27024,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.25352,
+          "y": 0.2706,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.25634,
+          "y": 0.27096,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.25915,
+          "y": 0.27132,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.26197,
+          "y": 0.27169,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.26479,
+          "y": 0.27205,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.26761,
+          "y": 0.27241,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.27042,
+          "y": 0.27278,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.27324,
+          "y": 0.27314,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.27606,
+          "y": 0.2735,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.27887,
+          "y": 0.27387,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.28169,
+          "y": 0.27423,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.28451,
+          "y": 0.27459,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.28732,
+          "y": 0.27495,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.29014,
+          "y": 0.27532,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.29296,
+          "y": 0.27568,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.29577,
+          "y": 0.27604,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.29859,
+          "y": 0.27641,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.30141,
+          "y": 0.27677,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.30423,
+          "y": 0.27713,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.30704,
+          "y": 0.2775,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.30986,
+          "y": 0.27786,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.31268,
+          "y": 0.27822,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.31549,
+          "y": 0.27858,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.31831,
+          "y": 0.27895,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.32113,
+          "y": 0.27931,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.32394,
+          "y": 0.27967,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.32676,
+          "y": 0.28004,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.32958,
+          "y": 0.2804,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.33239,
+          "y": 0.28076,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.33521,
+          "y": 0.28113,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.33803,
+          "y": 0.28149,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.34085,
+          "y": 0.28185,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.34366,
+          "y": 0.28221,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.34648,
+          "y": 0.28258,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.3493,
+          "y": 0.28294,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.35211,
+          "y": 0.2833,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.35493,
+          "y": 0.28367,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.35775,
+          "y": 0.28403,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.36056,
+          "y": 0.28439,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.36338,
+          "y": 0.28475,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.3662,
+          "y": 0.28512,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.36901,
+          "y": 0.28548,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.37183,
+          "y": 0.28584,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.37465,
+          "y": 0.28621,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.37746,
+          "y": 0.28657,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.38028,
+          "y": 0.28693,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.3831,
+          "y": 0.2873,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.38592,
+          "y": 0.28766,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.38873,
+          "y": 0.28802,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.39155,
+          "y": 0.28838,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.39437,
+          "y": 0.28875,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.39718,
+          "y": 0.28911,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.4,
+          "y": 0.28947,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.40282,
+          "y": 0.28984,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.40563,
+          "y": 0.2902,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.40845,
+          "y": 0.29056,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.41127,
+          "y": 0.29093,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.41408,
+          "y": 0.29129,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.4169,
+          "y": 0.29165,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.41972,
+          "y": 0.29201,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.42254,
+          "y": 0.29238,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.42535,
+          "y": 0.29274,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.42817,
+          "y": 0.2931,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.43099,
+          "y": 0.29347,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.4338,
+          "y": 0.29383,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.43662,
+          "y": 0.29419,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.43944,
+          "y": 0.29456,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.44225,
+          "y": 0.29492,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.44507,
+          "y": 0.29528,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.44789,
+          "y": 0.29564,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.4507,
+          "y": 0.29601,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.45352,
+          "y": 0.29637,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.45634,
+          "y": 0.29673,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.45915,
+          "y": 0.2971,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.46197,
+          "y": 0.29746,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.46479,
+          "y": 0.29782,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.46761,
+          "y": 0.29819,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.47042,
+          "y": 0.29855,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.47324,
+          "y": 0.29891,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.47606,
+          "y": 0.29927,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.47887,
+          "y": 0.29964,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.48169,
+          "y": 0.3,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.48451,
+          "y": 0.30036,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.48732,
+          "y": 0.30073,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.49014,
+          "y": 0.30109,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.49296,
+          "y": 0.30145,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.49577,
+          "y": 0.30181,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.49859,
+          "y": 0.30218,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.50141,
+          "y": 0.30254,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.50423,
+          "y": 0.3029,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.50704,
+          "y": 0.30327,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.50986,
+          "y": 0.30363,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.51268,
+          "y": 0.30399,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.51549,
+          "y": 0.30436,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.51831,
+          "y": 0.30472,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.52113,
+          "y": 0.30508,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.52394,
+          "y": 0.30544,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.52676,
+          "y": 0.30581,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.52958,
+          "y": 0.30617,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.53239,
+          "y": 0.30653,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.53521,
+          "y": 0.3069,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.53803,
+          "y": 0.30726,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.54085,
+          "y": 0.30762,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.54366,
+          "y": 0.30799,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.54648,
+          "y": 0.30835,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.5493,
+          "y": 0.30871,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.55211,
+          "y": 0.30907,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.55493,
+          "y": 0.30944,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.55775,
+          "y": 0.3098,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.56056,
+          "y": 0.31016,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.56338,
+          "y": 0.31053,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.5662,
+          "y": 0.31089,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.56901,
+          "y": 0.31125,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.57183,
+          "y": 0.31162,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.57465,
+          "y": 0.31198,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.57746,
+          "y": 0.31234,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.58028,
+          "y": 0.3127,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.5831,
+          "y": 0.31307,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.58592,
+          "y": 0.31343,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.58873,
+          "y": 0.31379,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.59155,
+          "y": 0.31416,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.59437,
+          "y": 0.31452,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.59718,
+          "y": 0.31488,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.6,
+          "y": 0.31525,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.60282,
+          "y": 0.31561,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.60563,
+          "y": 0.31597,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.60845,
+          "y": 0.31633,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.61127,
+          "y": 0.3167,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.61408,
+          "y": 0.31706,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.6169,
+          "y": 0.31742,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.61972,
+          "y": 0.31779,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.62254,
+          "y": 0.31815,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.62535,
+          "y": 0.31851,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.62817,
+          "y": 0.31887,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.63099,
+          "y": 0.31924,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.6338,
+          "y": 0.3196,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.63662,
+          "y": 0.31996,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.63944,
+          "y": 0.32033,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.64225,
+          "y": 0.32069,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.64507,
+          "y": 0.32105,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.64789,
+          "y": 0.32142,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.6507,
+          "y": 0.32178,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.65352,
+          "y": 0.32214,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.65634,
+          "y": 0.3225,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.65915,
+          "y": 0.32287,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.66197,
+          "y": 0.32323,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.66479,
+          "y": 0.32359,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.66761,
+          "y": 0.32396,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.67042,
+          "y": 0.32432,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.67324,
+          "y": 0.32468,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.67606,
+          "y": 0.32505,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.67887,
+          "y": 0.32541,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.68169,
+          "y": 0.32577,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.68451,
+          "y": 0.32613,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.68732,
+          "y": 0.3265,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.69014,
+          "y": 0.32686,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.69296,
+          "y": 0.32722,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.69577,
+          "y": 0.32759,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.69859,
+          "y": 0.32795,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.70141,
+          "y": 0.32831,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.70423,
+          "y": 0.32868,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.70704,
+          "y": 0.32904,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.70986,
+          "y": 0.3294,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.71268,
+          "y": 0.32976,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.71549,
+          "y": 0.33013,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.71831,
+          "y": 0.33049,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.72113,
+          "y": 0.33085,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.72394,
+          "y": 0.33122,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.72676,
+          "y": 0.33158,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.72958,
+          "y": 0.33194,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.73239,
+          "y": 0.3323,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.73521,
+          "y": 0.33267,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.73803,
+          "y": 0.33303,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.74085,
+          "y": 0.33339,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.74366,
+          "y": 0.33376,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.74648,
+          "y": 0.33412,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.7493,
+          "y": 0.33448,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.75211,
+          "y": 0.33485,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.75493,
+          "y": 0.33521,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.75775,
+          "y": 0.33557,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.76056,
+          "y": 0.33593,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.76338,
+          "y": 0.3363,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.7662,
+          "y": 0.33666,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.76901,
+          "y": 0.33702,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.77183,
+          "y": 0.33739,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.77465,
+          "y": 0.33775,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.77746,
+          "y": 0.33811,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.78028,
+          "y": 0.33848,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.7831,
+          "y": 0.33884,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.78592,
+          "y": 0.3392,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.78873,
+          "y": 0.33956,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.79155,
+          "y": 0.33993,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.79437,
+          "y": 0.34029,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.79718,
+          "y": 0.34065,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.8,
+          "y": 0.34102,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.80282,
+          "y": 0.34138,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.80563,
+          "y": 0.34174,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.80845,
+          "y": 0.34211,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.81127,
+          "y": 0.34247,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.81408,
+          "y": 0.34283,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.8169,
+          "y": 0.34319,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.81972,
+          "y": 0.34356,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.82254,
+          "y": 0.34392,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.82535,
+          "y": 0.34428,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.82817,
+          "y": 0.34465,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.83099,
+          "y": 0.34501,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.8338,
+          "y": 0.34537,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.83662,
+          "y": 0.34574,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.83944,
+          "y": 0.3461,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.84225,
+          "y": 0.34646,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.84507,
+          "y": 0.34682,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.84789,
+          "y": 0.34719,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.8507,
+          "y": 0.34755,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.85352,
+          "y": 0.34791,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.85634,
+          "y": 0.34828,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.85915,
+          "y": 0.34864,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.86197,
+          "y": 0.349,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.86479,
+          "y": 0.34936,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.86761,
+          "y": 0.34973,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.87042,
+          "y": 0.35009,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.87324,
+          "y": 0.35045,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.87606,
+          "y": 0.35082,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.87887,
+          "y": 0.35118,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.88169,
+          "y": 0.35154,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.88451,
+          "y": 0.35191,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.88732,
+          "y": 0.35227,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.89014,
+          "y": 0.35263,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.89296,
+          "y": 0.35299,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.89577,
+          "y": 0.35336,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.89859,
+          "y": 0.35372,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.90141,
+          "y": 0.35408,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.90423,
+          "y": 0.35445,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.90704,
+          "y": 0.35481,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.90986,
+          "y": 0.35517,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.91268,
+          "y": 0.35554,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.91549,
+          "y": 0.3559,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.91831,
+          "y": 0.35626,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.92113,
+          "y": 0.35662,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.92394,
+          "y": 0.35699,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.92676,
+          "y": 0.35735,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.92958,
+          "y": 0.35771,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.93239,
+          "y": 0.35808,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.93521,
+          "y": 0.35844,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.93803,
+          "y": 0.3588,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.94085,
+          "y": 0.35917,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.94366,
+          "y": 0.35953,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.94648,
+          "y": 0.35989,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.9493,
+          "y": 0.36025,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.95211,
+          "y": 0.36062,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.95493,
+          "y": 0.36098,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.95775,
+          "y": 0.36134,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.96056,
+          "y": 0.36171,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.96338,
+          "y": 0.36207,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.9662,
+          "y": 0.36243,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.96901,
+          "y": 0.36279,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.97183,
+          "y": 0.36316,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.97465,
+          "y": 0.36352,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.97746,
+          "y": 0.36388,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.98028,
+          "y": 0.36425,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.9831,
+          "y": 0.36461,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.98592,
+          "y": 0.36497,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.98873,
+          "y": 0.36534,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.99155,
+          "y": 0.3657,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.99437,
+          "y": 0.36606,
+          "pressure": 0.5
+        },
+        {
+          "x": 0.99718,
+          "y": 0.36642,
+          "pressure": 0.5
+        },
+        {
+          "x": 1,
+          "y": 0.36679,
+          "pressure": 0.5
+        }
+      ],
+      "extensions": {
+        "claude.wild-composer": {
+          "brushVersion": 1
+        }
+      }
+    }
+  ],
+  "assistance": {
+    "mode": "zero-gravity",
+    "pitchSnap": "off",
+    "timeSnapTicks": 0,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11
+    ]
+  },
+  "extensions": {
+    "claude.wild-composer": {
+      "harmony": {
+        "version": 1,
+        "harmonyTrackId": "harmony",
+        "bassTrackId": "bass",
+        "regions": [
+          {
+            "id": "hr-an9ghdhub1h",
+            "start": 0,
+            "dur": 3840,
+            "swatch": {
+              "id": "photo",
+              "name": "舊照片",
+              "color": "#D9A9A0",
+              "intervals": [
+                0,
+                4,
+                7,
+                11
+              ],
+              "family": "soft"
+            },
+            "root": 5,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 58
+            },
+            "upper": [
+              53,
+              57,
+              60,
+              64
+            ],
+            "bass": 41,
+            "perf": "held",
+            "velocity": 0.8,
+            "seed": 7,
+            "noteIds": [
+              "hr-an9ghdhub1h.0",
+              "hr-an9ghdhub1h.1",
+              "hr-an9ghdhub1h.2",
+              "hr-an9ghdhub1h.3",
+              "hr-an9ghdhub1h.4"
+            ],
+            "source": {
+              "kind": "swatch",
+              "reason": "Fmaj7"
+            },
+            "edited": false
+          },
+          {
+            "id": "hr-an9ghdhub1i",
+            "start": 3840,
+            "dur": 3840,
+            "swatch": {
+              "id": "question",
+              "name": "問號",
+              "color": "#E07A3F",
+              "intervals": [
+                0,
+                4,
+                7,
+                10
+              ],
+              "family": "tension"
+            },
+            "root": 4,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 58
+            },
+            "upper": [
+              56,
+              59,
+              62,
+              64
+            ],
+            "bass": 40,
+            "perf": "held",
+            "velocity": 0.8,
+            "seed": 8,
+            "noteIds": [
+              "hr-an9ghdhub1i.0",
+              "hr-an9ghdhub1i.1",
+              "hr-an9ghdhub1i.2",
+              "hr-an9ghdhub1i.3",
+              "hr-an9ghdhub1i.4"
+            ],
+            "source": {
+              "kind": "swatch",
+              "reason": "E7"
+            },
+            "edited": false
+          },
+          {
+            "id": "hr-an9ghdhub1j",
+            "start": 7680,
+            "dur": 3840,
+            "swatch": {
+              "id": "letter",
+              "name": "未寄出的信",
+              "color": "#A88FB0",
+              "intervals": [
+                0,
+                3,
+                7,
+                10
+              ],
+              "family": "soft"
+            },
+            "root": 9,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 58
+            },
+            "upper": [
+              55,
+              57,
+              60,
+              64
+            ],
+            "bass": 45,
+            "perf": "held",
+            "velocity": 0.8,
+            "seed": 9,
+            "noteIds": [
+              "hr-an9ghdhub1j.0",
+              "hr-an9ghdhub1j.1",
+              "hr-an9ghdhub1j.2",
+              "hr-an9ghdhub1j.3",
+              "hr-an9ghdhub1j.4"
+            ],
+            "source": {
+              "kind": "swatch",
+              "reason": "Am7"
+            },
+            "edited": false
+          },
+          {
+            "id": "hr-an9ghdhub1k",
+            "start": 11520,
+            "dur": 3840,
+            "swatch": {
+              "id": "question",
+              "name": "問號",
+              "color": "#E07A3F",
+              "intervals": [
+                0,
+                4,
+                7,
+                10
+              ],
+              "family": "tension"
+            },
+            "root": 0,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 58
+            },
+            "upper": [
+              55,
+              58,
+              60,
+              64
+            ],
+            "bass": 48,
+            "perf": "held",
+            "velocity": 0.8,
+            "seed": 10,
+            "noteIds": [
+              "hr-an9ghdhub1k.0",
+              "hr-an9ghdhub1k.1",
+              "hr-an9ghdhub1k.2",
+              "hr-an9ghdhub1k.3",
+              "hr-an9ghdhub1k.4"
+            ],
+            "source": {
+              "kind": "swatch",
+              "reason": "C7"
+            },
+            "edited": false
+          }
+        ]
+      },
+      "backing": {
+        "version": 1,
+        "trackIds": [
+          "harmony",
+          "bass"
+        ],
+        "source": "preset",
+        "card": "city-night",
+        "title": "深夜散步",
+        "repeats": 1
+      }
+    }
+  }
+}

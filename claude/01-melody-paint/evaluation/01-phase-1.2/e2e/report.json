@@ -1,0 +1,131 @@
+{
+  "when": "2026-11-30T16:23:26.836Z",
+  "results": [
+    {
+      "id": "G01",
+      "name": "a work without a backing: no guide, drawing works as in 1.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G02",
+      "name": "7 backing cards; tapping one plays it under the work without changing it; 套用 applies it",
+      "ok": true,
+      "detail": "{\"b\":\"city-night\",\"len\":15360,\"regions\":4,\"active\":\"lead\"}"
+    },
+    {
+      "id": "G19",
+      "name": "drawing while the backing loops: playback never stops, the new notes are in the work",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G08",
+      "name": "notes take the harmony of the bar they land in (bar 2), not the playhead's",
+      "ok": true,
+      "detail": "playhead was at 1005; [{\"t\":4080,\"p\":62,\"core\":true,\"region\":1}]"
+    },
+    {
+      "id": "G20",
+      "name": "locked backing is never selected or made active; mute, lock and guide display are independent and reversible",
+      "ok": true,
+      "detail": "{\"selLocked\":0,\"activeStays\":true,\"muted\":true,\"stillLocked\":true,\"hidden\":true,\"back\":true}"
+    },
+    {
+      "id": "G21",
+      "name": "A/B: another backing is heard under the same melody; cancelling leaves the work as it was",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G14",
+      "name": "replacing the backing never touches the accepted melody notes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G17",
+      "name": "an open dice candidate is stale (or dropped) once the backing changes",
+      "ok": true,
+      "detail": "gone"
+    },
+    {
+      "id": "G15",
+      "name": "dice in different chord regions land their held / on-beat notes on that region's chord tones",
+      "ok": true,
+      "detail": "[{\"at\":0,\"n\":8,\"onCore\":4,\"longs\":4},{\"at\":7680,\"n\":10,\"onCore\":4,\"longs\":4}]"
+    },
+    {
+      "id": "G13",
+      "name": "a long note across a chord change is kept whole; 跟著和聲分段 is only a preview until 套用",
+      "ok": true,
+      "detail": "{\"pending\":\"follow-split\",\"parts\":2,\"real\":1}"
+    },
+    {
+      "id": "G26",
+      "name": "melody-only and full exports pass the shared schema; melody-only has no backing voices",
+      "ok": true,
+      "detail": "1 / 21 notes"
+    },
+    {
+      "id": "G28",
+      "name": "three WAV scopes render (melody / + backing / + drums), all under full scale",
+      "ok": true,
+      "detail": "{\"melodyOnly\":{\"format\":\"wild-music\",\"version\":\"0.1.0\",\"kind\":\"melody\",\"id\":\"melody-qy0yh8dhu7\",\"title\":\"未命名旋律\",\"ppq\":960,\"tempoBpm\":96,\"meter\":[4,4],\"lengthTicks\":15360,\"tracks\":[{\"id\":\"lead\",\"name\":\"主旋律\",\"patchId\":\"cw-amber\",\"gain\":0.8}],\"patches\":[{\"id\":\"cw-amber\",\"name\":\"琥珀琴\",\"portable\":{\"partials\":[{\"ratio\":1,\"amplitude\":0.6},{\"ratio\":2,\"amplitude\":0.22},{\"ratio\":3,\"amplitude\":0.08},{\"ratio\":4,\"amplitude\":0.04}],\"attackSec\":0.005,\"decaySec\":1.2,\"sustain\":0.32,\"releaseSec\":0.4,\"gain\":0.36},\"extensions\":{\"claude.wild-composer\":{\"timbre\":\"amber\",\"recipe\":{\"engine\":\"claude-voice/1\",\"gm\":4,\"layers\":[{\"kind\":\"partials\",\"partials\":[{\"ratio\":1,\"amplitude\":0.7},{\"ratio\":2,\"amplitude\":0.16},{\"ratio\":4,\"amplitude\":0.04}],\"gain\":0.55},{\"kind\":\"fm\",\"ratio\":1,\"index\":2.4,\"indexSustain\":0.3,\"indexDecay\":0.8,\"gain\":0.38},{\"kind\":\"partials\",\"partials\":[{\"ratio\":7.02,\"amplitude\":1,\"decay\":0.09}],\"gain\":0.05}],\"env\":{\"a\":0.004,\"d\":1.6,\"s\":0.34,\"r\":0.45},\"filter\":{\"type\":\"lowpass\",\"base\":7,\"q\":0.6,\"env\":2.2,\"envDecay\":0.45,\"keytrack\":1},\"velToBright\":0.6,\"space\":0.18,\"gain\":0.57}}}}],\"notes\":[{\"id\":\"s-qy0yh8ei4h.0\",\"trackId\":\"lead\",\"startTick\":4080,\"durationTicks\":3158,\"pitch\":62,\"velocity\":0.72,\"sourceStrokeId\":\"s-qy0yh8ei4h\"}],\"strokes\":[{\"id\":\"s-qy0yh8ei4h\",\"trackId\":\"lead\",\"brushId\":\"pencil\",\"startTick\":4147,\"endTick\":7373,\"pitchLow\":47.5,\"pitchHigh\":76.5,\"points\":[{\"x\":0.00006,\"y\":0.5,\"pressure\":0.5},{\"x\":0.03339,\"y\":0.5,\"pressure\":0.5},{\"x\":0.06672,\"y\":0.5,\"pressure\":0.5},{\"x\":0.10005,\"y\":0.5,\"pressure\":0.5},{\"x\":0.13338,\"y\":0.5,\"pressure\":0.5},{\"x\":0.16671,\"y\":0.5,\"pressure\":0.5},{\"x\":0.20004,\"y\":0.5,\"pressure\":0.5},{\"x\":0.23337,\"y\":0.5,\"pressure\":0.5},{\"x\":0.2667,\"y\":0.5,\"pressure\":0.5},{\"x\":0.30002,\"y\":0.5,\"pressure\":0.5},{\"x\":0.33335,\"y\":0.5,\"pressure\":0.5},{\"x\":0.36668,\"y\":0.5,\"pressure\":0.5},{\"x\":0.40001,\"y\":0.5,\"pressure\":0.5},{\"x\":0.43334,\"y\":0.5,\"pressure\":0.5},{\"x\":0.46667,\"y\":0.5,\"pressure\":0.5},{\"x\":0.5,\"y\":0.5,\"pressure\":0.5},{\"x\":0.53333,\"y\":0.5,\"pressure\":0.5},{\"x\":0.56666,\"y\":0.5,\"pressure\":0.5},{\"x\":0.59999,\"y\":0.5,\"pressure\":0.5},{\"x\":0.63332,\"y\":0.5,\"pressure\":0.5},{\"x\":0.66665,\"y\":0.5,\"pressure\":0.5},{\"x\":0.69998,\"y\":0.5,\"pressure\":0.5},{\"x\":0.7333,\"y\":0.5,\"pressure\":0.5},{\"x\":0.76663,\"y\":0.5,\"pressure\":0.5},{\"x\":0.79996,\"y\":0.5,\"pressure\":0.5},{\"x\":0.83329,\"y\":0.5,\"pressure\":0.5},{\"x\":0.86662,\"y\":0.5,\"pressure\":0.5},{\"x\":0.89995,\"y\":0.5,\"pressure\":0.5},{\"x\":0.93328,\"y\":0.5,\"pressure\":0.5},{\"x\":0.96661,\"y\":0.5,\"pressure\":0.5},{\"x\":0.99994,\"y\":0.5,\"pressure\":0.5}],\"extensions\":{\"claude.wild-composer\":{\"brushVersion\":1,\"params\":{\"force\":0.72,\"artic\":0.94,\"smooth\":0.15}}}}],\"assistance\":{\"mode\":\"greenhouse\",\"pitchSnap\":\"scale\",\"timeSnapTicks\":240,\"rootPitchClass\":0,\"scaleIntervals\":[0,2,4,7,9]},\"extensions\":{\"claude.wild-composer\":{\"guide\":{\"version\":1,\"show\":true}}}},\"all\":{\"format\":\"wild-music\",\"version\":\"0.1.0\",\"kind\":\"melody\",\"id\":\"melody-qy0yh8dhu7\",\"title\":\"未命名旋律\",\"ppq\":960,\"tempoBpm\":96,\"meter\":[4,4],\"lengthTicks\":15360,\"tracks\":[{\"id\":\"lead\",\"name\":\"主旋律\",\"patchId\":\"cw-amber\",\"gain\":0.8},{\"id\":\"harmony\",\"name\":\"和聲\",\"patchId\":\"cw-felt\",\"gain\":0.42,\"extensions\":{\"claude.wild-composer\":{\"mute\":false}}},{\"id\":\"bass\",\"name\":\"低音\",\"patchId\":\"cw-roundbass\",\"gain\":0.45,\"extensions\":{\"claude.wild-composer\":{\"mute\":false}}}],\"patches\":[{\"id\":\"cw-amber\",\"name\":\"琥珀琴\",\"portable\":{\"partials\":[{\"ratio\":1,\"amplitude\":0.6},{\"ratio\":2,\"amplitude\":0.22},{\"ratio\":3,\"amplitude\":0.08},{\"ratio\":4,\"amplitude\":0.04}],\"attackSec\":0.005,\"decaySec\":1.2,\"sustain\":0.32,\"releaseSec\":0.4,\"gain\":0.36},\"extensions\":{\"claude.wild-composer\":{\"timbre\":\"amber\",\"recipe\":{\"engine\":\"claude-voice/1\",\"gm\":4,\"layers\":[{\"kind\":\"partials\",\"partials\":[{\"ratio\":1,\"amplitude\":0.7},{\"ratio\":2,\"amplitude\":0.16},{\"ratio\":4,\"amplitude\":0.04}],\"gain\":0.55},{\"kind\":\"fm\",\"ratio\":1,\"index\":2.4,\"indexSustain\":0.3,\"indexDecay\":0.8,\"gain\":0.38},{\"kind\":\"partials\",\"partials\":[{\"ratio\":7.02,\"amplitude\":1,\"decay\":0.09}],\"gain\":0.05}],\"env\":{\"a\":0.004,\"d\":1.6,\"s\":0.34,\"r\":0.45},\"filter\":{\"type\":\"lowpass\",\"base\":7,\"q\":0.6,\"env\":2.2,\"envDecay\":0.45,\"keytrack\":1},\"velToBright\":0.6,\"space\":0.18,\"gain\":0.57}}}},{\"id\":\"cw-felt\",\"name\":\"氈毯琴\",\"portable\":{\"partials\":[{\"ratio\":1,\"amplitude\":0.62},{\"ratio\":2,\"amplitude\":0.24},{\"ratio\":3,\"amplitude\":0.08},{\"ratio\":4,\"amplitude\":0.04}],\"attackSec\":0.006,\"decaySec\":2,\"sustain\":0.2,\"releaseSec\":0.6,\"gain\":0.34},\"extensions\":{\"claude.wild-composer\":{\"timbre\":\"felt\",\"recipe\":{\"engine\":\"claude-voice/1\",\"gm\":0,\"layers\":[{\"kind\":\"partials\",\"partials\":[{\"ratio\":1,\"amplitude\":0.72},{\"ratio\":2,\"amplitude\":0.22,\"decay\":1.4},{\"ratio\":3,\"amplitude\":0.07,\"decay\":0.7},{\"ratio\":4.01,\"amplitude\":0.03,\"decay\":0.35}],\"gain\":0.78},{\"kind\":\"partials\",\"partials\":[{\"ratio\":1,\"amplitude\":1}],\"gain\":0.16,\"detune\":4},{\"kind\":\"noise\",\"filter\":\"bandpass\",\"freqRatio\":2,\"q\":1.5,\"gain\":0.05,\"decay\":0.03}],\"env\":{\"a\":0.006,\"d\":2.6,\"s\":0.16,\"r\":0.65},\"filter\":{\"type\":\"lowpass\",\"base\":4,\"q\":0.5,\"env\":2,\"envDecay\":0.5,\"keytrack\":1},\"velToBright\":0.5,\"space\":0.26,\"gain\":0.5}}}},{\"id\":\"cw-roundbass\",\"name\":\"圓木低音\",\"portable\":{\"partials\":[{\"ratio\":1,\"amplitude\":0.78},{\"ratio\":2,\"amplitude\":0.16},{\"ratio\":3,\"amplitude\":0.05}],\"attackSec\":0.012,\"decaySec\":0.9,\"sustain\":0.55,\"releaseSec\":0.3,\"gain\":0.42},\"extensions\":{\"claude.wild-composer\":{\"timbre\":\"roundbass\",\"recipe\":{\"engine\":\"claude-voice/1\",\"gm\":33,\"layers\":[{\"kind\":\"partials\",\"partials\":[{\"ratio\":1,\"amplitude\":0.85},{\"ratio\":2,\"amplitude\":0.2,\"decay\":0.5},{\"ratio\":3,\"amplitude\":0.06,\"decay\":0.2}],\"gain\":0.85},{\"kind\":\"wave\",\"wave\":\"triangle\",\"gain\":0.18},{\"kind\":\"noise\",\"filter\":\"lowpass\",\"freqRatio\":4,\"q\":0.7,\"gain\":0.04,\"decay\":0.02}],\"env\":{\"a\":0.01,\"d\":1,\"s\":0.58,\"r\":0.32},\"filter\":{\"type\":\"lowpass\",\"base\":2.6,\"q\":0.8,\"env\":1.6,\"envDecay\":0.25,\"keytrack\":0.3},\"drive\":0.08,\"space\":0.1,\"gain\":0.48}}}}],\"notes\":[{\"id\":\"s-qy0yh8ei4h.0\",\"trackId\":\"lead\",\"startTick\":4080,\"durationTicks\":3158,\"pitch\":62,\"velocity\":0.72,\"sourceStrokeId\":\"s-qy0yh8ei4h\"},{\"id\":\"hr-qy0yh9241n.0\",\"trackId\":\"bass\",\"startTick\":0,\"durationTicks\":3840,\"pitch\":41,\"velocity\":0.592},{\"id\":\"hr-qy0yh9241n.1\",\"trackId\":\"harmony\",\"startTick\":0,\"durationTicks\":3840,\"pitch\":53,\"velocity\":0.43},{\"id\":\"hr-qy0yh9241n.2\",\"trackId\":\"harmony\",\"startTick\":0,\"durationTicks\":3840,\"pitch\":57,\"velocity\":0.43},{\"id\":\"hr-qy0yh9241n.3\",\"trackId\":\"harmony\",\"startTick\":0,\"durationTicks\":3840,\"pitch\":60,\"velocity\":0.43},{\"id\":\"hr-qy0yh9241n.4\",\"trackId\":\"harmony\",\"startTick\":0,\"durationTicks\":3840,\"pitch\":64,\"velocity\":0.43},{\"id\":\"hr-qy0yh9241o.0\",\"trackId\":\"bass\",\"startTick\":3840,\"durationTicks\":3840,\"pitch\":43,\"velocity\":0.592},{\"id\":\"hr-qy0yh9241o.1\",\"trackId\":\"harmony\",\"startTick\":3840,\"durationTicks\":3840,\"pitch\":53,\"velocity\":0.43},{\"id\":\"hr-qy0yh9241o.2\",\"trackId\":\"harmony\",\"startTick\":3840,\"durationTicks\":3840,\"pitch\":59,\"velocity\":0.43},{\"id\":\"hr-qy0yh9241o.3\",\"trackId\":\"harmony\",\"startTick\":3840,\"durationTicks\":3840,\"pitch\":62,\"velocity\":0.43},{\"id\":\"hr-qy0yh9241o.4\",\"trackId\":\"harmony\",\"startTick\":3840,\"durationTicks\":3840,\"pitch\":67,\"velocity\":0.43},{\"id\":\"hr-qy0yh9241p.0\",\"trackId\":\"bass\",\"startTick\":7680,\"durationTicks\":3840,\"pitch\":40,\"velocity\":0.592},{\"id\":\"hr-qy0yh9241p.1\",\"trackId\":\"harmony\",\"startTick\":7680,\"durationTicks\":3840,\"pitch\":59,\"velocity\":0.43},{\"id\":\"hr-qy0yh9241p.2\",\"trackId\":\"harmony\",\"startTick\":7680,\"durationTicks\":3840,\"pitch\":62,\"velocity\":0.43},{\"id\":\"hr-qy0yh9241p.3\",\"trackId\":\"harmony\",\"startTick\":7680,\"durationTicks\":3840,\"pitch\":64,\"velocity\":0.43},{\"id\":\"hr-qy0yh9241p.4\",\"trackId\":\"harmony\",\"startTick\":7680,\"durationTicks\":3840,\"pitch\":67,\"velocity\":0.43},{\"id\":\"hr-qy0yh9241q.0\",\"trackId\":\"bass\",\"startTick\":11520,\"durationTicks\":3840,\"pitch\":45,\"velocity\":0.592},{\"id\":\"hr-qy0yh9241q.1\",\"trackId\":\"harmony\",\"startTick\":11520,\"durationTicks\":3840,\"pitch\":57,\"velocity\":0.43},{\"id\":\"hr-qy0yh9241q.2\",\"trackId\":\"harmony\",\"startTick\":11520,\"durationTicks\":3840,\"pitch\":60,\"velocity\":0.43},{\"id\":\"hr-qy0yh9241q.3\",\"trackId\":\"harmony\",\"startTick\":11520,\"durationTicks\":3840,\"pitch\":64,\"velocity\":0.43},{\"id\":\"hr-qy0yh9241q.4\",\"trackId\":\"harmony\",\"startTick\":11520,\"durationTicks\":3840,\"pitch\":67,\"velocity\":0.43}],\"strokes\":[{\"id\":\"s-qy0yh8ei4h\",\"trackId\":\"lead\",\"brushId\":\"pencil\",\"startTick\":4147,\"endTick\":7373,\"pitchLow\":47.5,\"pitchHigh\":76.5,\"points\":[{\"x\":0.00006,\"y\":0.5,\"pressure\":0.5},{\"x\":0.03339,\"y\":0.5,\"pressure\":0.5},{\"x\":0.06672,\"y\":0.5,\"pressure\":0.5},{\"x\":0.10005,\"y\":0.5,\"pressure\":0.5},{\"x\":0.13338,\"y\":0.5,\"pressure\":0.5},{\"x\":0.16671,\"y\":0.5,\"pressure\":0.5},{\"x\":0.20004,\"y\":0.5,\"pressure\":0.5},{\"x\":0.23337,\"y\":0.5,\"pressure\":0.5},{\"x\":0.2667,\"y\":0.5,\"pressure\":0.5},{\"x\":0.30002,\"y\":0.5,\"pressure\":0.5},{\"x\":0.33335,\"y\":0.5,\"pressure\":0.5},{\"x\":0.36668,\"y\":0.5,\"pressure\":0.5},{\"x\":0.40001,\"y\":0.5,\"pressure\":0.5},{\"x\":0.43334,\"y\":0.5,\"pressure\":0.5},{\"x\":0.46667,\"y\":0.5,\"pressure\":0.5},{\"x\":0.5,\"y\":0.5,\"pressure\":0.5},{\"x\":0.53333,\"y\":0.5,\"pressure\":0.5},{\"x\":0.56666,\"y\":0.5,\"pressure\":0.5},{\"x\":0.59999,\"y\":0.5,\"pressure\":0.5},{\"x\":0.63332,\"y\":0.5,\"pressure\":0.5},{\"x\":0.66665,\"y\":0.5,\"pressure\":0.5},{\"x\":0.69998,\"y\":0.5,\"pressure\":0.5},{\"x\":0.7333,\"y\":0.5,\"pressure\":0.5},{\"x\":0.76663,\"y\":0.5,\"pressure\":0.5},{\"x\":0.79996,\"y\":0.5,\"pressure\":0.5},{\"x\":0.83329,\"y\":0.5,\"pressure\":0.5},{\"x\":0.86662,\"y\":0.5,\"pressure\":0.5},{\"x\":0.89995,\"y\":0.5,\"pressure\":0.5},{\"x\":0.93328,\"y\":0.5,\"pressure\":0.5},{\"x\":0.96661,\"y\":0.5,\"pressure\":0.5},{\"x\":0.99994,\"y\":0.5,\"pressure\":0.5}],\"extensions\":{\"claude.wild-composer\":{\"brushVersion\":1,\"params\":{\"force\":0.72,\"artic\":0.94,\"smooth\":0.15}}}}],\"assistance\":{\"mode\":\"greenhouse\",\"pitchSnap\":\"scale\",\"timeSnapTicks\":240,\"rootPitchClass\":0,\"scaleIntervals\":[0,2,4,7,9]},\"extensions\":{\"claude.wild-composer\":{\"harmony\":{\"version\":1,\"harmonyTrackId\":\"harmony\",\"bassTrackId\":\"bass\",\"regions\":[{\"id\":\"hr-qy0yh9241n\",\"start\":0,\"dur\":3840,\"swatch\":{\"id\":\"photo\",\"name\":\"舊照片\",\"color\":\"#D9A9A0\",\"intervals\":[0,4,7,11],\"family\":\"soft\"},\"root\":5,\"voicing\":{\"spread\":\"close\",\"thickness\":0,\"bass\":\"root\",\"center\":58},\"upper\":[53,57,60,64],\"bass\":41,\"perf\":\"held\",\"velocity\":0.8,\"seed\":7,\"noteIds\":[\"hr-qy0yh9241n.0\",\"hr-qy0yh9241n.1\",\"hr-qy0yh9241n.2\",\"hr-qy0yh9241n.3\",\"hr-qy0yh9241n.4\"],\"source\":{\"kind\":\"swatch\",\"reason\":\"Fmaj7\"},\"edited\":false},{\"id\":\"hr-qy0yh9241o\",\"start\":3840,\"dur\":3840,\"swatch\":{\"id\":\"question\",\"name\":\"問號\",\"color\":\"#E07A3F\",\"intervals\":[0,4,7,10],\"family\":\"tension\"},\"root\":7,\"voicing\":{\"spread\":\"close\",\"thickness\":0,\"bass\":\"root\",\"center\":58},\"upper\":[53,59,62,67],\"bass\":43,\"perf\":\"held\",\"velocity\":0.8,\"seed\":8,\"noteIds\":[\"hr-qy0yh9241o.0\",\"hr-qy0yh9241o.1\",\"hr-qy0yh9241o.2\",\"hr-qy0yh9241o.3\",\"hr-qy0yh9241o.4\"],\"source\":{\"kind\":\"swatch\",\"reason\":\"G7\"},\"edited\":false},{\"id\":\"hr-qy0yh9241p\",\"start\":7680,\"dur\":3840,\"swatch\":{\"id\":\"letter\",\"name\":\"未寄出的信\",\"color\":\"#A88FB0\",\"intervals\":[0,3,7,10],\"family\":\"soft\"},\"root\":4,\"voicing\":{\"spread\":\"close\",\"thickness\":0,\"bass\":\"root\",\"center\":58},\"upper\":[59,62,64,67],\"bass\":40,\"perf\":\"held\",\"velocity\":0.8,\"seed\":9,\"noteIds\":[\"hr-qy0yh9241p.0\",\"hr-qy0yh9241p.1\",\"hr-qy0yh9241p.2\",\"hr-qy0yh9241p.3\",\"hr-qy0yh9241p.4\"],\"source\":{\"kind\":\"swatch\",\"reason\":\"Em7\"},\"edited\":false},{\"id\":\"hr-qy0yh9241q\",\"start\":11520,\"dur\":3840,\"swatch\":{\"id\":\"letter\",\"name\":\"未寄出的信\",\"color\":\"#A88FB0\",\"intervals\":[0,3,7,10],\"family\":\"soft\"},\"root\":9,\"voicing\":{\"spread\":\"close\",\"thickness\":0,\"bass\":\"root\",\"center\":58},\"upper\":[57,60,64,67],\"bass\":45,\"perf\":\"held\",\"velocity\":0.8,\"seed\":10,\"noteIds\":[\"hr-qy0yh9241q.0\",\"hr-qy0yh9241q.1\",\"hr-qy0yh9241q.2\",\"hr-qy0yh9241q.3\",\"hr-qy0yh9241q.4\"],\"source\":{\"kind\":\"swatch\",\"reason\":\"Am7\"},\"edited\":false}]},\"backing\":{\"version\":1,\"trackIds\":[\"harmony\",\"bass\"],\"source\":\"preset\",\"card\":\"royal\",\"title\":\"青春的陰影\",\"repeats\":1},\"guide\":{\"version\":1,\"show\":true}}}},\"sizes\":[0.231,0.444,0.782],\"secs\":[10.05,13.48,13.48]}"
+    },
+    {
+      "id": "G03",
+      "name": "02 harmony-only WMF comes in as a backing (role dialog), with a known guide; my melody is unchanged",
+      "ok": true,
+      "detail": "{\"b\":\"import\",\"regions\":8,\"known\":true,\"len\":15360}"
+    },
+    {
+      "id": "G04",
+      "name": "02 melody + harmony WMF: every voice is there; the melody voices stay editable, only the chosen harmony is the backing",
+      "ok": true,
+      "detail": "{\"locked\":[\"harmony\",\"bass\"],\"melodyLocked\":false,\"all\":4,\"playingVoices\":29}"
+    },
+    {
+      "id": "G26b",
+      "name": "01 → 02: the work comes back to 02 with its strips, nothing marked as edited",
+      "ok": true,
+      "detail": "{\"regions\":4,\"edited\":0,\"notes\":29}"
+    },
+    {
+      "id": "G24",
+      "name": "both shared fixtures export again with identical notes and extensions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G30",
+      "name": "after a reload the backing, the guide strength and the regions are back",
+      "ok": true,
+      "detail": "{\"card\":\"return-home\",\"strength\":\"strong\",\"regions\":4}"
+    },
+    {
+      "id": "G32",
+      "name": "rapid backing previews, cancels and stop leave no running session or pending state",
+      "ok": true,
+      "detail": "{\"session\":false,\"playing\":false,\"pending\":false}"
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors (desktop)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G31",
+      "name": "phone: choose and apply a backing by tapping; cards are real touch targets; no sideways scroll",
+      "ok": true,
+      "detail": "189×102"
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors (phone)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

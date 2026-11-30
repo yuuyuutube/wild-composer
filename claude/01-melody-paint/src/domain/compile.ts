@@ -24,6 +24,12 @@ export interface CompileSettings {
   /** Track for twin-brush second line. */
   secondTrackId?: string;
   idPrefix?: string;
+  /**
+   * Phase 1.2 harmony guide: (raw pitch, tick where the note lands, length) → pitch,
+   * or null where there is no harmony (then the normal snapping applies). Ignored
+   * when pitch snapping is off (zero gravity keeps continuous pitch).
+   */
+  guide?: (raw: number, tick: number, dur: number) => number | null;
 }
 
 export interface CompileResult {
@@ -140,9 +146,18 @@ export function smooth(src: Float64Array, radius: number): Float64Array {
 const velocityFrom = (force: number, pressure: number) => clamp(force * (1 + 0.76 * (pressure - 0.5)), 0.06, 1);
 
 /** Snap with hysteresis: only leave `prev` once the raw pitch is clearly past the midpoint. */
-function makeSnapper(a: CompileSettings['assistance']) {
+function makeSnapper(a: CompileSettings['assistance'], guide?: CompileSettings['guide']) {
   let prev: number | null = null;
-  return (raw: number): number => {
+  return (raw: number, tick = 0, dur = 240): number => {
+    if (guide && a.pitchSnap !== 'off') {
+      const g = guide(raw, tick, dur);
+      if (g !== null) {
+        // a held height stays held — across a chord change it becomes a common tone or a suspension
+        if (prev !== null && Math.abs(raw - prev) < 0.6) return prev;
+        prev = g;
+        return g;
+      }
+    }
     const cand = snapPitch(raw, a);
     if (a.pitchSnap === 'off') return cand;
     if (prev !== null && cand !== prev) {
@@ -164,7 +179,7 @@ function segmentDiscrete(r: Raster, s: CompileSettings, smoothR: number): Seg[] 
   const vals = smooth(r.pitch, smoothR);
   const T = a.timeSnapTicks;
   const out: Seg[] = [];
-  const snap = makeSnapper(a);
+  const snap = makeSnapper(a, s.guide);
   if (T > 0) {
     const t0 = r.minTick;
     const t1 = r.maxTick;
@@ -184,7 +199,7 @@ function segmentDiscrete(r: Raster, s: CompileSettings, smoothR: number): Seg[] 
       const coverage = (cnt * RES) / T;
       const only = c0 === c1;
       if (cnt === 0 || (coverage < 0.34 && !only)) continue;
-      const pitch = snap(sum / cnt);
+      const pitch = snap(sum / cnt, cs, T);
       const prevSeg = out[out.length - 1];
       if (prevSeg && prevSeg.end === cs && Math.abs(prevSeg.pitch - pitch) < 1e-9 && a.pitchSnap !== 'off') {
         prevSeg.end = ce;
@@ -208,7 +223,7 @@ function segmentDiscrete(r: Raster, s: CompileSettings, smoothR: number): Seg[] 
   for (let j = 0; j < vals.length; j++) {
     const tick = (r.start + j) * RES;
     const raw = vals[j];
-    const p = snap(raw);
+    const p = snap(raw, tick, cur ? tick - cur.start + RES : RES);
     if (!cur) { cur = { start: tick, sum: raw, cnt: 1, pr: r.pressure[j], pitch: p }; continue; }
     const changed = a.pitchSnap === 'off' ? Math.abs(raw - cur.sum / cur.cnt) > 0.6 : p !== cur.pitch;
     if (changed && tick - cur.start >= MIN) {
@@ -225,7 +240,7 @@ function segmentDiscrete(r: Raster, s: CompileSettings, smoothR: number): Seg[] 
 function tapNotes(r: Raster, s: CompileSettings, trackId: string, len: number): Seg[] {
   const T = s.assistance.timeSnapTicks;
   const start = T > 0 ? Math.floor(r.tapTick / T) * T : Math.round(r.tapTick);
-  const pitch = s.assistance.pitchSnap === 'off' ? roundPitch(r.tapPitch) : snapPitch(r.tapPitch, s.assistance);
+  const pitch = s.assistance.pitchSnap === 'off' ? roundPitch(r.tapPitch) : (s.guide?.(r.tapPitch, start, len) ?? snapPitch(r.tapPitch, s.assistance));
   void trackId;
   return [{ start, end: start + len, pitch, pressure: r.tapPressure }];
 }
@@ -324,8 +339,8 @@ export function compileStroke(stroke: Stroke, s: CompileSettings): CompileResult
         curve = simplifyCurve(raw, 0.035);
       } else {
         // Stepped glide: hold each allowed pitch, slide between them.
-        const snap = makeSnapper(s.assistance);
-        const steps = Array.from(vals, (v) => snap(v));
+        const snap = makeSnapper(s.assistance, s.guide);
+        const steps = Array.from(vals, (v, j) => snap(v, (r.start + j) * RES, 480));
         base = steps[0];
         const g = 20 + glide * 140;
         curve = [{ tickOffset: 0, semitones: 0 }];
@@ -357,7 +372,7 @@ export function compileStroke(stroke: Stroke, s: CompileSettings): CompileResult
         const d = grain * rng.range(0.6, 1.4);
         const v = force * rng.range(0.45, 0.92);
         if (q) t = Math.round(t / q) * q;
-        const pitch = s.assistance.pitchSnap === 'off' ? roundPitch(raw) : snapPitch(raw, s.assistance);
+        const pitch = s.assistance.pitchSnap === 'off' ? roundPitch(raw) : (s.guide?.(raw, Math.round(t), d) ?? snapPitch(raw, s.assistance));
         const key = `${Math.round(t)}:${pitch}`;
         if (seen.has(key)) continue;
         seen.add(key);
@@ -394,7 +409,7 @@ export function compileStroke(stroke: Stroke, s: CompileSettings): CompileResult
         let t = s0 + ((i + rng.next()) / count) * (s1 - s0);
         if (T > 0) t = Math.round(t / (T / 2)) * (T / 2);
         const raw = pitchAtTick(t) + rng.pick(lifts) + rng.gauss() * 0.4;
-        const pitch = s.assistance.pitchSnap === 'off' ? roundPitch(raw) : snapPitch(raw, s.assistance);
+        const pitch = s.assistance.pitchSnap === 'off' ? roundPitch(raw) : (s.guide?.(raw, Math.round(t), 120) ?? snapPitch(raw, s.assistance));
         const d = rng.range(70, 160);
         notes.push(makeNote(nid(), tid, stroke.id, t, t + d, pitch, clamp(force * rng.range(0.28, 0.5), 0.05, 1)));
       }

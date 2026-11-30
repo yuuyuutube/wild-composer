@@ -26,6 +26,11 @@ import { DEFAULT_PHRASE_OPTIONS, type DiceUse, type PhraseOptions } from '../dom
 import type { StampDef, StampRole } from '../domain/stamps';
 import { sectionTicks, sketchById } from '../domain/sketch';
 import { exportLibrary, importLibrary, privateToDef, stampFromSelection, stampToProject } from '../domain/privateStamps';
+import { applyBacking, BACKINGS, backingById, backingOf, backingTrackIds, cardLength, isLockedTrack, removeBacking, withBacking, type BackingCard, type BackingInfo } from '../harmony/backings';
+import { buildGuide, guideCfg, makePicker, withGuideCfg, type GuideCfg, type GuideProvider, type GuideStrength } from '../harmony/guide';
+import { asNewWork, mergeIntoWork, type Fit, type ImportRoles } from '../harmony/importBacking';
+import { harmonyOf, putRegion } from '../harmony/model';
+import type { PerfId } from '../harmony/performance';
 
 export type Tool = 'draw' | 'select' | 'erase';
 export type SaveState = 'saved' | 'saving' | 'error' | 'idle';
@@ -159,6 +164,147 @@ class Studio {
     return this.pending?.project ?? this.project;
   }
 
+  // ── Phase 1.2: harmony backing & guide ──
+  private guideMemo: { p: Project; g: GuideProvider | null } | null = null;
+  private recentBackings: string[] = [];
+  /** The guide for what is shown (a previewed backing shows its own band). */
+  get guide(): GuideProvider | null {
+    const p = this.shown;
+    if (this.guideMemo?.p === p) return this.guideMemo.g;
+    const g = buildGuide(p);
+    this.guideMemo = { p, g };
+    return g;
+  }
+  get guideCfg(): GuideCfg { return guideCfg(this.project); }
+  get backing(): BackingInfo | null { return backingOf(this.shown); }
+  get lockedTracks(): Set<string> {
+    const b = backingOf(this.project);
+    return b && !b.unlocked ? new Set(b.trackIds) : new Set<string>();
+  }
+  setGuide(patch: Partial<GuideCfg>) { this.amend(withGuideCfg(this.project, patch)); this.emit(); }
+  setGuideStrength(strength: GuideStrength) { this.setGuide({ strength, explicit: true }); }
+  /** Pitch picker for new strokes; undefined when there's nothing to follow (1.1 behaviour). */
+  guidePicker(): ((raw: number, tick: number, dur: number) => number | null) | undefined {
+    const g = this.guide;
+    const st = this.guideCfg.strength;
+    if (!g || st === 'free' || this.pending?.kind === 'backing') return undefined;
+    return makePicker(g, st);
+  }
+  /** For candidates (dice / stamps). */
+  guideForCandidates(): { provider: GuideProvider; strength: GuideStrength } | null {
+    const g = buildGuide(this.project);
+    const st = this.guideCfg.strength;
+    return g && st !== 'free' ? { provider: g, strength: st } : null;
+  }
+  get backingCards(): BackingCard[] { return BACKINGS; }
+  /** A blank canvas takes the card's length; a work with a melody keeps its own length (the card repeats or is cut). */
+  private backingFor(card: BackingCard, base = this.project): Project {
+    const hasMelody = base.notes.some((n) => !backingTrackIds(base).has(n.trackId));
+    const len = hasMelody ? base.lengthTicks : cardLength(card);
+    const perf = harmonyOf(base)?.regions[0]?.perf ?? 'held';
+    return applyBacking(base, card, { lengthTicks: len, perf });
+  }
+  /** Plain words about how a card fits this work. */
+  backingFit(card: BackingCard): string {
+    const p = this.project;
+    const hasMelody = p.notes.some((n) => !backingTrackIds(p).has(n.trackId));
+    const cb = cardLength(card) / TICKS_PER_BAR;
+    const wb = p.lengthTicks / TICKS_PER_BAR;
+    if (!hasMelody || cb === wb) return `${cb} 小節`;
+    if (cb < wb) return `${cb} 小節，重複 ${Math.ceil(wb / cb)} 次填滿 ${wb} 小節`;
+    return `${cb} 小節，作品只有 ${wb} 小節：只用前 ${wb} 格`;
+  }
+  /** Tap a card: hear it under the work (looping); nothing changes until 套用. */
+  async previewBacking(id: string) {
+    const card = backingById(id);
+    if (!card) return;
+    this.cancelCandidate();
+    this.preview('backing', `伴奏：${card.name}`, () => this.backingFor(card));
+    this.recentBackings = [id, ...this.recentBackings.filter((x) => x !== id)].slice(0, 3);
+    await this.playFromTop();
+  }
+  /** 「給我一組和聲」: a card not heard recently. */
+  async randomBacking() {
+    const cur = backingOf(this.project)?.card;
+    const pool = BACKINGS.filter((b) => b.id !== cur && !this.recentBackings.includes(b.id));
+    const pick = (pool.length ? pool : BACKINGS)[Math.floor(Math.random() * (pool.length || BACKINGS.length))];
+    await this.previewBacking(pick.id);
+  }
+  applyBackingNow(id: string) {
+    const card = backingById(id);
+    if (!card) return;
+    this.pending = null;
+    this.commit(this.backingFor(card), `伴奏：${card.name}`);
+    if (isLockedTrack(this.project, this.activeTrackId)) this.activeTrackId = (this.project.tracks.find((t) => !isLockedTrack(this.project, t.id)) ?? this.project.tracks[0]).id;
+    this.emit();
+  }
+  removeBackingNow() {
+    if (!backingOf(this.project)) return;
+    this.cancelPending();
+    this.commit(removeBacking(this.project), '移除伴奏');
+  }
+  setBackingLocked(locked: boolean) {
+    const b = backingOf(this.project);
+    if (!b) return;
+    this.amend(withBacking(this.project, { ...b, unlocked: !locked || undefined }));
+    if (locked && isLockedTrack(this.project, this.activeTrackId)) this.activeTrackId = (this.project.tracks.find((t) => !isLockedTrack(this.project, t.id)) ?? this.project.tracks[0]).id;
+    this.pruneSel();
+    this.emit();
+  }
+  /** How the backing chords are played (02's patterns); only the backing changes. */
+  setBackingPerf(perf: PerfId) {
+    const h = harmonyOf(this.project);
+    if (!h || !backingOf(this.project)) return;
+    let p = this.project;
+    for (const r of h.regions) if (r.upper.length) p = putRegion(p, harmonyOf(p)!, { ...r, perf });
+    this.commit(p, '伴奏演奏方式');
+  }
+  get backingPerf(): PerfId | null { return harmonyOf(this.project)?.regions.find((r) => r.upper.length)?.perf ?? null; }
+  backingMuted(): boolean {
+    const ids = backingOf(this.project)?.trackIds ?? [];
+    return ids.length > 0 && ids.every((id) => { const t = this.project.tracks.find((x) => x.id === id); return !!t && !!trackExt(t).mute; });
+  }
+  toggleBackingMute() {
+    const ids = backingOf(this.project)?.trackIds ?? [];
+    const m = !this.backingMuted();
+    let p = this.project;
+    for (const id of ids) p = setTrackExt(p, id, { mute: m });
+    this.amend(p);
+  }
+  get backingGain(): number {
+    const ids = backingOf(this.project)?.trackIds ?? [];
+    const t = this.project.tracks.find((x) => ids.includes(x.id));
+    return t?.gain ?? 0.5;
+  }
+  setBackingGain(g: number, commit: boolean) {
+    const ids = backingOf(this.project)?.trackIds ?? [];
+    const base = this.backingGain || 1;
+    let p = this.project;
+    for (const id of ids) { const t = p.tracks.find((x) => x.id === id); if (t) p = updateTrack(p, id, { gain: Math.max(0, Math.min(1, Math.round(t.gain * (g / base) * 1000) / 1000)) }); }
+    if (commit) this.commit(p, '伴奏音量'); else this.amend(p);
+  }
+  /** Bring a file in as a backing: as a new work (its own tempo/length) or into this work (explicit fit). */
+  async importBacking(src: Project, roles: ImportRoles, target: 'new' | 'current', fit: Fit = 'asis'): Promise<boolean> {
+    if (target === 'new') {
+      await this.loadAsNew(asNewWork(src, roles), '已開啟：伴奏鎖住了，直接在上面畫旋律');
+      return true;
+    }
+    const r = mergeIntoWork(this.project, src, roles, fit);
+    if ('error' in r) { this.say(r.error, 'warn'); return false; }
+    this.cancelPending();
+    this.commit(r.project, `伴奏：${src.title}`);
+    if (isLockedTrack(this.project, this.activeTrackId)) this.activeTrackId = (this.project.tracks.find((t) => !isLockedTrack(this.project, t.id)) ?? this.project.tracks[0]).id;
+    this.say(r.note || '伴奏已放進來', 'info', 5200);
+    this.emit();
+    return true;
+  }
+  /** Loop the whole piece from the top on the shared transport. */
+  async playFromTop() {
+    this.setLoopRegion(null);
+    if (!this.loopOn) this.setLoopOn(true);
+    if (!this.playing) { this.cursorTick = 0; await this.togglePlay(); }
+  }
+
   // ── magnetism ──
   get magnet(): MagnetSettings {
     return { ...DEFAULT_MAGNET, ...((projectExt(this.project).magnet as Partial<MagnetSettings> | undefined) ?? {}) };
@@ -170,7 +316,7 @@ class Studio {
 
   // ── candidate controller: idle → draft → audition → accept / reroll / cancel ──
   private buildCtx(previous?: string) {
-    return { view: { low: this.view.pitchLow, high: this.view.pitchHigh }, magnet: this.magnet, activeTrackId: this.activeTrackId, cursorTick: this.playing ? Math.round(this.playheadTick() / 960) * 960 : this.cursorTick, previousSignature: previous };
+    return { view: { low: this.view.pitchLow, high: this.view.pitchHigh }, magnet: this.magnet, activeTrackId: this.activeTrackId, cursorTick: this.playing ? Math.round(this.playheadTick() / 960) * 960 : this.cursorTick, previousSignature: previous, guide: this.guideForCandidates() };
   }
 
   private setCandidate(spec: CandidateSpec, keepCards = true, previous?: string): boolean {
@@ -450,7 +596,7 @@ class Studio {
     this.pending = null;
     this.candidate = null;
     this.shownCache = null;
-    this.activeTrackId = p.tracks[0].id;
+    this.activeTrackId = (p.tracks.find((t) => !isLockedTrack(p, t.id)) ?? p.tracks[0]).id;
     this.cursorTick = 0;
     this.loopRegion = null;
     this.fitView(p);
@@ -664,7 +810,10 @@ class Studio {
 
   // ── tracks / timbre ──
   get activeTrack() { return this.project.tracks.find((t) => t.id === this.activeTrackId) ?? this.project.tracks[0]; }
-  setActiveTrack(id: string) { this.activeTrackId = id; this.sel.clear(); this.emit(); }
+  setActiveTrack(id: string) {
+    if (isLockedTrack(this.project, id)) { this.say('伴奏是鎖住的，不會被畫到；要改它請先在「和聲底色」解鎖', 'info'); return; }
+    this.activeTrackId = id; this.sel.clear(); this.emit();
+  }
 
   setTimbre(timbreId: string, trackId = this.activeTrackId) {
     const { project, patchId } = ensureTimbrePatch(this.project, timbreId);
@@ -719,7 +868,9 @@ class Studio {
   // ── selection & transforms ──
   select(ids: Iterable<string>, add = false) {
     if (!add) this.sel.clear();
-    for (const id of ids) this.sel.add(id);
+    const locked = this.lockedTracks;
+    const byId = locked.size ? new Map(this.project.notes.map((n) => [n.id, n])) : null;
+    for (const id of ids) if (!byId || !locked.has(byId.get(id)?.trackId ?? '')) this.sel.add(id);
     this.emit();
   }
   toggleSel(id: string) { if (this.sel.has(id)) this.sel.delete(id); else this.sel.add(id); this.emit(); }
@@ -963,8 +1114,19 @@ class Studio {
     return r;
   }
 
-  exportWildFile(): { name: string; blob: Blob } {
-    return { name: safeFileName(this.project.title, '.wild.json'), blob: new Blob([exportWild(this.project)], { type: 'application/json' }) };
+  /** `melody`: without the backing voices (their patches, harmony strips and backing record go too); `all`: everything. */
+  exportWildFile(scope: 'all' | 'melody' = 'all'): { name: string; blob: Blob } {
+    let p = this.project;
+    const b = backingOf(p);
+    if (scope === 'melody' && b) {
+      const drop = new Set(b.trackIds);
+      const tracks = p.tracks.filter((t) => !drop.has(t.id));
+      const used = new Set(tracks.map((t) => t.patchId));
+      const ext = { ...projectExt(p) };
+      delete ext.backing; delete ext.harmony; delete ext.versions;
+      p = { ...p, tracks, patches: p.patches.filter((x) => used.has(x.id) || !p.tracks.some((t) => t.patchId === x.id)), notes: p.notes.filter((n) => !drop.has(n.trackId)), extensions: { ...(p.extensions ?? {}), [EXT]: ext } };
+    }
+    return { name: safeFileName(scope === 'melody' && b ? `${this.project.title}-旋律` : this.project.title, '.wild.json'), blob: new Blob([exportWild(p)], { type: 'application/json' }) };
   }
 
   exportMidiFile(trackIds?: string[]): { name: string; blob: Blob } {

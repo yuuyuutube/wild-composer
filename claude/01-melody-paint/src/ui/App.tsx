@@ -12,12 +12,14 @@ import { BrushPanel, ConfirmDialog, ExportDialog, ImportDialog, PalettePanel, Sc
 import { GroovePanel } from './groovePanel';
 import { ModeGlyph } from './artGlyphs';
 import { CandidateBar, DicePanel, SketchPanel, StampPanel } from './inspirePanels';
+import { BackingPanel } from './backingPanel';
+import { followHarmony } from '../harmony/guide';
 import { startWizard, WizardPanel } from './wizard';
 import { grooveById } from '../domain/grooves';
 import { studio, useStudio } from './studio';
 import { pigment } from './theme';
 
-type PanelId = 'palette' | 'timbre' | 'tracks' | 'settings' | 'works' | 'brush' | 'groove' | 'dice' | 'stamps' | 'sketch' | null;
+type PanelId = 'palette' | 'timbre' | 'tracks' | 'settings' | 'works' | 'brush' | 'groove' | 'dice' | 'stamps' | 'sketch' | 'backing' | null;
 
 const BRUSH_ICON: Record<BrushId, string> = { pencil: 'pencil', ink: 'ink', spray: 'spray', wash: 'wash', stardust: 'stardust', echo: 'echo', twin: 'twin' };
 
@@ -178,6 +180,10 @@ export function App() {
               <Icon name="sketch" />
               <span>底稿</span>
             </button>
+            <button type="button" data-panel-toggle class={`rail-btn${panel === 'backing' ? ' is-active' : s.backing ? ' is-chosen' : ''}`} onClick={() => toggle('backing')} title="和聲底色：伴奏與導引">
+              <Icon name="chords" />
+              <span>和聲</span>
+            </button>
           </div>
           <div class="rail-sep" />
           <div class="rail-group brushes" role="radiogroup" aria-label="筆刷">
@@ -215,6 +221,7 @@ export function App() {
                 <button type="button" class="pill" onClick={() => { s.setTool('draw'); document.querySelector<HTMLElement>('.canvas-scroll')?.focus(); }}><Icon name="draw" size={16} /> 畫一筆</button>
                 <button type="button" class="pill" onClick={() => s.rollDice('inspire')}><Icon name="dice" size={16} /> 給我靈感</button>
                 <button type="button" class="pill" data-panel-toggle onClick={() => setPanel('stamps')}><Icon name="stamp" size={16} /> 蓋個印章</button>
+                <button type="button" class="pill" data-panel-toggle onClick={() => setPanel('backing')}><Icon name="chords" size={16} /> 跟著和聲畫</button>
               </div>
             </div>
           )}
@@ -250,6 +257,12 @@ export function App() {
                   <button type="button" class="chip" onClick={() => s.preview('humanize', '像人手', (b, seed) => ops.humanizeSel(b, ids(), seed), true)}><Icon name="hand" size={18} /><span>像人手</span></button>
                   <button type="button" class="chip" onClick={() => s.preview('vary', '變奏', (b, seed) => ops.variationSel(b, ids(), seed, a), true)}><Icon name="dice" size={18} /><span>變奏</span></button>
                   <button type="button" class="chip" onClick={() => s.preview('snap', '套用吸附', (b) => ops.snapSel(b, ids(), a))}><Icon name="magnet" size={18} /><span>吸附</span></button>
+                  {s.guide && (
+                    <>
+                      <button type="button" class="chip" title="跨過換和聲的長音：在每個新和聲換一個音（預覽）" onClick={() => s.preview('follow-split', '跟著和聲分段', (b) => ({ ...b, notes: followHarmony(b.notes, ids(), s.guide!, 'split') }))}><Icon name="chords" size={18} /><span>跟著和聲分段</span></button>
+                      <button type="button" class="chip" title="跨過換和聲的長音：滑到新和聲裡的音（預覽）" onClick={() => s.preview('follow-glide', '跟著和聲滑過去', (b) => ({ ...b, notes: followHarmony(b.notes, ids(), s.guide!, 'glide') }))}><Icon name="ink" size={18} /><span>跟著和聲滑</span></button>
+                    </>
+                  )}
                   <button type="button" class="chip" onClick={() => s.duplicateSel()}><Icon name="copy" size={18} /><span>再一次</span></button>
                   <button type="button" class="chip" onClick={() => s.deleteSel()}><Icon name="trash" size={18} /><span>刪除</span></button>
                   <IconButton icon="close" label="取消選取" size="sm" onClick={() => s.clearSel()} />
@@ -262,6 +275,7 @@ export function App() {
         <DicePanel open={panel === 'dice'} onClose={() => setPanel(null)} />
         <StampPanel open={panel === 'stamps'} onClose={() => setPanel(null)} />
         <SketchPanel open={panel === 'sketch'} onClose={() => setPanel(null)} />
+        <BackingPanel open={panel === 'backing'} onClose={() => setPanel(null)} />
       </div>
 
       <footer class="dock">
