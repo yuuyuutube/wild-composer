@@ -1,0 +1,1705 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "work-mx3cht3f-b3",
+  "title": "未命名的配色・旋律練習",
+  "ppq": 960,
+  "tempoBpm": 96,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 7680,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "Lead",
+      "patchId": "ref-soft",
+      "gain": 0.8
+    },
+    {
+      "id": "reply",
+      "name": "Reply",
+      "patchId": "ref-bell",
+      "gain": 0.65
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-0-upper",
+      "name": "深夜散步 · 1・上方",
+      "patchId": "blueprint-mx3cht3d-b1-0-upper-patch",
+      "gain": 0.24,
+      "extensions": {
+        "codex.harmony": {
+          "role": "upper",
+          "regionId": "blueprint-mx3cht3d-b1-0"
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-0-bass",
+      "name": "深夜散步 · 1・底色",
+      "patchId": "blueprint-mx3cht3d-b1-0-bass-patch",
+      "gain": 0.17,
+      "extensions": {
+        "codex.harmony": {
+          "role": "bass",
+          "regionId": "blueprint-mx3cht3d-b1-0"
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-1-upper",
+      "name": "深夜散步 · 2・上方",
+      "patchId": "blueprint-mx3cht3d-b1-1-upper-patch",
+      "gain": 0.24,
+      "extensions": {
+        "codex.harmony": {
+          "role": "upper",
+          "regionId": "blueprint-mx3cht3d-b1-1"
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-1-bass",
+      "name": "深夜散步 · 2・底色",
+      "patchId": "blueprint-mx3cht3d-b1-1-bass-patch",
+      "gain": 0.17,
+      "extensions": {
+        "codex.harmony": {
+          "role": "bass",
+          "regionId": "blueprint-mx3cht3d-b1-1"
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-2-upper",
+      "name": "深夜散步 · 3・上方",
+      "patchId": "blueprint-mx3cht3d-b1-2-upper-patch",
+      "gain": 0.24,
+      "extensions": {
+        "codex.harmony": {
+          "role": "upper",
+          "regionId": "blueprint-mx3cht3d-b1-2"
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-2-bass",
+      "name": "深夜散步 · 3・底色",
+      "patchId": "blueprint-mx3cht3d-b1-2-bass-patch",
+      "gain": 0.17,
+      "extensions": {
+        "codex.harmony": {
+          "role": "bass",
+          "regionId": "blueprint-mx3cht3d-b1-2"
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-3-upper",
+      "name": "深夜散步 · 4・上方",
+      "patchId": "blueprint-mx3cht3d-b1-3-upper-patch",
+      "gain": 0.24,
+      "extensions": {
+        "codex.harmony": {
+          "role": "upper",
+          "regionId": "blueprint-mx3cht3d-b1-3"
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-3-bass",
+      "name": "深夜散步 · 4・底色",
+      "patchId": "blueprint-mx3cht3d-b1-3-bass-patch",
+      "gain": 0.17,
+      "extensions": {
+        "codex.harmony": {
+          "role": "bass",
+          "regionId": "blueprint-mx3cht3d-b1-3"
+        }
+      }
+    },
+    {
+      "id": "melody-mx3cht3f-b4",
+      "name": "新的旋律",
+      "patchId": "ref-soft",
+      "gain": 0.8
+    }
+  ],
+  "patches": [
+    {
+      "id": "ref-soft",
+      "name": "Reference Soft",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.65
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.2
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.05
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.22,
+        "sustain": 0.44,
+        "releaseSec": 0.18,
+        "gain": 0.28
+      }
+    },
+    {
+      "id": "ref-bell",
+      "name": "Reference Bell",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.56
+          },
+          {
+            "ratio": 2.4,
+            "amplitude": 0.18
+          },
+          {
+            "ratio": 3.1,
+            "amplitude": 0.08
+          }
+        ],
+        "attackSec": 0.005,
+        "decaySec": 0.45,
+        "sustain": 0.15,
+        "releaseSec": 0.3,
+        "gain": 0.24
+      }
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-0-upper-patch",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.65,
+        "sustain": 0.25,
+        "releaseSec": 0.38,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "柔軟、有彈性的琴鍵"
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-0-bass-patch",
+      "name": "低語",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 0.998,
+            "amplitude": 0.29
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.13
+          }
+        ],
+        "attackSec": 0.08,
+        "decaySec": 0.3,
+        "sustain": 0.65,
+        "releaseSec": 0.4,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "貼近耳邊的細顫"
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-1-upper-patch",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.65,
+        "sustain": 0.25,
+        "releaseSec": 0.38,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "柔軟、有彈性的琴鍵"
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-1-bass-patch",
+      "name": "低語",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 0.998,
+            "amplitude": 0.29
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.13
+          }
+        ],
+        "attackSec": 0.08,
+        "decaySec": 0.3,
+        "sustain": 0.65,
+        "releaseSec": 0.4,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "貼近耳邊的細顫"
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-2-upper-patch",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.65,
+        "sustain": 0.25,
+        "releaseSec": 0.38,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "柔軟、有彈性的琴鍵"
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-2-bass-patch",
+      "name": "低語",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 0.998,
+            "amplitude": 0.29
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.13
+          }
+        ],
+        "attackSec": 0.08,
+        "decaySec": 0.3,
+        "sustain": 0.65,
+        "releaseSec": 0.4,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "貼近耳邊的細顫"
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-3-upper-patch",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.65,
+        "sustain": 0.25,
+        "releaseSec": 0.38,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "柔軟、有彈性的琴鍵"
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-3-bass-patch",
+      "name": "低語",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 0.998,
+            "amplitude": 0.29
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.13
+          }
+        ],
+        "attackSec": 0.08,
+        "decaySec": 0.3,
+        "sustain": 0.65,
+        "releaseSec": 0.4,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "貼近耳邊的細顫"
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "trackId": "lead",
+      "startTick": 480,
+      "durationTicks": 480,
+      "pitch": 60,
+      "velocity": 0.7,
+      "sourceStrokeId": "s1"
+    },
+    {
+      "id": "n2",
+      "trackId": "lead",
+      "startTick": 960,
+      "durationTicks": 720,
+      "pitch": 64,
+      "velocity": 0.85,
+      "sourceStrokeId": "s1"
+    },
+    {
+      "id": "n3",
+      "trackId": "lead",
+      "startTick": 1920,
+      "durationTicks": 480,
+      "pitch": 67,
+      "velocity": 0.6
+    },
+    {
+      "id": "n4",
+      "trackId": "lead",
+      "startTick": 2640,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.7
+    },
+    {
+      "id": "n5",
+      "trackId": "reply",
+      "startTick": 3000,
+      "durationTicks": 600,
+      "pitch": 72,
+      "velocity": 0.5
+    },
+    {
+      "id": "n6",
+      "trackId": "lead",
+      "startTick": 3840,
+      "durationTicks": 420,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n7",
+      "trackId": "lead",
+      "startTick": 4320,
+      "durationTicks": 420,
+      "pitch": 67,
+      "velocity": 0.8
+    },
+    {
+      "id": "n8",
+      "trackId": "lead",
+      "startTick": 4800,
+      "durationTicks": 1200,
+      "pitch": 60,
+      "velocity": 0.6
+    },
+    {
+      "id": "n9",
+      "trackId": "reply",
+      "startTick": 5400,
+      "durationTicks": 720,
+      "pitch": 69,
+      "velocity": 0.55
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-0-n0",
+      "startTick": 0,
+      "durationTicks": 1805,
+      "pitch": 60,
+      "velocity": 0.4233132173698336,
+      "trackId": "blueprint-mx3cht3d-b1-0-upper"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-0-n1",
+      "startTick": 0,
+      "durationTicks": 1805,
+      "pitch": 64,
+      "velocity": 0.431419215149256,
+      "trackId": "blueprint-mx3cht3d-b1-0-upper"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-0-n2",
+      "startTick": 0,
+      "durationTicks": 1805,
+      "pitch": 65,
+      "velocity": 0.43952521292867835,
+      "trackId": "blueprint-mx3cht3d-b1-0-upper"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-0-n3",
+      "startTick": 0,
+      "durationTicks": 1805,
+      "pitch": 69,
+      "velocity": 0.4476312107081007,
+      "trackId": "blueprint-mx3cht3d-b1-0-upper"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-0-n4",
+      "startTick": 0,
+      "durationTicks": 1728,
+      "pitch": 41,
+      "velocity": 0.36404936693805695,
+      "trackId": "blueprint-mx3cht3d-b1-0-bass"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-1-n0",
+      "startTick": 1920,
+      "durationTicks": 1805,
+      "pitch": 59,
+      "velocity": 0.4379663672018664,
+      "trackId": "blueprint-mx3cht3d-b1-1-upper"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-1-n1",
+      "startTick": 1920,
+      "durationTicks": 1805,
+      "pitch": 62,
+      "velocity": 0.4463529572121149,
+      "trackId": "blueprint-mx3cht3d-b1-1-upper"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-1-n2",
+      "startTick": 1920,
+      "durationTicks": 1805,
+      "pitch": 64,
+      "velocity": 0.45473954722236337,
+      "trackId": "blueprint-mx3cht3d-b1-1-upper"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-1-n3",
+      "startTick": 1920,
+      "durationTicks": 1805,
+      "pitch": 68,
+      "velocity": 0.4631261372326119,
+      "trackId": "blueprint-mx3cht3d-b1-1-upper"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-1-n4",
+      "startTick": 1920,
+      "durationTicks": 1728,
+      "pitch": 40,
+      "velocity": 0.3766510757936051,
+      "trackId": "blueprint-mx3cht3d-b1-1-bass"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-2-n0",
+      "startTick": 3840,
+      "durationTicks": 1805,
+      "pitch": 60,
+      "velocity": 0.4526195170338991,
+      "trackId": "blueprint-mx3cht3d-b1-2-upper"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-2-n1",
+      "startTick": 3840,
+      "durationTicks": 1805,
+      "pitch": 64,
+      "velocity": 0.46128669927497373,
+      "trackId": "blueprint-mx3cht3d-b1-2-upper"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-2-n2",
+      "startTick": 3840,
+      "durationTicks": 1805,
+      "pitch": 67,
+      "velocity": 0.46995388151604844,
+      "trackId": "blueprint-mx3cht3d-b1-2-upper"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-2-n3",
+      "startTick": 3840,
+      "durationTicks": 1805,
+      "pitch": 69,
+      "velocity": 0.4786210637571231,
+      "trackId": "blueprint-mx3cht3d-b1-2-upper"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-2-n4",
+      "startTick": 3840,
+      "durationTicks": 1728,
+      "pitch": 45,
+      "velocity": 0.3892527846491532,
+      "trackId": "blueprint-mx3cht3d-b1-2-bass"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-3-n0",
+      "startTick": 5760,
+      "durationTicks": 1805,
+      "pitch": 60,
+      "velocity": 0.4233132173698336,
+      "trackId": "blueprint-mx3cht3d-b1-3-upper"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-3-n1",
+      "startTick": 5760,
+      "durationTicks": 1805,
+      "pitch": 64,
+      "velocity": 0.431419215149256,
+      "trackId": "blueprint-mx3cht3d-b1-3-upper"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-3-n2",
+      "startTick": 5760,
+      "durationTicks": 1805,
+      "pitch": 67,
+      "velocity": 0.43952521292867835,
+      "trackId": "blueprint-mx3cht3d-b1-3-upper"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-3-n3",
+      "startTick": 5760,
+      "durationTicks": 1805,
+      "pitch": 70,
+      "velocity": 0.4476312107081007,
+      "trackId": "blueprint-mx3cht3d-b1-3-upper"
+    },
+    {
+      "id": "blueprint-mx3cht3d-b1-3-n4",
+      "startTick": 5760,
+      "durationTicks": 1728,
+      "pitch": 48,
+      "velocity": 0.36404936693805695,
+      "trackId": "blueprint-mx3cht3d-b1-3-bass"
+    }
+  ],
+  "strokes": [
+    {
+      "id": "s1",
+      "trackId": "lead",
+      "brushId": "pencil",
+      "startTick": 0,
+      "endTick": 3840,
+      "pitchLow": 48,
+      "pitchHigh": 72,
+      "points": [
+        {
+          "x": 0.125,
+          "y": 0.5,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.25,
+          "y": 0.333333,
+          "pressure": 0.85
+        }
+      ]
+    }
+  ],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "fixture.example": {
+      "preserve": "這個未知 extension 必須原樣保留"
+    },
+    "codex.harmonyContext": {
+      "version": 1,
+      "owner": "codex",
+      "trackIds": [
+        "blueprint-mx3cht3d-b1-0-upper",
+        "blueprint-mx3cht3d-b1-0-bass",
+        "blueprint-mx3cht3d-b1-1-upper",
+        "blueprint-mx3cht3d-b1-1-bass",
+        "blueprint-mx3cht3d-b1-2-upper",
+        "blueprint-mx3cht3d-b1-2-bass",
+        "blueprint-mx3cht3d-b1-3-upper",
+        "blueprint-mx3cht3d-b1-3-bass"
+      ],
+      "digest": "e743d883",
+      "regions": [
+        {
+          "startTick": 0,
+          "endTick": 1920,
+          "label": "深夜散步 · 1",
+          "color": "#c9b590",
+          "source": "local-02",
+          "confidence": "known",
+          "corePitchClasses": [
+            0,
+            4,
+            5,
+            9
+          ],
+          "bassPitchClass": 5,
+          "sourceTrackIds": [
+            "blueprint-mx3cht3d-b1-0-upper",
+            "blueprint-mx3cht3d-b1-0-bass"
+          ]
+        },
+        {
+          "startTick": 1920,
+          "endTick": 3840,
+          "label": "深夜散步 · 2",
+          "color": "#c9b590",
+          "source": "local-02",
+          "confidence": "known",
+          "corePitchClasses": [
+            11,
+            2,
+            4,
+            8
+          ],
+          "bassPitchClass": 4,
+          "sourceTrackIds": [
+            "blueprint-mx3cht3d-b1-1-upper",
+            "blueprint-mx3cht3d-b1-1-bass"
+          ]
+        },
+        {
+          "startTick": 3840,
+          "endTick": 5760,
+          "label": "深夜散步 · 3",
+          "color": "#c9b590",
+          "source": "local-02",
+          "confidence": "known",
+          "corePitchClasses": [
+            0,
+            4,
+            7,
+            9
+          ],
+          "bassPitchClass": 9,
+          "sourceTrackIds": [
+            "blueprint-mx3cht3d-b1-2-upper",
+            "blueprint-mx3cht3d-b1-2-bass"
+          ]
+        },
+        {
+          "startTick": 5760,
+          "endTick": 7680,
+          "label": "深夜散步 · 4",
+          "color": "#c9b590",
+          "source": "local-02",
+          "confidence": "known",
+          "corePitchClasses": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bassPitchClass": 0,
+          "sourceTrackIds": [
+            "blueprint-mx3cht3d-b1-3-upper",
+            "blueprint-mx3cht3d-b1-3-bass"
+          ]
+        }
+      ]
+    },
+    "codex.harmonyGuide": {
+      "version": 1,
+      "source": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "harmony-mx3cht3d-b0-ensemble",
+        "title": "未命名的配色",
+        "ppq": 960,
+        "tempoBpm": 96,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 7680,
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "Lead",
+            "patchId": "ref-soft",
+            "gain": 0.8
+          },
+          {
+            "id": "reply",
+            "name": "Reply",
+            "patchId": "ref-bell",
+            "gain": 0.65
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-0-upper",
+            "name": "深夜散步 · 1・上方",
+            "patchId": "blueprint-mx3cht3d-b1-0-upper-patch",
+            "gain": 0.24,
+            "extensions": {
+              "codex.harmony": {
+                "role": "upper",
+                "regionId": "blueprint-mx3cht3d-b1-0"
+              }
+            }
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-0-bass",
+            "name": "深夜散步 · 1・底色",
+            "patchId": "blueprint-mx3cht3d-b1-0-bass-patch",
+            "gain": 0.17,
+            "extensions": {
+              "codex.harmony": {
+                "role": "bass",
+                "regionId": "blueprint-mx3cht3d-b1-0"
+              }
+            }
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-1-upper",
+            "name": "深夜散步 · 2・上方",
+            "patchId": "blueprint-mx3cht3d-b1-1-upper-patch",
+            "gain": 0.24,
+            "extensions": {
+              "codex.harmony": {
+                "role": "upper",
+                "regionId": "blueprint-mx3cht3d-b1-1"
+              }
+            }
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-1-bass",
+            "name": "深夜散步 · 2・底色",
+            "patchId": "blueprint-mx3cht3d-b1-1-bass-patch",
+            "gain": 0.17,
+            "extensions": {
+              "codex.harmony": {
+                "role": "bass",
+                "regionId": "blueprint-mx3cht3d-b1-1"
+              }
+            }
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-2-upper",
+            "name": "深夜散步 · 3・上方",
+            "patchId": "blueprint-mx3cht3d-b1-2-upper-patch",
+            "gain": 0.24,
+            "extensions": {
+              "codex.harmony": {
+                "role": "upper",
+                "regionId": "blueprint-mx3cht3d-b1-2"
+              }
+            }
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-2-bass",
+            "name": "深夜散步 · 3・底色",
+            "patchId": "blueprint-mx3cht3d-b1-2-bass-patch",
+            "gain": 0.17,
+            "extensions": {
+              "codex.harmony": {
+                "role": "bass",
+                "regionId": "blueprint-mx3cht3d-b1-2"
+              }
+            }
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-3-upper",
+            "name": "深夜散步 · 4・上方",
+            "patchId": "blueprint-mx3cht3d-b1-3-upper-patch",
+            "gain": 0.24,
+            "extensions": {
+              "codex.harmony": {
+                "role": "upper",
+                "regionId": "blueprint-mx3cht3d-b1-3"
+              }
+            }
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-3-bass",
+            "name": "深夜散步 · 4・底色",
+            "patchId": "blueprint-mx3cht3d-b1-3-bass-patch",
+            "gain": 0.17,
+            "extensions": {
+              "codex.harmony": {
+                "role": "bass",
+                "regionId": "blueprint-mx3cht3d-b1-3"
+              }
+            }
+          }
+        ],
+        "patches": [
+          {
+            "id": "ref-soft",
+            "name": "Reference Soft",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.65
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.2
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.05
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.22,
+              "sustain": 0.44,
+              "releaseSec": 0.18,
+              "gain": 0.28
+            }
+          },
+          {
+            "id": "ref-bell",
+            "name": "Reference Bell",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.56
+                },
+                {
+                  "ratio": 2.4,
+                  "amplitude": 0.18
+                },
+                {
+                  "ratio": 3.1,
+                  "amplitude": 0.08
+                }
+              ],
+              "attackSec": 0.005,
+              "decaySec": 0.45,
+              "sustain": 0.15,
+              "releaseSec": 0.3,
+              "gain": 0.24
+            }
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-0-upper-patch",
+            "name": "琥珀琴",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.6
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.17
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.13
+                },
+                {
+                  "ratio": 5,
+                  "amplitude": 0.06
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.65,
+              "sustain": 0.25,
+              "releaseSec": 0.38,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "柔軟、有彈性的琴鍵"
+              }
+            }
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-0-bass-patch",
+            "name": "低語",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.48
+                },
+                {
+                  "ratio": 0.998,
+                  "amplitude": 0.29
+                },
+                {
+                  "ratio": 2.003,
+                  "amplitude": 0.13
+                }
+              ],
+              "attackSec": 0.08,
+              "decaySec": 0.3,
+              "sustain": 0.65,
+              "releaseSec": 0.4,
+              "gain": 0.7
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "貼近耳邊的細顫"
+              }
+            }
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-1-upper-patch",
+            "name": "琥珀琴",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.6
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.17
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.13
+                },
+                {
+                  "ratio": 5,
+                  "amplitude": 0.06
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.65,
+              "sustain": 0.25,
+              "releaseSec": 0.38,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "柔軟、有彈性的琴鍵"
+              }
+            }
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-1-bass-patch",
+            "name": "低語",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.48
+                },
+                {
+                  "ratio": 0.998,
+                  "amplitude": 0.29
+                },
+                {
+                  "ratio": 2.003,
+                  "amplitude": 0.13
+                }
+              ],
+              "attackSec": 0.08,
+              "decaySec": 0.3,
+              "sustain": 0.65,
+              "releaseSec": 0.4,
+              "gain": 0.7
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "貼近耳邊的細顫"
+              }
+            }
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-2-upper-patch",
+            "name": "琥珀琴",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.6
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.17
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.13
+                },
+                {
+                  "ratio": 5,
+                  "amplitude": 0.06
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.65,
+              "sustain": 0.25,
+              "releaseSec": 0.38,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "柔軟、有彈性的琴鍵"
+              }
+            }
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-2-bass-patch",
+            "name": "低語",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.48
+                },
+                {
+                  "ratio": 0.998,
+                  "amplitude": 0.29
+                },
+                {
+                  "ratio": 2.003,
+                  "amplitude": 0.13
+                }
+              ],
+              "attackSec": 0.08,
+              "decaySec": 0.3,
+              "sustain": 0.65,
+              "releaseSec": 0.4,
+              "gain": 0.7
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "貼近耳邊的細顫"
+              }
+            }
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-3-upper-patch",
+            "name": "琥珀琴",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.6
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.17
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.13
+                },
+                {
+                  "ratio": 5,
+                  "amplitude": 0.06
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.65,
+              "sustain": 0.25,
+              "releaseSec": 0.38,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "柔軟、有彈性的琴鍵"
+              }
+            }
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-3-bass-patch",
+            "name": "低語",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.48
+                },
+                {
+                  "ratio": 0.998,
+                  "amplitude": 0.29
+                },
+                {
+                  "ratio": 2.003,
+                  "amplitude": 0.13
+                }
+              ],
+              "attackSec": 0.08,
+              "decaySec": 0.3,
+              "sustain": 0.65,
+              "releaseSec": 0.4,
+              "gain": 0.7
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "貼近耳邊的細顫"
+              }
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "n1",
+            "trackId": "lead",
+            "startTick": 480,
+            "durationTicks": 480,
+            "pitch": 60,
+            "velocity": 0.7,
+            "sourceStrokeId": "s1"
+          },
+          {
+            "id": "n2",
+            "trackId": "lead",
+            "startTick": 960,
+            "durationTicks": 720,
+            "pitch": 64,
+            "velocity": 0.85,
+            "sourceStrokeId": "s1"
+          },
+          {
+            "id": "n3",
+            "trackId": "lead",
+            "startTick": 1920,
+            "durationTicks": 480,
+            "pitch": 67,
+            "velocity": 0.6
+          },
+          {
+            "id": "n4",
+            "trackId": "lead",
+            "startTick": 2640,
+            "durationTicks": 960,
+            "pitch": 62,
+            "velocity": 0.7
+          },
+          {
+            "id": "n5",
+            "trackId": "reply",
+            "startTick": 3000,
+            "durationTicks": 600,
+            "pitch": 72,
+            "velocity": 0.5
+          },
+          {
+            "id": "n6",
+            "trackId": "lead",
+            "startTick": 3840,
+            "durationTicks": 420,
+            "pitch": 64,
+            "velocity": 0.65
+          },
+          {
+            "id": "n7",
+            "trackId": "lead",
+            "startTick": 4320,
+            "durationTicks": 420,
+            "pitch": 67,
+            "velocity": 0.8
+          },
+          {
+            "id": "n8",
+            "trackId": "lead",
+            "startTick": 4800,
+            "durationTicks": 1200,
+            "pitch": 60,
+            "velocity": 0.6
+          },
+          {
+            "id": "n9",
+            "trackId": "reply",
+            "startTick": 5400,
+            "durationTicks": 720,
+            "pitch": 69,
+            "velocity": 0.55
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-0-n0",
+            "startTick": 0,
+            "durationTicks": 1805,
+            "pitch": 60,
+            "velocity": 0.4233132173698336,
+            "trackId": "blueprint-mx3cht3d-b1-0-upper"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-0-n1",
+            "startTick": 0,
+            "durationTicks": 1805,
+            "pitch": 64,
+            "velocity": 0.431419215149256,
+            "trackId": "blueprint-mx3cht3d-b1-0-upper"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-0-n2",
+            "startTick": 0,
+            "durationTicks": 1805,
+            "pitch": 65,
+            "velocity": 0.43952521292867835,
+            "trackId": "blueprint-mx3cht3d-b1-0-upper"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-0-n3",
+            "startTick": 0,
+            "durationTicks": 1805,
+            "pitch": 69,
+            "velocity": 0.4476312107081007,
+            "trackId": "blueprint-mx3cht3d-b1-0-upper"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-0-n4",
+            "startTick": 0,
+            "durationTicks": 1728,
+            "pitch": 41,
+            "velocity": 0.36404936693805695,
+            "trackId": "blueprint-mx3cht3d-b1-0-bass"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-1-n0",
+            "startTick": 1920,
+            "durationTicks": 1805,
+            "pitch": 59,
+            "velocity": 0.4379663672018664,
+            "trackId": "blueprint-mx3cht3d-b1-1-upper"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-1-n1",
+            "startTick": 1920,
+            "durationTicks": 1805,
+            "pitch": 62,
+            "velocity": 0.4463529572121149,
+            "trackId": "blueprint-mx3cht3d-b1-1-upper"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-1-n2",
+            "startTick": 1920,
+            "durationTicks": 1805,
+            "pitch": 64,
+            "velocity": 0.45473954722236337,
+            "trackId": "blueprint-mx3cht3d-b1-1-upper"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-1-n3",
+            "startTick": 1920,
+            "durationTicks": 1805,
+            "pitch": 68,
+            "velocity": 0.4631261372326119,
+            "trackId": "blueprint-mx3cht3d-b1-1-upper"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-1-n4",
+            "startTick": 1920,
+            "durationTicks": 1728,
+            "pitch": 40,
+            "velocity": 0.3766510757936051,
+            "trackId": "blueprint-mx3cht3d-b1-1-bass"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-2-n0",
+            "startTick": 3840,
+            "durationTicks": 1805,
+            "pitch": 60,
+            "velocity": 0.4526195170338991,
+            "trackId": "blueprint-mx3cht3d-b1-2-upper"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-2-n1",
+            "startTick": 3840,
+            "durationTicks": 1805,
+            "pitch": 64,
+            "velocity": 0.46128669927497373,
+            "trackId": "blueprint-mx3cht3d-b1-2-upper"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-2-n2",
+            "startTick": 3840,
+            "durationTicks": 1805,
+            "pitch": 67,
+            "velocity": 0.46995388151604844,
+            "trackId": "blueprint-mx3cht3d-b1-2-upper"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-2-n3",
+            "startTick": 3840,
+            "durationTicks": 1805,
+            "pitch": 69,
+            "velocity": 0.4786210637571231,
+            "trackId": "blueprint-mx3cht3d-b1-2-upper"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-2-n4",
+            "startTick": 3840,
+            "durationTicks": 1728,
+            "pitch": 45,
+            "velocity": 0.3892527846491532,
+            "trackId": "blueprint-mx3cht3d-b1-2-bass"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-3-n0",
+            "startTick": 5760,
+            "durationTicks": 1805,
+            "pitch": 60,
+            "velocity": 0.4233132173698336,
+            "trackId": "blueprint-mx3cht3d-b1-3-upper"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-3-n1",
+            "startTick": 5760,
+            "durationTicks": 1805,
+            "pitch": 64,
+            "velocity": 0.431419215149256,
+            "trackId": "blueprint-mx3cht3d-b1-3-upper"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-3-n2",
+            "startTick": 5760,
+            "durationTicks": 1805,
+            "pitch": 67,
+            "velocity": 0.43952521292867835,
+            "trackId": "blueprint-mx3cht3d-b1-3-upper"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-3-n3",
+            "startTick": 5760,
+            "durationTicks": 1805,
+            "pitch": 70,
+            "velocity": 0.4476312107081007,
+            "trackId": "blueprint-mx3cht3d-b1-3-upper"
+          },
+          {
+            "id": "blueprint-mx3cht3d-b1-3-n4",
+            "startTick": 5760,
+            "durationTicks": 1728,
+            "pitch": 48,
+            "velocity": 0.36404936693805695,
+            "trackId": "blueprint-mx3cht3d-b1-3-bass"
+          }
+        ],
+        "strokes": [
+          {
+            "id": "s1",
+            "trackId": "lead",
+            "brushId": "pencil",
+            "startTick": 0,
+            "endTick": 3840,
+            "pitchLow": 48,
+            "pitchHigh": 72,
+            "points": [
+              {
+                "x": 0.125,
+                "y": 0.5,
+                "pressure": 0.7
+              },
+              {
+                "x": 0.25,
+                "y": 0.333333,
+                "pressure": 0.85
+              }
+            ]
+          }
+        ],
+        "assistance": {
+          "mode": "greenhouse",
+          "pitchSnap": "scale",
+          "timeSnapTicks": 240,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ]
+        },
+        "extensions": {
+          "fixture.example": {
+            "preserve": "這個未知 extension 必須原樣保留"
+          },
+          "codex.harmonyContext": {
+            "version": 1,
+            "owner": "codex",
+            "trackIds": [
+              "blueprint-mx3cht3d-b1-0-upper",
+              "blueprint-mx3cht3d-b1-0-bass",
+              "blueprint-mx3cht3d-b1-1-upper",
+              "blueprint-mx3cht3d-b1-1-bass",
+              "blueprint-mx3cht3d-b1-2-upper",
+              "blueprint-mx3cht3d-b1-2-bass",
+              "blueprint-mx3cht3d-b1-3-upper",
+              "blueprint-mx3cht3d-b1-3-bass"
+            ],
+            "digest": "e743d883",
+            "regions": [
+              {
+                "startTick": 0,
+                "endTick": 1920,
+                "label": "深夜散步 · 1",
+                "color": "#c9b590",
+                "source": "local-02",
+                "confidence": "known",
+                "corePitchClasses": [
+                  0,
+                  4,
+                  5,
+                  9
+                ],
+                "bassPitchClass": 5,
+                "sourceTrackIds": [
+                  "blueprint-mx3cht3d-b1-0-upper",
+                  "blueprint-mx3cht3d-b1-0-bass"
+                ]
+              },
+              {
+                "startTick": 1920,
+                "endTick": 3840,
+                "label": "深夜散步 · 2",
+                "color": "#c9b590",
+                "source": "local-02",
+                "confidence": "known",
+                "corePitchClasses": [
+                  11,
+                  2,
+                  4,
+                  8
+                ],
+                "bassPitchClass": 4,
+                "sourceTrackIds": [
+                  "blueprint-mx3cht3d-b1-1-upper",
+                  "blueprint-mx3cht3d-b1-1-bass"
+                ]
+              },
+              {
+                "startTick": 3840,
+                "endTick": 5760,
+                "label": "深夜散步 · 3",
+                "color": "#c9b590",
+                "source": "local-02",
+                "confidence": "known",
+                "corePitchClasses": [
+                  0,
+                  4,
+                  7,
+                  9
+                ],
+                "bassPitchClass": 9,
+                "sourceTrackIds": [
+                  "blueprint-mx3cht3d-b1-2-upper",
+                  "blueprint-mx3cht3d-b1-2-bass"
+                ]
+              },
+              {
+                "startTick": 5760,
+                "endTick": 7680,
+                "label": "深夜散步 · 4",
+                "color": "#c9b590",
+                "source": "local-02",
+                "confidence": "known",
+                "corePitchClasses": [
+                  0,
+                  4,
+                  7,
+                  10
+                ],
+                "bassPitchClass": 0,
+                "sourceTrackIds": [
+                  "blueprint-mx3cht3d-b1-3-upper",
+                  "blueprint-mx3cht3d-b1-3-bass"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "trackIds": [
+        "blueprint-mx3cht3d-b1-0-upper",
+        "blueprint-mx3cht3d-b1-0-bass",
+        "blueprint-mx3cht3d-b1-1-upper",
+        "blueprint-mx3cht3d-b1-1-bass",
+        "blueprint-mx3cht3d-b1-2-upper",
+        "blueprint-mx3cht3d-b1-2-bass",
+        "blueprint-mx3cht3d-b1-3-upper",
+        "blueprint-mx3cht3d-b1-3-bass"
+      ],
+      "regions": [
+        {
+          "startTick": 0,
+          "endTick": 1920,
+          "label": "深夜散步 · 1",
+          "color": "#c9b590",
+          "source": "local-02",
+          "confidence": "known",
+          "corePitchClasses": [
+            0,
+            4,
+            5,
+            9
+          ],
+          "bassPitchClass": 5,
+          "sourceTrackIds": [
+            "blueprint-mx3cht3d-b1-0-upper",
+            "blueprint-mx3cht3d-b1-0-bass"
+          ]
+        },
+        {
+          "startTick": 1920,
+          "endTick": 3840,
+          "label": "深夜散步 · 2",
+          "color": "#c9b590",
+          "source": "local-02",
+          "confidence": "known",
+          "corePitchClasses": [
+            11,
+            2,
+            4,
+            8
+          ],
+          "bassPitchClass": 4,
+          "sourceTrackIds": [
+            "blueprint-mx3cht3d-b1-1-upper",
+            "blueprint-mx3cht3d-b1-1-bass"
+          ]
+        },
+        {
+          "startTick": 3840,
+          "endTick": 5760,
+          "label": "深夜散步 · 3",
+          "color": "#c9b590",
+          "source": "local-02",
+          "confidence": "known",
+          "corePitchClasses": [
+            0,
+            4,
+            7,
+            9
+          ],
+          "bassPitchClass": 9,
+          "sourceTrackIds": [
+            "blueprint-mx3cht3d-b1-2-upper",
+            "blueprint-mx3cht3d-b1-2-bass"
+          ]
+        },
+        {
+          "startTick": 5760,
+          "endTick": 7680,
+          "label": "深夜散步 · 4",
+          "color": "#c9b590",
+          "source": "local-02",
+          "confidence": "known",
+          "corePitchClasses": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bassPitchClass": 0,
+          "sourceTrackIds": [
+            "blueprint-mx3cht3d-b1-3-upper",
+            "blueprint-mx3cht3d-b1-3-bass"
+          ]
+        }
+      ],
+      "enabled": true,
+      "visible": true,
+      "strength": "flow",
+      "live": false
+    }
+  }
+}

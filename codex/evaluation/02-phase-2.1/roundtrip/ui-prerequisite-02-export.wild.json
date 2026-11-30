@@ -1,0 +1,331 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "harmony-mx1wjomc-4-ensemble",
+  "title": "01-reference-clear・旋律練習・和聲",
+  "ppq": 960,
+  "tempoBpm": 96,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 7680,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "Lead",
+      "patchId": "ref-soft",
+      "gain": 0.8
+    },
+    {
+      "id": "reply",
+      "name": "Reply",
+      "patchId": "ref-bell",
+      "gain": 0.65
+    },
+    {
+      "id": "melody-mx1w04kr-4",
+      "name": "新的旋律",
+      "patchId": "ref-soft",
+      "gain": 0.8
+    },
+    {
+      "id": "region-mx1wjs7v-5-upper",
+      "name": "晨光・上方",
+      "patchId": "region-mx1wjs7v-5-upper-patch",
+      "gain": 0.44,
+      "extensions": {
+        "codex.harmony": {
+          "role": "upper",
+          "regionId": "region-mx1wjs7v-5"
+        }
+      }
+    },
+    {
+      "id": "region-mx1wjs7v-5-bass",
+      "name": "晨光・底色",
+      "patchId": "region-mx1wjs7v-5-bass-patch",
+      "gain": 0.25,
+      "extensions": {
+        "codex.harmony": {
+          "role": "bass",
+          "regionId": "region-mx1wjs7v-5"
+        }
+      }
+    }
+  ],
+  "patches": [
+    {
+      "id": "ref-soft",
+      "name": "Reference Soft",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.65
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.2
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.05
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.22,
+        "sustain": 0.44,
+        "releaseSec": 0.18,
+        "gain": 0.28
+      }
+    },
+    {
+      "id": "ref-bell",
+      "name": "Reference Bell",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.56
+          },
+          {
+            "ratio": 2.4,
+            "amplitude": 0.18
+          },
+          {
+            "ratio": 3.1,
+            "amplitude": 0.08
+          }
+        ],
+        "attackSec": 0.005,
+        "decaySec": 0.45,
+        "sustain": 0.15,
+        "releaseSec": 0.3,
+        "gain": 0.24
+      }
+    },
+    {
+      "id": "region-mx1wjs7v-5-upper-patch",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.65,
+        "sustain": 0.25,
+        "releaseSec": 0.38,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "柔軟、有彈性的琴鍵"
+        }
+      }
+    },
+    {
+      "id": "region-mx1wjs7v-5-bass-patch",
+      "name": "低語",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 0.998,
+            "amplitude": 0.29
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.13
+          }
+        ],
+        "attackSec": 0.08,
+        "decaySec": 0.3,
+        "sustain": 0.65,
+        "releaseSec": 0.4,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "貼近耳邊的細顫"
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "trackId": "lead",
+      "startTick": 480,
+      "durationTicks": 480,
+      "pitch": 60,
+      "velocity": 0.7,
+      "sourceStrokeId": "s1"
+    },
+    {
+      "id": "n2",
+      "trackId": "lead",
+      "startTick": 960,
+      "durationTicks": 720,
+      "pitch": 64,
+      "velocity": 0.85,
+      "sourceStrokeId": "s1"
+    },
+    {
+      "id": "n3",
+      "trackId": "lead",
+      "startTick": 1920,
+      "durationTicks": 480,
+      "pitch": 67,
+      "velocity": 0.6
+    },
+    {
+      "id": "n4",
+      "trackId": "lead",
+      "startTick": 2640,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.7
+    },
+    {
+      "id": "n5",
+      "trackId": "reply",
+      "startTick": 3000,
+      "durationTicks": 600,
+      "pitch": 72,
+      "velocity": 0.5
+    },
+    {
+      "id": "n6",
+      "trackId": "lead",
+      "startTick": 3840,
+      "durationTicks": 420,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n7",
+      "trackId": "lead",
+      "startTick": 4320,
+      "durationTicks": 420,
+      "pitch": 67,
+      "velocity": 0.8
+    },
+    {
+      "id": "n8",
+      "trackId": "lead",
+      "startTick": 4800,
+      "durationTicks": 1200,
+      "pitch": 60,
+      "velocity": 0.6
+    },
+    {
+      "id": "n9",
+      "trackId": "reply",
+      "startTick": 5400,
+      "durationTicks": 720,
+      "pitch": 69,
+      "velocity": 0.55
+    },
+    {
+      "id": "n-mx1w04ro-6",
+      "trackId": "melody-mx1w04kr-4",
+      "startTick": 960,
+      "durationTicks": 240,
+      "pitch": 60,
+      "velocity": 0.7
+    },
+    {
+      "id": "region-mx1wjs7v-5-n0",
+      "startTick": 0,
+      "durationTicks": 3610,
+      "pitch": 48,
+      "velocity": 0.59,
+      "trackId": "region-mx1wjs7v-5-upper"
+    },
+    {
+      "id": "region-mx1wjs7v-5-n1",
+      "startTick": 0,
+      "durationTicks": 3610,
+      "pitch": 52,
+      "velocity": 0.59,
+      "trackId": "region-mx1wjs7v-5-upper"
+    },
+    {
+      "id": "region-mx1wjs7v-5-n2",
+      "startTick": 0,
+      "durationTicks": 3610,
+      "pitch": 55,
+      "velocity": 0.59,
+      "trackId": "region-mx1wjs7v-5-upper"
+    },
+    {
+      "id": "region-mx1wjs7v-5-n3",
+      "startTick": 0,
+      "durationTicks": 3456,
+      "pitch": 36,
+      "velocity": 0.5074,
+      "trackId": "region-mx1wjs7v-5-bass"
+    }
+  ],
+  "strokes": [
+    {
+      "id": "s1",
+      "trackId": "lead",
+      "brushId": "pencil",
+      "startTick": 0,
+      "endTick": 3840,
+      "pitchLow": 48,
+      "pitchHigh": 72,
+      "points": [
+        {
+          "x": 0.125,
+          "y": 0.5,
+          "pressure": 0.7
+        },
+        {
+          "x": 0.25,
+          "y": 0.333333,
+          "pressure": 0.85
+        }
+      ]
+    }
+  ],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "fixture.example": {
+      "preserve": "這個未知 extension 必須原樣保留"
+    }
+  }
+}

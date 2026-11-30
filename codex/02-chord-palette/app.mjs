@@ -1,3 +1,8 @@
+import {capturePatch} from './blueprints.mjs';
+import {selectedAsset} from '../src/asset-range.mjs';
+import {installBlueprint,COLLECTION_KEY,WIZARD_KEY} from './blueprint-ui.mjs';
+import {receiveAsset} from '../src/exchange.mjs';
+import {rebaseWizardState,assertLocks} from './blueprint-model.mjs';
 import {clone,uid,History,clamp,presets} from '../src/domain.mjs';
 import {AudioEngine,renderAsync,wavBytes} from '../src/audio.mjs';
 import {grooves} from '../src/groove.mjs';
@@ -7,7 +12,7 @@ import {swatches,groups,featured,performances,defaults,newProject,materialize,re
 import {openHarmonyStore,stored,validateSwatch} from './storage.mjs';
 import {installGuide} from './guide.mjs';
 import {GUIDE_KEY} from './guide-model.mjs';
-let guideController;
+let guideController,blueprintController;
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const schema=await fetch('../contracts/wmf-melody-v0.1.schema.json').then(r=>r.json());
 let draftSeed=137;
@@ -39,11 +44,11 @@ function editRange(start,duration){const w=clone(working);range={start,duration}
 function select(start,duration){range={start,duration};normalizeRange();project.selectedTick=range.start;resetWork();renderCanvas();if(mainAudio.playing)startPlayback(range.start);}
 function persist(){clearTimeout(saveTimer);$('save-state').textContent='尚待自動保存';saveTimer=setTimeout(()=>saveSession(),300);}
 async function saveSession(){if(!db)return;$('save-state').textContent='保存中…';try{await stored(db,'projects','readwrite',s=>s.put({key:'_session',updated:Date.now(),asset:project}));$('save-state').textContent='已自動保存於這部裝置';}catch(e){$('save-state').textContent='儲存失敗，請下載專案備份';toast('本機儲存失敗：'+e.message);}}
-function commit(next,{keepWork=false}={}){validateProject(next,schema);history.push({project,range});project=next;normalizeRange();stopPreview();if(mainAudio.playing)mainAudio.stop();$('audio-state').textContent='已更新作品，按播放聽聽';persist();render();if(!keepWork)resetWork();}
+function commit(next,{keepWork=false}={}){if(next.blueprint?.version===1)next.regions=next.regions.map(capturePatch);validateProject(next,schema);if(next.id===project.id)assertLocks(project,next);const changedWork=next.id!==project.id;history.push({project,range});project=next;if(changedWork)range={start:0,duration:Math.min(3840,next.source.lengthTicks)};normalizeRange();stopPreview();if(mainAudio.playing)mainAudio.stop();$('audio-state').textContent='已更新作品，按播放聽聽';persist();render();if(!keepWork)resetWork();}
 function draftValid(rev=revision){if(rev!==fingerprint(project))throw Error('作品或設定已改變，請重新選色／產生候選，再試聽採用。');}
 function currentDraft(){draftValid();return clone(working);}
 async function accept(rs,rev=revision){draftValid(rev);const occupied=project.regions.filter(old=>rs.some(r=>old.id!==r.id&&old.startTick<r.startTick+r.durationTicks&&old.startTick+old.durationTicks>r.startTick));if(occupied.length&&!await ask('替換這段顏色？',`這次會替換 ${occupied.map(r=>r.name).join('、')}。其餘色格保留，可復原。`,'替換'))return;draftValid(rev);commit(replaceRegions(project,rs));toast('已留下這個聲音，可繼續逐格修改');}
-function updateDraft(fn){if(revision!==fingerprint(project)){toast('作品已變更，重新讀取目前色格');resetWork();return;}const next=clone(working);fn(next);if(next.pitches.length>24)throw Error('每格最多 24 個上方聲音');if(next.pitches.some(p=>!Number.isFinite(p)||p<0||p>127))throw Error('音高範圍為 0–127');working=materialize(next);renderMixer();}
+function updateDraft(fn){if(revision!==fingerprint(project)){toast('作品已變更，重新讀取目前色格');resetWork();return;}const next=clone(working);fn(next);if(next.pitches.length>24)throw Error('每格最多 24 個上方聲音');if(next.pitches.some(p=>!Number.isFinite(p)||p<0||p>127))throw Error('音高範圍為 0–127');working={...next,...materialize(next)};renderMixer();}
 async function preview(rs,{solo=false,around=false}={}){
  const p=replaceRegions(project,rs);const a=compose(p,{harmonyOnly:solo,includeGroove:!solo});validateAsset(a,schema);
  const start=Math.min(...rs.map(r=>r.startTick)),end=Math.max(...rs.map(r=>r.startTick+r.durationTicks));
@@ -114,7 +119,7 @@ function renderInspiration(){
  $('versions').replaceChildren(...project.versions.map((v,i)=>{const d=document.createElement('div');d.className='version';const title=document.createElement('strong');title.textContent=v.name;const r=document.createElement('div');r.className='row';r.append(button('試聽',()=>previewVersion(v)),button('開啟整套',()=>switchVersion(v)),button('只用選段',()=>adoptVersionPart(v)),button('刪除',async()=>{if(await ask('刪除配色快照？',v.name)){const p=clone(project);p.versions.splice(i,1);commit(p,{keepWork:true});}}));d.append(title,r);return d;}));$('version-save').disabled=project.versions.length>=3;
 }
 function renderGrooves(){illustrated('grooves',[['off','安靜'],...grooves.map((g,i)=>[g.id,['絲絨','午夜','跳步','午後','遊戲','極簡'][i]])],project.groove?.enabled?project.groove.id:'off',async id=>{const p=clone(project);p.groove=id==='off'?null:{...clone(grooves.find(g=>g.id===id)),version:1,enabled:true,volume:Number($('groove-volume').value),swing:Number($('swing').value)};commit(p,{keepWork:true});},'groove');if(project.groove){$('groove-volume').value=project.groove.volume;$('swing').value=project.groove.swing||0;}}
-function render(){renderSwatches();renderCanvas();renderMixer();renderInspiration();renderGrooves();$('listen-modes').replaceChildren(...[['melody','原旋律'],['harmony','和聲'],['ensemble','合奏']].map(([id,label])=>{const b=button(label,async()=>{listen=id;render();if(mainAudio.playing)await startPlayback(range.start);});b.setAttribute('aria-pressed',String(id===listen));return b;}));}
+function render(){blueprintController?.sync();renderSwatches();renderCanvas();renderMixer();renderInspiration();renderGrooves();$('listen-modes').replaceChildren(...[['melody','原旋律'],['harmony','和聲'],['ensemble','合奏']].map(([id,label])=>{const b=button(label,async()=>{listen=id;render();if(mainAudio.playing)await startPlayback(range.start);});b.setAttribute('aria-pressed',String(id===listen));return b;}));}
 function updatePlayback(){$('play').textContent=mainAudio.playing?'▶ 播放中':'▶ 播放';}
 async function startPlayback(from){stopPreview();const a=compose(project,{listen,includeGroove:true});validateAsset(a,schema);const local=$('local-loop').checked;await mainAudio.play(a,{from:from??(local?range.start:mainAudio.positionTick||0),to:local?range.start+range.duration:a.lengthTicks,loop:$('loop').checked});updatePlayback();}
 async function resize(length){const p=clone(project),affected=p.source.notes.filter(n=>n.startTick+n.durationTicks>length).length+p.regions.filter(r=>r.startTick+r.durationTicks>length).length;if(length<p.source.lengthTicks&&affected){if(!await ask('縮短會裁掉資料',`將影響 ${affected} 個音符或色格。這是明確裁切原素材的操作；建議先備份。`,'裁切'))return; // use shared slicing to preserve curve edges
@@ -124,9 +129,10 @@ function download(name,bytes,type='application/json'){const url=URL.createObject
 function safeName(){return project.title.replace(/[^\p{L}\p{N}._-]/gu,'-').slice(0,80)||'和聲作品';}
 function backup(){return {...clone(project),privateSwatches:clone(privateSwatches)};}
 async function openExport(){
- await dialog('把聲音帶走',`<p>WMF 保留實際音符，帶回 01 繼續畫。專案備份保留可編輯色格、配色快照與私人收藏。</p><label class="check"><input id="export-harmony" type="checkbox">只匯出和聲與底色</label><br><label class="check"><input id="export-drums" type="checkbox">WAV 加入鼓點（節拍器與試色永不輸出）</label><div id="export-buttons"></div><p id="export-state" class="export-status" role="status"></p><details id="json-details" hidden><summary>查看／複製 JSON 備份內容</summary><textarea id="export-json" readonly aria-label="匯出 JSON 內容"></textarea></details>`,{confirm:false,setup:body=>{
-  for(const [label,ext]of [['可編輯的音符 · WMF','wild.json'],['聲音檔 · WAV','wav'],['其他音樂軟體 · MIDI','mid'],['完整和聲專案備份','harmony.json']]){const row=document.createElement('div');row.className='export-row';row.append(document.createTextNode(label),button('下載',async()=>{
-   const a=compose(project,{harmonyOnly:$('export-harmony').checked});validateAsset(a,schema);$('export-state').textContent='正在準備…';
+ await dialog('把聲音帶走',`<p>WMF 保留實際音符，帶回 01 繼續畫。專案備份保留可編輯色格、配色快照與私人收藏。</p><label class="check"><input id="export-harmony" type="checkbox">只匯出和聲與底色</label><br><label class="check"><input id="export-drums" type="checkbox">WAV 加入鼓點（節拍器與試色永不輸出）</label><br><label class="check"><input id="export-selected" type="checkbox">另存目前選段（完整專案備份仍保留原作）</label><p id="export-scope" class="hint"></p><div id="export-buttons"></div><p id="export-state" class="export-status" role="status"></p><details id="json-details" hidden><summary>查看／複製 JSON 備份內容</summary><textarea id="export-json" readonly aria-label="匯出 JSON 內容"></textarea></details>`,{confirm:false,setup:body=>{
+  const scope=()=>{const a=compose(project,{harmonyOnly:$('export-harmony').checked});$('export-scope').textContent='聲部：'+a.tracks.map(t=>t.name).join('、')+'；'+($('export-selected').checked?range.start+'–'+(range.start+range.duration):'0–'+a.lengthTicks)+' ticks。選段為新素材，未知 metadata 的局部引用不保證；完整原作仍保留。WAV 最多渲染 180 秒，可縮小選段。';};scope();$('export-harmony').onchange=$('export-selected').onchange=scope;
+  for(const [label,ext]of [['可編輯的音符 · WMF','wild.json'],['聲音檔 · WAV','wav'],['MIDI · 半音近似，滑音與音色不保留','mid'],['完整和聲專案備份','harmony.json']]){const row=document.createElement('div');row.className='export-row';row.append(document.createTextNode(label),button('下載',async()=>{
+   const full=compose(project,{harmonyOnly:$('export-harmony').checked}),a=$('export-selected').checked?selectedAsset(full,range.start,range.start+range.duration):full;validateAsset(a,schema);$('export-state').textContent='正在準備…';
    if(ext==='harmony.json'){validateProject(backup(),schema);const text=JSON.stringify(backup(),null,2);$('export-json').value=text;$('json-details').hidden=false;download(safeName()+'.harmony.json',text);}
    else if(ext==='wild.json'){const text=exportWild(a);$('export-json').value=text;$('json-details').hidden=false;download(safeName()+'.wild.json',text);}
    else if(ext==='mid'){const loss=midiLoss(a);$('export-state').textContent=Array.isArray(loss)?loss.join('；'):String(loss||'MIDI 不保留本系統音色，WMF 為原作。');download(safeName()+'.mid',midiBytes(a),'audio/midi');toast('MIDI 以半音近似滑音／小數音高，音色另由播放器決定。');return;}
@@ -137,21 +143,23 @@ async function openExport(){
 }
 $('modal').addEventListener('close',()=>{renderController?.abort();renderController=null;});
 async function loadFile(file){if(!file)return;if(file.size>10*1024*1024)throw Error('檔案超過 10 MiB');const text=await file.text();let obj;try{obj=JSON.parse(text);}catch{throw Error('JSON 損毀，原作未變更');}
+ if(obj.format==='codex-blueprint-library'){await blueprintController.importLibrary(obj);return;}
  if(obj.format==='codex-harmony-swatches'){
   if(obj.version!==1||!Array.isArray(obj.swatches)||obj.swatches.length>512)throw Error('不支援的色票集合');obj.swatches.forEach(validateSwatch);
   if(!await ask('匯入私人色票',`將新增 ${obj.swatches.length} 張色票，不覆寫既有收藏。`,'加入收藏'))return;
   await restoreSwatches(obj.swatches);category='私人收藏';renderSwatches();toast('私人色票已加入');return;
  }
  let next,importedSwatches=[];
- if(obj.format==='codex-harmony-project'){validateProject(obj,schema);(obj.privateSwatches??[]).forEach(validateSwatch);next=clone(obj);next.id=uid('harmony-import');importedSwatches=next.privateSwatches;}
+ if(obj.format==='codex-blueprint-guide'){if(obj.version!==1||!Number.isInteger(obj.wizard?.currentStep)||obj.wizard.currentStep<0||obj.wizard.currentStep>5||!['spark','melody','taste','story','experiment'].includes(obj.wizard.pathId))throw Error('創作旅程備份損毀');validateProject(obj.project,schema);next=clone(obj.project);next.id=uid('blueprint-guide');obj.wizard=rebaseWizardState(obj.wizard,obj.project,next,schema);}
+ else if(obj.format==='codex-harmony-project'){validateProject(obj,schema);(obj.privateSwatches??[]).forEach(validateSwatch);next=clone(obj);next.id=uid('harmony-import');importedSwatches=next.privateSwatches;}
  else{const a=importWild(text,schema);next=newProject(a);next.title=a.title+'・和聲';next.groove=clone(a.extensions?.['codex.groove']??null);}
  if(!await ask('匯入預覽',`「${next.title}」：${next.source.tempoBpm} BPM、${next.source.lengthTicks} ticks、${next.source.notes.length} 個原音符、${next.regions.length} 個色格。原資料與未知音色／metadata 保留；陌生音色以 portable fallback 播放。現在切換？`,'開始配色'))return;
- await saveSession();stopPreview();mainAudio.stop();project=next;range={start:0,duration:Math.min(3840,project.source.lengthTicks)};history=new History();suggestions=[];sketchDraft=null;await restoreSwatches(importedSwatches);resetWork();render();persist();
+ await saveSession();stopPreview();mainAudio.stop();project=next;range={start:0,duration:Math.min(3840,project.source.lengthTicks)};history=new History();suggestions=[];sketchDraft=null;await restoreSwatches(importedSwatches);if(obj.format==='codex-blueprint-guide')blueprintController.restoreWizardState(obj.wizard);resetWork();render();persist();
 }
 async function restoreSwatches(ws){for(const raw of ws){const w=clone(raw);if(privateSwatches.some(x=>x.id===w.id&&JSON.stringify(x)===JSON.stringify(w)))continue;if(privateSwatches.some(x=>x.id===w.id))w.id=uid('private');if(db)await stored(db,'swatches','readwrite',s=>s.put(w));privateSwatches.push(w);}}
 async function saveNamed(){await stored(db,'projects','readwrite',s=>s.put({key:project.id,updated:Date.now(),asset:backup()}));await saveSession();toast('作品已保存到作品櫃');}
-async function openLibrary(){const rows=(await stored(db,'projects','readonly',s=>s.getAll())).filter(x=>x.key!=='_session'&&x.key!==GUIDE_KEY).sort((a,b)=>b.updated-a.updated);await dialog('這部裝置的作品櫃','<p>作品與 01 分開保存。刪除作品不會刪掉私人色票。重要作品請另下載專案備份。</p><div id="library-rows"></div>',{confirm:false,setup:body=>{
- for(const row of rows){const div=document.createElement('div');div.className='library-item';const name=document.createElement('strong');name.textContent=row.asset.title;const actions=document.createElement('div');actions.className='row';actions.append(button('開啟',async()=>{validateProject(row.asset,schema);await saveSession();mainAudio.stop();stopPreview();project=clone(row.asset);history=new History();range={start:0,duration:Math.min(3840,project.source.lengthTicks)};suggestions=[];sketchDraft=null;resetWork();render();persist();$('modal').close();}),button('刪除',async()=>{ // explicit inline confirmation avoids nested modal replacing library
+async function openLibrary(){const rows=(await stored(db,'projects','readonly',s=>s.getAll())).filter(x=>!x.key.startsWith('_')||x.key.startsWith('_pre-blueprint-')).sort((a,b)=>b.updated-a.updated);await dialog('這部裝置的作品櫃','<p>作品與 01 分開保存。刪除作品不會刪掉私人色票。重要作品請另下載專案備份。</p><div id="library-rows"></div>',{confirm:false,setup:body=>{
+ for(const row of rows){const div=document.createElement('div');div.className='library-item';const name=document.createElement('strong');name.textContent=(row.key.startsWith('_pre-blueprint-')?'更新前備份 · ':'')+row.asset.title;const actions=document.createElement('div');actions.className='row';actions.append(button('開啟',async()=>{validateProject(row.asset,schema);await saveNamed();mainAudio.stop();stopPreview();project=clone(row.asset);history=new History();range={start:0,duration:Math.min(3840,project.source.lengthTicks)};suggestions=[];sketchDraft=null;resetWork();render();persist();$('modal').close();}),button('刪除',async()=>{ // explicit inline confirmation avoids nested modal replacing library
  if(div.dataset.confirm!=='yes'){div.dataset.confirm='yes';name.textContent='再按一次刪除「'+row.asset.title+'」';return;}await stored(db,'projects','readwrite',s=>s.delete(row.key));div.remove();toast('已刪除作品，私人色票保留');}));div.append(name,actions);body.querySelector('#library-rows').append(div);}
  if(!rows.length)body.querySelector('#library-rows').textContent='還沒有作品，先按「保存作品」留下一件。';
  }});}
@@ -193,6 +201,7 @@ on('sketch-reroll',async()=>{if(!sketchDraft)return;sketchDraft={...sketchDraft,
 on('version-save',async()=>{if(project.versions.length>=3)throw Error('最多保存三套配色，請先刪除一套');const ok=await dialog('留下目前配色','<label>配色名稱<input id="version-name" maxlength="100" placeholder="例如：窗邊的另一個下午"></label>',{ok:'保存快照'});if(!ok)return;const p=clone(project);p.versions.push({name:$('version-name').value.trim()||'配色 '+(p.versions.length+1),regions:clone(p.regions)});commit(p,{keepWork:true});});
 on('duplicate',async()=>{const p=clone(project);p.id=uid('harmony-copy');p.title+='・另一種光';commit(p);await saveNamed();});
 for(const [id,key]of [['groove-volume','volume'],['swing','swing']])on(id,()=>{if(!project.groove)return;const p=clone(project);p.groove[key]=Number($(id).value);commit(p,{keepWork:true});},'change');
+on('paste-wmf',async()=>{const ok=await dialog('貼上旋律或合奏 WMF','<p>驗證後先預覽，確認才另開作品；原作品保留。</p><label>WMF JSON<textarea id="wmf-paste" rows="8" style="width:100%"></textarea></label>',{ok:'驗證並預覽'});if(!ok)return;const text=$('wmf-paste').value;await loadFile({size:new Blob([text]).size,text:async()=>text});});
 on('save',saveNamed);on('export',openExport);on('library',openLibrary);on('import',()=>$('file').click());on('file',async()=>{const file=$('file').files[0];try{await loadFile(file);}finally{$('file').value='';}},'change');
 on('new',async()=>{if(!await ask('開始另一件作品？','目前進度會保留自動保存；請先保存到作品櫃或下載備份，以便日後切換。','開始新作'))return;if(db)await saveNamed();project=newProject();history=new History();range={start:0,duration:3840};suggestions=[];sketchDraft=null;mainAudio.stop();stopPreview();resetWork();render();persist();});
 on('demo',async()=>{if(!await ask('試玩一段原創示範？','先保存目前作品，再載入「雨後的窗」共同原創測試旋律與開放和聲。','載入示範'))return;if(db)await saveNamed();const source=importWild(await fetch('../fixtures/melody-reference.wild.json').then(r=>r.text()),schema);project=newProject(source);project.title='窗邊調色練習';project.regions=sketch(project,2);history=new History();range={start:0,duration:project.regions[0].durationTicks};resetWork();render();persist();await startPlayback(0);});
@@ -203,6 +212,14 @@ setInterval(()=>{const playing=mainAudio.playing,pos=mainAudio.position();$('pla
 try{db=await openHarmonyStore();const rows=await stored(db,'projects','readonly',s=>s.getAll()),session=rows.find(x=>x.key==='_session');privateSwatches=await stored(db,'swatches','readonly',s=>s.getAll());privateSwatches.forEach(validateSwatch);if(session){validateProject(session.asset,schema);project=clone(session.asset);range={start:project.selectedTick||0,duration:Math.min(3840,project.source.lengthTicks-(project.selectedTick||0))};normalizeRange();}$('save-state').textContent='已準備本機保存';}catch(e){$('save-state').textContent='本機復原失敗，請先下載備份';toast(e.message);}
 resetWork();render();
 
+// Versioned private records share the existing store, without upgrading or clearing it.
+if(db&&!project.blueprint){try{const key='_pre-blueprint-'+project.id;if(!await stored(db,'projects','readonly',s=>s.get(key)))await stored(db,'projects','readwrite',s=>s.put({key,updated:Date.now(),asset:backup()}));}catch(error){toast('自動備份未完成，請先下載完整專案備份：'+error.message);}}
+blueprintController=await installBlueprint({schema,get:()=>project,commit,range:()=>range,select,preview:playPreviewAsset,stop:stopPreview,toast,dialog,download,saveOld:saveNamed,openExport,
+ readCollection:async()=>(await stored(db,'projects','readonly',s=>s.get(COLLECTION_KEY)))?.asset,
+ writeCollection:asset=>stored(db,'projects','readwrite',s=>s.put({key:COLLECTION_KEY,updated:Date.now(),asset})),
+ readWizard:async()=>(await stored(db,'projects','readonly',s=>s.get(WIZARD_KEY)))?.asset,
+ writeWizard:asset=>stored(db,'projects','readwrite',s=>s.put({key:WIZARD_KEY,updated:Date.now(),asset}))
+});
 // Additive guided mode; ordinary studio controls and snapshots retain their existing paths.
 guideController=installGuide({
  schema,getProject:()=>project,stop:stopPreview,pauseStudio:()=>mainAudio.pause(),
@@ -215,9 +232,11 @@ guideController=installGuide({
   const old=backup(),accepted={...clone(next),id:uid('harmony-guided'),privateSwatches:clone(privateSwatches)};
   await stored(db,'projects','readwrite',s=>{s.put({key:old.id,updated:Date.now(),asset:old});return s.put({key:accepted.id,updated:Date.now(),asset:accepted});});
   suggestions=[];sketchDraft=null;commit(accepted);range={start:0,duration:Math.min(3840,accepted.source.lengthTicks)};renderCanvas();resetWork();await saveSession();return accepted;
- },openExport,download,art
+ },openExport,download,art,blueprint:blueprintController
 });
 on('guide-open',()=>guideController.open());on('guide-start',()=>guideController.open());
 
 window.addEventListener('hashchange',()=>{if(location.hash==='#guide')guideController.open();});
 if(location.hash==='#guide')guideController.open();
+
+const handoff=new URL(location.href).searchParams.get('handoff');if(handoff){try{const incoming=await receiveAsset(handoff,'harmony');validateAsset(incoming,schema);await loadFile({size:new Blob([JSON.stringify(incoming)]).size,text:async()=>JSON.stringify(incoming)});window.history.replaceState(null,'',location.pathname+location.hash);}catch(error){toast(error.message+'；仍可使用 WMF 檔案匯入。');}}

@@ -76,6 +76,9 @@ export class AudioEngine {
   this.started=this.ctx.currentTime+.04;this.nextCycle=this.started;this.cycleSeconds=ticksToSeconds(to-from,asset.tempoBpm);this.nextBeat=from;
   this.playing=true;this.schedule();this.timer=setInterval(()=>this.schedule(),25);this.onState('播放中');
  }
+ async update(asset){
+  if(!this.playing)return;const token=this.token,rev=this.updateRevision=(this.updateRevision||0)+1;this.updateController?.abort();this.updateController=new AbortController();let rendered;try{rendered=await renderAsync(this.grooveOnly?{...asset,notes:[]}:asset,{startTick:this.start,endTick:this.end,includeGroove:true},this.updateController.signal);}catch(e){if(e.name==='AbortError')return;throw e;}if(!this.playing||token!==this.token||rev!==this.updateRevision)return;const b=this.ctx.createBuffer(1,rendered.samples.length,rendered.rate);b.copyToChannel(rendered.samples,0);this.buffer=b;this.asset=clone(asset);
+ }
  schedule(){
   if(!this.playing)return;const now=this.ctx.currentTime;
   while(this.nextCycle<now+.15){this.source(this.buffer,this.nextCycle);this.nextCycle+=this.cycleSeconds;if(!this.loop){this.nextCycle=Infinity;break;}}
@@ -94,9 +97,9 @@ export class AudioEngine {
  click(when){if(this.metroVoice==='visual')return;const samples=drum(this.metroVoice||'electronic',44100,this.metroGain*3);const b=this.ctx.createBuffer(1,samples.length,44100);b.copyToChannel(samples,0);this.source(b,when);}
 
  pause(){this.positionTick=this.position();this.stop(false);this.onState('已暫停');}
- stop(reset=true){++this.token;this.renderController?.abort();this.renderController=null;clearInterval(this.timer);this.playing=false;
+ stop(reset=true){this.updateController?.abort();++this.token;this.renderController?.abort();this.renderController=null;clearInterval(this.timer);this.playing=false;
   if(this.ctx)for(const {node,gain}of this.sources){gain.gain.cancelScheduledValues(this.ctx.currentTime);gain.gain.setTargetAtTime(0,this.ctx.currentTime,.003);try{node.stop(this.ctx.currentTime+.025);}catch{}}
-  this.endPreview();if(reset)this.positionTick=0;
+  this.endPreview();if(reset)this.positionTick=0;this.onState('已停止');
  }
  async audition(pitch,patch){const ticket=this.token;await this.unlock();if(ticket!==this.token)return;this.endPreview();
   const samples=renderNote({durationTicks:480,pitch,velocity:.7},patch,96);for(let i=0;i<samples.length;i++)samples[i]*=MASTER*.8;

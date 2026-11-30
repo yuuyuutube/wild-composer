@@ -1,0 +1,1709 @@
+{
+  "version": 1,
+  "renderer": "same portable additive engine, 44100 Hz mono PCM16, master .28, no metronome/candidate",
+  "seed": 92,
+  "limitations": [
+    "No human aesthetic rating or device latency measurement",
+    "Cross-agent import not tested",
+    "Original reference length retained; new harmonies explicitly fitted into four equal slots",
+    "Guide comparisons use identical gestures, patches and gains; loudness is measured, not normalized"
+  ],
+  "files": [
+    {
+      "name": "reference-plain",
+      "bpm": 96,
+      "lengthTicks": 7680,
+      "tracks": [
+        {
+          "id": "lead",
+          "name": "Lead",
+          "patchId": "ref-soft",
+          "gain": 0.8
+        },
+        {
+          "id": "reply",
+          "name": "Reply",
+          "patchId": "ref-bell",
+          "gain": 0.65
+        }
+      ],
+      "notes": 9,
+      "guide": null,
+      "regions": [],
+      "groove": null,
+      "rate": 44100,
+      "peak": 0.051132868975400925,
+      "rms": 0.010818711632705166,
+      "seconds": 5,
+      "musicSeconds": 5,
+      "method": "script-generated reproducible material"
+    },
+    {
+      "name": "reference-pop",
+      "bpm": 96,
+      "lengthTicks": 7680,
+      "tracks": [
+        {
+          "id": "lead",
+          "name": "Lead",
+          "patchId": "ref-soft",
+          "gain": 0.8
+        },
+        {
+          "id": "reply",
+          "name": "Reply",
+          "patchId": "ref-bell",
+          "gain": 0.65
+        },
+        {
+          "id": "region-mx1w5xdg-3-upper",
+          "name": "開窗 1・上方",
+          "patchId": "region-mx1w5xdg-3-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xdg-3-bass",
+          "name": "開窗 1・底色",
+          "patchId": "region-mx1w5xdg-3-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xdg-4-upper",
+          "name": "開窗 2・上方",
+          "patchId": "region-mx1w5xdg-4-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xdg-4-bass",
+          "name": "開窗 2・底色",
+          "patchId": "region-mx1w5xdg-4-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xdg-5-upper",
+          "name": "開窗 3・上方",
+          "patchId": "region-mx1w5xdg-5-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xdg-5-bass",
+          "name": "開窗 3・底色",
+          "patchId": "region-mx1w5xdg-5-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xdg-6-upper",
+          "name": "開窗 4・上方",
+          "patchId": "region-mx1w5xdg-6-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xdg-6-bass",
+          "name": "開窗 4・底色",
+          "patchId": "region-mx1w5xdg-6-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "melody-mx1w5xdg-7",
+          "name": "新的旋律",
+          "patchId": "ref-soft",
+          "gain": 0.8
+        }
+      ],
+      "notes": 25,
+      "guide": "flow",
+      "regions": [
+        {
+          "startTick": 0,
+          "endTick": 1920,
+          "corePitchClasses": [
+            0,
+            4,
+            7
+          ],
+          "label": "開窗 1",
+          "color": "#cbb58e",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 1920,
+          "endTick": 3840,
+          "corePitchClasses": [
+            7,
+            11,
+            2
+          ],
+          "label": "開窗 2",
+          "color": "#9fbcb5",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 3840,
+          "endTick": 5760,
+          "corePitchClasses": [
+            9,
+            0,
+            4
+          ],
+          "label": "開窗 3",
+          "color": "#b6adc8",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 5760,
+          "endTick": 7680,
+          "corePitchClasses": [
+            5,
+            9,
+            0
+          ],
+          "label": "開窗 4",
+          "color": "#b9c8a3",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        }
+      ],
+      "groove": null,
+      "rate": 44100,
+      "peak": 0.10586347430944443,
+      "rms": 0.01923457863805646,
+      "seconds": 5.305147392290249,
+      "musicSeconds": 5,
+      "method": "Original reference notes/IDs/patches/strokes unchanged. Only new accompaniment fitted into four equal slots of reference length; original tempo retained."
+    },
+    {
+      "name": "reference-royal",
+      "bpm": 96,
+      "lengthTicks": 7680,
+      "tracks": [
+        {
+          "id": "lead",
+          "name": "Lead",
+          "patchId": "ref-soft",
+          "gain": 0.8
+        },
+        {
+          "id": "reply",
+          "name": "Reply",
+          "patchId": "ref-bell",
+          "gain": 0.65
+        },
+        {
+          "id": "region-mx1w5xff-a-upper",
+          "name": "青春的陰影 1・上方",
+          "patchId": "region-mx1w5xff-a-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xff-a-bass",
+          "name": "青春的陰影 1・底色",
+          "patchId": "region-mx1w5xff-a-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xff-b-upper",
+          "name": "青春的陰影 2・上方",
+          "patchId": "region-mx1w5xff-b-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xff-b-bass",
+          "name": "青春的陰影 2・底色",
+          "patchId": "region-mx1w5xff-b-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xff-c-upper",
+          "name": "青春的陰影 3・上方",
+          "patchId": "region-mx1w5xff-c-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xff-c-bass",
+          "name": "青春的陰影 3・底色",
+          "patchId": "region-mx1w5xff-c-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xff-d-upper",
+          "name": "青春的陰影 4・上方",
+          "patchId": "region-mx1w5xff-d-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xff-d-bass",
+          "name": "青春的陰影 4・底色",
+          "patchId": "region-mx1w5xff-d-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "melody-mx1w5xff-e",
+          "name": "新的旋律",
+          "patchId": "ref-soft",
+          "gain": 0.8
+        }
+      ],
+      "notes": 29,
+      "guide": "flow",
+      "regions": [
+        {
+          "startTick": 0,
+          "endTick": 1920,
+          "corePitchClasses": [
+            5,
+            9,
+            0,
+            4
+          ],
+          "label": "青春的陰影 1",
+          "color": "#cbb58e",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 1920,
+          "endTick": 3840,
+          "corePitchClasses": [
+            7,
+            11,
+            2,
+            5
+          ],
+          "label": "青春的陰影 2",
+          "color": "#9fbcb5",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 3840,
+          "endTick": 5760,
+          "corePitchClasses": [
+            4,
+            7,
+            11,
+            2
+          ],
+          "label": "青春的陰影 3",
+          "color": "#b6adc8",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 5760,
+          "endTick": 7680,
+          "corePitchClasses": [
+            9,
+            0,
+            4,
+            7
+          ],
+          "label": "青春的陰影 4",
+          "color": "#b9c8a3",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        }
+      ],
+      "groove": null,
+      "rate": 44100,
+      "peak": 0.10429417341947556,
+      "rms": 0.018639015129202203,
+      "seconds": 5.305147392290249,
+      "musicSeconds": 5,
+      "method": "Original reference notes/IDs/patches/strokes unchanged. Only new accompaniment fitted into four equal slots of reference length; original tempo retained."
+    },
+    {
+      "name": "reference-city",
+      "bpm": 96,
+      "lengthTicks": 7680,
+      "tracks": [
+        {
+          "id": "lead",
+          "name": "Lead",
+          "patchId": "ref-soft",
+          "gain": 0.8
+        },
+        {
+          "id": "reply",
+          "name": "Reply",
+          "patchId": "ref-bell",
+          "gain": 0.65
+        },
+        {
+          "id": "region-mx1w5xhp-h-upper",
+          "name": "深夜散步 1・上方",
+          "patchId": "region-mx1w5xhp-h-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xhp-h-bass",
+          "name": "深夜散步 1・底色",
+          "patchId": "region-mx1w5xhp-h-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xhp-i-upper",
+          "name": "深夜散步 2・上方",
+          "patchId": "region-mx1w5xhp-i-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xhp-i-bass",
+          "name": "深夜散步 2・底色",
+          "patchId": "region-mx1w5xhp-i-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xhp-j-upper",
+          "name": "深夜散步 3・上方",
+          "patchId": "region-mx1w5xhp-j-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xhp-j-bass",
+          "name": "深夜散步 3・底色",
+          "patchId": "region-mx1w5xhp-j-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xhp-k-upper",
+          "name": "深夜散步 4・上方",
+          "patchId": "region-mx1w5xhp-k-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xhp-k-bass",
+          "name": "深夜散步 4・底色",
+          "patchId": "region-mx1w5xhp-k-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "melody-mx1w5xhp-l",
+          "name": "新的旋律",
+          "patchId": "ref-soft",
+          "gain": 0.8
+        }
+      ],
+      "notes": 29,
+      "guide": "flow",
+      "regions": [
+        {
+          "startTick": 0,
+          "endTick": 1920,
+          "corePitchClasses": [
+            5,
+            9,
+            0,
+            4
+          ],
+          "label": "深夜散步 1",
+          "color": "#cbb58e",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 1920,
+          "endTick": 3840,
+          "corePitchClasses": [
+            4,
+            8,
+            11,
+            2
+          ],
+          "label": "深夜散步 2",
+          "color": "#9fbcb5",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 3840,
+          "endTick": 5760,
+          "corePitchClasses": [
+            9,
+            0,
+            4,
+            7
+          ],
+          "label": "深夜散步 3",
+          "color": "#b6adc8",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 5760,
+          "endTick": 7680,
+          "corePitchClasses": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "label": "深夜散步 4",
+          "color": "#b9c8a3",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        }
+      ],
+      "groove": null,
+      "rate": 44100,
+      "peak": 0.10140784084796906,
+      "rms": 0.018620240457110686,
+      "seconds": 5.305147392290249,
+      "musicSeconds": 5,
+      "method": "Original reference notes/IDs/patches/strokes unchanged. Only new accompaniment fitted into four equal slots of reference length; original tempo retained."
+    },
+    {
+      "name": "backdrop-only",
+      "bpm": 96,
+      "lengthTicks": 7680,
+      "tracks": [
+        {
+          "id": "region-mx1w5xhp-h-upper",
+          "name": "深夜散步 1・上方",
+          "patchId": "region-mx1w5xhp-h-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xhp-h-bass",
+          "name": "深夜散步 1・底色",
+          "patchId": "region-mx1w5xhp-h-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xhp-i-upper",
+          "name": "深夜散步 2・上方",
+          "patchId": "region-mx1w5xhp-i-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xhp-i-bass",
+          "name": "深夜散步 2・底色",
+          "patchId": "region-mx1w5xhp-i-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xhp-j-upper",
+          "name": "深夜散步 3・上方",
+          "patchId": "region-mx1w5xhp-j-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xhp-j-bass",
+          "name": "深夜散步 3・底色",
+          "patchId": "region-mx1w5xhp-j-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xhp-k-upper",
+          "name": "深夜散步 4・上方",
+          "patchId": "region-mx1w5xhp-k-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xhp-k-bass",
+          "name": "深夜散步 4・底色",
+          "patchId": "region-mx1w5xhp-k-bass-patch",
+          "gain": 0.18
+        }
+      ],
+      "notes": 20,
+      "guide": null,
+      "regions": [],
+      "groove": null,
+      "rate": 44100,
+      "peak": 0.09039860963821411,
+      "rms": 0.015292657873299897,
+      "seconds": 5.305147392290249,
+      "musicSeconds": 5,
+      "method": "script-generated reproducible material"
+    },
+    {
+      "name": "guide-strong",
+      "bpm": 84,
+      "lengthTicks": 15360,
+      "tracks": [
+        {
+          "id": "lead",
+          "name": "第一層",
+          "patchId": "codex-wood",
+          "gain": 0.8
+        },
+        {
+          "id": "region-mx1w5xlx-o-upper",
+          "name": "深夜散步 1・上方",
+          "patchId": "region-mx1w5xlx-o-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-o-bass",
+          "name": "深夜散步 1・底色",
+          "patchId": "region-mx1w5xlx-o-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-p-upper",
+          "name": "深夜散步 2・上方",
+          "patchId": "region-mx1w5xlx-p-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-p-bass",
+          "name": "深夜散步 2・底色",
+          "patchId": "region-mx1w5xlx-p-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-q-upper",
+          "name": "深夜散步 3・上方",
+          "patchId": "region-mx1w5xlx-q-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-q-bass",
+          "name": "深夜散步 3・底色",
+          "patchId": "region-mx1w5xlx-q-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-r-upper",
+          "name": "深夜散步 4・上方",
+          "patchId": "region-mx1w5xlx-r-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-r-bass",
+          "name": "深夜散步 4・底色",
+          "patchId": "region-mx1w5xlx-r-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "melody-mx1w5xlx-t",
+          "name": "新的旋律",
+          "patchId": "codex-amber",
+          "gain": 0.65
+        }
+      ],
+      "notes": 24,
+      "guide": "strong",
+      "regions": [
+        {
+          "startTick": 0,
+          "endTick": 3840,
+          "corePitchClasses": [
+            5,
+            9,
+            0,
+            4
+          ],
+          "label": "深夜散步 1",
+          "color": "#cbb58e",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 3840,
+          "endTick": 7680,
+          "corePitchClasses": [
+            4,
+            8,
+            11,
+            2
+          ],
+          "label": "深夜散步 2",
+          "color": "#9fbcb5",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 7680,
+          "endTick": 11520,
+          "corePitchClasses": [
+            9,
+            0,
+            4,
+            7
+          ],
+          "label": "深夜散步 3",
+          "color": "#b6adc8",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 11520,
+          "endTick": 15360,
+          "corePitchClasses": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "label": "深夜散步 4",
+          "color": "#b9c8a3",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        }
+      ],
+      "groove": null,
+      "rate": 44100,
+      "peak": 0.09455600380897522,
+      "rms": 0.017742542456930754,
+      "seconds": 11.637460317460317,
+      "musicSeconds": 11.428571428571429,
+      "method": "script-generated reproducible material"
+    },
+    {
+      "name": "guide-flow",
+      "bpm": 84,
+      "lengthTicks": 15360,
+      "tracks": [
+        {
+          "id": "lead",
+          "name": "第一層",
+          "patchId": "codex-wood",
+          "gain": 0.8
+        },
+        {
+          "id": "region-mx1w5xlx-o-upper",
+          "name": "深夜散步 1・上方",
+          "patchId": "region-mx1w5xlx-o-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-o-bass",
+          "name": "深夜散步 1・底色",
+          "patchId": "region-mx1w5xlx-o-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-p-upper",
+          "name": "深夜散步 2・上方",
+          "patchId": "region-mx1w5xlx-p-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-p-bass",
+          "name": "深夜散步 2・底色",
+          "patchId": "region-mx1w5xlx-p-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-q-upper",
+          "name": "深夜散步 3・上方",
+          "patchId": "region-mx1w5xlx-q-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-q-bass",
+          "name": "深夜散步 3・底色",
+          "patchId": "region-mx1w5xlx-q-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-r-upper",
+          "name": "深夜散步 4・上方",
+          "patchId": "region-mx1w5xlx-r-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-r-bass",
+          "name": "深夜散步 4・底色",
+          "patchId": "region-mx1w5xlx-r-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "melody-mx1w5xlx-t",
+          "name": "新的旋律",
+          "patchId": "codex-amber",
+          "gain": 0.65
+        }
+      ],
+      "notes": 31,
+      "guide": "flow",
+      "regions": [
+        {
+          "startTick": 0,
+          "endTick": 3840,
+          "corePitchClasses": [
+            5,
+            9,
+            0,
+            4
+          ],
+          "label": "深夜散步 1",
+          "color": "#cbb58e",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 3840,
+          "endTick": 7680,
+          "corePitchClasses": [
+            4,
+            8,
+            11,
+            2
+          ],
+          "label": "深夜散步 2",
+          "color": "#9fbcb5",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 7680,
+          "endTick": 11520,
+          "corePitchClasses": [
+            9,
+            0,
+            4,
+            7
+          ],
+          "label": "深夜散步 3",
+          "color": "#b6adc8",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 11520,
+          "endTick": 15360,
+          "corePitchClasses": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "label": "深夜散步 4",
+          "color": "#b9c8a3",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        }
+      ],
+      "groove": null,
+      "rate": 44100,
+      "peak": 0.13786080479621887,
+      "rms": 0.022834048100330958,
+      "seconds": 11.637460317460317,
+      "musicSeconds": 11.428571428571429,
+      "method": "script-generated reproducible material"
+    },
+    {
+      "name": "guide-wild",
+      "bpm": 84,
+      "lengthTicks": 15360,
+      "tracks": [
+        {
+          "id": "lead",
+          "name": "第一層",
+          "patchId": "codex-wood",
+          "gain": 0.8
+        },
+        {
+          "id": "region-mx1w5xlx-o-upper",
+          "name": "深夜散步 1・上方",
+          "patchId": "region-mx1w5xlx-o-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-o-bass",
+          "name": "深夜散步 1・底色",
+          "patchId": "region-mx1w5xlx-o-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-p-upper",
+          "name": "深夜散步 2・上方",
+          "patchId": "region-mx1w5xlx-p-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-p-bass",
+          "name": "深夜散步 2・底色",
+          "patchId": "region-mx1w5xlx-p-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-q-upper",
+          "name": "深夜散步 3・上方",
+          "patchId": "region-mx1w5xlx-q-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-q-bass",
+          "name": "深夜散步 3・底色",
+          "patchId": "region-mx1w5xlx-q-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-r-upper",
+          "name": "深夜散步 4・上方",
+          "patchId": "region-mx1w5xlx-r-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-r-bass",
+          "name": "深夜散步 4・底色",
+          "patchId": "region-mx1w5xlx-r-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "melody-mx1w5xlx-t",
+          "name": "新的旋律",
+          "patchId": "codex-amber",
+          "gain": 0.65
+        }
+      ],
+      "notes": 33,
+      "guide": "wild",
+      "regions": [
+        {
+          "startTick": 0,
+          "endTick": 3840,
+          "corePitchClasses": [
+            5,
+            9,
+            0,
+            4
+          ],
+          "label": "深夜散步 1",
+          "color": "#cbb58e",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 3840,
+          "endTick": 7680,
+          "corePitchClasses": [
+            4,
+            8,
+            11,
+            2
+          ],
+          "label": "深夜散步 2",
+          "color": "#9fbcb5",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 7680,
+          "endTick": 11520,
+          "corePitchClasses": [
+            9,
+            0,
+            4,
+            7
+          ],
+          "label": "深夜散步 3",
+          "color": "#b6adc8",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 11520,
+          "endTick": 15360,
+          "corePitchClasses": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "label": "深夜散步 4",
+          "color": "#b9c8a3",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        }
+      ],
+      "groove": null,
+      "rate": 44100,
+      "peak": 0.13490673899650574,
+      "rms": 0.02376683373598618,
+      "seconds": 11.637460317460317,
+      "musicSeconds": 11.428571428571429,
+      "method": "script-generated reproducible material"
+    },
+    {
+      "name": "guide-free",
+      "bpm": 84,
+      "lengthTicks": 15360,
+      "tracks": [
+        {
+          "id": "lead",
+          "name": "第一層",
+          "patchId": "codex-wood",
+          "gain": 0.8
+        },
+        {
+          "id": "region-mx1w5xlx-o-upper",
+          "name": "深夜散步 1・上方",
+          "patchId": "region-mx1w5xlx-o-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-o-bass",
+          "name": "深夜散步 1・底色",
+          "patchId": "region-mx1w5xlx-o-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-p-upper",
+          "name": "深夜散步 2・上方",
+          "patchId": "region-mx1w5xlx-p-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-p-bass",
+          "name": "深夜散步 2・底色",
+          "patchId": "region-mx1w5xlx-p-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-q-upper",
+          "name": "深夜散步 3・上方",
+          "patchId": "region-mx1w5xlx-q-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-q-bass",
+          "name": "深夜散步 3・底色",
+          "patchId": "region-mx1w5xlx-q-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-r-upper",
+          "name": "深夜散步 4・上方",
+          "patchId": "region-mx1w5xlx-r-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-r-bass",
+          "name": "深夜散步 4・底色",
+          "patchId": "region-mx1w5xlx-r-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "melody-mx1w5xlx-t",
+          "name": "新的旋律",
+          "patchId": "codex-amber",
+          "gain": 0.65
+        }
+      ],
+      "notes": 33,
+      "guide": "free",
+      "regions": [
+        {
+          "startTick": 0,
+          "endTick": 3840,
+          "corePitchClasses": [
+            5,
+            9,
+            0,
+            4
+          ],
+          "label": "深夜散步 1",
+          "color": "#cbb58e",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 3840,
+          "endTick": 7680,
+          "corePitchClasses": [
+            4,
+            8,
+            11,
+            2
+          ],
+          "label": "深夜散步 2",
+          "color": "#9fbcb5",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 7680,
+          "endTick": 11520,
+          "corePitchClasses": [
+            9,
+            0,
+            4,
+            7
+          ],
+          "label": "深夜散步 3",
+          "color": "#b6adc8",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 11520,
+          "endTick": 15360,
+          "corePitchClasses": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "label": "深夜散步 4",
+          "color": "#b9c8a3",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        }
+      ],
+      "groove": null,
+      "rate": 44100,
+      "peak": 0.13490673899650574,
+      "rms": 0.023613303644865424,
+      "seconds": 11.637460317460317,
+      "musicSeconds": 11.428571428571429,
+      "method": "script-generated reproducible material"
+    },
+    {
+      "name": "groove-on",
+      "bpm": 84,
+      "lengthTicks": 15360,
+      "tracks": [
+        {
+          "id": "lead",
+          "name": "第一層",
+          "patchId": "codex-wood",
+          "gain": 0.8
+        },
+        {
+          "id": "region-mx1w5xlx-o-upper",
+          "name": "深夜散步 1・上方",
+          "patchId": "region-mx1w5xlx-o-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-o-bass",
+          "name": "深夜散步 1・底色",
+          "patchId": "region-mx1w5xlx-o-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-p-upper",
+          "name": "深夜散步 2・上方",
+          "patchId": "region-mx1w5xlx-p-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-p-bass",
+          "name": "深夜散步 2・底色",
+          "patchId": "region-mx1w5xlx-p-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-q-upper",
+          "name": "深夜散步 3・上方",
+          "patchId": "region-mx1w5xlx-q-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-q-bass",
+          "name": "深夜散步 3・底色",
+          "patchId": "region-mx1w5xlx-q-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-r-upper",
+          "name": "深夜散步 4・上方",
+          "patchId": "region-mx1w5xlx-r-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-r-bass",
+          "name": "深夜散步 4・底色",
+          "patchId": "region-mx1w5xlx-r-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "melody-mx1w5xlx-t",
+          "name": "新的旋律",
+          "patchId": "codex-amber",
+          "gain": 0.65
+        }
+      ],
+      "notes": 31,
+      "guide": "flow",
+      "regions": [
+        {
+          "startTick": 0,
+          "endTick": 3840,
+          "corePitchClasses": [
+            5,
+            9,
+            0,
+            4
+          ],
+          "label": "深夜散步 1",
+          "color": "#cbb58e",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 3840,
+          "endTick": 7680,
+          "corePitchClasses": [
+            4,
+            8,
+            11,
+            2
+          ],
+          "label": "深夜散步 2",
+          "color": "#9fbcb5",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 7680,
+          "endTick": 11520,
+          "corePitchClasses": [
+            9,
+            0,
+            4,
+            7
+          ],
+          "label": "深夜散步 3",
+          "color": "#b6adc8",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 11520,
+          "endTick": 15360,
+          "corePitchClasses": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "label": "深夜散步 4",
+          "color": "#b9c8a3",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        }
+      ],
+      "groove": {
+        "id": "groove-1",
+        "name": "Midnight Jazz",
+        "lengthTicks": 3840,
+        "hits": [
+          {
+            "offsetTick": 0,
+            "voiceId": "kick",
+            "velocity": 0.8
+          },
+          {
+            "offsetTick": 0,
+            "voiceId": "ride",
+            "velocity": 0.5
+          },
+          {
+            "offsetTick": 640,
+            "voiceId": "ride",
+            "velocity": 0.32
+          },
+          {
+            "offsetTick": 960,
+            "voiceId": "brush",
+            "velocity": 0.8
+          },
+          {
+            "offsetTick": 960,
+            "voiceId": "ride",
+            "velocity": 0.5
+          },
+          {
+            "offsetTick": 1600,
+            "voiceId": "ride",
+            "velocity": 0.32
+          },
+          {
+            "offsetTick": 1920,
+            "voiceId": "kick",
+            "velocity": 0.8
+          },
+          {
+            "offsetTick": 1920,
+            "voiceId": "ride",
+            "velocity": 0.5
+          },
+          {
+            "offsetTick": 2560,
+            "voiceId": "ride",
+            "velocity": 0.32
+          },
+          {
+            "offsetTick": 2880,
+            "voiceId": "brush",
+            "velocity": 0.65
+          },
+          {
+            "offsetTick": 2880,
+            "voiceId": "ride",
+            "velocity": 0.5
+          },
+          {
+            "offsetTick": 3520,
+            "voiceId": "ride",
+            "velocity": 0.32
+          }
+        ],
+        "enabled": true,
+        "version": 1,
+        "volume": 0.28,
+        "swing": 0.08
+      },
+      "rate": 44100,
+      "peak": 0.14486052095890045,
+      "rms": 0.024096286373005666,
+      "seconds": 11.637460317460317,
+      "musicSeconds": 11.428571428571429,
+      "method": "script-generated reproducible material"
+    },
+    {
+      "name": "groove-off",
+      "bpm": 84,
+      "lengthTicks": 15360,
+      "tracks": [
+        {
+          "id": "lead",
+          "name": "第一層",
+          "patchId": "codex-wood",
+          "gain": 0.8
+        },
+        {
+          "id": "region-mx1w5xlx-o-upper",
+          "name": "深夜散步 1・上方",
+          "patchId": "region-mx1w5xlx-o-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-o-bass",
+          "name": "深夜散步 1・底色",
+          "patchId": "region-mx1w5xlx-o-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-p-upper",
+          "name": "深夜散步 2・上方",
+          "patchId": "region-mx1w5xlx-p-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-p-bass",
+          "name": "深夜散步 2・底色",
+          "patchId": "region-mx1w5xlx-p-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-q-upper",
+          "name": "深夜散步 3・上方",
+          "patchId": "region-mx1w5xlx-q-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-q-bass",
+          "name": "深夜散步 3・底色",
+          "patchId": "region-mx1w5xlx-q-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-r-upper",
+          "name": "深夜散步 4・上方",
+          "patchId": "region-mx1w5xlx-r-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-r-bass",
+          "name": "深夜散步 4・底色",
+          "patchId": "region-mx1w5xlx-r-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "melody-mx1w5xlx-t",
+          "name": "新的旋律",
+          "patchId": "codex-amber",
+          "gain": 0.65
+        }
+      ],
+      "notes": 31,
+      "guide": "flow",
+      "regions": [
+        {
+          "startTick": 0,
+          "endTick": 3840,
+          "corePitchClasses": [
+            5,
+            9,
+            0,
+            4
+          ],
+          "label": "深夜散步 1",
+          "color": "#cbb58e",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 3840,
+          "endTick": 7680,
+          "corePitchClasses": [
+            4,
+            8,
+            11,
+            2
+          ],
+          "label": "深夜散步 2",
+          "color": "#9fbcb5",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 7680,
+          "endTick": 11520,
+          "corePitchClasses": [
+            9,
+            0,
+            4,
+            7
+          ],
+          "label": "深夜散步 3",
+          "color": "#b6adc8",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 11520,
+          "endTick": 15360,
+          "corePitchClasses": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "label": "深夜散步 4",
+          "color": "#b9c8a3",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        }
+      ],
+      "groove": null,
+      "rate": 44100,
+      "peak": 0.13786080479621887,
+      "rms": 0.022834048100330958,
+      "seconds": 11.637460317460317,
+      "musicSeconds": 11.428571428571429,
+      "method": "script-generated reproducible material"
+    },
+    {
+      "name": "originals/01-window-breath",
+      "bpm": 84,
+      "lengthTicks": 15360,
+      "tracks": [
+        {
+          "id": "lead",
+          "name": "第一層",
+          "patchId": "codex-wood",
+          "gain": 0.8
+        },
+        {
+          "id": "region-mx1w5xlx-o-upper",
+          "name": "深夜散步 1・上方",
+          "patchId": "region-mx1w5xlx-o-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-o-bass",
+          "name": "深夜散步 1・底色",
+          "patchId": "region-mx1w5xlx-o-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-p-upper",
+          "name": "深夜散步 2・上方",
+          "patchId": "region-mx1w5xlx-p-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-p-bass",
+          "name": "深夜散步 2・底色",
+          "patchId": "region-mx1w5xlx-p-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-q-upper",
+          "name": "深夜散步 3・上方",
+          "patchId": "region-mx1w5xlx-q-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-q-bass",
+          "name": "深夜散步 3・底色",
+          "patchId": "region-mx1w5xlx-q-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-r-upper",
+          "name": "深夜散步 4・上方",
+          "patchId": "region-mx1w5xlx-r-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-r-bass",
+          "name": "深夜散步 4・底色",
+          "patchId": "region-mx1w5xlx-r-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "melody-mx1w5xlx-t",
+          "name": "新的旋律",
+          "patchId": "codex-amber",
+          "gain": 0.65
+        }
+      ],
+      "notes": 24,
+      "guide": "flow",
+      "regions": [
+        {
+          "startTick": 0,
+          "endTick": 3840,
+          "corePitchClasses": [
+            5,
+            9,
+            0,
+            4
+          ],
+          "label": "深夜散步 1",
+          "color": "#cbb58e",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 3840,
+          "endTick": 7680,
+          "corePitchClasses": [
+            4,
+            8,
+            11,
+            2
+          ],
+          "label": "深夜散步 2",
+          "color": "#9fbcb5",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 7680,
+          "endTick": 11520,
+          "corePitchClasses": [
+            9,
+            0,
+            4,
+            7
+          ],
+          "label": "深夜散步 3",
+          "color": "#b6adc8",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 11520,
+          "endTick": 15360,
+          "corePitchClasses": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "label": "深夜散步 4",
+          "color": "#b9c8a3",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        }
+      ],
+      "groove": null,
+      "rate": 44100,
+      "peak": 0.12350249290466309,
+      "rms": 0.017706367846439836,
+      "seconds": 11.637460317460317,
+      "musicSeconds": 11.428571428571429,
+      "method": "Original sparse call/response, second bar left empty; sustained city harmony, no drums."
+    },
+    {
+      "name": "originals/02-night-bend",
+      "bpm": 84,
+      "lengthTicks": 15360,
+      "tracks": [
+        {
+          "id": "lead",
+          "name": "第一層",
+          "patchId": "codex-wood",
+          "gain": 0.8
+        },
+        {
+          "id": "region-mx1w5xlx-o-upper",
+          "name": "深夜散步 1・上方",
+          "patchId": "region-mx1w5xlx-o-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-o-bass",
+          "name": "深夜散步 1・底色",
+          "patchId": "region-mx1w5xlx-o-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-p-upper",
+          "name": "深夜散步 2・上方",
+          "patchId": "region-mx1w5xlx-p-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-p-bass",
+          "name": "深夜散步 2・底色",
+          "patchId": "region-mx1w5xlx-p-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-q-upper",
+          "name": "深夜散步 3・上方",
+          "patchId": "region-mx1w5xlx-q-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-q-bass",
+          "name": "深夜散步 3・底色",
+          "patchId": "region-mx1w5xlx-q-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "region-mx1w5xlx-r-upper",
+          "name": "深夜散步 4・上方",
+          "patchId": "region-mx1w5xlx-r-upper-patch",
+          "gain": 0.3
+        },
+        {
+          "id": "region-mx1w5xlx-r-bass",
+          "name": "深夜散步 4・底色",
+          "patchId": "region-mx1w5xlx-r-bass-patch",
+          "gain": 0.18
+        },
+        {
+          "id": "melody-mx1w5xlx-t",
+          "name": "新的旋律",
+          "patchId": "codex-amber",
+          "gain": 0.65
+        }
+      ],
+      "notes": 21,
+      "guide": "flow",
+      "regions": [
+        {
+          "startTick": 0,
+          "endTick": 3840,
+          "corePitchClasses": [
+            5,
+            9,
+            0,
+            4
+          ],
+          "label": "深夜散步 1",
+          "color": "#cbb58e",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 3840,
+          "endTick": 7680,
+          "corePitchClasses": [
+            4,
+            8,
+            11,
+            2
+          ],
+          "label": "深夜散步 2",
+          "color": "#9fbcb5",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 7680,
+          "endTick": 11520,
+          "corePitchClasses": [
+            9,
+            0,
+            4,
+            7
+          ],
+          "label": "深夜散步 3",
+          "color": "#b6adc8",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        },
+        {
+          "startTick": 11520,
+          "endTick": 15360,
+          "corePitchClasses": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "label": "深夜散步 4",
+          "color": "#b9c8a3",
+          "source": "preset",
+          "confidence": "known",
+          "sourceTrackIds": []
+        }
+      ],
+      "groove": null,
+      "rate": 44100,
+      "peak": 0.09206550568342209,
+      "rms": 0.013974248245388558,
+      "seconds": 11.637460317460317,
+      "musicSeconds": 11.428571428571429,
+      "method": "Original continuous fractional-pitch ribbon crosses E7/Am7; raw curve retained, no enforced harmony snap."
+    }
+  ]
+}

@@ -21,6 +21,7 @@ try{
  try{await readFile(join(checkout,'index.html'));}catch(e){if(e.code!=='ENOENT')throw e;await cp(join(project,'_site/index.html'),join(checkout,'index.html'));}
  const homepage=join(checkout,'index.html');let home=await readFile(homepage,'utf8');
  if(!home.includes('./codex/02-chord-palette/'))home=home.replace('</main>','<section aria-label="Codex 和聲工具" style="margin-top:24px"><h2 style="font-size:13px">Codex · 和聲創作</h2><div class="grid"><a href="./codex/02-chord-palette/"><strong>CHORD PALETTE</strong><span>和聲調色盤 · 自由工作室</span></a><a href="./codex/02-chord-palette/#guide"><strong>帶我完成一段音樂</strong><span>逐格創作／先聽三段再修改</span></a></div></section></main>');
+ if(!home.includes('./codex/#guide'))home=home.replace('</main>','<section style="margin-top:24px"><h2>Codex · 創作旅程</h2><div class="grid"><a href="./codex/#guide"><strong>MELODY PAINT</strong><span>旋律引導創作</span></a><a href="./codex/02-chord-palette/#guide"><strong>CHORD PALETTE 2.1</strong><span>和聲創作旅程</span></a></div></section></main>');
  await writeFile(homepage,home);
  await writeFile(join(checkout,'.nojekyll'),'');
  git(['add','--','codex','index.html','.nojekyll'],checkout);
