@@ -1,3 +1,5 @@
+import {validateBlueprintState} from './blueprint-validation.mjs';
+import {writeContext,CONTEXT_KEY} from '../src/harmony-bridge.mjs';
 import {blank,clone,uid,clamp,random,curveAt,presets,sliceNote} from '../src/domain.mjs';
 import {validateAsset} from '../src/validation.mjs';
 
@@ -50,7 +52,7 @@ export function compose(project,{harmonyOnly=false,listen='ensemble',includeGroo
   for(const r of project.regions){
    const tracks={};
    for(const role of ['upper','bass']){
-    const patch=clone(presets.find(p=>p.id===(role==='bass'?'codex-whisper':r.settings.patchId))??presets[2]);
+    const recorded=r.patchSnapshot?.[role==='bass'?'bass':'upper'];const patch=clone(recorded&&(role==='bass'||recorded.id===r.settings.patchId)?recorded:presets.find(p=>p.id===(role==='bass'?'codex-whisper':r.settings.patchId))??presets[2]);
     patch.id=uniqueId(`${r.id}-${role}-patch`,pi);a.patches.push(patch);
     const id=uniqueId(`${r.id}-${role}`,ti);tracks[role]=id;
     a.tracks.push({id,name:r.name+(role==='bass'?'・底色':'・上方'),patchId:patch.id,gain:role==='bass'?r.settings.bassGain:r.settings.gain,extensions:{'codex.harmony':{role,regionId:r.id}}});
@@ -61,6 +63,7 @@ export function compose(project,{harmonyOnly=false,listen='ensemble',includeGroo
  if(!a.tracks.length){const patch=clone(presets[2]);a.patches.push(patch);a.tracks.push({id:'silence',name:'留白',patchId:patch.id,gain:0});}
  if(project.regions.length||harmonyOnly){a.id=`${project.id}-${listen}`;a.title=project.title;}
  if(includeGroove)a.extensions={...a.extensions,'codex.groove':clone(project.groove??{version:1,enabled:false})};
+ if(project.blueprint?.version===1&&project.regions.length&&listen!=='melody')a.extensions={...a.extensions,[CONTEXT_KEY]:writeContext(a,project.regions)};
  return a;
 }
 export function replaceRegions(p,regions){
@@ -126,5 +129,6 @@ export function validateProject(p,schema){
   for(const n of r.notes)if(!['bass','upper'].includes(n.role)||n.startTick<r.startTick||n.startTick+n.durationTicks>end)throw Error('色格音符時間或角色不正確');
  }validateAsset(compose({...p,regions:rs}),schema);}
  regions(p.regions);for(const v of p.versions){if(!Array.isArray(v.regions))throw Error('版本資料損毀');regions(v.regions);}
+ validateBlueprintState(p,schema,validateProject);
  return p;
 }

@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-30",
+  "renderer": "shared additive renderer, 44100Hz, master .28",
+  "sourceNotesPreserved": 105,
+  "drawnOriginalNotesPreserved": 4,
+  "firstStrokePreserved": true,
+  "roundtripMelodyNotes": 9,
+  "roundtripEnsembleNotes": 29,
+  "unacceptedPreviewDoesNotExport": true,
+  "backupCandidateCount": 3,
+  "files": [
+    {
+      "file": "line-original.wav",
+      "wmf": "ui/line-original.wild.json",
+      "title": "未命名的旋律",
+      "bpm": 96,
+      "lengthTicks": 15360,
+      "notes": 4,
+      "seconds": 10,
+      "peak": 0.08938544243574142,
+      "rms": 0.010838233293407436,
+      "sampleRate": 44100,
+      "format": "PCM16 mono",
+      "method": "Actual UI artwork, shared production offline renderer, current drums included, no metronome, no normalization"
+    },
+    {
+      "file": "line-finished.wav",
+      "wmf": "ui/line-finished.wild.json",
+      "title": "引導驗收・從一條線開始",
+      "bpm": 96,
+      "lengthTicks": 15360,
+      "notes": 24,
+      "seconds": 10.230272108843538,
+      "peak": 0.1029142290353775,
+      "rms": 0.018474056634198443,
+      "sampleRate": 44100,
+      "format": "PCM16 mono",
+      "method": "Actual UI artwork, shared production offline renderer, current drums included, no metronome, no normalization"
+    },
+    {
+      "file": "recorded-take.wav",
+      "wmf": "ui/recorded-take.wild.json",
+      "title": "未命名的旋律",
+      "bpm": 96,
+      "lengthTicks": 15360,
+      "notes": 25,
+      "seconds": 10.230272108843538,
+      "peak": 0.10678364336490631,
+      "rms": 0.020517607259960897,
+      "sampleRate": 44100,
+      "format": "PCM16 mono",
+      "method": "Actual UI artwork, shared production offline renderer, current drums included, no metronome, no normalization"
+    },
+    {
+      "file": "harmony-route.wav",
+      "wmf": "ui/harmony-route.wild.json",
+      "title": "引導驗收・和聲上的兩句",
+      "bpm": 84,
+      "lengthTicks": 92160,
+      "notes": 109,
+      "seconds": 68.78031746031746,
+      "peak": 0.16350333392620087,
+      "rms": 0.012348234515656661,
+      "sampleRate": 44100,
+      "format": "PCM16 mono",
+      "method": "Actual UI artwork, shared production offline renderer, current drums included, no metronome, no normalization"
+    }
+  ],
+  "limitations": [
+    "No human aesthetic hearing assessment",
+    "390px responsive viewport verified; physical touch/Safari not tested",
+    "Pending finished takes survive reload; active recording safely stops, not resumed as live recording"
+  ]
+}

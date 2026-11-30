@@ -1,0 +1,5 @@
+const DB='wild-composer-codex-exchange-v1';
+function open(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('assets',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+async function run(mode,fn){const db=await open();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('assets',mode);let value;const req=fn(tx.objectStore('assets'));req.onsuccess=()=>value=req.result;tx.oncomplete=()=>resolve(value);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}finally{db.close();}}
+export async function sendAsset(asset,target){const rows=await run('readonly',s=>s.getAllKeys());if(rows.length>=64)throw Error('本機傳遞暫存已滿，請使用 WMF 檔案交換');const id=crypto.randomUUID();await run('readwrite',s=>s.put({id,target,created:Date.now(),asset:structuredClone(asset)}));return id;}
+export async function receiveAsset(id,target){if(!/^[a-f0-9-]{36}$/.test(id??''))throw Error('傳遞識別碼不正確，請使用 WMF 檔案');const row=await run('readonly',s=>s.get(id));if(!row||row.target!==target)throw Error('本機沒有這份傳遞素材；不同網址請改用 WMF 檔案');return row.asset;}

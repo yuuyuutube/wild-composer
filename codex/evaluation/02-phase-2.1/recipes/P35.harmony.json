@@ -1,0 +1,748 @@
+{
+  "format": "codex-harmony-project",
+  "version": 1,
+  "id": "harmony-mx3chomd-5u",
+  "title": "長長的呼吸",
+  "source": {
+    "format": "wild-music",
+    "version": "0.1.0",
+    "kind": "melody",
+    "id": "work-mx3chomd-5t",
+    "title": "尚未放入旋律",
+    "ppq": 960,
+    "tempoBpm": 84,
+    "meter": [
+      4,
+      4
+    ],
+    "lengthTicks": 15360,
+    "tracks": [
+      {
+        "id": "lead",
+        "name": "第一層",
+        "patchId": "codex-wood",
+        "gain": 0.8
+      }
+    ],
+    "patches": [
+      {
+        "id": "codex-wood",
+        "name": "溫木",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.65
+            },
+            {
+              "ratio": 2,
+              "amplitude": 0.19
+            },
+            {
+              "ratio": 3,
+              "amplitude": 0.09
+            },
+            {
+              "ratio": 4,
+              "amplitude": 0.03
+            }
+          ],
+          "attackSec": 0.006,
+          "decaySec": 0.24,
+          "sustain": 0.13,
+          "releaseSec": 0.19,
+          "gain": 0.72
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "乾燥、輕巧的敲擊"
+          }
+        }
+      },
+      {
+        "id": "codex-glass",
+        "name": "玻璃微光",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.56
+            },
+            {
+              "ratio": 2.01,
+              "amplitude": 0.2
+            },
+            {
+              "ratio": 3.97,
+              "amplitude": 0.11
+            },
+            {
+              "ratio": 6.1,
+              "amplitude": 0.05
+            }
+          ],
+          "attackSec": 0.004,
+          "decaySec": 0.7,
+          "sustain": 0.1,
+          "releaseSec": 0.65,
+          "gain": 0.7
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "透明、細碎的共鳴"
+          }
+        }
+      },
+      {
+        "id": "codex-amber",
+        "name": "琥珀琴",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.6
+            },
+            {
+              "ratio": 2,
+              "amplitude": 0.17
+            },
+            {
+              "ratio": 3,
+              "amplitude": 0.13
+            },
+            {
+              "ratio": 5,
+              "amplitude": 0.06
+            }
+          ],
+          "attackSec": 0.012,
+          "decaySec": 0.65,
+          "sustain": 0.25,
+          "releaseSec": 0.38,
+          "gain": 0.72
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "柔軟、有彈性的琴鍵"
+          }
+        }
+      },
+      {
+        "id": "codex-mist",
+        "name": "月霧",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.37
+            },
+            {
+              "ratio": 1.004,
+              "amplitude": 0.34
+            },
+            {
+              "ratio": 2,
+              "amplitude": 0.17
+            },
+            {
+              "ratio": 3,
+              "amplitude": 0.06
+            }
+          ],
+          "attackSec": 0.32,
+          "decaySec": 0.7,
+          "sustain": 0.72,
+          "releaseSec": 1.2,
+          "gain": 0.65
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "緩慢浮現的長音"
+          }
+        }
+      },
+      {
+        "id": "codex-whisper",
+        "name": "低語",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.48
+            },
+            {
+              "ratio": 0.998,
+              "amplitude": 0.29
+            },
+            {
+              "ratio": 2.003,
+              "amplitude": 0.13
+            }
+          ],
+          "attackSec": 0.08,
+          "decaySec": 0.3,
+          "sustain": 0.65,
+          "releaseSec": 0.4,
+          "gain": 0.7
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "貼近耳邊的細顫"
+          }
+        }
+      },
+      {
+        "id": "codex-metal",
+        "name": "黑色金屬",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.48
+            },
+            {
+              "ratio": 1.414,
+              "amplitude": 0.25
+            },
+            {
+              "ratio": 2.76,
+              "amplitude": 0.14
+            },
+            {
+              "ratio": 5.4,
+              "amplitude": 0.08
+            }
+          ],
+          "attackSec": 0.003,
+          "decaySec": 0.42,
+          "sustain": 0.12,
+          "releaseSec": 0.6,
+          "gain": 0.67
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "不規則泛音、冷冽尾韻"
+          }
+        }
+      },
+      {
+        "id": "codex-rubber",
+        "name": "橡皮糖",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.45
+            },
+            {
+              "ratio": 2,
+              "amplitude": 0.25
+            },
+            {
+              "ratio": 3,
+              "amplitude": 0.16
+            },
+            {
+              "ratio": 4,
+              "amplitude": 0.08
+            },
+            {
+              "ratio": 6,
+              "amplitude": 0.03
+            }
+          ],
+          "attackSec": 0.016,
+          "decaySec": 0.16,
+          "sustain": 0.22,
+          "releaseSec": 0.12,
+          "gain": 0.75
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "圓潤、帶鼻音的彈跳"
+          }
+        }
+      },
+      {
+        "id": "codex-paper",
+        "name": "紙上顆粒",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.3
+            },
+            {
+              "ratio": 1.37,
+              "amplitude": 0.23
+            },
+            {
+              "ratio": 2.19,
+              "amplitude": 0.17
+            },
+            {
+              "ratio": 3.51,
+              "amplitude": 0.13
+            },
+            {
+              "ratio": 7.13,
+              "amplitude": 0.1
+            }
+          ],
+          "attackSec": 0.003,
+          "decaySec": 0.07,
+          "sustain": 0.03,
+          "releaseSec": 0.07,
+          "gain": 0.85
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "短促、沙沙的摩擦"
+          }
+        }
+      },
+      {
+        "id": "codex-ocean",
+        "name": "深海",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 0.5,
+              "amplitude": 0.27
+            },
+            {
+              "ratio": 1,
+              "amplitude": 0.48
+            },
+            {
+              "ratio": 2,
+              "amplitude": 0.14
+            },
+            {
+              "ratio": 3,
+              "amplitude": 0.07
+            }
+          ],
+          "attackSec": 0.05,
+          "decaySec": 0.4,
+          "sustain": 0.6,
+          "releaseSec": 0.55,
+          "gain": 0.7
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "厚實低頻與柔和輪廓"
+          }
+        }
+      },
+      {
+        "id": "codex-orbit",
+        "name": "軌道琴",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.48
+            },
+            {
+              "ratio": 1.501,
+              "amplitude": 0.24
+            },
+            {
+              "ratio": 2.003,
+              "amplitude": 0.16
+            },
+            {
+              "ratio": 4.09,
+              "amplitude": 0.07
+            }
+          ],
+          "attackSec": 0.035,
+          "decaySec": 0.9,
+          "sustain": 0.35,
+          "releaseSec": 0.9,
+          "gain": 0.7
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "交錯漂浮的金屬弦"
+          }
+        }
+      }
+    ],
+    "notes": [],
+    "strokes": [],
+    "assistance": {
+      "mode": "greenhouse",
+      "pitchSnap": "scale",
+      "timeSnapTicks": 240,
+      "rootPitchClass": 0,
+      "scaleIntervals": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ]
+    },
+    "extensions": {
+      "codex.paint": {
+        "version": 1
+      }
+    }
+  },
+  "regions": [
+    {
+      "id": "blueprint-mx3chomc-5s-0",
+      "name": "長長的呼吸 · 1",
+      "color": "#a7b8c9",
+      "startTick": 0,
+      "durationTicks": 7680,
+      "pitches": [
+        59,
+        60,
+        62,
+        64,
+        67
+      ],
+      "settings": {
+        "spread": "close",
+        "density": "original",
+        "inversion": 0,
+        "bassOn": true,
+        "bassPitch": 36,
+        "bassGain": 0.17,
+        "gain": 0.24,
+        "velocity": 0.52,
+        "patchId": "codex-amber",
+        "performance": "breath"
+      },
+      "seed": 713,
+      "theory": {
+        "symbol": "Cmaj9",
+        "root": 0,
+        "quality": "maj9",
+        "intervals": [
+          0,
+          4,
+          7,
+          11,
+          14
+        ],
+        "bass": 0,
+        "startTick": 0,
+        "durationTicks": 7680
+      },
+      "template": {
+        "id": "P35",
+        "version": 1
+      },
+      "locks": {
+        "whole": false,
+        "bass": false
+      },
+      "swatchId": null,
+      "notes": [
+        {
+          "id": "blueprint-mx3chomc-5s-0-n0",
+          "role": "upper",
+          "startTick": 0,
+          "durationTicks": 6298,
+          "pitch": 59,
+          "velocity": 0.29532582450168493
+        },
+        {
+          "id": "blueprint-mx3chomc-5s-0-n1",
+          "role": "upper",
+          "startTick": 0,
+          "durationTicks": 6298,
+          "pitch": 60,
+          "velocity": 0.3009809998644832
+        },
+        {
+          "id": "blueprint-mx3chomc-5s-0-n2",
+          "role": "upper",
+          "startTick": 0,
+          "durationTicks": 6298,
+          "pitch": 62,
+          "velocity": 0.30663617522728137
+        },
+        {
+          "id": "blueprint-mx3chomc-5s-0-n3",
+          "role": "upper",
+          "startTick": 0,
+          "durationTicks": 6298,
+          "pitch": 64,
+          "velocity": 0.3122913505900796
+        },
+        {
+          "id": "blueprint-mx3chomc-5s-0-n4",
+          "role": "upper",
+          "startTick": 0,
+          "durationTicks": 6298,
+          "pitch": 67,
+          "velocity": 0.29532582450168493
+        },
+        {
+          "id": "blueprint-mx3chomc-5s-0-n5",
+          "role": "bass",
+          "startTick": 0,
+          "durationTicks": 6912,
+          "pitch": 36,
+          "velocity": 0.33185084600443016
+        }
+      ],
+      "patchSnapshot": {
+        "upper": {
+          "id": "codex-amber",
+          "name": "琥珀琴",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.6
+              },
+              {
+                "ratio": 2,
+                "amplitude": 0.17
+              },
+              {
+                "ratio": 3,
+                "amplitude": 0.13
+              },
+              {
+                "ratio": 5,
+                "amplitude": 0.06
+              }
+            ],
+            "attackSec": 0.012,
+            "decaySec": 0.65,
+            "sustain": 0.25,
+            "releaseSec": 0.38,
+            "gain": 0.72
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "柔軟、有彈性的琴鍵"
+            }
+          }
+        },
+        "bass": {
+          "id": "codex-whisper",
+          "name": "低語",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.48
+              },
+              {
+                "ratio": 0.998,
+                "amplitude": 0.29
+              },
+              {
+                "ratio": 2.003,
+                "amplitude": 0.13
+              }
+            ],
+            "attackSec": 0.08,
+            "decaySec": 0.3,
+            "sustain": 0.65,
+            "releaseSec": 0.4,
+            "gain": 0.7
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "貼近耳邊的細顫"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3chomc-5s-1",
+      "name": "長長的呼吸 · 2",
+      "color": "#a7b8c9",
+      "startTick": 7680,
+      "durationTicks": 7680,
+      "pitches": [
+        59,
+        60,
+        64,
+        65,
+        69
+      ],
+      "settings": {
+        "spread": "close",
+        "density": "original",
+        "inversion": 0,
+        "bassOn": true,
+        "bassPitch": 41,
+        "bassGain": 0.17,
+        "gain": 0.24,
+        "velocity": 0.538,
+        "patchId": "codex-amber",
+        "performance": "breath"
+      },
+      "seed": 713,
+      "theory": {
+        "symbol": "Fmaj7(#11)",
+        "root": 5,
+        "quality": "maj7(#11)",
+        "intervals": [
+          0,
+          4,
+          7,
+          11,
+          18
+        ],
+        "bass": 5,
+        "startTick": 7680,
+        "durationTicks": 7680
+      },
+      "template": {
+        "id": "P35",
+        "version": 1
+      },
+      "locks": {
+        "whole": false,
+        "bass": false
+      },
+      "swatchId": null,
+      "notes": [
+        {
+          "id": "blueprint-mx3chomc-5s-1-n0",
+          "role": "upper",
+          "startTick": 7680,
+          "durationTicks": 6298,
+          "pitch": 59,
+          "velocity": 0.30554864150366634
+        },
+        {
+          "id": "blueprint-mx3chomc-5s-1-n1",
+          "role": "upper",
+          "startTick": 7680,
+          "durationTicks": 6298,
+          "pitch": 60,
+          "velocity": 0.3113995729367153
+        },
+        {
+          "id": "blueprint-mx3chomc-5s-1-n2",
+          "role": "upper",
+          "startTick": 7680,
+          "durationTicks": 6298,
+          "pitch": 64,
+          "velocity": 0.3172505043697642
+        },
+        {
+          "id": "blueprint-mx3chomc-5s-1-n3",
+          "role": "upper",
+          "startTick": 7680,
+          "durationTicks": 6298,
+          "pitch": 65,
+          "velocity": 0.32310143580281314
+        },
+        {
+          "id": "blueprint-mx3chomc-5s-1-n4",
+          "role": "upper",
+          "startTick": 7680,
+          "durationTicks": 6298,
+          "pitch": 69,
+          "velocity": 0.30554864150366634
+        },
+        {
+          "id": "blueprint-mx3chomc-5s-1-n5",
+          "role": "bass",
+          "startTick": 7680,
+          "durationTicks": 6912,
+          "pitch": 41,
+          "velocity": 0.34333799067381426
+        }
+      ],
+      "patchSnapshot": {
+        "upper": {
+          "id": "codex-amber",
+          "name": "琥珀琴",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.6
+              },
+              {
+                "ratio": 2,
+                "amplitude": 0.17
+              },
+              {
+                "ratio": 3,
+                "amplitude": 0.13
+              },
+              {
+                "ratio": 5,
+                "amplitude": 0.06
+              }
+            ],
+            "attackSec": 0.012,
+            "decaySec": 0.65,
+            "sustain": 0.25,
+            "releaseSec": 0.38,
+            "gain": 0.72
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "柔軟、有彈性的琴鍵"
+            }
+          }
+        },
+        "bass": {
+          "id": "codex-whisper",
+          "name": "低語",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.48
+              },
+              {
+                "ratio": 0.998,
+                "amplitude": 0.29
+              },
+              {
+                "ratio": 2.003,
+                "amplitude": 0.13
+              }
+            ],
+            "attackSec": 0.08,
+            "decaySec": 0.3,
+            "sustain": 0.65,
+            "releaseSec": 0.4,
+            "gain": 0.7
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "貼近耳邊的細顫"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "selectedTick": 0,
+  "mode": "greenhouse",
+  "magnet": true,
+  "pitchSnap": "off",
+  "timeSnapTicks": 240,
+  "seed": 137,
+  "groove": null,
+  "versions": [],
+  "privateSwatches": [],
+  "blueprint": {
+    "version": 1,
+    "template": {
+      "id": "P35",
+      "version": 1
+    },
+    "center": "C",
+    "loop": true
+  }
+}

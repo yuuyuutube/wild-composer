@@ -1,0 +1,4289 @@
+{
+  "format": "codex-harmony-project",
+  "version": 1,
+  "id": "harmony-mx3chsr4-am",
+  "title": "深夜散步",
+  "source": {
+    "format": "wild-music",
+    "version": "0.1.0",
+    "kind": "melody",
+    "id": "work-mx3chsr4-al",
+    "title": "尚未放入旋律",
+    "ppq": 960,
+    "tempoBpm": 84,
+    "meter": [
+      4,
+      4
+    ],
+    "lengthTicks": 15360,
+    "tracks": [
+      {
+        "id": "lead",
+        "name": "第一層",
+        "patchId": "codex-wood",
+        "gain": 0.8
+      }
+    ],
+    "patches": [
+      {
+        "id": "codex-wood",
+        "name": "溫木",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.65
+            },
+            {
+              "ratio": 2,
+              "amplitude": 0.19
+            },
+            {
+              "ratio": 3,
+              "amplitude": 0.09
+            },
+            {
+              "ratio": 4,
+              "amplitude": 0.03
+            }
+          ],
+          "attackSec": 0.006,
+          "decaySec": 0.24,
+          "sustain": 0.13,
+          "releaseSec": 0.19,
+          "gain": 0.72
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "乾燥、輕巧的敲擊"
+          }
+        }
+      },
+      {
+        "id": "codex-glass",
+        "name": "玻璃微光",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.56
+            },
+            {
+              "ratio": 2.01,
+              "amplitude": 0.2
+            },
+            {
+              "ratio": 3.97,
+              "amplitude": 0.11
+            },
+            {
+              "ratio": 6.1,
+              "amplitude": 0.05
+            }
+          ],
+          "attackSec": 0.004,
+          "decaySec": 0.7,
+          "sustain": 0.1,
+          "releaseSec": 0.65,
+          "gain": 0.7
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "透明、細碎的共鳴"
+          }
+        }
+      },
+      {
+        "id": "codex-amber",
+        "name": "琥珀琴",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.6
+            },
+            {
+              "ratio": 2,
+              "amplitude": 0.17
+            },
+            {
+              "ratio": 3,
+              "amplitude": 0.13
+            },
+            {
+              "ratio": 5,
+              "amplitude": 0.06
+            }
+          ],
+          "attackSec": 0.012,
+          "decaySec": 0.65,
+          "sustain": 0.25,
+          "releaseSec": 0.38,
+          "gain": 0.72
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "柔軟、有彈性的琴鍵"
+          }
+        }
+      },
+      {
+        "id": "codex-mist",
+        "name": "月霧",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.37
+            },
+            {
+              "ratio": 1.004,
+              "amplitude": 0.34
+            },
+            {
+              "ratio": 2,
+              "amplitude": 0.17
+            },
+            {
+              "ratio": 3,
+              "amplitude": 0.06
+            }
+          ],
+          "attackSec": 0.32,
+          "decaySec": 0.7,
+          "sustain": 0.72,
+          "releaseSec": 1.2,
+          "gain": 0.65
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "緩慢浮現的長音"
+          }
+        }
+      },
+      {
+        "id": "codex-whisper",
+        "name": "低語",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.48
+            },
+            {
+              "ratio": 0.998,
+              "amplitude": 0.29
+            },
+            {
+              "ratio": 2.003,
+              "amplitude": 0.13
+            }
+          ],
+          "attackSec": 0.08,
+          "decaySec": 0.3,
+          "sustain": 0.65,
+          "releaseSec": 0.4,
+          "gain": 0.7
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "貼近耳邊的細顫"
+          }
+        }
+      },
+      {
+        "id": "codex-metal",
+        "name": "黑色金屬",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.48
+            },
+            {
+              "ratio": 1.414,
+              "amplitude": 0.25
+            },
+            {
+              "ratio": 2.76,
+              "amplitude": 0.14
+            },
+            {
+              "ratio": 5.4,
+              "amplitude": 0.08
+            }
+          ],
+          "attackSec": 0.003,
+          "decaySec": 0.42,
+          "sustain": 0.12,
+          "releaseSec": 0.6,
+          "gain": 0.67
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "不規則泛音、冷冽尾韻"
+          }
+        }
+      },
+      {
+        "id": "codex-rubber",
+        "name": "橡皮糖",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.45
+            },
+            {
+              "ratio": 2,
+              "amplitude": 0.25
+            },
+            {
+              "ratio": 3,
+              "amplitude": 0.16
+            },
+            {
+              "ratio": 4,
+              "amplitude": 0.08
+            },
+            {
+              "ratio": 6,
+              "amplitude": 0.03
+            }
+          ],
+          "attackSec": 0.016,
+          "decaySec": 0.16,
+          "sustain": 0.22,
+          "releaseSec": 0.12,
+          "gain": 0.75
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "圓潤、帶鼻音的彈跳"
+          }
+        }
+      },
+      {
+        "id": "codex-paper",
+        "name": "紙上顆粒",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.3
+            },
+            {
+              "ratio": 1.37,
+              "amplitude": 0.23
+            },
+            {
+              "ratio": 2.19,
+              "amplitude": 0.17
+            },
+            {
+              "ratio": 3.51,
+              "amplitude": 0.13
+            },
+            {
+              "ratio": 7.13,
+              "amplitude": 0.1
+            }
+          ],
+          "attackSec": 0.003,
+          "decaySec": 0.07,
+          "sustain": 0.03,
+          "releaseSec": 0.07,
+          "gain": 0.85
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "短促、沙沙的摩擦"
+          }
+        }
+      },
+      {
+        "id": "codex-ocean",
+        "name": "深海",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 0.5,
+              "amplitude": 0.27
+            },
+            {
+              "ratio": 1,
+              "amplitude": 0.48
+            },
+            {
+              "ratio": 2,
+              "amplitude": 0.14
+            },
+            {
+              "ratio": 3,
+              "amplitude": 0.07
+            }
+          ],
+          "attackSec": 0.05,
+          "decaySec": 0.4,
+          "sustain": 0.6,
+          "releaseSec": 0.55,
+          "gain": 0.7
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "厚實低頻與柔和輪廓"
+          }
+        }
+      },
+      {
+        "id": "codex-orbit",
+        "name": "軌道琴",
+        "portable": {
+          "partials": [
+            {
+              "ratio": 1,
+              "amplitude": 0.48
+            },
+            {
+              "ratio": 1.501,
+              "amplitude": 0.24
+            },
+            {
+              "ratio": 2.003,
+              "amplitude": 0.16
+            },
+            {
+              "ratio": 4.09,
+              "amplitude": 0.07
+            }
+          ],
+          "attackSec": 0.035,
+          "decaySec": 0.9,
+          "sustain": 0.35,
+          "releaseSec": 0.9,
+          "gain": 0.7
+        },
+        "extensions": {
+          "codex.paint": {
+            "description": "交錯漂浮的金屬弦"
+          }
+        }
+      }
+    ],
+    "notes": [],
+    "strokes": [],
+    "assistance": {
+      "mode": "greenhouse",
+      "pitchSnap": "scale",
+      "timeSnapTicks": 240,
+      "rootPitchClass": 0,
+      "scaleIntervals": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ]
+    },
+    "extensions": {
+      "codex.paint": {
+        "version": 1
+      }
+    }
+  },
+  "regions": [
+    {
+      "id": "blueprint-mx3chsr3-ak-0",
+      "name": "深夜散步 · 1",
+      "color": "#c9b590",
+      "startTick": 0,
+      "durationTicks": 3840,
+      "pitches": [
+        60,
+        64,
+        65,
+        69
+      ],
+      "settings": {
+        "spread": "close",
+        "density": "original",
+        "inversion": 0,
+        "bassOn": true,
+        "bassPitch": 41,
+        "bassGain": 0.17,
+        "gain": 0.24,
+        "velocity": 0.52,
+        "patchId": "codex-amber",
+        "performance": "held"
+      },
+      "seed": 713,
+      "theory": {
+        "symbol": "Fmaj7",
+        "root": 5,
+        "quality": "maj7",
+        "intervals": [
+          0,
+          4,
+          7,
+          11
+        ],
+        "bass": 5,
+        "startTick": 0,
+        "durationTicks": 3840
+      },
+      "template": {
+        "id": "P11",
+        "version": 1
+      },
+      "locks": {
+        "whole": true,
+        "bass": false
+      },
+      "swatchId": null,
+      "notes": [
+        {
+          "id": "blueprint-mx3chsr3-ak-0-n0",
+          "role": "upper",
+          "startTick": 0,
+          "durationTicks": 3610,
+          "pitch": 60,
+          "velocity": 0.4233132173698336
+        },
+        {
+          "id": "blueprint-mx3chsr3-ak-0-n1",
+          "role": "upper",
+          "startTick": 0,
+          "durationTicks": 3610,
+          "pitch": 64,
+          "velocity": 0.431419215149256
+        },
+        {
+          "id": "blueprint-mx3chsr3-ak-0-n2",
+          "role": "upper",
+          "startTick": 0,
+          "durationTicks": 3610,
+          "pitch": 65,
+          "velocity": 0.43952521292867835
+        },
+        {
+          "id": "blueprint-mx3chsr3-ak-0-n3",
+          "role": "upper",
+          "startTick": 0,
+          "durationTicks": 3610,
+          "pitch": 69,
+          "velocity": 0.4476312107081007
+        },
+        {
+          "id": "blueprint-mx3chsr3-ak-0-n4",
+          "role": "bass",
+          "startTick": 0,
+          "durationTicks": 3456,
+          "pitch": 41,
+          "velocity": 0.36404936693805695
+        }
+      ],
+      "patchSnapshot": {
+        "upper": {
+          "id": "codex-amber",
+          "name": "琥珀琴",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.6
+              },
+              {
+                "ratio": 2,
+                "amplitude": 0.17
+              },
+              {
+                "ratio": 3,
+                "amplitude": 0.13
+              },
+              {
+                "ratio": 5,
+                "amplitude": 0.06
+              }
+            ],
+            "attackSec": 0.012,
+            "decaySec": 0.65,
+            "sustain": 0.25,
+            "releaseSec": 0.38,
+            "gain": 0.72
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "柔軟、有彈性的琴鍵"
+            }
+          }
+        },
+        "bass": {
+          "id": "codex-whisper",
+          "name": "低語",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.48
+              },
+              {
+                "ratio": 0.998,
+                "amplitude": 0.29
+              },
+              {
+                "ratio": 2.003,
+                "amplitude": 0.13
+              }
+            ],
+            "attackSec": 0.08,
+            "decaySec": 0.3,
+            "sustain": 0.65,
+            "releaseSec": 0.4,
+            "gain": 0.7
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "貼近耳邊的細顫"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3chsr3-ak-1",
+      "name": "深夜散步 · 2・變體・變體",
+      "color": "#c9b590",
+      "startTick": 3840,
+      "durationTicks": 3840,
+      "pitches": [
+        59,
+        63,
+        64,
+        68
+      ],
+      "settings": {
+        "spread": "close",
+        "density": "original",
+        "inversion": 0,
+        "bassOn": true,
+        "bassPitch": 40,
+        "bassGain": 0.17,
+        "gain": 0.24,
+        "velocity": 0.538,
+        "patchId": "codex-amber",
+        "performance": "held"
+      },
+      "seed": 713,
+      "theory": {
+        "symbol": "E7",
+        "root": 4,
+        "quality": "maj7",
+        "intervals": [
+          0,
+          4,
+          7,
+          11
+        ],
+        "bass": 4,
+        "startTick": 3840,
+        "durationTicks": 3840
+      },
+      "template": {
+        "id": "P11",
+        "version": 1
+      },
+      "locks": {
+        "whole": false,
+        "bass": false
+      },
+      "swatchId": null,
+      "notes": [
+        {
+          "id": "blueprint-mx3chsr3-ak-1-n0",
+          "role": "upper",
+          "startTick": 3840,
+          "durationTicks": 3610,
+          "pitch": 59,
+          "velocity": 0.4379663672018664
+        },
+        {
+          "id": "blueprint-mx3chsr3-ak-1-n1",
+          "role": "upper",
+          "startTick": 3840,
+          "durationTicks": 3610,
+          "pitch": 63,
+          "velocity": 0.4463529572121149
+        },
+        {
+          "id": "blueprint-mx3chsr3-ak-1-n2",
+          "role": "upper",
+          "startTick": 3840,
+          "durationTicks": 3610,
+          "pitch": 64,
+          "velocity": 0.45473954722236337
+        },
+        {
+          "id": "blueprint-mx3chsr3-ak-1-n3",
+          "role": "upper",
+          "startTick": 3840,
+          "durationTicks": 3610,
+          "pitch": 68,
+          "velocity": 0.4631261372326119
+        },
+        {
+          "id": "blueprint-mx3chsr3-ak-1-n4",
+          "role": "bass",
+          "startTick": 3840,
+          "durationTicks": 3456,
+          "pitch": 40,
+          "velocity": 0.3766510757936051
+        }
+      ],
+      "patchSnapshot": {
+        "upper": {
+          "id": "codex-amber",
+          "name": "琥珀琴",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.6
+              },
+              {
+                "ratio": 2,
+                "amplitude": 0.17
+              },
+              {
+                "ratio": 3,
+                "amplitude": 0.13
+              },
+              {
+                "ratio": 5,
+                "amplitude": 0.06
+              }
+            ],
+            "attackSec": 0.012,
+            "decaySec": 0.65,
+            "sustain": 0.25,
+            "releaseSec": 0.38,
+            "gain": 0.72
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "柔軟、有彈性的琴鍵"
+            }
+          }
+        },
+        "bass": {
+          "id": "codex-whisper",
+          "name": "低語",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.48
+              },
+              {
+                "ratio": 0.998,
+                "amplitude": 0.29
+              },
+              {
+                "ratio": 2.003,
+                "amplitude": 0.13
+              }
+            ],
+            "attackSec": 0.08,
+            "decaySec": 0.3,
+            "sustain": 0.65,
+            "releaseSec": 0.4,
+            "gain": 0.7
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "貼近耳邊的細顫"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3chsr3-ak-2",
+      "name": "深夜散步 · 3・變體・變體",
+      "color": "#c9b590",
+      "startTick": 7680,
+      "durationTicks": 3840,
+      "pitches": [
+        61,
+        64,
+        68,
+        69
+      ],
+      "settings": {
+        "spread": "close",
+        "density": "original",
+        "inversion": 0,
+        "bassOn": true,
+        "bassPitch": 45,
+        "bassGain": 0.17,
+        "gain": 0.24,
+        "velocity": 0.556,
+        "patchId": "codex-amber",
+        "performance": "held"
+      },
+      "seed": 713,
+      "theory": {
+        "symbol": "Am7",
+        "root": 9,
+        "quality": "maj7",
+        "intervals": [
+          0,
+          4,
+          7,
+          11
+        ],
+        "bass": 9,
+        "startTick": 7680,
+        "durationTicks": 3840
+      },
+      "template": {
+        "id": "P11",
+        "version": 1
+      },
+      "locks": {
+        "whole": false,
+        "bass": false
+      },
+      "swatchId": null,
+      "notes": [
+        {
+          "id": "blueprint-mx3chsr3-ak-2-n0",
+          "role": "upper",
+          "startTick": 7680,
+          "durationTicks": 3610,
+          "pitch": 61,
+          "velocity": 0.4526195170338991
+        },
+        {
+          "id": "blueprint-mx3chsr3-ak-2-n1",
+          "role": "upper",
+          "startTick": 7680,
+          "durationTicks": 3610,
+          "pitch": 64,
+          "velocity": 0.46128669927497373
+        },
+        {
+          "id": "blueprint-mx3chsr3-ak-2-n2",
+          "role": "upper",
+          "startTick": 7680,
+          "durationTicks": 3610,
+          "pitch": 68,
+          "velocity": 0.46995388151604844
+        },
+        {
+          "id": "blueprint-mx3chsr3-ak-2-n3",
+          "role": "upper",
+          "startTick": 7680,
+          "durationTicks": 3610,
+          "pitch": 69,
+          "velocity": 0.4786210637571231
+        },
+        {
+          "id": "blueprint-mx3chsr3-ak-2-n4",
+          "role": "bass",
+          "startTick": 7680,
+          "durationTicks": 3456,
+          "pitch": 45,
+          "velocity": 0.3892527846491532
+        }
+      ],
+      "patchSnapshot": {
+        "upper": {
+          "id": "codex-amber",
+          "name": "琥珀琴",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.6
+              },
+              {
+                "ratio": 2,
+                "amplitude": 0.17
+              },
+              {
+                "ratio": 3,
+                "amplitude": 0.13
+              },
+              {
+                "ratio": 5,
+                "amplitude": 0.06
+              }
+            ],
+            "attackSec": 0.012,
+            "decaySec": 0.65,
+            "sustain": 0.25,
+            "releaseSec": 0.38,
+            "gain": 0.72
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "柔軟、有彈性的琴鍵"
+            }
+          }
+        },
+        "bass": {
+          "id": "codex-whisper",
+          "name": "低語",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.48
+              },
+              {
+                "ratio": 0.998,
+                "amplitude": 0.29
+              },
+              {
+                "ratio": 2.003,
+                "amplitude": 0.13
+              }
+            ],
+            "attackSec": 0.08,
+            "decaySec": 0.3,
+            "sustain": 0.65,
+            "releaseSec": 0.4,
+            "gain": 0.7
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "貼近耳邊的細顫"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "blueprint-mx3chsr3-ak-3",
+      "name": "深夜散步 · 4・變體・變體",
+      "color": "#c9b590",
+      "startTick": 11520,
+      "durationTicks": 3840,
+      "pitches": [
+        60,
+        64,
+        67,
+        71
+      ],
+      "settings": {
+        "spread": "close",
+        "density": "original",
+        "inversion": 0,
+        "bassOn": true,
+        "bassPitch": 48,
+        "bassGain": 0.17,
+        "gain": 0.24,
+        "velocity": 0.52,
+        "patchId": "codex-amber",
+        "performance": "held"
+      },
+      "seed": 713,
+      "theory": {
+        "symbol": "C7",
+        "root": 0,
+        "quality": "maj7",
+        "intervals": [
+          0,
+          4,
+          7,
+          11
+        ],
+        "bass": 0,
+        "startTick": 11520,
+        "durationTicks": 3840
+      },
+      "template": {
+        "id": "P11",
+        "version": 1
+      },
+      "locks": {
+        "whole": false,
+        "bass": true
+      },
+      "swatchId": null,
+      "notes": [
+        {
+          "id": "blueprint-mx3chsr3-ak-3-u-0",
+          "role": "upper",
+          "startTick": 11520,
+          "durationTicks": 3610,
+          "pitch": 60,
+          "velocity": 0.4233132173698336
+        },
+        {
+          "id": "blueprint-mx3chsr3-ak-3-u-1",
+          "role": "upper",
+          "startTick": 11520,
+          "durationTicks": 3610,
+          "pitch": 64,
+          "velocity": 0.431419215149256
+        },
+        {
+          "id": "blueprint-mx3chsr3-ak-3-u-2",
+          "role": "upper",
+          "startTick": 11520,
+          "durationTicks": 3610,
+          "pitch": 67,
+          "velocity": 0.43952521292867835
+        },
+        {
+          "id": "blueprint-mx3chsr3-ak-3-u-3",
+          "role": "upper",
+          "startTick": 11520,
+          "durationTicks": 3610,
+          "pitch": 71,
+          "velocity": 0.4476312107081007
+        },
+        {
+          "id": "blueprint-mx3chsr3-ak-3-n4",
+          "role": "bass",
+          "startTick": 11520,
+          "durationTicks": 3456,
+          "pitch": 48,
+          "velocity": 0.36404936693805695
+        }
+      ],
+      "patchSnapshot": {
+        "upper": {
+          "id": "codex-amber",
+          "name": "琥珀琴",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.6
+              },
+              {
+                "ratio": 2,
+                "amplitude": 0.17
+              },
+              {
+                "ratio": 3,
+                "amplitude": 0.13
+              },
+              {
+                "ratio": 5,
+                "amplitude": 0.06
+              }
+            ],
+            "attackSec": 0.012,
+            "decaySec": 0.65,
+            "sustain": 0.25,
+            "releaseSec": 0.38,
+            "gain": 0.72
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "柔軟、有彈性的琴鍵"
+            }
+          }
+        },
+        "bass": {
+          "id": "codex-whisper",
+          "name": "低語",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.48
+              },
+              {
+                "ratio": 0.998,
+                "amplitude": 0.29
+              },
+              {
+                "ratio": 2.003,
+                "amplitude": 0.13
+              }
+            ],
+            "attackSec": 0.08,
+            "decaySec": 0.3,
+            "sustain": 0.65,
+            "releaseSec": 0.4,
+            "gain": 0.7
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "貼近耳邊的細顫"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "selectedTick": 0,
+  "mode": "greenhouse",
+  "magnet": true,
+  "pitchSnap": "off",
+  "timeSnapTicks": 240,
+  "seed": 137,
+  "groove": null,
+  "versions": [],
+  "privateSwatches": [],
+  "blueprint": {
+    "version": 1,
+    "template": {
+      "id": "P11",
+      "version": 1
+    },
+    "center": "C / A minor",
+    "loop": true,
+    "tree": [
+      {
+        "id": "ancestor",
+        "name": "原始親代",
+        "parentIds": [],
+        "created": 1796047811536,
+        "snapshot": {
+          "format": "codex-harmony-project",
+          "version": 1,
+          "id": "harmony-mx3chsr4-am",
+          "title": "深夜散步",
+          "source": {
+            "format": "wild-music",
+            "version": "0.1.0",
+            "kind": "melody",
+            "id": "work-mx3chsr4-al",
+            "title": "尚未放入旋律",
+            "ppq": 960,
+            "tempoBpm": 84,
+            "meter": [
+              4,
+              4
+            ],
+            "lengthTicks": 15360,
+            "tracks": [
+              {
+                "id": "lead",
+                "name": "第一層",
+                "patchId": "codex-wood",
+                "gain": 0.8
+              }
+            ],
+            "patches": [
+              {
+                "id": "codex-wood",
+                "name": "溫木",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.65
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.19
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.09
+                    },
+                    {
+                      "ratio": 4,
+                      "amplitude": 0.03
+                    }
+                  ],
+                  "attackSec": 0.006,
+                  "decaySec": 0.24,
+                  "sustain": 0.13,
+                  "releaseSec": 0.19,
+                  "gain": 0.72
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "乾燥、輕巧的敲擊"
+                  }
+                }
+              },
+              {
+                "id": "codex-glass",
+                "name": "玻璃微光",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.56
+                    },
+                    {
+                      "ratio": 2.01,
+                      "amplitude": 0.2
+                    },
+                    {
+                      "ratio": 3.97,
+                      "amplitude": 0.11
+                    },
+                    {
+                      "ratio": 6.1,
+                      "amplitude": 0.05
+                    }
+                  ],
+                  "attackSec": 0.004,
+                  "decaySec": 0.7,
+                  "sustain": 0.1,
+                  "releaseSec": 0.65,
+                  "gain": 0.7
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "透明、細碎的共鳴"
+                  }
+                }
+              },
+              {
+                "id": "codex-amber",
+                "name": "琥珀琴",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.6
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.17
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.13
+                    },
+                    {
+                      "ratio": 5,
+                      "amplitude": 0.06
+                    }
+                  ],
+                  "attackSec": 0.012,
+                  "decaySec": 0.65,
+                  "sustain": 0.25,
+                  "releaseSec": 0.38,
+                  "gain": 0.72
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "柔軟、有彈性的琴鍵"
+                  }
+                }
+              },
+              {
+                "id": "codex-mist",
+                "name": "月霧",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.37
+                    },
+                    {
+                      "ratio": 1.004,
+                      "amplitude": 0.34
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.17
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.06
+                    }
+                  ],
+                  "attackSec": 0.32,
+                  "decaySec": 0.7,
+                  "sustain": 0.72,
+                  "releaseSec": 1.2,
+                  "gain": 0.65
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "緩慢浮現的長音"
+                  }
+                }
+              },
+              {
+                "id": "codex-whisper",
+                "name": "低語",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.48
+                    },
+                    {
+                      "ratio": 0.998,
+                      "amplitude": 0.29
+                    },
+                    {
+                      "ratio": 2.003,
+                      "amplitude": 0.13
+                    }
+                  ],
+                  "attackSec": 0.08,
+                  "decaySec": 0.3,
+                  "sustain": 0.65,
+                  "releaseSec": 0.4,
+                  "gain": 0.7
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "貼近耳邊的細顫"
+                  }
+                }
+              },
+              {
+                "id": "codex-metal",
+                "name": "黑色金屬",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.48
+                    },
+                    {
+                      "ratio": 1.414,
+                      "amplitude": 0.25
+                    },
+                    {
+                      "ratio": 2.76,
+                      "amplitude": 0.14
+                    },
+                    {
+                      "ratio": 5.4,
+                      "amplitude": 0.08
+                    }
+                  ],
+                  "attackSec": 0.003,
+                  "decaySec": 0.42,
+                  "sustain": 0.12,
+                  "releaseSec": 0.6,
+                  "gain": 0.67
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "不規則泛音、冷冽尾韻"
+                  }
+                }
+              },
+              {
+                "id": "codex-rubber",
+                "name": "橡皮糖",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.45
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.25
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.16
+                    },
+                    {
+                      "ratio": 4,
+                      "amplitude": 0.08
+                    },
+                    {
+                      "ratio": 6,
+                      "amplitude": 0.03
+                    }
+                  ],
+                  "attackSec": 0.016,
+                  "decaySec": 0.16,
+                  "sustain": 0.22,
+                  "releaseSec": 0.12,
+                  "gain": 0.75
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "圓潤、帶鼻音的彈跳"
+                  }
+                }
+              },
+              {
+                "id": "codex-paper",
+                "name": "紙上顆粒",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.3
+                    },
+                    {
+                      "ratio": 1.37,
+                      "amplitude": 0.23
+                    },
+                    {
+                      "ratio": 2.19,
+                      "amplitude": 0.17
+                    },
+                    {
+                      "ratio": 3.51,
+                      "amplitude": 0.13
+                    },
+                    {
+                      "ratio": 7.13,
+                      "amplitude": 0.1
+                    }
+                  ],
+                  "attackSec": 0.003,
+                  "decaySec": 0.07,
+                  "sustain": 0.03,
+                  "releaseSec": 0.07,
+                  "gain": 0.85
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "短促、沙沙的摩擦"
+                  }
+                }
+              },
+              {
+                "id": "codex-ocean",
+                "name": "深海",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 0.5,
+                      "amplitude": 0.27
+                    },
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.48
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.14
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.07
+                    }
+                  ],
+                  "attackSec": 0.05,
+                  "decaySec": 0.4,
+                  "sustain": 0.6,
+                  "releaseSec": 0.55,
+                  "gain": 0.7
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "厚實低頻與柔和輪廓"
+                  }
+                }
+              },
+              {
+                "id": "codex-orbit",
+                "name": "軌道琴",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.48
+                    },
+                    {
+                      "ratio": 1.501,
+                      "amplitude": 0.24
+                    },
+                    {
+                      "ratio": 2.003,
+                      "amplitude": 0.16
+                    },
+                    {
+                      "ratio": 4.09,
+                      "amplitude": 0.07
+                    }
+                  ],
+                  "attackSec": 0.035,
+                  "decaySec": 0.9,
+                  "sustain": 0.35,
+                  "releaseSec": 0.9,
+                  "gain": 0.7
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "交錯漂浮的金屬弦"
+                  }
+                }
+              }
+            ],
+            "notes": [],
+            "strokes": [],
+            "assistance": {
+              "mode": "greenhouse",
+              "pitchSnap": "scale",
+              "timeSnapTicks": 240,
+              "rootPitchClass": 0,
+              "scaleIntervals": [
+                0,
+                2,
+                4,
+                7,
+                9
+              ]
+            },
+            "extensions": {
+              "codex.paint": {
+                "version": 1
+              }
+            }
+          },
+          "regions": [
+            {
+              "id": "blueprint-mx3chsr3-ak-0",
+              "name": "深夜散步 · 1",
+              "color": "#c9b590",
+              "startTick": 0,
+              "durationTicks": 3840,
+              "pitches": [
+                60,
+                64,
+                65,
+                69
+              ],
+              "settings": {
+                "spread": "close",
+                "density": "original",
+                "inversion": 0,
+                "bassOn": true,
+                "bassPitch": 41,
+                "bassGain": 0.17,
+                "gain": 0.24,
+                "velocity": 0.52,
+                "patchId": "codex-amber",
+                "performance": "held"
+              },
+              "seed": 713,
+              "theory": {
+                "symbol": "Fmaj7",
+                "root": 5,
+                "quality": "maj7",
+                "intervals": [
+                  0,
+                  4,
+                  7,
+                  11
+                ],
+                "bass": 5,
+                "startTick": 0,
+                "durationTicks": 3840
+              },
+              "template": {
+                "id": "P11",
+                "version": 1
+              },
+              "locks": {
+                "whole": true,
+                "bass": false
+              },
+              "swatchId": null,
+              "notes": [
+                {
+                  "id": "blueprint-mx3chsr3-ak-0-n0",
+                  "role": "upper",
+                  "startTick": 0,
+                  "durationTicks": 3610,
+                  "pitch": 60,
+                  "velocity": 0.4233132173698336
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-0-n1",
+                  "role": "upper",
+                  "startTick": 0,
+                  "durationTicks": 3610,
+                  "pitch": 64,
+                  "velocity": 0.431419215149256
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-0-n2",
+                  "role": "upper",
+                  "startTick": 0,
+                  "durationTicks": 3610,
+                  "pitch": 65,
+                  "velocity": 0.43952521292867835
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-0-n3",
+                  "role": "upper",
+                  "startTick": 0,
+                  "durationTicks": 3610,
+                  "pitch": 69,
+                  "velocity": 0.4476312107081007
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-0-n4",
+                  "role": "bass",
+                  "startTick": 0,
+                  "durationTicks": 3456,
+                  "pitch": 41,
+                  "velocity": 0.36404936693805695
+                }
+              ],
+              "patchSnapshot": {
+                "upper": {
+                  "id": "codex-amber",
+                  "name": "琥珀琴",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.17
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.06
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.65,
+                    "sustain": 0.25,
+                    "releaseSec": 0.38,
+                    "gain": 0.72
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "柔軟、有彈性的琴鍵"
+                    }
+                  }
+                },
+                "bass": {
+                  "id": "codex-whisper",
+                  "name": "低語",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.48
+                      },
+                      {
+                        "ratio": 0.998,
+                        "amplitude": 0.29
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.13
+                      }
+                    ],
+                    "attackSec": 0.08,
+                    "decaySec": 0.3,
+                    "sustain": 0.65,
+                    "releaseSec": 0.4,
+                    "gain": 0.7
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "貼近耳邊的細顫"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "blueprint-mx3chsr3-ak-1",
+              "name": "深夜散步 · 2",
+              "color": "#c9b590",
+              "startTick": 3840,
+              "durationTicks": 3840,
+              "pitches": [
+                59,
+                62,
+                64,
+                68
+              ],
+              "settings": {
+                "spread": "close",
+                "density": "original",
+                "inversion": 0,
+                "bassOn": true,
+                "bassPitch": 40,
+                "bassGain": 0.17,
+                "gain": 0.24,
+                "velocity": 0.538,
+                "patchId": "codex-amber",
+                "performance": "held"
+              },
+              "seed": 713,
+              "theory": {
+                "symbol": "E7",
+                "root": 4,
+                "quality": "7",
+                "intervals": [
+                  0,
+                  4,
+                  7,
+                  10
+                ],
+                "bass": 4,
+                "startTick": 3840,
+                "durationTicks": 3840
+              },
+              "template": {
+                "id": "P11",
+                "version": 1
+              },
+              "locks": {
+                "whole": false,
+                "bass": false
+              },
+              "swatchId": null,
+              "notes": [
+                {
+                  "id": "blueprint-mx3chsr3-ak-1-n0",
+                  "role": "upper",
+                  "startTick": 3840,
+                  "durationTicks": 3610,
+                  "pitch": 59,
+                  "velocity": 0.4379663672018664
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-1-n1",
+                  "role": "upper",
+                  "startTick": 3840,
+                  "durationTicks": 3610,
+                  "pitch": 62,
+                  "velocity": 0.4463529572121149
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-1-n2",
+                  "role": "upper",
+                  "startTick": 3840,
+                  "durationTicks": 3610,
+                  "pitch": 64,
+                  "velocity": 0.45473954722236337
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-1-n3",
+                  "role": "upper",
+                  "startTick": 3840,
+                  "durationTicks": 3610,
+                  "pitch": 68,
+                  "velocity": 0.4631261372326119
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-1-n4",
+                  "role": "bass",
+                  "startTick": 3840,
+                  "durationTicks": 3456,
+                  "pitch": 40,
+                  "velocity": 0.3766510757936051
+                }
+              ],
+              "patchSnapshot": {
+                "upper": {
+                  "id": "codex-amber",
+                  "name": "琥珀琴",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.17
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.06
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.65,
+                    "sustain": 0.25,
+                    "releaseSec": 0.38,
+                    "gain": 0.72
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "柔軟、有彈性的琴鍵"
+                    }
+                  }
+                },
+                "bass": {
+                  "id": "codex-whisper",
+                  "name": "低語",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.48
+                      },
+                      {
+                        "ratio": 0.998,
+                        "amplitude": 0.29
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.13
+                      }
+                    ],
+                    "attackSec": 0.08,
+                    "decaySec": 0.3,
+                    "sustain": 0.65,
+                    "releaseSec": 0.4,
+                    "gain": 0.7
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "貼近耳邊的細顫"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "blueprint-mx3chsr3-ak-2",
+              "name": "深夜散步 · 3",
+              "color": "#c9b590",
+              "startTick": 7680,
+              "durationTicks": 3840,
+              "pitches": [
+                60,
+                64,
+                67,
+                69
+              ],
+              "settings": {
+                "spread": "close",
+                "density": "original",
+                "inversion": 0,
+                "bassOn": true,
+                "bassPitch": 45,
+                "bassGain": 0.17,
+                "gain": 0.24,
+                "velocity": 0.556,
+                "patchId": "codex-amber",
+                "performance": "held"
+              },
+              "seed": 713,
+              "theory": {
+                "symbol": "Am7",
+                "root": 9,
+                "quality": "m7",
+                "intervals": [
+                  0,
+                  3,
+                  7,
+                  10
+                ],
+                "bass": 9,
+                "startTick": 7680,
+                "durationTicks": 3840
+              },
+              "template": {
+                "id": "P11",
+                "version": 1
+              },
+              "locks": {
+                "whole": false,
+                "bass": false
+              },
+              "swatchId": null,
+              "notes": [
+                {
+                  "id": "blueprint-mx3chsr3-ak-2-n0",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 60,
+                  "velocity": 0.4526195170338991
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-2-n1",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 64,
+                  "velocity": 0.46128669927497373
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-2-n2",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 67,
+                  "velocity": 0.46995388151604844
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-2-n3",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 69,
+                  "velocity": 0.4786210637571231
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-2-n4",
+                  "role": "bass",
+                  "startTick": 7680,
+                  "durationTicks": 3456,
+                  "pitch": 45,
+                  "velocity": 0.3892527846491532
+                }
+              ],
+              "patchSnapshot": {
+                "upper": {
+                  "id": "codex-amber",
+                  "name": "琥珀琴",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.17
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.06
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.65,
+                    "sustain": 0.25,
+                    "releaseSec": 0.38,
+                    "gain": 0.72
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "柔軟、有彈性的琴鍵"
+                    }
+                  }
+                },
+                "bass": {
+                  "id": "codex-whisper",
+                  "name": "低語",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.48
+                      },
+                      {
+                        "ratio": 0.998,
+                        "amplitude": 0.29
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.13
+                      }
+                    ],
+                    "attackSec": 0.08,
+                    "decaySec": 0.3,
+                    "sustain": 0.65,
+                    "releaseSec": 0.4,
+                    "gain": 0.7
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "貼近耳邊的細顫"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "blueprint-mx3chsr3-ak-3",
+              "name": "深夜散步 · 4",
+              "color": "#c9b590",
+              "startTick": 11520,
+              "durationTicks": 3840,
+              "pitches": [
+                60,
+                64,
+                67,
+                70
+              ],
+              "settings": {
+                "spread": "close",
+                "density": "original",
+                "inversion": 0,
+                "bassOn": true,
+                "bassPitch": 48,
+                "bassGain": 0.17,
+                "gain": 0.24,
+                "velocity": 0.52,
+                "patchId": "codex-amber",
+                "performance": "held"
+              },
+              "seed": 713,
+              "theory": {
+                "symbol": "C7",
+                "root": 0,
+                "quality": "7",
+                "intervals": [
+                  0,
+                  4,
+                  7,
+                  10
+                ],
+                "bass": 0,
+                "startTick": 11520,
+                "durationTicks": 3840
+              },
+              "template": {
+                "id": "P11",
+                "version": 1
+              },
+              "locks": {
+                "whole": false,
+                "bass": true
+              },
+              "swatchId": null,
+              "notes": [
+                {
+                  "id": "blueprint-mx3chsr3-ak-3-n0",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 60,
+                  "velocity": 0.4233132173698336
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-3-n1",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 64,
+                  "velocity": 0.431419215149256
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-3-n2",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 67,
+                  "velocity": 0.43952521292867835
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-3-n3",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 70,
+                  "velocity": 0.4476312107081007
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-3-n4",
+                  "role": "bass",
+                  "startTick": 11520,
+                  "durationTicks": 3456,
+                  "pitch": 48,
+                  "velocity": 0.36404936693805695
+                }
+              ],
+              "patchSnapshot": {
+                "upper": {
+                  "id": "codex-amber",
+                  "name": "琥珀琴",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.17
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.06
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.65,
+                    "sustain": 0.25,
+                    "releaseSec": 0.38,
+                    "gain": 0.72
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "柔軟、有彈性的琴鍵"
+                    }
+                  }
+                },
+                "bass": {
+                  "id": "codex-whisper",
+                  "name": "低語",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.48
+                      },
+                      {
+                        "ratio": 0.998,
+                        "amplitude": 0.29
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.13
+                      }
+                    ],
+                    "attackSec": 0.08,
+                    "decaySec": 0.3,
+                    "sustain": 0.65,
+                    "releaseSec": 0.4,
+                    "gain": 0.7
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "貼近耳邊的細顫"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "selectedTick": 0,
+          "mode": "greenhouse",
+          "magnet": true,
+          "pitchSnap": "off",
+          "timeSnapTicks": 240,
+          "seed": 137,
+          "groove": null,
+          "versions": [],
+          "privateSwatches": [],
+          "blueprint": {
+            "version": 1,
+            "template": {
+              "id": "P11",
+              "version": 1
+            },
+            "center": "C / A minor",
+            "loop": true
+          }
+        }
+      },
+      {
+        "id": "offspring-mx3chsr6-an",
+        "name": "變體 1",
+        "parentIds": [
+          "ancestor"
+        ],
+        "operation": "濃淡",
+        "created": 1796047811538,
+        "seed": 27,
+        "generatorVersion": "blueprint-1",
+        "locks": [
+          {
+            "id": "blueprint-mx3chsr3-ak-0",
+            "locks": {
+              "whole": true,
+              "bass": false
+            }
+          },
+          {
+            "id": "blueprint-mx3chsr3-ak-1",
+            "locks": {
+              "whole": false,
+              "bass": false
+            }
+          },
+          {
+            "id": "blueprint-mx3chsr3-ak-2",
+            "locks": {
+              "whole": false,
+              "bass": false
+            }
+          },
+          {
+            "id": "blueprint-mx3chsr3-ak-3",
+            "locks": {
+              "whole": false,
+              "bass": true
+            }
+          }
+        ],
+        "snapshot": {
+          "format": "codex-harmony-project",
+          "version": 1,
+          "id": "harmony-mx3chsr4-am",
+          "title": "深夜散步",
+          "source": {
+            "format": "wild-music",
+            "version": "0.1.0",
+            "kind": "melody",
+            "id": "work-mx3chsr4-al",
+            "title": "尚未放入旋律",
+            "ppq": 960,
+            "tempoBpm": 84,
+            "meter": [
+              4,
+              4
+            ],
+            "lengthTicks": 15360,
+            "tracks": [
+              {
+                "id": "lead",
+                "name": "第一層",
+                "patchId": "codex-wood",
+                "gain": 0.8
+              }
+            ],
+            "patches": [
+              {
+                "id": "codex-wood",
+                "name": "溫木",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.65
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.19
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.09
+                    },
+                    {
+                      "ratio": 4,
+                      "amplitude": 0.03
+                    }
+                  ],
+                  "attackSec": 0.006,
+                  "decaySec": 0.24,
+                  "sustain": 0.13,
+                  "releaseSec": 0.19,
+                  "gain": 0.72
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "乾燥、輕巧的敲擊"
+                  }
+                }
+              },
+              {
+                "id": "codex-glass",
+                "name": "玻璃微光",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.56
+                    },
+                    {
+                      "ratio": 2.01,
+                      "amplitude": 0.2
+                    },
+                    {
+                      "ratio": 3.97,
+                      "amplitude": 0.11
+                    },
+                    {
+                      "ratio": 6.1,
+                      "amplitude": 0.05
+                    }
+                  ],
+                  "attackSec": 0.004,
+                  "decaySec": 0.7,
+                  "sustain": 0.1,
+                  "releaseSec": 0.65,
+                  "gain": 0.7
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "透明、細碎的共鳴"
+                  }
+                }
+              },
+              {
+                "id": "codex-amber",
+                "name": "琥珀琴",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.6
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.17
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.13
+                    },
+                    {
+                      "ratio": 5,
+                      "amplitude": 0.06
+                    }
+                  ],
+                  "attackSec": 0.012,
+                  "decaySec": 0.65,
+                  "sustain": 0.25,
+                  "releaseSec": 0.38,
+                  "gain": 0.72
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "柔軟、有彈性的琴鍵"
+                  }
+                }
+              },
+              {
+                "id": "codex-mist",
+                "name": "月霧",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.37
+                    },
+                    {
+                      "ratio": 1.004,
+                      "amplitude": 0.34
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.17
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.06
+                    }
+                  ],
+                  "attackSec": 0.32,
+                  "decaySec": 0.7,
+                  "sustain": 0.72,
+                  "releaseSec": 1.2,
+                  "gain": 0.65
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "緩慢浮現的長音"
+                  }
+                }
+              },
+              {
+                "id": "codex-whisper",
+                "name": "低語",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.48
+                    },
+                    {
+                      "ratio": 0.998,
+                      "amplitude": 0.29
+                    },
+                    {
+                      "ratio": 2.003,
+                      "amplitude": 0.13
+                    }
+                  ],
+                  "attackSec": 0.08,
+                  "decaySec": 0.3,
+                  "sustain": 0.65,
+                  "releaseSec": 0.4,
+                  "gain": 0.7
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "貼近耳邊的細顫"
+                  }
+                }
+              },
+              {
+                "id": "codex-metal",
+                "name": "黑色金屬",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.48
+                    },
+                    {
+                      "ratio": 1.414,
+                      "amplitude": 0.25
+                    },
+                    {
+                      "ratio": 2.76,
+                      "amplitude": 0.14
+                    },
+                    {
+                      "ratio": 5.4,
+                      "amplitude": 0.08
+                    }
+                  ],
+                  "attackSec": 0.003,
+                  "decaySec": 0.42,
+                  "sustain": 0.12,
+                  "releaseSec": 0.6,
+                  "gain": 0.67
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "不規則泛音、冷冽尾韻"
+                  }
+                }
+              },
+              {
+                "id": "codex-rubber",
+                "name": "橡皮糖",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.45
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.25
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.16
+                    },
+                    {
+                      "ratio": 4,
+                      "amplitude": 0.08
+                    },
+                    {
+                      "ratio": 6,
+                      "amplitude": 0.03
+                    }
+                  ],
+                  "attackSec": 0.016,
+                  "decaySec": 0.16,
+                  "sustain": 0.22,
+                  "releaseSec": 0.12,
+                  "gain": 0.75
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "圓潤、帶鼻音的彈跳"
+                  }
+                }
+              },
+              {
+                "id": "codex-paper",
+                "name": "紙上顆粒",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.3
+                    },
+                    {
+                      "ratio": 1.37,
+                      "amplitude": 0.23
+                    },
+                    {
+                      "ratio": 2.19,
+                      "amplitude": 0.17
+                    },
+                    {
+                      "ratio": 3.51,
+                      "amplitude": 0.13
+                    },
+                    {
+                      "ratio": 7.13,
+                      "amplitude": 0.1
+                    }
+                  ],
+                  "attackSec": 0.003,
+                  "decaySec": 0.07,
+                  "sustain": 0.03,
+                  "releaseSec": 0.07,
+                  "gain": 0.85
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "短促、沙沙的摩擦"
+                  }
+                }
+              },
+              {
+                "id": "codex-ocean",
+                "name": "深海",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 0.5,
+                      "amplitude": 0.27
+                    },
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.48
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.14
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.07
+                    }
+                  ],
+                  "attackSec": 0.05,
+                  "decaySec": 0.4,
+                  "sustain": 0.6,
+                  "releaseSec": 0.55,
+                  "gain": 0.7
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "厚實低頻與柔和輪廓"
+                  }
+                }
+              },
+              {
+                "id": "codex-orbit",
+                "name": "軌道琴",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.48
+                    },
+                    {
+                      "ratio": 1.501,
+                      "amplitude": 0.24
+                    },
+                    {
+                      "ratio": 2.003,
+                      "amplitude": 0.16
+                    },
+                    {
+                      "ratio": 4.09,
+                      "amplitude": 0.07
+                    }
+                  ],
+                  "attackSec": 0.035,
+                  "decaySec": 0.9,
+                  "sustain": 0.35,
+                  "releaseSec": 0.9,
+                  "gain": 0.7
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "交錯漂浮的金屬弦"
+                  }
+                }
+              }
+            ],
+            "notes": [],
+            "strokes": [],
+            "assistance": {
+              "mode": "greenhouse",
+              "pitchSnap": "scale",
+              "timeSnapTicks": 240,
+              "rootPitchClass": 0,
+              "scaleIntervals": [
+                0,
+                2,
+                4,
+                7,
+                9
+              ]
+            },
+            "extensions": {
+              "codex.paint": {
+                "version": 1
+              }
+            }
+          },
+          "regions": [
+            {
+              "id": "blueprint-mx3chsr3-ak-0",
+              "name": "深夜散步 · 1",
+              "color": "#c9b590",
+              "startTick": 0,
+              "durationTicks": 3840,
+              "pitches": [
+                60,
+                64,
+                65,
+                69
+              ],
+              "settings": {
+                "spread": "close",
+                "density": "original",
+                "inversion": 0,
+                "bassOn": true,
+                "bassPitch": 41,
+                "bassGain": 0.17,
+                "gain": 0.24,
+                "velocity": 0.52,
+                "patchId": "codex-amber",
+                "performance": "held"
+              },
+              "seed": 713,
+              "theory": {
+                "symbol": "Fmaj7",
+                "root": 5,
+                "quality": "maj7",
+                "intervals": [
+                  0,
+                  4,
+                  7,
+                  11
+                ],
+                "bass": 5,
+                "startTick": 0,
+                "durationTicks": 3840
+              },
+              "template": {
+                "id": "P11",
+                "version": 1
+              },
+              "locks": {
+                "whole": true,
+                "bass": false
+              },
+              "swatchId": null,
+              "notes": [
+                {
+                  "id": "blueprint-mx3chsr3-ak-0-n0",
+                  "role": "upper",
+                  "startTick": 0,
+                  "durationTicks": 3610,
+                  "pitch": 60,
+                  "velocity": 0.4233132173698336
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-0-n1",
+                  "role": "upper",
+                  "startTick": 0,
+                  "durationTicks": 3610,
+                  "pitch": 64,
+                  "velocity": 0.431419215149256
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-0-n2",
+                  "role": "upper",
+                  "startTick": 0,
+                  "durationTicks": 3610,
+                  "pitch": 65,
+                  "velocity": 0.43952521292867835
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-0-n3",
+                  "role": "upper",
+                  "startTick": 0,
+                  "durationTicks": 3610,
+                  "pitch": 69,
+                  "velocity": 0.4476312107081007
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-0-n4",
+                  "role": "bass",
+                  "startTick": 0,
+                  "durationTicks": 3456,
+                  "pitch": 41,
+                  "velocity": 0.36404936693805695
+                }
+              ],
+              "patchSnapshot": {
+                "upper": {
+                  "id": "codex-amber",
+                  "name": "琥珀琴",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.17
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.06
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.65,
+                    "sustain": 0.25,
+                    "releaseSec": 0.38,
+                    "gain": 0.72
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "柔軟、有彈性的琴鍵"
+                    }
+                  }
+                },
+                "bass": {
+                  "id": "codex-whisper",
+                  "name": "低語",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.48
+                      },
+                      {
+                        "ratio": 0.998,
+                        "amplitude": 0.29
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.13
+                      }
+                    ],
+                    "attackSec": 0.08,
+                    "decaySec": 0.3,
+                    "sustain": 0.65,
+                    "releaseSec": 0.4,
+                    "gain": 0.7
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "貼近耳邊的細顫"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "blueprint-mx3chsr3-ak-1",
+              "name": "深夜散步 · 2・變體",
+              "color": "#c9b590",
+              "startTick": 3840,
+              "durationTicks": 3840,
+              "pitches": [
+                59,
+                63,
+                64,
+                66,
+                68
+              ],
+              "settings": {
+                "spread": "close",
+                "density": "original",
+                "inversion": 0,
+                "bassOn": true,
+                "bassPitch": 40,
+                "bassGain": 0.17,
+                "gain": 0.24,
+                "velocity": 0.538,
+                "patchId": "codex-amber",
+                "performance": "held"
+              },
+              "seed": 713,
+              "theory": {
+                "symbol": "E7",
+                "root": 4,
+                "quality": "maj9",
+                "intervals": [
+                  0,
+                  4,
+                  7,
+                  11,
+                  14
+                ],
+                "bass": 4,
+                "startTick": 3840,
+                "durationTicks": 3840
+              },
+              "template": {
+                "id": "P11",
+                "version": 1
+              },
+              "locks": {
+                "whole": false,
+                "bass": false
+              },
+              "swatchId": null,
+              "notes": [
+                {
+                  "id": "blueprint-mx3chsr3-ak-1-u-0",
+                  "role": "upper",
+                  "startTick": 3840,
+                  "durationTicks": 3610,
+                  "pitch": 59,
+                  "velocity": 0.391729027568803
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-1-u-1",
+                  "role": "upper",
+                  "startTick": 3840,
+                  "durationTicks": 3610,
+                  "pitch": 63,
+                  "velocity": 0.3992302217137375
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-1-u-2",
+                  "role": "upper",
+                  "startTick": 3840,
+                  "durationTicks": 3610,
+                  "pitch": 64,
+                  "velocity": 0.40673141585867206
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-1-u-3",
+                  "role": "upper",
+                  "startTick": 3840,
+                  "durationTicks": 3610,
+                  "pitch": 66,
+                  "velocity": 0.41423261000360656
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-1-u-4",
+                  "role": "upper",
+                  "startTick": 3840,
+                  "durationTicks": 3610,
+                  "pitch": 68,
+                  "velocity": 0.391729027568803
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-1-n4",
+                  "role": "bass",
+                  "startTick": 3840,
+                  "durationTicks": 3456,
+                  "pitch": 40,
+                  "velocity": 0.3766510757936051
+                }
+              ],
+              "patchSnapshot": {
+                "upper": {
+                  "id": "codex-amber",
+                  "name": "琥珀琴",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.17
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.06
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.65,
+                    "sustain": 0.25,
+                    "releaseSec": 0.38,
+                    "gain": 0.72
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "柔軟、有彈性的琴鍵"
+                    }
+                  }
+                },
+                "bass": {
+                  "id": "codex-whisper",
+                  "name": "低語",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.48
+                      },
+                      {
+                        "ratio": 0.998,
+                        "amplitude": 0.29
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.13
+                      }
+                    ],
+                    "attackSec": 0.08,
+                    "decaySec": 0.3,
+                    "sustain": 0.65,
+                    "releaseSec": 0.4,
+                    "gain": 0.7
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "貼近耳邊的細顫"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "blueprint-mx3chsr3-ak-2",
+              "name": "深夜散步 · 3・變體",
+              "color": "#c9b590",
+              "startTick": 7680,
+              "durationTicks": 3840,
+              "pitches": [
+                59,
+                60,
+                64,
+                67,
+                69
+              ],
+              "settings": {
+                "spread": "close",
+                "density": "original",
+                "inversion": 0,
+                "bassOn": true,
+                "bassPitch": 45,
+                "bassGain": 0.17,
+                "gain": 0.24,
+                "velocity": 0.556,
+                "patchId": "codex-amber",
+                "performance": "held"
+              },
+              "seed": 713,
+              "theory": {
+                "symbol": "Am7",
+                "root": 9,
+                "quality": "m9",
+                "intervals": [
+                  0,
+                  3,
+                  7,
+                  10,
+                  14
+                ],
+                "bass": 9,
+                "startTick": 7680,
+                "durationTicks": 3840
+              },
+              "template": {
+                "id": "P11",
+                "version": 1
+              },
+              "locks": {
+                "whole": false,
+                "bass": false
+              },
+              "swatchId": null,
+              "notes": [
+                {
+                  "id": "blueprint-mx3chsr3-ak-2-u-0",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 59,
+                  "velocity": 0.4048352032123689
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-2-u-1",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 60,
+                  "velocity": 0.41258736667813767
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-2-u-2",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 64,
+                  "velocity": 0.42033953014390646
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-2-u-3",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 67,
+                  "velocity": 0.4280916936096752
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-2-u-4",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 69,
+                  "velocity": 0.4048352032123689
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-2-n4",
+                  "role": "bass",
+                  "startTick": 7680,
+                  "durationTicks": 3456,
+                  "pitch": 45,
+                  "velocity": 0.3892527846491532
+                }
+              ],
+              "patchSnapshot": {
+                "upper": {
+                  "id": "codex-amber",
+                  "name": "琥珀琴",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.17
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.06
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.65,
+                    "sustain": 0.25,
+                    "releaseSec": 0.38,
+                    "gain": 0.72
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "柔軟、有彈性的琴鍵"
+                    }
+                  }
+                },
+                "bass": {
+                  "id": "codex-whisper",
+                  "name": "低語",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.48
+                      },
+                      {
+                        "ratio": 0.998,
+                        "amplitude": 0.29
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.13
+                      }
+                    ],
+                    "attackSec": 0.08,
+                    "decaySec": 0.3,
+                    "sustain": 0.65,
+                    "releaseSec": 0.4,
+                    "gain": 0.7
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "貼近耳邊的細顫"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "blueprint-mx3chsr3-ak-3",
+              "name": "深夜散步 · 4・變體",
+              "color": "#c9b590",
+              "startTick": 11520,
+              "durationTicks": 3840,
+              "pitches": [
+                60,
+                62,
+                64,
+                67,
+                71
+              ],
+              "settings": {
+                "spread": "close",
+                "density": "original",
+                "inversion": 0,
+                "bassOn": true,
+                "bassPitch": 48,
+                "bassGain": 0.17,
+                "gain": 0.24,
+                "velocity": 0.52,
+                "patchId": "codex-amber",
+                "performance": "held"
+              },
+              "seed": 713,
+              "theory": {
+                "symbol": "C7",
+                "root": 0,
+                "quality": "maj9",
+                "intervals": [
+                  0,
+                  4,
+                  7,
+                  11,
+                  14
+                ],
+                "bass": 0,
+                "startTick": 11520,
+                "durationTicks": 3840
+              },
+              "template": {
+                "id": "P11",
+                "version": 1
+              },
+              "locks": {
+                "whole": false,
+                "bass": true
+              },
+              "swatchId": null,
+              "notes": [
+                {
+                  "id": "blueprint-mx3chsr3-ak-3-u-0",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 60,
+                  "velocity": 0.3786228519252371
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-3-u-1",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 62,
+                  "velocity": 0.38587307674933735
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-3-u-2",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 64,
+                  "velocity": 0.39312330157343767
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-3-u-3",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 67,
+                  "velocity": 0.4003735263975379
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-3-u-4",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 71,
+                  "velocity": 0.3786228519252371
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-3-n4",
+                  "role": "bass",
+                  "startTick": 11520,
+                  "durationTicks": 3456,
+                  "pitch": 48,
+                  "velocity": 0.36404936693805695
+                }
+              ],
+              "patchSnapshot": {
+                "upper": {
+                  "id": "codex-amber",
+                  "name": "琥珀琴",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.17
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.06
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.65,
+                    "sustain": 0.25,
+                    "releaseSec": 0.38,
+                    "gain": 0.72
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "柔軟、有彈性的琴鍵"
+                    }
+                  }
+                },
+                "bass": {
+                  "id": "codex-whisper",
+                  "name": "低語",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.48
+                      },
+                      {
+                        "ratio": 0.998,
+                        "amplitude": 0.29
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.13
+                      }
+                    ],
+                    "attackSec": 0.08,
+                    "decaySec": 0.3,
+                    "sustain": 0.65,
+                    "releaseSec": 0.4,
+                    "gain": 0.7
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "貼近耳邊的細顫"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "selectedTick": 0,
+          "mode": "greenhouse",
+          "magnet": true,
+          "pitchSnap": "off",
+          "timeSnapTicks": 240,
+          "seed": 137,
+          "groove": null,
+          "versions": [],
+          "privateSwatches": [],
+          "blueprint": {
+            "version": 1,
+            "template": {
+              "id": "P11",
+              "version": 1
+            },
+            "center": "C / A minor",
+            "loop": true
+          }
+        }
+      },
+      {
+        "id": "offspring-mx3chsrb-av",
+        "name": "變體 2",
+        "parentIds": [
+          "offspring-mx3chsr6-an"
+        ],
+        "operation": "異色",
+        "created": 1796047811544,
+        "seed": 29,
+        "generatorVersion": "blueprint-1",
+        "locks": [
+          {
+            "id": "blueprint-mx3chsr3-ak-0",
+            "locks": {
+              "whole": true,
+              "bass": false
+            }
+          },
+          {
+            "id": "blueprint-mx3chsr3-ak-1",
+            "locks": {
+              "whole": false,
+              "bass": false
+            }
+          },
+          {
+            "id": "blueprint-mx3chsr3-ak-2",
+            "locks": {
+              "whole": false,
+              "bass": false
+            }
+          },
+          {
+            "id": "blueprint-mx3chsr3-ak-3",
+            "locks": {
+              "whole": false,
+              "bass": true
+            }
+          }
+        ],
+        "snapshot": {
+          "format": "codex-harmony-project",
+          "version": 1,
+          "id": "harmony-mx3chsr4-am",
+          "title": "深夜散步",
+          "source": {
+            "format": "wild-music",
+            "version": "0.1.0",
+            "kind": "melody",
+            "id": "work-mx3chsr4-al",
+            "title": "尚未放入旋律",
+            "ppq": 960,
+            "tempoBpm": 84,
+            "meter": [
+              4,
+              4
+            ],
+            "lengthTicks": 15360,
+            "tracks": [
+              {
+                "id": "lead",
+                "name": "第一層",
+                "patchId": "codex-wood",
+                "gain": 0.8
+              }
+            ],
+            "patches": [
+              {
+                "id": "codex-wood",
+                "name": "溫木",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.65
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.19
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.09
+                    },
+                    {
+                      "ratio": 4,
+                      "amplitude": 0.03
+                    }
+                  ],
+                  "attackSec": 0.006,
+                  "decaySec": 0.24,
+                  "sustain": 0.13,
+                  "releaseSec": 0.19,
+                  "gain": 0.72
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "乾燥、輕巧的敲擊"
+                  }
+                }
+              },
+              {
+                "id": "codex-glass",
+                "name": "玻璃微光",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.56
+                    },
+                    {
+                      "ratio": 2.01,
+                      "amplitude": 0.2
+                    },
+                    {
+                      "ratio": 3.97,
+                      "amplitude": 0.11
+                    },
+                    {
+                      "ratio": 6.1,
+                      "amplitude": 0.05
+                    }
+                  ],
+                  "attackSec": 0.004,
+                  "decaySec": 0.7,
+                  "sustain": 0.1,
+                  "releaseSec": 0.65,
+                  "gain": 0.7
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "透明、細碎的共鳴"
+                  }
+                }
+              },
+              {
+                "id": "codex-amber",
+                "name": "琥珀琴",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.6
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.17
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.13
+                    },
+                    {
+                      "ratio": 5,
+                      "amplitude": 0.06
+                    }
+                  ],
+                  "attackSec": 0.012,
+                  "decaySec": 0.65,
+                  "sustain": 0.25,
+                  "releaseSec": 0.38,
+                  "gain": 0.72
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "柔軟、有彈性的琴鍵"
+                  }
+                }
+              },
+              {
+                "id": "codex-mist",
+                "name": "月霧",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.37
+                    },
+                    {
+                      "ratio": 1.004,
+                      "amplitude": 0.34
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.17
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.06
+                    }
+                  ],
+                  "attackSec": 0.32,
+                  "decaySec": 0.7,
+                  "sustain": 0.72,
+                  "releaseSec": 1.2,
+                  "gain": 0.65
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "緩慢浮現的長音"
+                  }
+                }
+              },
+              {
+                "id": "codex-whisper",
+                "name": "低語",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.48
+                    },
+                    {
+                      "ratio": 0.998,
+                      "amplitude": 0.29
+                    },
+                    {
+                      "ratio": 2.003,
+                      "amplitude": 0.13
+                    }
+                  ],
+                  "attackSec": 0.08,
+                  "decaySec": 0.3,
+                  "sustain": 0.65,
+                  "releaseSec": 0.4,
+                  "gain": 0.7
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "貼近耳邊的細顫"
+                  }
+                }
+              },
+              {
+                "id": "codex-metal",
+                "name": "黑色金屬",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.48
+                    },
+                    {
+                      "ratio": 1.414,
+                      "amplitude": 0.25
+                    },
+                    {
+                      "ratio": 2.76,
+                      "amplitude": 0.14
+                    },
+                    {
+                      "ratio": 5.4,
+                      "amplitude": 0.08
+                    }
+                  ],
+                  "attackSec": 0.003,
+                  "decaySec": 0.42,
+                  "sustain": 0.12,
+                  "releaseSec": 0.6,
+                  "gain": 0.67
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "不規則泛音、冷冽尾韻"
+                  }
+                }
+              },
+              {
+                "id": "codex-rubber",
+                "name": "橡皮糖",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.45
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.25
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.16
+                    },
+                    {
+                      "ratio": 4,
+                      "amplitude": 0.08
+                    },
+                    {
+                      "ratio": 6,
+                      "amplitude": 0.03
+                    }
+                  ],
+                  "attackSec": 0.016,
+                  "decaySec": 0.16,
+                  "sustain": 0.22,
+                  "releaseSec": 0.12,
+                  "gain": 0.75
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "圓潤、帶鼻音的彈跳"
+                  }
+                }
+              },
+              {
+                "id": "codex-paper",
+                "name": "紙上顆粒",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.3
+                    },
+                    {
+                      "ratio": 1.37,
+                      "amplitude": 0.23
+                    },
+                    {
+                      "ratio": 2.19,
+                      "amplitude": 0.17
+                    },
+                    {
+                      "ratio": 3.51,
+                      "amplitude": 0.13
+                    },
+                    {
+                      "ratio": 7.13,
+                      "amplitude": 0.1
+                    }
+                  ],
+                  "attackSec": 0.003,
+                  "decaySec": 0.07,
+                  "sustain": 0.03,
+                  "releaseSec": 0.07,
+                  "gain": 0.85
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "短促、沙沙的摩擦"
+                  }
+                }
+              },
+              {
+                "id": "codex-ocean",
+                "name": "深海",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 0.5,
+                      "amplitude": 0.27
+                    },
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.48
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.14
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.07
+                    }
+                  ],
+                  "attackSec": 0.05,
+                  "decaySec": 0.4,
+                  "sustain": 0.6,
+                  "releaseSec": 0.55,
+                  "gain": 0.7
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "厚實低頻與柔和輪廓"
+                  }
+                }
+              },
+              {
+                "id": "codex-orbit",
+                "name": "軌道琴",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.48
+                    },
+                    {
+                      "ratio": 1.501,
+                      "amplitude": 0.24
+                    },
+                    {
+                      "ratio": 2.003,
+                      "amplitude": 0.16
+                    },
+                    {
+                      "ratio": 4.09,
+                      "amplitude": 0.07
+                    }
+                  ],
+                  "attackSec": 0.035,
+                  "decaySec": 0.9,
+                  "sustain": 0.35,
+                  "releaseSec": 0.9,
+                  "gain": 0.7
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "交錯漂浮的金屬弦"
+                  }
+                }
+              }
+            ],
+            "notes": [],
+            "strokes": [],
+            "assistance": {
+              "mode": "greenhouse",
+              "pitchSnap": "scale",
+              "timeSnapTicks": 240,
+              "rootPitchClass": 0,
+              "scaleIntervals": [
+                0,
+                2,
+                4,
+                7,
+                9
+              ]
+            },
+            "extensions": {
+              "codex.paint": {
+                "version": 1
+              }
+            }
+          },
+          "regions": [
+            {
+              "id": "blueprint-mx3chsr3-ak-0",
+              "name": "深夜散步 · 1",
+              "color": "#c9b590",
+              "startTick": 0,
+              "durationTicks": 3840,
+              "pitches": [
+                60,
+                64,
+                65,
+                69
+              ],
+              "settings": {
+                "spread": "close",
+                "density": "original",
+                "inversion": 0,
+                "bassOn": true,
+                "bassPitch": 41,
+                "bassGain": 0.17,
+                "gain": 0.24,
+                "velocity": 0.52,
+                "patchId": "codex-amber",
+                "performance": "held"
+              },
+              "seed": 713,
+              "theory": {
+                "symbol": "Fmaj7",
+                "root": 5,
+                "quality": "maj7",
+                "intervals": [
+                  0,
+                  4,
+                  7,
+                  11
+                ],
+                "bass": 5,
+                "startTick": 0,
+                "durationTicks": 3840
+              },
+              "template": {
+                "id": "P11",
+                "version": 1
+              },
+              "locks": {
+                "whole": true,
+                "bass": false
+              },
+              "swatchId": null,
+              "notes": [
+                {
+                  "id": "blueprint-mx3chsr3-ak-0-n0",
+                  "role": "upper",
+                  "startTick": 0,
+                  "durationTicks": 3610,
+                  "pitch": 60,
+                  "velocity": 0.4233132173698336
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-0-n1",
+                  "role": "upper",
+                  "startTick": 0,
+                  "durationTicks": 3610,
+                  "pitch": 64,
+                  "velocity": 0.431419215149256
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-0-n2",
+                  "role": "upper",
+                  "startTick": 0,
+                  "durationTicks": 3610,
+                  "pitch": 65,
+                  "velocity": 0.43952521292867835
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-0-n3",
+                  "role": "upper",
+                  "startTick": 0,
+                  "durationTicks": 3610,
+                  "pitch": 69,
+                  "velocity": 0.4476312107081007
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-0-n4",
+                  "role": "bass",
+                  "startTick": 0,
+                  "durationTicks": 3456,
+                  "pitch": 41,
+                  "velocity": 0.36404936693805695
+                }
+              ],
+              "patchSnapshot": {
+                "upper": {
+                  "id": "codex-amber",
+                  "name": "琥珀琴",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.17
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.06
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.65,
+                    "sustain": 0.25,
+                    "releaseSec": 0.38,
+                    "gain": 0.72
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "柔軟、有彈性的琴鍵"
+                    }
+                  }
+                },
+                "bass": {
+                  "id": "codex-whisper",
+                  "name": "低語",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.48
+                      },
+                      {
+                        "ratio": 0.998,
+                        "amplitude": 0.29
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.13
+                      }
+                    ],
+                    "attackSec": 0.08,
+                    "decaySec": 0.3,
+                    "sustain": 0.65,
+                    "releaseSec": 0.4,
+                    "gain": 0.7
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "貼近耳邊的細顫"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "blueprint-mx3chsr3-ak-1",
+              "name": "深夜散步 · 2・變體・變體",
+              "color": "#c9b590",
+              "startTick": 3840,
+              "durationTicks": 3840,
+              "pitches": [
+                59,
+                63,
+                64,
+                68
+              ],
+              "settings": {
+                "spread": "close",
+                "density": "original",
+                "inversion": 0,
+                "bassOn": true,
+                "bassPitch": 40,
+                "bassGain": 0.17,
+                "gain": 0.24,
+                "velocity": 0.538,
+                "patchId": "codex-amber",
+                "performance": "held"
+              },
+              "seed": 713,
+              "theory": {
+                "symbol": "E7",
+                "root": 4,
+                "quality": "maj7",
+                "intervals": [
+                  0,
+                  4,
+                  7,
+                  11
+                ],
+                "bass": 4,
+                "startTick": 3840,
+                "durationTicks": 3840
+              },
+              "template": {
+                "id": "P11",
+                "version": 1
+              },
+              "locks": {
+                "whole": false,
+                "bass": false
+              },
+              "swatchId": null,
+              "notes": [
+                {
+                  "id": "blueprint-mx3chsr3-ak-1-n0",
+                  "role": "upper",
+                  "startTick": 3840,
+                  "durationTicks": 3610,
+                  "pitch": 59,
+                  "velocity": 0.4379663672018664
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-1-n1",
+                  "role": "upper",
+                  "startTick": 3840,
+                  "durationTicks": 3610,
+                  "pitch": 63,
+                  "velocity": 0.4463529572121149
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-1-n2",
+                  "role": "upper",
+                  "startTick": 3840,
+                  "durationTicks": 3610,
+                  "pitch": 64,
+                  "velocity": 0.45473954722236337
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-1-n3",
+                  "role": "upper",
+                  "startTick": 3840,
+                  "durationTicks": 3610,
+                  "pitch": 68,
+                  "velocity": 0.4631261372326119
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-1-n4",
+                  "role": "bass",
+                  "startTick": 3840,
+                  "durationTicks": 3456,
+                  "pitch": 40,
+                  "velocity": 0.3766510757936051
+                }
+              ],
+              "patchSnapshot": {
+                "upper": {
+                  "id": "codex-amber",
+                  "name": "琥珀琴",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.17
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.06
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.65,
+                    "sustain": 0.25,
+                    "releaseSec": 0.38,
+                    "gain": 0.72
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "柔軟、有彈性的琴鍵"
+                    }
+                  }
+                },
+                "bass": {
+                  "id": "codex-whisper",
+                  "name": "低語",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.48
+                      },
+                      {
+                        "ratio": 0.998,
+                        "amplitude": 0.29
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.13
+                      }
+                    ],
+                    "attackSec": 0.08,
+                    "decaySec": 0.3,
+                    "sustain": 0.65,
+                    "releaseSec": 0.4,
+                    "gain": 0.7
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "貼近耳邊的細顫"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "blueprint-mx3chsr3-ak-2",
+              "name": "深夜散步 · 3・變體・變體",
+              "color": "#c9b590",
+              "startTick": 7680,
+              "durationTicks": 3840,
+              "pitches": [
+                61,
+                64,
+                68,
+                69
+              ],
+              "settings": {
+                "spread": "close",
+                "density": "original",
+                "inversion": 0,
+                "bassOn": true,
+                "bassPitch": 45,
+                "bassGain": 0.17,
+                "gain": 0.24,
+                "velocity": 0.556,
+                "patchId": "codex-amber",
+                "performance": "held"
+              },
+              "seed": 713,
+              "theory": {
+                "symbol": "Am7",
+                "root": 9,
+                "quality": "maj7",
+                "intervals": [
+                  0,
+                  4,
+                  7,
+                  11
+                ],
+                "bass": 9,
+                "startTick": 7680,
+                "durationTicks": 3840
+              },
+              "template": {
+                "id": "P11",
+                "version": 1
+              },
+              "locks": {
+                "whole": false,
+                "bass": false
+              },
+              "swatchId": null,
+              "notes": [
+                {
+                  "id": "blueprint-mx3chsr3-ak-2-n0",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 61,
+                  "velocity": 0.4526195170338991
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-2-n1",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 64,
+                  "velocity": 0.46128669927497373
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-2-n2",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 68,
+                  "velocity": 0.46995388151604844
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-2-n3",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 69,
+                  "velocity": 0.4786210637571231
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-2-n4",
+                  "role": "bass",
+                  "startTick": 7680,
+                  "durationTicks": 3456,
+                  "pitch": 45,
+                  "velocity": 0.3892527846491532
+                }
+              ],
+              "patchSnapshot": {
+                "upper": {
+                  "id": "codex-amber",
+                  "name": "琥珀琴",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.17
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.06
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.65,
+                    "sustain": 0.25,
+                    "releaseSec": 0.38,
+                    "gain": 0.72
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "柔軟、有彈性的琴鍵"
+                    }
+                  }
+                },
+                "bass": {
+                  "id": "codex-whisper",
+                  "name": "低語",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.48
+                      },
+                      {
+                        "ratio": 0.998,
+                        "amplitude": 0.29
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.13
+                      }
+                    ],
+                    "attackSec": 0.08,
+                    "decaySec": 0.3,
+                    "sustain": 0.65,
+                    "releaseSec": 0.4,
+                    "gain": 0.7
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "貼近耳邊的細顫"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "blueprint-mx3chsr3-ak-3",
+              "name": "深夜散步 · 4・變體・變體",
+              "color": "#c9b590",
+              "startTick": 11520,
+              "durationTicks": 3840,
+              "pitches": [
+                60,
+                64,
+                67,
+                71
+              ],
+              "settings": {
+                "spread": "close",
+                "density": "original",
+                "inversion": 0,
+                "bassOn": true,
+                "bassPitch": 48,
+                "bassGain": 0.17,
+                "gain": 0.24,
+                "velocity": 0.52,
+                "patchId": "codex-amber",
+                "performance": "held"
+              },
+              "seed": 713,
+              "theory": {
+                "symbol": "C7",
+                "root": 0,
+                "quality": "maj7",
+                "intervals": [
+                  0,
+                  4,
+                  7,
+                  11
+                ],
+                "bass": 0,
+                "startTick": 11520,
+                "durationTicks": 3840
+              },
+              "template": {
+                "id": "P11",
+                "version": 1
+              },
+              "locks": {
+                "whole": false,
+                "bass": true
+              },
+              "swatchId": null,
+              "notes": [
+                {
+                  "id": "blueprint-mx3chsr3-ak-3-u-0",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 60,
+                  "velocity": 0.4233132173698336
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-3-u-1",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 64,
+                  "velocity": 0.431419215149256
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-3-u-2",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 67,
+                  "velocity": 0.43952521292867835
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-3-u-3",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 71,
+                  "velocity": 0.4476312107081007
+                },
+                {
+                  "id": "blueprint-mx3chsr3-ak-3-n4",
+                  "role": "bass",
+                  "startTick": 11520,
+                  "durationTicks": 3456,
+                  "pitch": 48,
+                  "velocity": 0.36404936693805695
+                }
+              ],
+              "patchSnapshot": {
+                "upper": {
+                  "id": "codex-amber",
+                  "name": "琥珀琴",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.17
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.06
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.65,
+                    "sustain": 0.25,
+                    "releaseSec": 0.38,
+                    "gain": 0.72
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "柔軟、有彈性的琴鍵"
+                    }
+                  }
+                },
+                "bass": {
+                  "id": "codex-whisper",
+                  "name": "低語",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.48
+                      },
+                      {
+                        "ratio": 0.998,
+                        "amplitude": 0.29
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.13
+                      }
+                    ],
+                    "attackSec": 0.08,
+                    "decaySec": 0.3,
+                    "sustain": 0.65,
+                    "releaseSec": 0.4,
+                    "gain": 0.7
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "貼近耳邊的細顫"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "selectedTick": 0,
+          "mode": "greenhouse",
+          "magnet": true,
+          "pitchSnap": "off",
+          "timeSnapTicks": 240,
+          "seed": 137,
+          "groove": null,
+          "versions": [],
+          "privateSwatches": [],
+          "blueprint": {
+            "version": 1,
+            "template": {
+              "id": "P11",
+              "version": 1
+            },
+            "center": "C / A minor",
+            "loop": true
+          }
+        }
+      }
+    ],
+    "activeNode": "offspring-mx3chsrb-av"
+  }
+}

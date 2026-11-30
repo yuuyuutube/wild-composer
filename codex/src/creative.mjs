@@ -1,3 +1,4 @@
+import {guidePitch,settings as harmonySettings,contextAt} from './harmony-context.mjs';
 import {clone,clamp,snapPitch,random,eraseRange,presets} from './domain.mjs';
 export const VERSION='1.1.0';
 export const characters=['小跳步','嘆息','仰望','徘徊','水波','猶豫','奔跑','墜落','呼吸','未完待續'];
@@ -13,7 +14,7 @@ export const stamps=defs.map(([role,name,pitches,times],i)=>({id:`stamp-${i}`,ro
 export const sketches=[['一問一答','提出一句','留白','回應','停留'],['小小旅程','出發','探索','轉折','回到動機'],['層層堆疊','單一主角','加入背景','輕放裝飾','一起呼吸'],['無限循環','動機','重複','改一點','接回開頭'],['逐漸甦醒','安靜','短音','加入律動','展開'],['暴風雨','平靜','聚集','密集','再留白'],['捉迷藏','主角','回答','主角','回答'],['留白練習','短句','留白','一個音','留白']];
 export const fingerprint=a=>JSON.stringify(a);
 function degree(p,d,a){if(a.pitchSnap!=='scale')return snapPitch(p+d*2,a);const allowed=Array.from({length:128},(_,i)=>i).filter(i=>a.scaleIntervals.includes(((i-a.rootPitchClass)%12+12)%12));const base=snapPitch(p,a);return allowed[clamp(allowed.indexOf(base)+d,0,allowed.length-1)];}
-export function candidate(asset,{seed=1,character=0,stamp=null,startTick=0,lengthTicks=3840,anchor=60,trackId=asset.tracks[0].id,magnet=true,role='主角',patchId=null,velocity=1,intent='靈感',reference=[]}={}){
+export function candidate(asset,{seed=1,character=0,stamp=null,startTick=0,lengthTicks=3840,anchor=60,trackId=asset.tracks[0].id,magnet=true,role='主角',patchId=null,velocity=1,intent='靈感',reference=[],harmony=true}={}){
  if(!Number.isFinite(lengthTicks)||lengthTicks<240||!Number.isFinite(startTick)||startTick<0||startTick+lengthTicks>asset.lengthTicks)throw Error('這裡放不下完整樂句：請縮短、往前移，或先延長畫布。');
  const rnd=random(seed),template=stamp||{id:`dice-${character}`,pitches:contours[character],times:rhythms[character],role,lengthTicks:3840};role=template.role;
  let track=asset.tracks.find(t=>t.id===trackId)||asset.tracks[0],newTrack=null;
@@ -41,6 +42,7 @@ export function candidate(asset,{seed=1,character=0,stamp=null,startTick=0,lengt
  }
  if(asset.assistance.pitchSnap==='off'&&!stamp&&intent==='靈感'){notes.forEach(n=>{n.pitchCurve=[{tickOffset:0,semitones:0},{tickOffset:n.durationTicks,semitones:.35}];});}
  if(magnet&&role==='裝飾')notes=notes.filter((n,i)=>i===0||!asset.notes.some(old=>Math.abs(old.pitch-n.pitch)<5&&old.startTick<n.startTick+n.durationTicks&&old.startTick+old.durationTicks>n.startTick));
+ const harmonyContext=harmonySettings(asset);if(harmony&&harmonyContext?.enabled&&harmonyContext.strength!=='free'&&asset.assistance.mode!=='zero-gravity')notes=notes.map(n=>{const r=contextAt(harmonyContext.regions,n.startTick);return r&&r.confidence!=='unknown'&&r.corePitchClasses.length?{...n,pitch:guidePitch(asset,n.pitch,n.startTick)}:n;});
  const patch=asset.patches.find(p=>p.id===chosenPatch)||presets.find(p=>p.id===chosenPatch);if(!patch)throw Error('找不到音色');
  if(newTrack)newTrack.patchId=chosenPatch;
  return {base:fingerprint(asset),seed,notes,newTrack,patch:clone(patch),trackId:track.id,startTick:start,endTick:start+lengthTicks,role,name:template.name||characters[character],version:VERSION};
