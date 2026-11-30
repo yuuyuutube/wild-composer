@@ -12,7 +12,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
-const out = join(root, 'evaluation/phase-1.1');
+const out = join(root, process.env.OUT ?? 'evaluation/phase-1.1');
 for (const d of [join(out, 'screenshots'), join(out, 'e2e')]) mkdirSync(d, { recursive: true });
 const validate = new Ajv2020({ strict: false }).compile(JSON.parse(readFileSync(resolve(root, '../../docs/wild-composer-kit/contracts/wmf-melody-v0.1.schema.json'), 'utf8')));
 const BASE = '/sub/melody-paint/';

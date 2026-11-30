@@ -12,7 +12,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
-const out = join(root, 'evaluation/phase-1.1');
+const out = join(root, process.env.OUT ?? 'evaluation/phase-1.1');
 const shots = join(out, 'screenshots');
 const dl = join(out, 'e2e');
 for (const d of [shots, dl]) mkdirSync(d, { recursive: true });

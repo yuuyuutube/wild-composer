@@ -186,8 +186,78 @@ export const TIMBRES: Timbre[] = [
   },
 ];
 
+/**
+ * Voices made for chords (02 CHORD PALETTE). Kept out of `TIMBRES` so 01's
+ * timbre list is unchanged, but resolvable everywhere (a work made in 02 opens
+ * in 01 with its rich sound).
+ */
+export const HARMONY_TIMBRES: Timbre[] = [
+  {
+    id: 'felt', name: '氈毯琴', feel: '蓋著毛氈的鋼琴：柔軟、圓潤，和弦疊起來不刺耳。',
+    portable: P([[1, 0.62], [2, 0.24], [3, 0.08], [4, 0.04]], 0.006, 2.0, 0.2, 0.6, 0.34),
+    recipe: {
+      engine: RECIPE_ENGINE, gm: 0,
+      layers: [
+        { kind: 'partials', partials: [{ ratio: 1, amplitude: 0.72 }, { ratio: 2, amplitude: 0.22, decay: 1.4 }, { ratio: 3, amplitude: 0.07, decay: 0.7 }, { ratio: 4.01, amplitude: 0.03, decay: 0.35 }], gain: 0.78 },
+        { kind: 'partials', partials: [{ ratio: 1, amplitude: 1 }], gain: 0.16, detune: 4 },
+        { kind: 'noise', filter: 'bandpass', freqRatio: 2, q: 1.5, gain: 0.05, decay: 0.03 },
+      ],
+      env: { a: 0.006, d: 2.6, s: 0.16, r: 0.65 },
+      filter: { type: 'lowpass', base: 4, q: 0.5, env: 2, envDecay: 0.5, keytrack: 1 },
+      velToBright: 0.5, space: 0.26, gain: 0.5,
+    },
+  },
+  {
+    id: 'velvet', name: '絲絨', feel: '溫暖的持續音，像一層柔軟的布鋪在下面。',
+    portable: P([[1, 0.6], [2, 0.22], [3, 0.1], [4, 0.05]], 0.35, 1.0, 0.75, 1.1, 0.4),
+    recipe: {
+      engine: RECIPE_ENGINE, gm: 89,
+      layers: [
+        { kind: 'wave', wave: 'triangle', detune: -6, gain: 0.42 },
+        { kind: 'wave', wave: 'triangle', detune: 6, gain: 0.42 },
+        { kind: 'wave', wave: 'sawtooth', ratio: 1, detune: 2, gain: 0.08 },
+      ],
+      env: { a: 0.35, d: 1.2, s: 0.78, r: 1.2 },
+      filter: { type: 'lowpass', base: 3, q: 0.7, env: 0.6, envDecay: 1.2, keytrack: 0.7 },
+      vibrato: { rate: 4.2, depth: 3, delay: 0.8 },
+      space: 0.42, gain: 0.73,
+    },
+  },
+  {
+    id: 'roundbass', name: '圓木低音', feel: '圓潤有重量的低音，不搶上面的聲音。',
+    portable: P([[1, 0.78], [2, 0.16], [3, 0.05]], 0.012, 0.9, 0.55, 0.3, 0.42),
+    recipe: {
+      engine: RECIPE_ENGINE, gm: 33,
+      layers: [
+        { kind: 'partials', partials: [{ ratio: 1, amplitude: 0.85 }, { ratio: 2, amplitude: 0.2, decay: 0.5 }, { ratio: 3, amplitude: 0.06, decay: 0.2 }], gain: 0.85 },
+        { kind: 'wave', wave: 'triangle', gain: 0.18 },
+        { kind: 'noise', filter: 'lowpass', freqRatio: 4, q: 0.7, gain: 0.04, decay: 0.02 },
+      ],
+      env: { a: 0.01, d: 1.0, s: 0.58, r: 0.32 },
+      filter: { type: 'lowpass', base: 2.6, q: 0.8, env: 1.6, envDecay: 0.25, keytrack: 0.3 },
+      drive: 0.08, space: 0.1, gain: 0.48,
+    },
+  },
+  {
+    id: 'lantern', name: '紙燈籠', feel: '本軌自創：像風琴，又帶一點玻璃的亮光，在空氣裡輕輕晃。',
+    portable: P([[1, 0.5], [2, 0.26], [3, 0.12], [4, 0.08], [6, 0.04]], 0.04, 0.8, 0.7, 0.5, 0.3),
+    recipe: {
+      engine: RECIPE_ENGINE, gm: 16,
+      layers: [
+        { kind: 'partials', partials: [{ ratio: 1, amplitude: 0.6 }, { ratio: 2, amplitude: 0.3 }, { ratio: 3, amplitude: 0.14 }, { ratio: 4, amplitude: 0.08 }, { ratio: 6, amplitude: 0.04 }], gain: 0.62 },
+        { kind: 'partials', partials: [{ ratio: 5.4, amplitude: 1, decay: 0.5 }], gain: 0.05 },
+        { kind: 'noise', filter: 'bandpass', freqRatio: 1, q: 6, gain: 0.12 },
+      ],
+      env: { a: 0.04, d: 0.9, s: 0.72, r: 0.55 },
+      filter: { type: 'lowpass', base: 5, q: 0.6, keytrack: 0.8 },
+      vibrato: { rate: 5.6, depth: 4, delay: 0.3 },
+      space: 0.34, gain: 0.74,
+    },
+  },
+];
+
 export const DEFAULT_TIMBRE = 'amber';
-export const timbreById = (id: string): Timbre | undefined => TIMBRES.find((t) => t.id === id);
+export const timbreById = (id: string): Timbre | undefined => TIMBRES.find((t) => t.id === id) ?? HARMONY_TIMBRES.find((t) => t.id === id);
 
 /** Patch object for a house timbre (portable + rich extension). */
 export function patchFromTimbre(t: Timbre, id = `cw-${t.id}`): Patch {

@@ -8,7 +8,7 @@ import type { JSX } from 'preact';
 import type { Timbre } from '../audio/patches';
 import { DEFAULT_PHRASE_OPTIONS, generateFromReference, generatePhrase, type DiceUse, type Personality } from '../domain/phrase';
 import { realizeStamp, STAMPS, type StampRole } from '../domain/stamps';
-import type { MetronomeSound } from '../domain/grooves';
+import { expandGroove, type GroovePreset, type MetronomeSound } from '../domain/grooves';
 import type { Sketch } from '../domain/sketch';
 import type { Mode } from '../domain/types';
 
@@ -507,3 +507,22 @@ export function ExportGlyph({ kind, w = 64, h = 36 }: { kind: 'wav' | 'midi' | '
   }
   return <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true" class="art">{body}</svg>;
 }
+
+// ── grooves (shared by 01 and 02) ──
+
+/** Tiny rhythm picture: one row of dots per drum voice, size = velocity. */
+export function GrooveGlyph({ preset, variant }: { preset: GroovePreset; variant: number }) {
+  const exp = expandGroove(preset, { variant, swing: null, density: 1, dynamics: 0.5 });
+  const voices = [...new Set(exp.hits.map((h) => h.voice))];
+  const W = 96;
+  const H = Math.max(14, voices.length * 6 + 2);
+  return (
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" class="groove-glyph">
+      {[0.25, 0.5, 0.75].map((f) => <line x1={f * W} x2={f * W} y1="0" y2={H} stroke="currentColor" opacity=".12" />)}
+      {exp.hits.map((h) => (
+        <circle cx={2 + (h.tick / exp.lengthTicks) * (W - 4)} cy={4 + voices.indexOf(h.voice) * 6} r={0.8 + h.vel * 1.8} fill="currentColor" opacity={0.35 + h.vel * 0.6} />
+      ))}
+    </svg>
+  );
+}
+

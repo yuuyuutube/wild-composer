@@ -35,3 +35,23 @@ To reuse them, move `domain/`, `audio/` and `storage/` into a track-local `core/
 | `audio/drums.ts` (BaseAudioContext) | `playDrum(graph, voice, when, vel, dest, state)`, `playClick(...)` | Same code live and offline. |
 | `audio/engine.ts` | `setGroove`, `setGrooveVolume`, `setListen`, `beat()`, `setMetronome(on, vol, sound)` | Drums share the one transport/scheduler. |
 | `ui/studio.ts` (candidate controller) | `rollDice`, `startStamp`, `reroll`, `adjustCandidate`, `moveCandidateTo`, `nudgeCandidate`, `auditionCandidate`, `acceptCandidate`, `cancelCandidate`, `keepCard`, `restoreCard`, `sketchDemo` | UI layer; depends on the pure modules above. |
+
+## Added for 02 CHORD PALETTE (2026-11-30)
+
+The core was **not moved**: 02 is a separate Vite project (`../02-chord-palette`) that imports this `src/` through the alias `@core` (with `resolve.dedupe: ['preact', 'ajv']`). That keeps 01's paths, build and tests unchanged. Moving it into a track-level `core/` folder is still possible later; nothing in `harmony/` imports `ui/`.
+
+| Module | Exports | Notes |
+|---|---|---|
+| `harmony/swatches.ts` | `SWATCHES` (28), `FAMILY_NAMES`, `homeIntervals`, `pcsOf` | Interval templates; values ≥ 12 keep their octave. |
+| `harmony/voicing.ts` | `voice(intervals, root, {spread, thickness, bass, center, prev})`, `movement`, `commonTones` | Each control changes one thing. Fractional roots keep their offset. |
+| `harmony/performance.ts` | `PERFORMANCES` (7), `perform(upper, bass, dur, perf, seed)` | Real onsets/lengths/velocities, seeded, always inside the region. |
+| `harmony/context.ts` | `suggest(input)`, `drawOne`, `bestRoot`, `profile`, `TENSION` | Context assistance: melody profile (weighted, curve-sampled) × every swatch × root, voiced with voice leading, several separate scores, per-category objective, seeded pick among the best. Pure and fast (< 10 ms). |
+| `harmony/mixer.ts` | `mixOptions(a, b)`, `addVoice`, `removeVoice`, `moveVoice`, `toTemplate` | Mixing gives real pitch sets; never invents a common tone. |
+| `harmony/sketches.ts` | `SKETCHES` (8), `buildSketch(def, ctx)` | Directions, solved by the context engine (not fixed progressions). |
+| `harmony/model.ts` | `HarmonyRegion`, `ensureHarmony`, `harmonyOf`, `makeRegion`, `placeRegion`, `putRegion`, `moveRegion`, `resizeRegion`, `duplicateRegion`, `splitRegion`, `removeRegion`, `reconcile`, `renderRegion` | Regions live in `extensions['claude.wild-composer'].harmony`; notes stay authoritative; editing a region replaces only its notes. Phase 1.2 can read the same data. |
+
+Small changes to existing files (all additive; 01 regression green):
+
+- `audio/patches.ts`: `HARMONY_TIMBRES` (氈毯琴, 絲絨, 圓木低音, 紙燈籠) — a separate list, so 01's timbre picker is unchanged; `timbreById` resolves both lists, so a 02 work opens in 01 with its rich sound.
+- `ui/artGlyphs.tsx`: `GrooveGlyph` moved here from `groovePanel.tsx` (re-exported there) so 02 can draw grooves without importing 01's studio singleton.
+- `scripts/e2e-1.1.mjs`, `scripts/e2e-wizard.mjs`: honour `OUT=` like `e2e.mjs`, so regression runs don't overwrite the committed baseline.

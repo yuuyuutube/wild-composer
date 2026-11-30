@@ -1,25 +1,12 @@
 import { engine } from '../audio/engine';
-import { expandGroove, GROOVES, grooveById, METRONOME_SOUNDS, type GroovePreset } from '../domain/grooves';
+import { GROOVES, grooveById, METRONOME_SOUNDS } from '../domain/grooves';
 import { Panel, Segmented, Slider, Switch } from './controls';
 import { Icon } from './icons';
 import { ListenGlyph, MetroGlyph } from './artGlyphs';
 import { useStudio } from './studio';
 
-/** Tiny rhythm picture: one row of dots per drum voice, size = velocity. */
-export function GrooveGlyph({ preset, variant }: { preset: GroovePreset; variant: number }) {
-  const exp = expandGroove(preset, { variant, swing: null, density: 1, dynamics: 0.5 });
-  const voices = [...new Set(exp.hits.map((h) => h.voice))];
-  const W = 96;
-  const H = Math.max(14, voices.length * 6 + 2);
-  return (
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" class="groove-glyph">
-      {[0.25, 0.5, 0.75].map((f) => <line x1={f * W} x2={f * W} y1="0" y2={H} stroke="currentColor" opacity=".12" />)}
-      {exp.hits.map((h) => (
-        <circle cx={2 + (h.tick / exp.lengthTicks) * (W - 4)} cy={4 + voices.indexOf(h.voice) * 6} r={0.8 + h.vel * 1.8} fill="currentColor" opacity={0.35 + h.vel * 0.6} />
-      ))}
-    </svg>
-  );
-}
+export { GrooveGlyph } from './artGlyphs';
+import { GrooveGlyph } from './artGlyphs';
 
 export function GroovePanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const s = useStudio();

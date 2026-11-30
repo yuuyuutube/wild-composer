@@ -1,0 +1,161 @@
+{
+  "when": "2026-11-30T15:38:43.786Z",
+  "results": [
+    {
+      "id": "H01",
+      "name": "first open: 8–12 featured chips, a tap plays at once, no dialog and the work is untouched",
+      "ok": true,
+      "detail": "9 chips"
+    },
+    {
+      "id": "H03",
+      "name": "four chips placed by tap-slot → tap-chip → place; strips on screen match the notes",
+      "ok": true,
+      "detail": "{\"n\":4,\"strips\":4,\"inside\":true,\"notes\":19}"
+    },
+    {
+      "id": "H06",
+      "name": "a suggestion is only a preview until 採用; one undo step restores the work exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "H10",
+      "name": "three suggestions with different real pitches and different categories",
+      "ok": true,
+      "detail": "48|60,67  40|62,64,69  43|62,67,68"
+    },
+    {
+      "id": "H06b",
+      "name": "changing the work makes the open preview stale; it can no longer be accepted silently",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "H05",
+      "name": "four mixer changes on one strip leave every other strip’s notes untouched",
+      "ok": true,
+      "detail": "upper 55,60,64,72"
+    },
+    {
+      "id": "H08",
+      "name": "mixing table gives real pitch options and uses one in a single step",
+      "ok": true,
+      "detail": "{\"opts\":[\"keep-common\",\"add-6\",\"add-9\",\"add-3\",\"swap-6\",\"swap-9\",\"shared-bass\",\"a-weight-b-color\"]}"
+    },
+    {
+      "id": "H09",
+      "name": "a private swatch survives deleting its source work and reloading, and can be placed again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "H12",
+      "name": "importing a 01 fixture keeps every note, voice, tempo and length; nothing is added before you place a colour",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "H13",
+      "name": "with harmony added, original tracks, patches and notes compare equal one by one",
+      "ok": true,
+      "detail": "18 harmony notes"
+    },
+    {
+      "id": "H24a",
+      "name": "merged and harmony-only exports pass the shared schema",
+      "ok": true,
+      "detail": "harmony-only: 18 notes"
+    },
+    {
+      "id": "H14",
+      "name": "原旋律／和聲／合奏 switch what is heard while playing",
+      "ok": true,
+      "detail": "{\"melody\":{\"notes\":9},\"harmony\":{\"notes\":18},\"mix\":{\"notes\":27}}"
+    },
+    {
+      "id": "H17",
+      "name": "a sketch is only a preview until accepted; accepting fills the band and leaves the melody alone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "H27",
+      "name": "WAV with the metronome on and a preview open equals the plain render (≤ 2 LSB); drums only when asked",
+      "ok": true,
+      "detail": "max diff 1 LSB (drums: 18423), 8.45 s, peak 0.341"
+    },
+    {
+      "id": "H22",
+      "name": "save → reload: the same work, colours, notes and settings come back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "H26",
+      "name": "broken JSON, unknown version, out-of-range pitch and a bad reference are all refused; the work is untouched",
+      "ok": true,
+      "detail": "true,true,true,true"
+    },
+    {
+      "id": "H19",
+      "name": "an empty work can play the groove first; changing the groove never changes notes or tempo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "H31",
+      "name": "versions A/B: switching while playing keeps playing, each version keeps its own harmony, the melody is fixed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "H32",
+      "name": "whole-piece recolour changes the other strips and leaves the locked one exactly as it was",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors (desktop)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "H24b",
+      "name": "both exports open in 01 with every voice and play; the chord timbres are known there",
+      "ok": true,
+      "detail": "[{\"t\":4,\"n\":27},{\"t\":2,\"n\":18}]"
+    },
+    {
+      "id": "H25",
+      "name": "02 → 01 → 02: the colours come back as editable strips (nothing silently re-generated)",
+      "ok": true,
+      "detail": "{\"n\":4,\"edited\":0}"
+    },
+    {
+      "id": "H16",
+      "name": "free-pitch fixture: every curve and between-semitone pitch is still exactly there after adding harmony",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors in 01 while opening 02 files",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "H29",
+      "name": "phone: slot → chip → place → next colour → accept → play, by tapping; no sideways scroll; big targets",
+      "ok": true,
+      "detail": "{\"n\":2,\"sel\":true,\"w\":390}"
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors (phone)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
