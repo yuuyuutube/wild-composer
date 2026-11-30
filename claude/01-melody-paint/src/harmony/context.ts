@@ -237,7 +237,7 @@ function reasonFor(c: Scored, cat: Category, input: ContextInput, hasMelody: boo
     else if (input.prev) parts.push('順著前一格往下走');
     else parts.push('一個好開始的顏色');
   } else if (cat === 'turn') {
-    if (input.prev && c.bass !== null && input.prev.bass !== null) parts.push(c.bass > input.prev.bass ? '低音往上走，換一個方向' : '低音往下沉，換一個方向');
+    if (input.prev && c.bass !== null && input.prev.bass !== null) parts.push(c.bass > input.prev.bass ? '低音往上走' : '低音往下沉');
     else parts.push('換一個方向');
     if (c.scaleFit < 1) parts.push('借一點色票外的顏色');
   } else if (cat === 'suspend') {

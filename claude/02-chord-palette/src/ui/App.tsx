@@ -9,12 +9,13 @@ import { Mixer } from './Mixer';
 import { Drawer } from './Drawer';
 import { Transport } from './Transport';
 import { ConfirmDialog, ExportDialog, ImportDialog, WorksDialog } from './dialogs';
+import { WizardButton, WizardPanel, WizardStart } from './Wizard';
 
 type MobileTab = 'lib' | 'mix' | 'idea';
 
 export function App() {
   const s = usePalette();
-  const [dlg, setDlg] = useState<null | 'works' | 'import' | 'export'>(null);
+  const [dlg, setDlg] = useState<null | 'works' | 'import' | 'export' | 'wizard'>(null);
   const [tab, setTab] = useState<MobileTab>('lib');
 
   useEffect(() => { void palette.init(); }, []);
@@ -32,7 +33,7 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
   // a selection moves the phone view to the mixer
-  useEffect(() => { if (s.sel) setTab('mix'); }, [s.sel]);
+  useEffect(() => { if (s.sel || s.wizard) setTab('mix'); }, [s.sel, !!s.wizard]);
 
   const empty = !s.regions.length && !s.hasMelody;
   return (
@@ -43,6 +44,7 @@ export function App() {
         <span class={`save-state is-${s.saveState}`} role="status" title={s.saveError || undefined}>
           <span class="dot" />{s.saveState === 'saved' ? '已存' : s.saveState === 'saving' ? '儲存中' : s.saveState === 'error' ? '沒有存到' : ''}
         </span>
+        {!s.wizard && <WizardButton onOpen={() => setDlg('wizard')} />}
         <div class="top-actions">
           <IconButton icon="undo" label={s.history.undoLabel ? `復原：${s.history.undoLabel}` : '復原'} disabled={!s.history.canUndo} onClick={() => s.undo()} />
           <IconButton icon="redo" label={s.history.redoLabel ? `重做：${s.history.redoLabel}` : '重做'} disabled={!s.history.canRedo} onClick={() => s.redo()} />
@@ -57,9 +59,9 @@ export function App() {
         <div class="cp-center">
           <VersionBar />
           <Band />
-          <CandidateBar />
-          {empty && !s.target && <StartCard onImport={() => setDlg('import')} />}
-          <div class="cp-mix"><Mixer /></div>
+          {s.candidate?.kind !== 'wizard' && <CandidateBar />}
+          {empty && !s.target && !s.wizard && <StartCard onImport={() => setDlg('import')} onWizard={() => setDlg('wizard')} />}
+          <div class="cp-mix">{s.wizard ? <WizardPanel onImport={() => setDlg('import')} /> : <Mixer />}</div>
         </div>
         <aside class="cp-idea"><Drawer /></aside>
       </main>
@@ -75,6 +77,7 @@ export function App() {
       <WorksDialog open={dlg === 'works'} onClose={() => setDlg(null)} />
       <ImportDialog open={dlg === 'import'} onClose={() => setDlg(null)} />
       <ExportDialog open={dlg === 'export'} onClose={() => setDlg(null)} />
+      <WizardStart open={dlg === 'wizard'} onClose={() => setDlg(null)} onImport={() => setDlg('import')} />
       <ConfirmDialog />
       {s.notice && <Toast key={s.notice.id} text={s.notice.text} kind={s.notice.kind} />}
       {s.audio === 'error' && <div class="toast is-error" role="alert">這個瀏覽器無法發出聲音</div>}
@@ -88,11 +91,12 @@ function Toast({ text, kind }: { text: string; kind: string }) {
   return on ? <div class={`toast is-${kind}`} role="status">{text}</div> : null;
 }
 
-function StartCard({ onImport }: { onImport: () => void }) {
+function StartCard({ onImport, onWizard }: { onImport: () => void; onWizard: () => void }) {
   const s = usePalette();
   return (
     <div class="start-card">
-      <button type="button" class="big-act" onClick={() => s.selectSlotAt(0)}><Icon name="hand" size={22} /><span>從第一格開始</span></button>
+      <button type="button" class="big-act big-act-ink" onClick={onWizard}><Icon name="hand" size={22} /><span>帶我一步步做</span></button>
+      <button type="button" class="big-act" onClick={() => s.selectSlotAt(0)}><Icon name="arrowIn" size={22} /><span>從第一格開始</span></button>
       <button type="button" class="big-act" onClick={onImport}><Icon name="upload" size={22} /><span>帶入 01 的旋律</span></button>
       <button type="button" class="big-act" onClick={async () => { await s.openImported(demoWork()); s.selectRegion(null); }}><Icon name="play" size={22} /><span>試玩一段</span></button>
     </div>

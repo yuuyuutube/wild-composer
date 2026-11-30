@@ -102,9 +102,10 @@ export function ImportDialog({ open, onClose }: { open: boolean; onClose: () => 
   };
   const p: Project | undefined = res?.project;
   const h = p ? harmonyOf(p) : null;
+  const cancel = () => { s.pendingWizard = false; onClose(); };
   return (
-    <Dialog open={open} title="匯入" onClose={onClose} wide actions={<>
-      <button type="button" class="pill" onClick={onClose}>取消</button>
+    <Dialog open={open} title={s.pendingWizard ? '帶入你的旋律' : '匯入'} onClose={cancel} wide actions={<>
+      <button type="button" class="pill" onClick={cancel}>取消</button>
       {p && h && <button type="button" class="pill" onClick={async () => { if (await s.mergeHarmonyFrom(p)) onClose(); }}>只把和聲放進目前作品</button>}
       {p && <button type="button" class="pill pill-solid" onClick={() => { void s.openImported(p); onClose(); }}>開成新作品</button>}
     </>}>

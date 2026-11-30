@@ -8,7 +8,8 @@ Date: 2026-11-30. Environment: macOS (Darwin 25.5), Node 24.12, Google Chrome 15
 
 | Command | Result |
 |---|---|
-| `npm test` (02) | **29 / 29**: real fixtures, exports, edits, sketches, versions, recolour/lock, listening-asset builders |
+| `npm test` (02) | **37 / 37**: real fixtures, exports, edits, sketches, versions, recolour/lock, listening-asset builders, wizard flow (8) |
+| `npm run e2e:wizard` (02, built app, Chrome) | **16 / 16** (WZ1–WZ13 + console checks); report in `../evaluation/02-chord-palette/e2e/wizard-report.json` |
 | `npm test` (01, includes `tests/harmony.test.ts`) | **145 / 145**: 110 existing + 35 harmony engine |
 | `npm run build` (01 and 02) | type check + build OK |
 | `npm run e2e` (02, built apps under sub-paths, Chrome) | **26 / 26**; report and screenshots in `../evaluation/02-chord-palette/e2e/` |
@@ -96,3 +97,33 @@ Two problems were found and fixed while making these files:
 - Cross-track exchange with the other agent's files.
 - IndexedDB quota-full behaviour.
 - The 10 s / 1 min / 5 min experience targets of the brief: these need a real first-time user.
+
+## STEP 2 · guided mode (精靈), 2026-12-01
+
+| ID | Status | What was checked |
+|---|---|---|
+| WZ1 | ✅ | 從空白開始 opens a fresh 4-bar work; the previous work is kept in 作品 |
+| WZ2 | ✅ | Tapping a card plays it (groove, tempo, chord in place) without changing the work; 下一步 keeps it |
+| WZ3 | ✅ | 換一批 gives a different set and clears the preview |
+| WZ4 | ✅ | A colour step selects its bar. A chip placed by hand from the library fills it and 下一步 goes on |
+| WZ5 | ✅ | 上一步 restores the work exactly as it was when the step began |
+| WZ6 | ✅ | 跳過 adds nothing |
+| WZ7 | ✅ | A sketch shortcut fills the remaining bars and jumps to 調一格 |
+| WZ8 | ✅ | 調一格 follows the strip you tap; the others are unchanged |
+| WZ9 | ✅ | Finished piece: every bar coloured, chosen playing style, looping, saved, valid WMF |
+| WZ10 | ✅ | 再做一個版本 keeps the finished harmony as version A and restarts on B |
+| WZ11 | ✅ | 離開 mid-way keeps everything; the mixer is back for free editing |
+| WZ12 | ✅ | 從我的旋律開始 with no melody → import → the wizard dresses that melody; every melody note unchanged |
+| WZ13 | ✅ | Phone emulation: taps only; cards 334×76 px; no sideways scroll |
+| unit | ✅ | Walking the flow with three different pick patterns gives three different complete pieces. `optionsFor` never mutates its input and is reproducible per seed/page. 調一格 changes one strip only. A sketch shortcut fills all bars. |
+
+Regression after STEP 2: 02 unit 37/37, 02 e2e 26/26, 01 unit 145/145 (the only core change was the suggestion wording and is covered by those tests).
+
+**Listening files**: `../evaluation/02-chord-palette/wizard/`:
+
+- `wizard-a`, `wizard-b`, `wizard-c`: three walks through the flow with different picks
+- `wizard-reference-melody`: the flow on the reference melody
+
+The manifest lists the exact path of choices. These are scripted walks using the same calls as the wizard, **not** a person using it.
+
+**Not verified**: a real first-time user going through it, and how long that takes; a real phone; a screen reader.

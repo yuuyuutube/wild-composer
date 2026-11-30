@@ -165,3 +165,28 @@ export function describe(p: Project) {
 }
 
 export { makeRegion, snapOf };
+
+/** STEP 2: pieces made by walking the guided flow (same calls the wizard makes); `picks` = which card on each step. */
+import { optionsFor, stepsFor } from '../wizard/flow';
+export function wizardWalk(start: Project, picks: number[], seed: number, title: string): { project: Project; path: string[] } {
+  let p = { ...start, title };
+  const path: string[] = [];
+  stepsFor(start).forEach((st, i) => {
+    if (st.kind === 'done') return;
+    const opts = optionsFor(p, st, { seed: seed + i, page: 0 });
+    const o = opts[Math.min(picks[i % picks.length], opts.length - 1)];
+    if (!o) return;
+    path.push(`${st.name}：${o.name || o.id.slice(2)}`);
+    if (o.result) p = o.result;
+  });
+  return { project: p, path };
+}
+export function wizardSet() {
+  const blank = { ...newProject('精靈'), tempoBpm: 84 };
+  return [
+    { name: 'wizard-a', ...wizardWalk(blank, [0, 0, 0, 0, 0, 0, 0, 0], 101, '精靈 A') },
+    { name: 'wizard-b', ...wizardWalk(blank, [2, 1, 1, 1, 2, 2, 1, 1], 202, '精靈 B') },
+    { name: 'wizard-c', ...wizardWalk(blank, [3, 2, 2, 2, 1, 1, 2, 2], 303, '精靈 C') },
+    { name: 'wizard-reference-melody', ...wizardWalk(reference(), [1, 0, 1, 1, 1, 0], 404, '參考旋律 · 精靈') },
+  ];
+}

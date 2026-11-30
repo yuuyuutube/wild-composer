@@ -14,7 +14,7 @@ import { audioStats, decodeWav, encodeWav } from '@core/storage/wav';
 import { exportWild, parseWild, semanticEqual } from '@core/storage/wmf';
 import { harmonyOf, refTrackIds } from '@core/harmony/model';
 import { harmonyOnly, regionsOf } from '../app/ops';
-import { describe, freePitch, freePitchHarmony, originals, performanceSet, reference, story, STORIES, voicingSet } from './assets';
+import { describe, freePitch, freePitchHarmony, originals, performanceSet, reference, story, STORIES, voicingSet, wizardSet } from './assets';
 
 const log = (s: string) => { const el = document.getElementById('log')!; el.textContent += s + '\n'; };
 
@@ -130,6 +130,11 @@ async function all() {
     await emit(`originals/${o.name}`, o.project, { how: o.how, regions: describe(o.project).regions, madeBy: 'scripted tool operations (src/eval/assets.ts); not a human play session' }, { wmf: true });
   }
 
+  // STEP 2: pieces made through the guided flow
+  for (const w of wizardSet()) {
+    await emit(`wizard/${w.name}`, w.project, { how: 'guided flow (src/wizard/flow.ts), one card per step', path: w.path, regions: describe(w.project).regions, madeBy: 'scripted walk through the wizard steps; not a human session' }, { wmf: true, drums: (w.project.extensions?.['claude.wild-composer'] as { groove?: { on?: boolean } } | undefined)?.groove?.on === true });
+  }
+
   const doc = { generatedAt: new Date().toISOString(), browser: navigator.userAgent, format: 'WAV PCM 16-bit, 44.1 kHz, stereo', files: manifest };
   await write('manifest.json', JSON.stringify(doc, null, 2));
   await write('manifest.md', toMarkdown(doc));
@@ -151,7 +156,7 @@ function toMarkdown(doc: { generatedAt: string; browser: string; format: string;
     const a = f.audio as WavInfo | undefined;
     if (!a) { lines.push(`| ${f.file} | ${f.note ?? ''} ${f.semanticEqualToFixture !== undefined ? `(semantic equal: ${f.semanticEqualToFixture})` : ''} | | | | |`); continue; }
     const vs = (f.voices as Array<{ track: string; timbre: string; rich: boolean }>).map((v) => `${v.track}: ${v.timbre}${v.rich ? '' : ' (portable)'}`).join('<br>');
-    lines.push(`| ${f.file}${f.wmf ? `<br>${f.wmf}` : ''}${f.harmonyOnly ? `<br>${f.harmonyOnly}` : ''} | ${f.story ?? f.compare ?? f.source ?? f.how ?? ''}${f.why ? `<br>${f.why}` : ''} | ${f.tempoBpm} / ${f.lengthTicks} | ${vs} | ${a.peakDb} | ${a.rmsDb} |`);
+    lines.push(`| ${f.file}${f.wmf ? `<br>${f.wmf}` : ''}${f.harmonyOnly ? `<br>${f.harmonyOnly}` : ''} | ${f.story ?? f.compare ?? f.source ?? f.how ?? ''}${f.why ? `<br>${f.why}` : ''}${f.path ? `<br>${(f.path as string[]).join(' → ')}` : ''}${f.drums ? '<br>（含鼓點：精靈選的律動）' : ''} | ${f.tempoBpm} / ${f.lengthTicks} | ${vs} | ${a.peakDb} | ${a.rmsDb} |`);
   }
   lines.push('', '## Chords', '');
   for (const f of doc.files) {

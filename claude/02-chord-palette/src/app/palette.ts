@@ -31,6 +31,8 @@ import { mixOptions, type Chord, type MixOption } from '@core/harmony/mixer';
 import { buildSketch, sketchById, type SketchChord } from '@core/harmony/sketches';
 import type { PerfId } from '@core/harmony/performance';
 import * as db from './db';
+import * as wiz from '../wizard/session';
+import type { WizOption } from '../wizard/flow';
 import {
   applySketch, contextFor, drawFor, editRegion, harmonyOnly, melodyNotes, nextSlot, paletteCfg, place, privateToDef, regionCount,
   addVersion, switchVersion, removeVersion, takeFromVersion, recolour, versionsOf, VERSION_NAMES, type VersionsCfg,
@@ -48,7 +50,7 @@ export const DEFAULT_GROOVE_CFG: GrooveCfg = { ...DEFAULT_GROOVE, on: false, vol
 
 /** The one pending change. Never part of the work until accepted. */
 export interface Candidate {
-  kind: 'context' | 'draw' | 'chip' | 'sketch' | 'mix' | 'private' | 'recolour';
+  kind: 'context' | 'draw' | 'chip' | 'sketch' | 'mix' | 'private' | 'recolour' | 'wizard';
   label: string;
   reason: string;
   /** The work as it would be after accepting. */
@@ -240,7 +242,7 @@ class Palette {
     this.project = p;
     this.localKey = key;
     this.history.clear();
-    this.sel = null; this.slot = null; this.candidate = null; this.suggestions = null; this.sketch = null; this.mix = null;
+    this.sel = null; this.slot = null; this.candidate = null; this.suggestions = null; this.sketch = null; this.mix = null; this.wizard = null;
     this.cursorTick = 0;
     this.applyGroove();
     this.updateSettings({ lastWorkKey: key });
@@ -655,6 +657,133 @@ class Palette {
     if (res.project) { this.commit(res.project, '留白'); this.sel = r.id; this.slot = null; this.emit(); }
   }
 
+  // ── guided mode (精靈) ──
+  wizard: wiz.WizardState | null = null;
+  /** The user chose 「從我的旋律開始」 without a melody: start as soon as one is imported. */
+  pendingWizard = false;
+
+  async startWizard(entry: wiz.WizardEntry): Promise<boolean> {
+    const w = await wiz.start(this, entry);
+    if (!w) { this.pendingWizard = true; this.emit(); return false; }
+    this.pendingWizard = false;
+    this.wizard = wiz.refresh(this, w);
+    this.sel = null; this.slot = null; this.mix = null; this.suggestions = null;
+    this.selectWizardSpan();
+    this.emit();
+    return true;
+  }
+  /** Options for the current step (recomputed if the work changed under it). */
+  get wizardOptions(): WizOption[] {
+    if (!this.wizard) return [];
+    const w = wiz.refresh(this, this.wizard);
+    if (w !== this.wizard) this.wizard = w;
+    return w.options;
+  }
+  get wizardShortcuts(): WizOption[] { this.wizardOptions; return this.wizard?.shortcuts ?? []; }
+  private selectWizardSpan() {
+    const st = this.wizard ? wiz.current(this.wizard) : null;
+    if (st?.span) { this.sel = null; this.slot = st.span; }
+  }
+  /** Tap an option: hear it in place. The work is not changed. */
+  async wizardPick(id: string) {
+    const w = this.wizard;
+    if (!w) return;
+    this.wizardOptions;
+    const o = wiz.optionById(this.wizard!, id);
+    if (!o) return;
+    this.wizard = { ...this.wizard!, picked: id };
+    if (o.result) {
+      const focus = o.listen.kind === 'span' ? o.listen.span : { start: 0, end: o.result.lengthTicks };
+      this.candidate = { kind: 'wizard', label: o.name || this.timbreName(o.id.slice(2)), reason: o.hint ?? '', project: o.result, base: this.project, focus, regionIds: [] };
+    }
+    if (o.groove) engine.setGroove(o.groove.on, o.groove.preset ? { preset: o.groove.preset } : undefined);
+    this.emit();
+    if (o.listen.kind === 'span') await this.audition('span');
+    else { this.endAudition(); this.loopSel = false; if (!this.playing) { this.cursorTick = 0; await this.togglePlay(); } else engine.setLoop(this.loop); }
+  }
+  /** 「下一步」: keep the picked option (one undo step) and move on. */
+  wizardNext() {
+    // if the work changed since the options were made (hand edits), rebuild them so nothing is overwritten
+    this.wizardOptions;
+    const w = this.wizard;
+    if (!w || !wiz.canNext(this, w)) return;
+    const o = wiz.optionById(w, w.picked);
+    const st = wiz.current(w);
+    if (o?.result) {
+      this.candidate = null;
+      this.commit(o.result, `精靈：${st.name}`);
+    } else this.cancelCandidate(false);
+    this.applyGroove();
+    let next = o?.jumpTo ? wiz.indexOf(w, o.jumpTo) : w.index + 1;
+    if (next <= w.index) next = w.index + 1;
+    next = Math.min(w.steps.length - 1, next);
+    const snapshots = [...w.snapshots.slice(0, w.index + 1)];
+    for (let k = w.index + 1; k <= next; k++) snapshots[k] = this.project;
+    this.wizard = { ...w, index: next, page: 0, picked: null, seed: randomSeed() % 1_000_000, snapshots, options: [], shortcuts: [], base: null };
+    this.selectWizardSpan();
+    if (wiz.current(this.wizard).kind === 'done') { this.sel = null; this.slot = null; if (!this.playing) { this.cursorTick = 0; void this.togglePlay(); } }
+    this.emit();
+  }
+  wizardSkip() {
+    const w = this.wizard;
+    if (!w) return;
+    this.cancelCandidate(false);
+    this.applyGroove();
+    this.wizard = { ...w, picked: null };
+    // skipping commits nothing
+    const next = Math.min(w.steps.length - 1, w.index + 1);
+    const snapshots = [...w.snapshots.slice(0, w.index + 1)];
+    snapshots[next] = this.project;
+    this.wizard = { ...w, index: next, page: 0, picked: null, seed: randomSeed() % 1_000_000, snapshots, options: [], shortcuts: [], base: null };
+    this.selectWizardSpan();
+    this.emit();
+  }
+  /** 「上一步」: the work goes back to exactly what it was when that step began. */
+  wizardBack() {
+    const w = this.wizard;
+    if (!w || w.index === 0) return;
+    // after 「調整目前這首」 the earlier steps were never visited: go back as far as the first real snapshot
+    const prev = w.index - 1;
+    this.cancelCandidate(false);
+    const snap = w.snapshots[prev] ?? w.snapshots[0];
+    if (snap && snap !== this.project) this.commit(snap, '精靈：上一步');
+    this.applyGroove();
+    this.wizard = { ...w, index: prev, page: 0, picked: null, options: [], shortcuts: [], base: null };
+    this.selectWizardSpan();
+    this.emit();
+  }
+  /** 「換一批」 */
+  wizardMore() {
+    const w = this.wizard;
+    if (!w) return;
+    this.cancelCandidate(false);
+    this.applyGroove();
+    this.wizard = { ...w, page: (w.page + 1) % Math.max(1, wiz.current(w).pages), seed: w.page + 1 >= wiz.current(w).pages ? randomSeed() % 1_000_000 : w.seed, picked: null, options: [], shortcuts: [], base: null };
+    this.emit();
+  }
+  /** Leave the guided mode: the work and everything chosen stay. */
+  wizardExit() {
+    this.cancelCandidate(false);
+    this.applyGroove();
+    this.wizard = null;
+    this.pendingWizard = false;
+    this.emit();
+  }
+  /** At the end: the same melody once more, as a new version (the finished one stays). */
+  async wizardAnotherVersion() {
+    const w = this.wizard;
+    if (!w) return;
+    if ((this.versions?.list.length ?? 1) >= 3) { this.say('已經有三個版本了', 'info'); return; }
+    await this.startWizard(this.hasMelody ? 'melody' : 'sketch');
+    const nw = this.wizard as wiz.WizardState | null;
+    if (nw) {
+      const k = nw.steps.findIndex((x) => x.kind === 'colour');
+      this.wizard = { ...nw, index: Math.max(0, k), snapshots: Array(Math.max(1, k + 1)).fill(this.project), options: [], base: null };
+      this.selectWizardSpan();
+      this.emit();
+    }
+  }
+
   // ── versions (same melody, up to three harmonies) ──
   get versions(): VersionsCfg | null { return versionsOf(this.project); }
   versionName(i: number) { return this.versions?.list[i]?.name ?? VERSION_NAMES[i]; }
@@ -923,8 +1052,10 @@ class Palette {
   /** Open an imported file as a new work. The file's notes, voices, timbres and settings are kept exactly. */
   async openImported(p: Project) {
     await this.init();
+    const wantWizard = this.pendingWizard;
     this.setProject(reconcile(p), newId('local'));
     await this.saveNow();
+    if (wantWizard && melodyNotes(this.project).length) { this.pendingWizard = true; await this.startWizard('melody'); return; }
     this.say(harmonyOf(p) ? '已開啟，可以繼續調和聲' : '旋律已載入。先聽一次，再點一格「找搭配」', 'info');
   }
   /** Bring a harmony-only file in under the current melody (its notes get fresh ids if they collide). */

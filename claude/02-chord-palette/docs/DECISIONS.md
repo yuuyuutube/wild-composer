@@ -151,3 +151,33 @@ Eight directions. Each slot names a category, families and a root rule, and the 
 - Inferring editable strips from an unmarked multi-voice file (P1)
 - Continuous morphing (P2)
 - 01 brushes that listen to the harmony: that is Phase 1.2 (STEP 3)
+
+## Guided mode (STEP 2, 2026-12-01)
+
+**Why.** The free editor offers a lot, and someone with no music background still needs a path from nothing to a finished piece. The wizard is a real way of making music: every answer is something you heard, and the result is an ordinary work. It is not a feature tour.
+
+**Shape.** The order runs body → sound → colours bar by bar → refine one → playing style → ending → done.
+
+- **Feel and voice come first**: groove/tempo and the harmony voice. Every colour you audition afterwards is heard with them.
+- **Colours come one bar at a time.** Each colour step offers the context engine's three categories, so a choice always leads from the previous colour and the melody.
+- **The last bar is its own step** (回家／懸著／安靜) because the ending changes the meaning of everything before it.
+- **調一格 makes the mixer optional but discoverable.** It offers three real variants of one strip: spread, bass, thickness, or a mix with a contrasting colour. Tapping another strip on the band retargets it.
+
+**Separation.**
+
+- `wizard/flow.ts` is pure data. A step is `{kind, ask, name, pages, span}`; an option is `{name, hint, art, result: Project, listen}`. The option *is* the finished result, so previewing plays it and 「下一步」 commits exactly what was heard.
+- `wizard/session.ts` holds state: index, page, seed, picked, a snapshot per step, entries.
+- `ui/Wizard.tsx` only draws.
+- **Story version.** The questions (`ask`), names and hints live in the data, so a later story version (ANOTHER CHILDHOOD, NPCs asking) can replace the voice without touching the flow. I didn't add a dialogue system now; it isn't needed yet.
+
+**Shared data, never destructive.**
+
+- The wizard writes through the same `commit` as the editor: one undo step per choice.
+- 「上一步」 restores the snapshot taken when the step began (an undoable commit).
+- Options are rebuilt whenever the work changes under them, e.g. when you place a chip by hand during a colour step, so nothing you did is overwritten.
+- Starting from a melody or sketch when the work already has harmony keeps that harmony as its own version. With three versions already, the wizard works on a copy.
+- 「同一段旋律，再做一個版本」 at the end starts again on a new version from the first colour.
+
+**Entries.** 空白 / 我的旋律 (asks for an import first if there is none) / 底稿 / 調整目前這首. There are several ways in, and you can always change your answer.
+
+**Text fixes found while checking the wizard on a phone screenshot.** The 換個方向 reason repeated itself, and the second-to-last bar was called the 結尾. `isLast` is now only the real end of the clip.

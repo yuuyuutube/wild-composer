@@ -66,7 +66,7 @@ export function contextFor(p: Project, span: Span, seed: number, extra: Partial<
     melody: melodyNotes(p),
     prev: neighbourOf(prev),
     next: neighbourOf(next),
-    isLast: span.end >= p.lengthTicks - 1 || !regionsOf(p).some((r) => r.start >= span.end && r.id !== exceptId) && span.end >= p.lengthTicks - TICKS_PER_BAR,
+    isLast: span.end >= p.lengthTicks - 1,
     mode: p.assistance.mode,
     magnet: cfg.magnet,
     root: p.assistance.rootPitchClass,

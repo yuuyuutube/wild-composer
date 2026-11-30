@@ -1,0 +1,101 @@
+{
+  "when": "2026-11-30T16:02:36.816Z",
+  "results": [
+    {
+      "id": "WZ1",
+      "name": "從空白開始 opens a fresh 4-bar work; the previous work is kept untouched",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "WZ2",
+      "name": "a card is heard (groove playing) without changing the work; 下一步 keeps it",
+      "ok": true,
+      "detail": "{\"on\":true,\"bpm\":86,\"step\":1}"
+    },
+    {
+      "id": "WZ3",
+      "name": "換一批 shows a different set; nothing stays previewed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "WZ4a",
+      "name": "colour step selects its bar on the band and waits for a choice",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "WZ4",
+      "name": "choosing a chip yourself from the library fills the bar; 下一步 goes on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "WZ5",
+      "name": "上一步 brings the work back to exactly how it was when the step began",
+      "ok": true,
+      "detail": "6 suggestions"
+    },
+    {
+      "id": "WZ6",
+      "name": "跳過 moves on without adding anything",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "WZ7",
+      "name": "a sketch shortcut fills the remaining bars at once and goes to 調一格",
+      "ok": true,
+      "detail": "{\"step\":\"shape\",\"n\":4}"
+    },
+    {
+      "id": "WZ8",
+      "name": "調一格 works on the strip you tapped; the other strips are left alone",
+      "ok": true,
+      "detail": "散開一點同樣的聲音，拉開距離"
+    },
+    {
+      "id": "WZ9",
+      "name": "the finished piece: all bars coloured, the chosen playing style, playing in a loop, saved, valid WMF",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "WZ10",
+      "name": "再做一個版本 keeps the finished harmony as A and starts again on B from the first colour",
+      "ok": true,
+      "detail": "{\"step\":\"colour\",\"n\":0,\"versions\":2,\"active\":1}"
+    },
+    {
+      "id": "WZ11",
+      "name": "離開 mid-way keeps what was chosen; the normal mixer is back for free editing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "WZ12",
+      "name": "從我的旋律開始: import first, then the wizard dresses that melody; every melody note is unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors (desktop)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "WZ13",
+      "name": "phone: the flow works by tapping; big cards; no sideways scroll",
+      "ok": true,
+      "detail": "334×76"
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors (phone)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
