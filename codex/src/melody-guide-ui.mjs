@@ -11,8 +11,8 @@ export async function installMelodyGuide(api){
  const check=(label,value,fn)=>{const n=e('label','check'),i=e('input');i.type='checkbox';i.checked=value;i.onchange=safe(()=>fn(i.checked));n.append(i,document.createTextNode(label));return n;};
  let active=false,state=null,db=null,loadToken=0,timer,queue=Promise.resolve(),candidateOverlay=null,visibleRevision='',recordSignature='',viewBefore=null,storageFailed=false,previewing=false,replacing=false;
  try{db=await openGuideStore();}catch(error){storageFailed=true;message(error.message);}
- const launch=button('帶我畫一段旋律',()=>open(),'dark');launch.id='melody-guide-open';document.querySelector('.heading').append(launch);
- const invitation=e('section','melody-guide-invitation');invitation.append(e('p',null,'想有人陪你開始？先聽一個底色，或從一條線慢慢畫。'),button('開始旋律引導',()=>open()));document.querySelector('.creative-panel').before(invitation);
+ const launch=document.getElementById('melody-guide-open');launch.onclick=safe(()=>open());
+ const invitation=e('section','melody-guide-invitation');invitation.append(e('p',null,'想有人陪你開始？先聽一個底色，或從一條線慢慢畫。'),button('進入旋律 Wizard',()=>open()));document.querySelector('.creative-panel').before(invitation);
  const panel=e('section','melody-guide-panel');panel.id='melody-guide';panel.hidden=true;panel.setAttribute('aria-label','旋律引導創作');
  const top=e('div','mg-top'),routeName=e('span'),saveState=e('span','caption');top.append(routeName,saveState,button('回自由畫布',close));
  const progress=e('nav','mg-progress');progress.setAttribute('aria-label','旋律創作進度');const heading=e('h2'),body=e('div','mg-body'),status=e('p','mg-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');panel.append(top,progress,heading,body,status);document.querySelector('.workspace').before(panel);
