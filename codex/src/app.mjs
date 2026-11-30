@@ -36,7 +36,7 @@ async function persist(){
  const op=saveQueue.catch(()=>{}).then(()=>saveProject(db,key,snapshot));saveQueue=op;
  try{await op;if(g===saveGeneration)$('save-state').textContent='已存於本機';return true;}catch(e){$('save-state').textContent='儲存失敗 · 請下載 WMF';message('儲存失敗，請立即下載 WMF 備份。');throw e;}
 }
-async function replace(next,key=uid('local')){const saved=await persist();if(!saved&&asset.notes.length){download(exportWild(asset),filename()+'.wild.json','application/json');message('儲存不可用，已先下載原作備份。');}engine.stop();asset=clone(next);projectKey=key;history=new History();selected=[];trackId=asset.tracks[0].id;gesture=null;low=48;sync();await persist();}
+async function replace(next,key=uid('local')){const saved=await persist();if(!saved&&asset.notes.length){download(exportWild(asset),filename()+'.wild.json','application/json');message('儲存不可用，已先下載原作備份。');}engine.stop();asset=clone(next);$('loop-start').value=1;$('loop-end').value=asset.lengthTicks/960;projectKey=key;history=new History();selected=[];trackId=asset.tracks[0].id;gesture=null;low=48;sync();await persist();}
 function sync(){
  document.dispatchEvent(new Event('paint:change'));
  if(!asset.tracks.some(t=>t.id===trackId))trackId=asset.tracks[0].id;
@@ -145,7 +145,7 @@ on('title','input',()=>{if(!titleEditing){history.push(asset);titleEditing=true;
 on('title','change',()=>{if(asset.title!==($('title').value.trim()||'未命名的旋律'))change(a=>a.title=$('title').value.trim()||'未命名的旋律');});
 function restoreHistory(next){if(engine.playing&&(!(harmonySettings(next)?.live||melodyGuide?.live())||next.tempoBpm!==asset.tempoBpm||next.lengthTicks!==asset.lengthTicks))engine.pause();asset=next;if(engine.playing&&(harmonySettings(asset)?.live||melodyGuide?.live()))engine.update(asset).catch(e=>message(e.message));selected=[];scheduleSave();sync();}
 on('undo','click',()=>restoreHistory(history.undo(asset)));on('redo','click',()=>restoreHistory(history.redo(asset)));
-on('play','click',async()=>{if(engine.playing&&!engine.grooveOnly)engine.pause();else {const range=melodyGuide?.active()&&guideFocus?{start:guideFocus.start,end:guideFocus.start+guideFocus.duration}:loopRange();await engine.play(asset,{from:melodyGuide?.active()&&guideFocus?(engine.positionTick>=range.start&&engine.positionTick<range.end?engine.positionTick:range.start):$('loop').getAttribute('aria-pressed')==='true'?range.start:engine.positionTick,to:melodyGuide?.active()&&guideFocus?range.end:$('loop').getAttribute('aria-pressed')==='true'?range.end:asset.lengthTicks,loop:$('loop').getAttribute('aria-pressed')==='true'});}syncTransport();});
+on('play','click',async()=>{if(engine.playing&&!engine.grooveOnly)engine.pause();else {const range=loopRange(),loop=$('loop').getAttribute('aria-pressed')==='true';await engine.play(asset,{from:loop?range.start:engine.positionTick,to:loop?range.end:asset.lengthTicks,loop});}syncTransport();});
 function loopRange(){const start=clamp(Math.round((+$('loop-start').value-1)*960),0,asset.lengthTicks-1),end=clamp(Math.round(+$('loop-end').value*960),start+1,asset.lengthTicks);return{start,end};}
 on('stop','click',()=>{engine.stop();syncTransport();updatePlayhead();});on('loop','click',()=>{const b=$('loop');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');if(engine.playing){engine.pause();message('循環設定已更新，按播放繼續。');}});
 on('tempo','change',()=>change(a=>a.tempoBpm=+$('tempo').value));on('tempo','input',()=>$('bpm').textContent=$('tempo').value);
@@ -233,7 +233,7 @@ melodyGuide=await installMelodyGuide({get:()=>asset,key:()=>projectKey,commit,re
  recording:()=>harmonyUI.recordState(),captureTake:()=>harmonyUI.captureTake(),restoreTake:value=>harmonyUI.restoreTake(value),finishRecording:()=>harmonyUI.finishRecording(),
  download:(text,name)=>download(text,name,'application/json')
 });
-sync();if(db)await persist();
+$('loop-start').value=1;$('loop-end').value=asset.lengthTicks/960;sync();if(db)await persist();
 
 const handoff=new URL(location.href).searchParams.get('handoff');if(handoff){try{const incoming=await receiveAsset(handoff,'melody');validateAsset(incoming,schema);harmonyUI.receive(incoming);window.history.replaceState(null,'',location.pathname+location.hash);}catch(error){message(error.message+'；仍可使用 WMF 檔案匯入。');}}
 installChoiceControls({stopPreview:()=>{engine.stop();syncTransport();message('參考試聽已結束，作品未改。');},preview:async(id,value)=>{
