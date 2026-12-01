@@ -1,3 +1,4 @@
+import {installQuickDice} from './quick-dice-ui.mjs';
 import {installMelodyGuide} from './melody-guide-ui.mjs';
 import {receiveAsset} from './exchange.mjs';
 import {installHarmony} from './harmony-ui.mjs';
@@ -244,3 +245,5 @@ installChoiceControls({stopPreview:()=>{engine.stop();syncTransport();message('�
  else {const a=clone(asset);let options={seed:777,trackId,anchor:60,lengthTicks:Math.min(3840,a.lengthTicks)};if(id==='dice-character')options.character=+value;if(id==='stamp-choice')options.stamp=visualStamps.find(s=>s.id===value);if(id==='scale')a.assistance.scaleIntervals=clone(scales[+value][1]);const d=makeVisualCandidate(a,options),sample=adoptVisualCandidate(a,d);sample.notes=clone(d.notes);if(sample.extensions)delete sample.extensions['codex.groove'];await engine.play(sample,{from:0,to:Math.min(3840,sample.lengthTicks)});}
 
 }});
+
+installQuickDice({notify:message,melody:true,anchor:'#melody-guide-open',beforeOpen:()=>{const r=harmonyUI.recordState();if(r.recording||r.pending)throw Error('先留下或丟掉目前的即興 take，再開快速骰子。');},beforeAdopt:()=>melodyGuide.close(),preview:a=>engine.play(a,{loop:false}),stop:()=>engine.stop(),validate:d=>validateAsset(d.asset,schema),adopt:async d=>{await replace(d.asset);if(!await persist())throw Error('請下載 WMF 備份，本機保存不可用。');}});

@@ -1,3 +1,4 @@
+import {installQuickDice} from '../src/quick-dice-ui.mjs';
 import {capturePatch} from './blueprints.mjs';
 import {selectedAsset} from '../src/asset-range.mjs';
 import {installBlueprint,COLLECTION_KEY,WIZARD_KEY} from './blueprint-ui.mjs';
@@ -240,3 +241,5 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#guide')guideContr
 if(location.hash==='#guide')guideController.open();
 
 const handoff=new URL(location.href).searchParams.get('handoff');if(handoff){try{const incoming=await receiveAsset(handoff,'harmony');validateAsset(incoming,schema);await loadFile({size:new Blob([JSON.stringify(incoming)]).size,text:async()=>JSON.stringify(incoming)});window.history.replaceState(null,'',location.pathname+location.hash);}catch(error){toast(error.message+'；仍可使用 WMF 檔案匯入。');}}
+
+installQuickDice({notify:toast,melody:false,anchor:'#guide-open',preview:a=>playPreviewAsset(a,0,a.lengthTicks,{loop:false}),stop:stopPreview,beforeAdopt:()=>{if($('guide-dialog').open)$('guide-close').click();},validate:d=>{validateProject(d.project,schema);validateAsset(d.asset,schema);},adopt:async d=>{await saveNamed();commit(d.project);await saveNamed();}});
