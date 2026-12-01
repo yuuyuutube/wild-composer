@@ -13,6 +13,6 @@ export function quickComposition(seed,{melody=true}={}){
  let asset=compose(project,{includeGroove:true});
  if(melody){asset=attachBackdrop(blank(),asset,asset.extensions['codex.harmonyContext'].trackIds,{newWork:true});const track=asset.tracks.at(-1),patch=clone(pick(presets.filter(p=>['codex-wood','codex-amber','codex-glass'].includes(p.id))));if(!asset.patches.some(p=>p.id===patch.id))asset.patches.push(patch);track.patchId=patch.id;const character=pick([0,1,2,3,4,8]),anchor=pick([60,62,64]);
  for(let start=0,bar=0;start<asset.lengthTicks;start+=3840,bar++){const length=Math.min(3840,asset.lengthTicks-start),draft=candidate(asset,{seed:(seed+bar*13)>>>0,trackId:track.id,startTick:start,lengthTicks:length,character:bar===Math.ceil(asset.lengthTicks/3840)-1?8:character,anchor:anchor+(bar%2?2:0),velocity:.8});asset=acceptCandidate(asset,draft);}
- asset.title=project.title;(asset.extensions??={})['codex.quickComposer']={...project.blueprint.quick,melody:true};}
+ asset.tracks=[asset.tracks.find(t=>t.id===track.id),...asset.tracks.filter(t=>t.id!==track.id)];asset.tracks[0].name='骰出的旋律';asset.title=project.title;(asset.extensions??={})['codex.quickComposer']={...project.blueprint.quick,melody:true};}
  return {project,asset,seed,recipe:recipe.name,world:world.name,melody};
 }
