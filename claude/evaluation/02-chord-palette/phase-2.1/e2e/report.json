@@ -1,11 +1,11 @@
 {
-  "when": "2026-12-01T15:10:05.711Z",
+  "when": "2026-12-01T15:55:52.141Z",
   "results": [
     {
       "id": "2/7",
       "name": "40 recipes listed; one tap plays a whole recipe (first sound after opening the page)",
       "ok": true,
-      "detail": "723 ms from page load (headless Chrome)"
+      "detail": "775 ms from page load (headless Chrome)"
     },
     {
       "id": "3.1",
@@ -17,7 +17,7 @@
       "id": "8",
       "name": "three different recipes; keep one + reroll keeps it and replaces the others; 上一輪 returns; the work is unchanged",
       "ok": true,
-      "detail": "P19,P23,P25 → P19,P27,P26"
+      "detail": "P03,P12,P33 → P03,P23,P09"
     },
     {
       "id": "3/6",
@@ -161,7 +161,7 @@
       "id": "35",
       "name": "journey: three sections on one timeline, reorder + undo, a smooth junction, exported as one valid harmony file",
       "ok": true,
-      "detail": "{\"before\":76800,\"sections\":3,\"moved\":true,\"undone\":true,\"overlap\":false,\"unique\":true}"
+      "detail": "{\"before\":46080,\"sections\":3,\"moved\":true,\"undone\":true,\"overlap\":false,\"unique\":true}"
     },
     {
       "id": "36",

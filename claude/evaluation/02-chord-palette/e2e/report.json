@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-01T14:54:18.094Z",
+  "when": "2026-12-01T15:55:03.852Z",
   "results": [
     {
       "id": "H01",
@@ -23,7 +23,7 @@
       "id": "H10",
       "name": "three suggestions with different real pitches and different categories",
       "ok": true,
-      "detail": "48|60,67  45|62,67,69  43|62,67,68"
+      "detail": "48|60,67  40|62,64,69  45|61,67,69,72"
     },
     {
       "id": "H06b",
@@ -59,19 +59,19 @@
       "id": "H13",
       "name": "with harmony added, original tracks, patches and notes compare equal one by one",
       "ok": true,
-      "detail": "21 harmony notes"
+      "detail": "23 harmony notes"
     },
     {
       "id": "H24a",
       "name": "merged and harmony-only exports pass the shared schema",
       "ok": true,
-      "detail": "harmony-only: 21 notes"
+      "detail": "harmony-only: 23 notes"
     },
     {
       "id": "H14",
       "name": "原旋律／和聲／合奏 switch what is heard while playing",
       "ok": true,
-      "detail": "{\"melody\":{\"notes\":9},\"harmony\":{\"notes\":21},\"mix\":{\"notes\":30}}"
+      "detail": "{\"melody\":{\"notes\":9},\"harmony\":{\"notes\":23},\"mix\":{\"notes\":32}}"
     },
     {
       "id": "H17",
@@ -83,7 +83,7 @@
       "id": "H27",
       "name": "WAV with the metronome on and a preview open equals the plain render (≤ 2 LSB); drums only when asked",
       "ok": true,
-      "detail": "max diff 1 LSB (drums: 18414), 8.45 s, peak 0.400"
+      "detail": "max diff 1 LSB (drums: 18420), 8.45 s, peak 0.415"
     },
     {
       "id": "H22",
@@ -125,7 +125,7 @@
       "id": "H24b",
       "name": "both exports open in 01 with every voice and play; the chord timbres are known there",
       "ok": true,
-      "detail": "[{\"t\":4,\"n\":30},{\"t\":2,\"n\":21}]"
+      "detail": "[{\"t\":4,\"n\":32},{\"t\":2,\"n\":23}]"
     },
     {
       "id": "H25",

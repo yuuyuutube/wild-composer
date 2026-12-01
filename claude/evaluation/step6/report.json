@@ -1,0 +1,183 @@
+{
+  "when": "2026-12-01T15:52:14.419Z",
+  "results": [
+    {
+      "id": "S1",
+      "name": "02 wizard 「今天完全沒有靈感」 walked to the end; every choice was heard before it was taken",
+      "ok": true,
+      "detail": "draw:週末散步 → alchemy:異色：平行世界借色 → feel:Velvet Groove → voice:絲絨 | {\"step\":\"done\",\"regions\":13,\"groove\":\"velvet\",\"timbre\":\"絲絨\",\"tempo\":108,\"title\":\"週末散步\",\"len\":46080,\"save\":\"saved\",\"key\":\"local-bisyvkfda2\"}"
+    },
+    {
+      "id": "S2",
+      "name": "the chosen recipe, drums and timbre are in the work (not just previewed)",
+      "ok": true,
+      "detail": "drums velvet, harmony timbre 絲絨, 108 BPM"
+    },
+    {
+      "id": "S3",
+      "name": "one click 「帶去 01 畫旋律」: 01 opens a new work, the harmony is the locked backing with a known guide; notes, drums and tempo arrive unchanged",
+      "ok": true,
+      "detail": "{\"locked\":[\"harmony\",\"bass\"],\"regions\":13,\"known\":true,\"groove\":\"velvet\",\"tempo\":108,\"hash\":\"\",\"notes\":117,\"key\":\"local-xw0uvkici3\"}"
+    },
+    {
+      "id": "S4",
+      "name": "01 free editing: strokes drawn on the canvas over the backing become melody notes (the backing is untouched)",
+      "ok": true,
+      "detail": "10 notes from two strokes"
+    },
+    {
+      "id": "S5",
+      "name": "dice and a stamp add material that follows the harmony guide: most held / on-beat notes land on that bar's chord tones",
+      "ok": true,
+      "detail": "{\"mel\":29,\"held\":19,\"on\":16,\"strength\":\"flow\"}"
+    },
+    {
+      "id": "S4b",
+      "name": "「帶去 01，一步步寫旋律」 opens 01's guided route on the same harmony and it walks to the end with a melody",
+      "ok": true,
+      "detail": "feel → timbre → phrase1 → phrase2 → sparkle → ending → done {\"backing\":2,\"lead\":16,\"tempo\":86}"
+    },
+    {
+      "id": "S6",
+      "name": "one click 「帶去 02 配和聲」: 02 opens the work with its strips (none marked edited) and three other harmonies for this melody; a version B takes one, A is still there",
+      "ok": true,
+      "detail": "{\"regions\":13,\"edited\":0,\"tab\":\"recipes\",\"cards\":[\"fit\",\"contrast\",\"surprise\"],\"key\":\"local-blh8vknhqj\"}"
+    },
+    {
+      "id": "S7",
+      "name": "the melody is identical (every note, id, curve) after 01 → 02, while auditioning three harmonies, after choosing one, and in both versions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S6b",
+      "name": "tapping 用這組 → 「做成新版本」 → 採用 adds a version and keeps the melody exact",
+      "ok": true,
+      "detail": "versions 2 → 3"
+    },
+    {
+      "id": "S8",
+      "name": "switching in and out of the 02 wizard keeps everything (the older harmonies stay as versions, the melody stays exact, the session can be resumed)",
+      "ok": true,
+      "detail": "{\"inWiz\":true,\"same\":true,\"versions\":3,\"wiz\":null,\"regions\":12,\"resume\":true}"
+    },
+    {
+      "id": "S9",
+      "name": "after a reload, both apps reopen their works with exactly the same notes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S10",
+      "name": "WAV (RIFF/WAVE), MIDI (MThd) and schema-valid WMF from both apps; 02 → 01 and 01 → 02 open with every melody note kept; 01 → 02 unedited round trip is semantically equal",
+      "ok": true,
+      "detail": "02 WAV 29.5 s peak 0.80, 01 WAV 31.4 s"
+    },
+    {
+      "id": "NT",
+      "name": "no chord symbols or theory words on the default screens of the whole journey (chord names appear only when 「顯示音名」 is on)",
+      "ok": true,
+      "detail": "8 screens checked"
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors in either app",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "notes": [
+    {
+      "chosen": [
+        "draw:週末散步",
+        "alchemy:異色：平行世界借色",
+        "feel:Velvet Groove",
+        "voice:絲絨"
+      ],
+      "s1": {
+        "step": "done",
+        "regions": 13,
+        "groove": "velvet",
+        "timbre": "絲絨",
+        "tempo": 108,
+        "title": "週末散步",
+        "len": 46080,
+        "save": "saved",
+        "key": "local-bisyvkfda2"
+      },
+      "s3": {
+        "locked": [
+          "harmony",
+          "bass"
+        ],
+        "regions": 13,
+        "known": true,
+        "groove": "velvet",
+        "tempo": 108,
+        "hash": "",
+        "notes": 117,
+        "key": "local-xw0uvkici3"
+      },
+      "s5": {
+        "mel": 29,
+        "held": 19,
+        "on": 16,
+        "strength": "flow"
+      },
+      "wz": [
+        "feel",
+        "timbre",
+        "phrase1",
+        "phrase2",
+        "sparkle",
+        "ending",
+        "done"
+      ],
+      "in02": {
+        "regions": 13,
+        "edited": 0,
+        "tab": "recipes",
+        "cards": [
+          "fit",
+          "contrast",
+          "surprise"
+        ],
+        "key": "local-blh8vknhqj"
+      },
+      "theoryAudit": [
+        {
+          "where": "02 wizard entries",
+          "hits": []
+        },
+        {
+          "where": "02 wizard draw",
+          "hits": []
+        },
+        {
+          "where": "02 wizard alchemy",
+          "hits": []
+        },
+        {
+          "where": "02 wizard feel",
+          "hits": []
+        },
+        {
+          "where": "02 wizard voice",
+          "hits": []
+        },
+        {
+          "where": "01 after hand-over",
+          "hits": []
+        },
+        {
+          "where": "01 wizard done",
+          "hits": []
+        },
+        {
+          "where": "02 back with the melody",
+          "hits": []
+        }
+      ]
+    }
+  ]
+}

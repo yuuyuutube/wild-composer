@@ -5,6 +5,7 @@ import { GrooveGlyph, TimbreGlyph } from '@core/ui/artGlyphs';
 import { grooveById } from '@core/domain/grooves';
 import { timbreById } from '@core/audio/patches';
 import { download, palette, usePalette } from '../app/palette';
+import { sendTo01 } from '../app/handoff';
 import { ENTRIES, canNext, current, type WizardEntry } from '../wizard/session';
 import type { Art, WizOption } from '../wizard/flow';
 import { CategoryGlyph, ChordGlyph, PerfGlyph } from './glyphs';
@@ -102,7 +103,8 @@ function Done({ onImport }: { onImport: () => void }) {
       <TextField class="wz-title" value={s.project.title} label="作品名稱" maxLength={80} onCommit={(v) => s.rename(v)} />
       <div class="wz-done-acts">
         <button type="button" class="big-act" onClick={async () => { const r = await s.exportWavFile('mix', s.grooveCfg.on, () => {}); download(r.name, r.blob); }}><Icon name="download" size={22} /><span>存成聲音檔</span></button>
-        <button type="button" class="big-act" onClick={() => { const f = s.exportMerged(); download(f.name, f.blob); }}><Icon name="arrowIn" size={22} /><span>帶回 01 畫旋律</span></button>
+        <button type="button" class="big-act" onClick={() => void sendTo01(s, 'free')} data-send01="free"><Icon name="arrowIn" size={22} /><span>帶去 01 畫旋律</span></button>
+        <button type="button" class="big-act" onClick={() => void sendTo01(s, 'guide')} data-send01="guide"><Icon name="hand" size={22} /><span>帶去 01，一步步寫旋律</span></button>
         <button type="button" class="big-act" disabled={!s.regions.some((r) => r.upper.length)} onClick={() => void s.bp.collectWork('all', 'full', s.project.title)} data-done="collect"><Icon name="heart" size={22} /><span>收藏這組和聲</span></button>
         <button type="button" class="big-act" disabled={(s.versions?.list.length ?? 1) >= 3} onClick={() => void s.wizardAnotherVersion()}><Icon name="layers" size={22} /><span>同一段旋律，再做一個版本</span></button>
         <button type="button" class="big-act" onClick={() => void s.startWizard('blank')}><Icon name="plus" size={22} /><span>再做一首</span></button>

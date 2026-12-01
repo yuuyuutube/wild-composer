@@ -15,7 +15,7 @@ import { RECIPES, recipeById, type Mood, type Recipe, type Style } from '../blue
 import { applyBlueprint, blueprintWork, captureBlueprint, realize, type Blueprint, type BpHarmonyRegion } from '../blueprint/blueprint';
 import { draw, type DrawCard, type DrawMode } from '../blueprint/draw';
 import { alchemy, takeCell, TOOLS, type Span, type ToolId, type Variant } from '../blueprint/alchemy';
-import { harmonyOnly, melodyNotes, regionsOf } from './ops';
+import { addVersion, harmonyOnly, melodyNotes, regionsOf, versionsOf } from './ops';
 import * as db from './db';
 import type { Palette } from './palette';
 
@@ -39,7 +39,7 @@ export interface AlchemyState {
 }
 
 /** How a blueprint goes into a work that already has music. */
-export type ApplyHow = 'replace' | 'append' | 'selection' | 'new';
+export type ApplyHow = 'version' | 'replace' | 'append' | 'selection' | 'new';
 export interface ApplyAsk { bp: Blueprint; label: string; exact: boolean }
 
 export class Blueprints {
@@ -171,7 +171,18 @@ export class Blueprints {
       return;
     }
     let res;
-    if (how === 'replace') res = applyBlueprint(p, a.bp, { at: 0, fill: p.lengthTicks, timbres });
+    if (how === 'version') {
+      // the current harmony becomes a version of its own; the new one goes into a new version
+      const withV = addVersion(p);
+      if (withV === p) { this.pal.say('已經有三個版本了：可以先刪一個，或選「換掉整段和聲」', 'info'); return; }
+      res = applyBlueprint(withV, a.bp, { at: 0, fill: p.lengthTicks, timbres });
+      if (!res.error) {
+        const v = versionsOf(res.project)!;
+        this.pal.propose({ kind: 'recipe', label: a.label, reason: `新的版本 ${v.list[v.active].name}；原本的和聲留在版本 ${v.list[0].name}，旋律不變`, project: res.project, focus: { start: 0, end: p.lengthTicks }, regionIds: res.regionIds });
+        await this.pal.loopAll();
+        return;
+      }
+    } else if (how === 'replace') res = applyBlueprint(p, a.bp, { at: 0, fill: p.lengthTicks, timbres });
     else if (how === 'append') {
       const end = Math.max(0, ...regionsOf(p).map((r) => r.start + r.dur));
       const at = Math.ceil(end / TICKS_PER_BAR) * TICKS_PER_BAR;

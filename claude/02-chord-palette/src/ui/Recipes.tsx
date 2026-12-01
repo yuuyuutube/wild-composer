@@ -134,6 +134,7 @@ export function ApplyAskDialog() {
   return (
     <Dialog open title={`「${a.label}」要怎麼放進來？`} onClose={() => s.bp.cancelAsk()} actions={<button type="button" class="pill" onClick={() => s.bp.cancelAsk()}>取消</button>}>
       <div class="ask-opts">
+        <button type="button" class="big-act export-card" disabled={(s.versions?.list.length ?? 1) >= 3} onClick={() => void s.bp.applyAs('version')} data-apply="version"><Icon name="layers" size={20} /><span><strong>做成新版本</strong><small>{(s.versions?.list.length ?? 1) >= 3 ? '已經有三個版本了' : '原本的和聲留著，可以隨時切回去比較'}</small></span></button>
         <button type="button" class="big-act export-card" onClick={() => void s.bp.applyAs('replace')} data-apply="replace"><Icon name="wash" size={20} /><span><strong>換掉整段和聲</strong><small>旋律不變；鎖住的格子留著</small></span></button>
         <button type="button" class="big-act export-card" onClick={() => void s.bp.applyAs('append')} data-apply="append"><Icon name="extend" size={20} /><span><strong>接在後面</strong><small>放在最後一格之後，作品需要時加長 {bars} 小節</small></span></button>
         <button type="button" class="big-act export-card" disabled={!s.target} onClick={() => void s.bp.applyAs('selection')} data-apply="selection"><Icon name="arrowIn" size={20} /><span><strong>只放進選取的格子</strong><small>{s.target ? '從這一格開始，放到選取的範圍為止' : '先在色帶上選一格'}</small></span></button>

@@ -13,6 +13,7 @@ import { WizardButton, WizardPanel, WizardStart } from './Wizard';
 import { ApplyAskDialog, Recipes } from './Recipes';
 import { Collection } from './Collection';
 import { BreedPanel, JourneyPanel } from './Explore';
+import { receiveHandoff } from '../app/handoff';
 
 type MobileTab = 'lib' | 'mix' | 'idea';
 
@@ -24,7 +25,8 @@ export function App() {
   // ./#guide (the homepage's 「引導創作」 link) opens 「帶我一步步做」
   useEffect(() => {
     const guide = () => { if (location.hash === '#guide' && !palette.wizard) setDlg('wizard'); };
-    void palette.init().then(guide);
+    // #handoff=… : a work sent from 01 (one click, same site)
+    void palette.init().then(async () => { if (!(await receiveHandoff(palette))) guide(); });
     window.addEventListener('hashchange', guide);
     return () => window.removeEventListener('hashchange', guide);
   }, []);

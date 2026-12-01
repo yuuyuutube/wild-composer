@@ -32,6 +32,7 @@ import { CardStrip } from './backingPanel';
 import { improv } from './improv';
 import { harmonyOf } from '../harmony/model';
 import { asNewWork, mergeIntoWork, suggestRoles } from '../harmony/importBacking';
+import { sendTo02 } from './handoff';
 
 const BAR = TICKS_PER_BAR;
 
@@ -363,7 +364,8 @@ export async function beginFrom02(s: Studio, text: string | ArrayBuffer) {
     const roles = suggestRoles(src);
     // melody voices from 02 come along as melody (editable), never as chords
     if (src.lengthTicks === 4 * BAR) { await st.loadAsNew({ ...asNewWork(src, roles), title: '我的小曲' }); return true; }
-    const res = mergeIntoWork(st.project, src, roles, src.lengthTicks < 4 * BAR ? 'loop' : 'cut');
+    // the 4-bar work is brand new: it takes the tempo chosen in 02 (nothing of hers is retimed)
+    const res = mergeIntoWork({ ...st.project, tempoBpm: src.tempoBpm }, src, roles, src.lengthTicks < 4 * BAR ? 'loop' : 'cut');
     if ('error' in res) { st.say(res.error, 'warn'); return false; }
     st.commit(res.project, '從 02 帶來');
     if (res.note) st.say(`${res.note}。原檔不變。`, 'info', 6000);
@@ -436,6 +438,7 @@ export function WizardPanel({ onExport }: { onExport: () => void }) {
         <div class="wizard-done">
           <button type="button" class="btn" onClick={() => (s.playing ? s.pause() : playWhole(s))}><Icon name={s.playing ? 'pause' : 'play'} size={18} /><span>{s.playing ? '暫停' : '再聽一次'}</span></button>
           <button type="button" class="btn" onClick={onExport}><Icon name="download" size={18} /><span>匯出聲音檔</span></button>
+          <button type="button" class="btn" onClick={() => void sendTo02(s)} data-send02><Icon name="chords" size={18} /><span>帶去 02 配和聲</span></button>
           <button type="button" class="btn" onClick={() => wizardBack(s)}><Icon name="undo" size={18} /><span>回上一步改</span></button>
           <button type="button" class="btn" onClick={() => startWizard(s)}><Icon name="dice" size={18} /><span>再做一首</span></button>
           <button type="button" class="btn btn-ink" onClick={() => wizardExit(s)}><Icon name="draw" size={18} /><span>自己繼續改</span></button>

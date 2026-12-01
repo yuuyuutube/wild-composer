@@ -519,3 +519,5 @@ h2, h3 { margin: 0; font-weight: 600; }
 .improv-pad:active { background: var(--vermilion); color: #fff; transform: translateY(1px); }
 .improv-ctl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--vermilion); display: inline-block; }
+.export-handoff { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; text-align: left; width: 100%; margin-top: 12px; padding: 12px 14px; }
+.export-handoff small { grid-column: 2; font-size: 12px; opacity: 0.75; font-weight: 400; }

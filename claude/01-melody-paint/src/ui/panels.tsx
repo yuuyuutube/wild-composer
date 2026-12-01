@@ -18,6 +18,7 @@ import { Dialog, IconButton, Panel, Pill, Segmented, Slider, Switch, TextField }
 import { Icon } from './icons';
 import { BarsGlyph, ExportGlyph, PitchSnapGlyph, RangeGlyph, TimbreGlyph, TimeGridGlyph, ZoomGlyph } from './artGlyphs';
 import { download, studio, useStudio } from './studio';
+import { sendTo02 } from './handoff';
 import { pigment } from './theme';
 
 /** Twelve-dot ring showing which pitch classes a palette allows. */
@@ -344,6 +345,9 @@ export function ExportDialog({ open, onClose }: { open: boolean; onClose: () => 
           <button type="button" class="btn" disabled={!!busy} onClick={() => { const f = s.exportWildFile(scoped ? 'melody' : 'all'); download(f.name, f.blob); setResult(`已匯出 ${f.name}${scoped ? '（只有旋律，不含伴奏）' : ''}`); }}><Icon name="download" size={18} /><span>下載 .wild.json</span></button>
         </div>
       </div>
+      <button type="button" class="btn export-handoff" disabled={!!busy || !p.notes.length} onClick={() => void sendTo02(s)} data-send02>
+        <Icon name="chords" size={18} /><span>帶去 02 配和聲</span><small>在和聲調色盤替這段旋律找和聲；這裡的作品不會變</small>
+      </button>
       {result && <p class="export-result" role="status">{result}</p>}
     </Dialog>
   );

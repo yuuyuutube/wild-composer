@@ -2,7 +2,8 @@
 import { useState } from 'preact/hooks';
 import { TextField } from '@core/ui/controls';
 import { Icon } from '@core/ui/icons';
-import { download, usePalette } from '../app/palette';
+import { usePalette } from '../app/palette';
+import { sendTo01 } from '../app/handoff';
 import { WORLDS } from '../blueprint/worlds';
 import { CARDS } from '../blueprint/surprise';
 import { DRAFTS, ENDING_NAMES, IMAGES, JUNCTION_NAMES, journeyLength, sectionLength, type Ending, type Junction } from '../blueprint/journey';
@@ -241,7 +242,7 @@ export function JourneyPanel() {
           </div>
           <div class="alc-foot">
             <button type="button" class="pill" onClick={() => void ex.listen('all')}><Icon name="play" size={16} />聽整段</button>
-            <button type="button" class="pill" onClick={() => { const f = s.exportMerged(); download(f.name, f.blob); }}><Icon name="arrowIn" size={16} />帶去 01 畫旋律</button>
+            <button type="button" class="pill" onClick={() => void sendTo01(s, 'free')}><Icon name="arrowIn" size={16} />帶去 01 畫旋律</button>
           </div>
         </>
       )}

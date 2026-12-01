@@ -15,6 +15,7 @@ import { CandidateBar, DicePanel, SketchPanel, StampPanel } from './inspirePanel
 import { BackingPanel } from './backingPanel';
 import { followHarmony } from '../harmony/guide';
 import { startWizard, WizardPanel } from './wizard';
+import { receiveHandoff } from './handoff';
 import { grooveById } from '../domain/grooves';
 import { studio, useStudio } from './studio';
 import { pigment } from './theme';
@@ -45,7 +46,8 @@ export function App() {
   // ./#guide (the homepage's 「引導創作」 link) opens the wizard's 「從哪裡開始？」 page
   useEffect(() => {
     const guide = () => { if (location.hash === '#guide' && !studio.wizard) void startWizard(studio); };
-    void studio.init().then(guide);
+    // #handoff=… : a work sent from 02 (one click, same site)
+    void studio.init().then(async () => { if (!(await receiveHandoff(studio))) guide(); });
     window.addEventListener('hashchange', guide);
     return () => window.removeEventListener('hashchange', guide);
   }, []);
