@@ -14,14 +14,25 @@ import { swatchById, type SwatchDef } from '@core/harmony/swatches';
 import { mixOptions } from '@core/harmony/mixer';
 import { SKETCHES, buildSketch } from '@core/harmony/sketches';
 import { CATEGORY_NAMES, type Category } from '@core/harmony/context';
-import { harmonyOf, makeRegion, putRegion, snapOf, type HarmonyRegion } from '@core/harmony/model';
+import { harmonyOf, makeRegion, putRegion, snapOf, withHarmony, type HarmonyRegion } from '@core/harmony/model';
+import { recipeById } from '../blueprint/recipes';
+import { applyBlueprint, realize } from '../blueprint/blueprint';
+import { drawForMelody, drawRandom, TENDENCY_NAMES } from '../blueprint/draw';
+import { alchemy, TOOLS, type ToolId } from '../blueprint/alchemy';
+import { captureBlueprint } from '../blueprint/blueprint';
+import { breed, startNode, NO_LOCKS } from '../blueprint/breed';
+import { drawCard, type CardId } from '../blueprint/surprise';
+import { enterWorld, WORLDS } from '../blueprint/worlds';
+import { ENDING_NAMES, JUNCTION_NAMES, journeyOf, materialize, newSection, type Ending, type Journey, type Junction } from '../blueprint/journey';
 import type { PerfId } from '@core/harmony/performance';
 import {
   applySketch, editRegion, melodyNotes, place, regionForSwatch, regionFromCandidate, regionsOf, setVoiceTimbre, suggestFor,
   type Span,
 } from '../app/ops';
 
-export type StepKind = 'start' | 'feel' | 'voice' | 'colour' | 'shape' | 'play' | 'ending' | 'done';
+export type StepKind = 'start' | 'feel' | 'voice' | 'colour' | 'shape' | 'play' | 'ending' | 'done'
+  // Phase 2.1 journeys
+  | 'draw' | 'blind' | 'fit' | 'alchemy' | 'collect' | 'breed' | 'surprise' | 'world' | 'journey' | 'bridge' | 'finale' | 'mutate';
 
 /** What an option's picture shows (drawn by the UI from real data). */
 export type Art =
@@ -30,7 +41,9 @@ export type Art =
   | { kind: 'chord'; color: string; upper: number[]; bass: number | null; cat?: Category }
   | { kind: 'perf'; perf: PerfId }
   | { kind: 'sketch'; id: string; colors: string[] }
-  | { kind: 'entry'; icon: string };
+  | { kind: 'entry'; icon: string }
+  | { kind: 'recipe'; cells: Array<{ start: number; dur: number; color: string; upper: number[]; bass: number | null }>; length: number; tag?: string }
+  | { kind: 'blind'; n: number };
 
 export interface WizOption {
   id: string;
@@ -45,6 +58,10 @@ export interface WizOption {
   groove?: { on: boolean; preset?: string; bpm?: number };
   /** Jump: e.g. a sketch fills every colour step at once. */
   jumpTo?: StepKind;
+  /** Something to do on 「下一步」 besides committing the result. */
+  action?: 'collect';
+  /** Said after choosing (e.g. the name behind a blind pick). */
+  reveal?: string;
 }
 
 export interface StepDef {
@@ -65,9 +82,40 @@ export interface FlowCtx {
   seed: number;
   page: number;
   privates?: SwatchDef[];
+  /** Keep the work's tempo when choosing drums (journeys that started from a recipe). */
+  keepTempo?: boolean;
 }
 
 const BAR = TICKS_PER_BAR;
+
+/** Phase 2.1 journeys: each is a route of steps; the words live here so a story version can swap them. */
+export function journeySteps(entry: string): StepDef[] | null {
+  const done: StepDef = { kind: 'done', ask: '完成了。要怎麼留下它？', name: '完成', pages: 1 };
+  const feel: StepDef = { kind: 'feel', ask: '要不要加上鼓？', name: '鼓點', pages: 2 };
+  const voice: StepDef = { kind: 'voice', ask: '和聲用什麼聲音？', name: '音色', pages: 2 };
+  const alc: StepDef = { kind: 'alchemy', ask: '想讓它往哪裡變？', name: '改造', pages: 3 };
+  switch (entry) {
+    case 'noidea': return [{ kind: 'draw', ask: '先聽聽看，喜歡哪一組？', name: '抽和聲', pages: 4 }, alc, feel, voice, done];
+    case 'mymelody': return [{ kind: 'fit', ask: '你的旋律下面，哪一組最像你想要的？', name: '找和聲', pages: 3 }, { ...alc, ask: '鎖住喜歡的格子，其他的再改一改', name: '鎖與改' }, voice, done];
+    case 'taste': return [{ kind: 'blind', ask: '只用耳朵選：哪一個讓你想再聽一次？', name: '盲聽', pages: 4 }, { kind: 'collect', ask: '要把它收進你的收藏嗎？', name: '收藏', pages: 1 }, alc, { kind: 'breed', ask: '從它長出三個孩子，挑一個', name: '育種', pages: 3 }, done];
+    case 'story': return [
+      { kind: 'draw', ask: '先選一個開場', name: '開場', pages: 4 },
+      { kind: 'journey', ask: '接下來的旅程往哪裡走？', name: '段落', pages: 3 },
+      { kind: 'bridge', ask: '段落之間怎麼接？', name: '交界', pages: 1 },
+      { kind: 'finale', ask: '最後怎麼結束？', name: '結尾', pages: 1 },
+      done,
+    ];
+    case 'weird': return [
+      { kind: 'draw', ask: '先抽一個骨架', name: '骨架', pages: 4 },
+      { kind: 'surprise', ask: '翻一張驚喜卡', name: '驚喜', pages: 3 },
+      { kind: 'mutate', ask: '再大膽一點？', name: '變異', pages: 3 },
+      { kind: 'world', ask: '把它放到哪個世界？', name: '世界', pages: 3 },
+      { kind: 'collect', ask: '要收藏這個實驗嗎？', name: '收藏', pages: 1 },
+      done,
+    ];
+    default: return null;
+  }
+}
 
 /** The steps for a work of this length (one colour step per bar except the last). */
 export function stepsFor(p: Project): StepDef[] {
@@ -100,10 +148,11 @@ function feelOptions(p: Project, c: FlowCtx): WizOption[] {
   while (ids.length < 3 && fill.length) ids.push(fill.shift()!);
   const out: WizOption[] = ids.slice(0, 3).map((id) => {
     const g = grooveById(id)!;
-    const bpm = Math.min(110, Math.max(64, g.suggestedBpm));
+    const bpm = c.keepTempo ? p.tempoBpm : Math.min(110, Math.max(64, g.suggestedBpm));
     return { id: `g:${id}`, name: g.name, hint: g.feel, art: { kind: 'groove', preset: id }, result: withGroove({ ...p, tempoBpm: bpm }, { on: true, preset: id }), listen: { kind: 'groove' }, groove: { on: true, preset: id, bpm } };
   });
-  out.push({ id: 'g:none', name: '不要鼓，慢一點', hint: '只有和聲，像在房間裡慢慢彈', art: { kind: 'groove', preset: null }, result: withGroove({ ...p, tempoBpm: 72 }, { on: false }), listen: { kind: 'loop' }, groove: { on: false, bpm: 72 } });
+  if (c.keepTempo) out.push({ id: 'g:none', name: '不要鼓', hint: '只有和聲', art: { kind: 'groove', preset: null }, result: withGroove(p, { on: false }), listen: { kind: 'loop' }, groove: { on: false } });
+  else out.push({ id: 'g:none', name: '不要鼓，慢一點', hint: '只有和聲，像在房間裡慢慢彈', art: { kind: 'groove', preset: null }, result: withGroove({ ...p, tempoBpm: 72 }, { on: false }), listen: { kind: 'loop' }, groove: { on: false, bpm: 72 } });
   return out;
 }
 
@@ -230,9 +279,164 @@ function endingOptions(p: Project, step: StepDef, c: FlowCtx): WizOption[] {
   return opts;
 }
 
+// ── Phase 2.1 journeys ──
+
+const recipeArt = (p: Project, tag?: string): Art => ({ kind: 'recipe', cells: regionsOf(p).map((r) => ({ start: r.start, dur: r.dur, color: r.upper.length ? r.swatch.color : '#F6F2EA', upper: r.upper, bass: r.bass })), length: p.lengthTicks, tag });
+
+/** The work with a recipe: on a blank canvas it sets length, tempo and timbre; under a melody it loops to the melody's length. */
+export function recipeResult(p: Project, id: string, transpose = 0): Project {
+  const bp = realize(recipeById(id)!, { transpose });
+  if (melodyNotes(p).length) return applyBlueprint(p, bp, { at: 0, fill: p.lengthTicks, timbres: true }).project;
+  const blank: Project = { ...p, title: p.title.startsWith('未命名') ? bp.name : p.title, lengthTicks: bp.lengthTicks, notes: [], extensions: { ...(p.extensions ?? {}) } };
+  const cleared = harmonyOf(p) ? withHarmony(blank, { ...harmonyOf(p)!, regions: [] }) : blank;
+  return applyBlueprint(cleared, bp, { at: 0, tempo: true, timbres: true, grow: true }).project;
+}
+
+function drawStepOptions(p: Project, c: FlowCtx, blind: boolean): WizOption[] {
+  const seen: string[] = [];
+  let cards = drawRandom({ mode: 'random', seed: c.seed });
+  for (let k = 0; k < c.page; k++) { seen.push(...cards.map((x) => x.recipeId)); cards = drawRandom({ mode: 'random', seed: c.seed + (k + 1) * 7919, exclude: seen }); }
+  return cards.map((card, i) => {
+    const r = recipeById(card.recipeId)!;
+    const q = recipeResult(p, r.id, card.transpose);
+    return blind
+      ? { id: `b:${r.id}`, name: ['一', '二', '三'][i], hint: '', art: { kind: 'blind', n: i + 1 }, result: q, listen: { kind: 'loop' }, reveal: `剛剛選的是「${r.name}」` }
+      : { id: `d:${r.id}`, name: r.name, hint: `${r.lengthTicks / TICKS_PER_BAR} 小節`, art: recipeArt(q), result: q, listen: { kind: 'loop' } };
+  });
+}
+
+function fitStepOptions(p: Project, c: FlowCtx): WizOption[] {
+  const seen: string[] = [];
+  let r = drawForMelody(p, { mode: 'melody', seed: c.seed });
+  for (let k = 0; k < c.page; k++) { seen.push(...r.cards.map((x) => x.recipeId)); r = drawForMelody(p, { mode: 'melody', seed: c.seed + k + 1, exclude: seen }); }
+  return r.cards.map((card) => {
+    const rec = recipeById(card.recipeId)!;
+    const q = recipeResult(p, rec.id, card.transpose);
+    return { id: `f:${rec.id}:${card.transpose}`, name: rec.name, hint: card.reason, art: recipeArt(q, card.tendency ? TENDENCY_NAMES[card.tendency] : undefined), result: q, listen: { kind: 'loop' } };
+  });
+}
+
+/** Three tools per page; each option is that tool's first real variant on the whole piece (locked strips stay). */
+const ALCHEMY_PAGES: Array<Array<[ToolId, string]>> = [
+  [['density', 'density:+1'], ['foreign', 'foreign:borrowed'], ['gravity', 'gravity:third']],
+  [['clear', 'clear:air'], ['suspense', 'suspense:avoid'], ['detour', 'detour:dom']],
+  [['wild', 'wild:2:0'], ['reverse', 'reverse:swap'], ['smooth', 'smooth:bold']],
+];
+
+function alchemyStepOptions(p: Project, c: FlowCtx): WizOption[] {
+  const a = p.assistance;
+  const opts: WizOption[] = [];
+  for (const [tool, want] of ALCHEMY_PAGES[c.page % ALCHEMY_PAGES.length]) {
+    const r = alchemy(p, { start: 0, end: p.lengthTicks }, tool, { seed: c.seed, home: a.rootPitchClass, minor: a.scaleIntervals.includes(3) && !a.scaleIntervals.includes(4) });
+    const v = r.variants.find((x) => x.id === want) ?? r.variants[0];
+    if (!v) continue;
+    const t = TOOLS.find((x) => x.id === tool)!;
+    opts.push({ id: `a:${v.id}`, name: `${t.name}：${v.name}`, hint: v.hint, art: recipeArt(v.project), result: v.project, listen: { kind: 'loop' } });
+  }
+  return opts;
+}
+
+function breedStepOptions(p: Project, c: FlowCtx): WizOption[] {
+  const bp = captureBlueprint(p, { start: 0, end: p.lengthTicks }, p.title, { kind: 'work' });
+  if (!bp || !bp.regions.some((r) => r.upper.length)) return [];
+  const strength = ([1, 2, 3] as const)[c.page % 3];
+  const { children } = breed(startNode(bp, p.title), strength, c.seed + c.page, NO_LOCKS, p.assistance.rootPitchClass);
+  return children.map((n, i) => {
+    const q = applyBlueprint(p, n.blueprint, { at: 0, fill: p.lengthTicks }).project;
+    return { id: `br:${i}:${c.page}`, name: ['孩子一', '孩子二', '孩子三'][i], hint: `${['改一點點', '改幾格', '大幅改變'][strength - 1]}：${n.hint ?? ''}`, art: recipeArt(q), result: q, listen: { kind: 'loop' } };
+  });
+}
+
+function surpriseStepOptions(p: Project, c: FlowCtx): WizOption[] {
+  const out: WizOption[] = [];
+  const tried: CardId[] = [];
+  for (let k = 0; k < 6 && out.length < 3; k++) {
+    const r = drawCard(p, c.seed + c.page * 31 + k, p.assistance.rootPitchClass, tried);
+    tried.push(r.card.id);
+    if (r.project) out.push({ id: `sp:${r.card.id}`, name: r.card.name, hint: r.card.hint, art: recipeArt(r.project), result: r.project, listen: { kind: 'loop' } });
+  }
+  return out;
+}
+
+function mutateStepOptions(p: Project, c: FlowCtx): WizOption[] {
+  const a = p.assistance;
+  const strength = ([2, 3, 3] as const)[c.page % 3];
+  const r = alchemy(p, { start: 0, end: p.lengthTicks }, 'wild', { seed: c.seed + c.page * 97, home: a.rootPitchClass, minor: false, strength });
+  return r.variants.map((v) => ({ id: `mu:${v.id}`, name: v.name, hint: v.hint, art: recipeArt(v.project), result: v.project, listen: { kind: 'loop' } }));
+}
+
+function worldStepOptions(p: Project, c: FlowCtx): WizOption[] {
+  if (!harmonyOf(p)) return [];
+  return WORLDS.slice((c.page % 3) * 3, (c.page % 3) * 3 + 3).map((w) => {
+    const q = enterWorld(p, w).project;
+    return { id: `w:${w.id}`, name: w.name, hint: w.hint, art: { kind: 'timbre', timbre: w.harmony }, result: q, listen: { kind: 'loop' }, groove: { on: w.groove.on, preset: w.groove.preset } };
+  });
+}
+
+const STORY_SHAPES: Array<{ draft: string; names: string[]; pick: (seed: number) => number }> = [
+  { draft: 'trip', names: ['開場', '發展', '回到最初'], pick: () => 0 },
+  { draft: 'shadow', names: ['明亮', '曖昧', '異色的明亮'], pick: () => 1 },
+  { draft: 'bloom', names: ['少少的', '加入色彩', '開闊'], pick: () => 2 },
+];
+
+function journeyStepOptions(p: Project, c: FlowCtx): WizOption[] {
+  const open = captureBlueprint(p, { start: 0, end: p.lengthTicks }, '開場', { kind: 'work' });
+  if (!open) return [];
+  const used = new Set<string>();
+  const src = open.source.id;
+  if (src) used.add(src);
+  return STORY_SHAPES.map((shape, k) => {
+    const ideas = drawRandom({ mode: 'random', seed: c.seed + c.page * 131 + k * 17, exclude: [...used] }).map((x) => x.recipeId);
+    ideas.forEach((x) => used.add(x));
+    const mid = realize(recipeById(ideas[0])!, { tempo: p.tempoBpm });
+    // A′: the opening again for a 「回到最初」 shape, otherwise a third colour
+    const last = shape.draft === 'trip' ? open : realize(recipeById(ideas[1])!, { tempo: p.tempoBpm });
+    const j: Journey = { version: 1, ending: 'keep', sections: [newSection(shape.names[0], open), newSection(shape.names[1], mid), newSection(shape.names[2], last)] };
+    const q = materialize({ ...p, lengthTicks: TICKS_PER_BAR }, j);
+    return { id: `j:${shape.draft}:${c.page}`, name: shape.names.join(' → '), hint: `${mid.name}${shape.draft === 'trip' ? '，再回到開場' : `、${last.name}`}`, art: recipeArt(q), result: q, listen: { kind: 'loop' } };
+  });
+}
+
+function bridgeStepOptions(p: Project): WizOption[] {
+  const j = journeyOf(p);
+  if (!j) return [];
+  return (['direct', 'smooth', 'space'] as Junction[]).map((k) => {
+    const q = materialize(p, { ...j, sections: j.sections.map((x) => ({ ...x, junction: k })) });
+    return { id: `jn:${k}`, name: JUNCTION_NAMES[k], hint: k === 'direct' ? '一段結束，下一段馬上開始' : k === 'smooth' ? '每段最後半小節，先往下一段靠過去' : '每段最後半小節安靜下來', art: recipeArt(q), result: q, listen: { kind: 'loop' } };
+  });
+}
+
+function finaleStepOptions(p: Project): WizOption[] {
+  const j = journeyOf(p);
+  if (!j) return [];
+  return (['home', 'space', 'hang', 'keep'] as Ending[]).map((k) => {
+    const q = materialize(p, { ...j, ending: k });
+    return { id: `fe:${k}`, name: ENDING_NAMES[k], hint: k === 'home' ? '最後一格回到家' : k === 'space' ? '最後半小節留白' : k === 'hang' ? '停在懸著的地方' : '最後一格不變', art: recipeArt(q), result: q, listen: { kind: 'loop' } };
+  });
+}
+
+function collectStepOptions(): WizOption[] {
+  return [
+    { id: 'k:yes', name: '收藏它', hint: '放進「收藏」，以後隨時可以再用', art: { kind: 'entry', icon: 'heart' }, result: null, listen: { kind: 'loop' }, action: 'collect' },
+    { id: 'k:no', name: '先不要', hint: '直接往下走', art: { kind: 'entry', icon: 'right' }, result: null, listen: { kind: 'loop' } },
+  ];
+}
+
 /** Options for a step. Pure: the same work, step, seed and page give the same options. */
 export function optionsFor(p: Project, step: StepDef, c: FlowCtx, selected: string | null = null): WizOption[] {
   switch (step.kind) {
+    case 'draw': return drawStepOptions(p, c, false);
+    case 'blind': return drawStepOptions(p, c, true);
+    case 'fit': return fitStepOptions(p, c);
+    case 'alchemy': return alchemyStepOptions(p, c);
+    case 'collect': return collectStepOptions();
+    case 'breed': return breedStepOptions(p, c);
+    case 'surprise': return surpriseStepOptions(p, c);
+    case 'mutate': return mutateStepOptions(p, c);
+    case 'world': return worldStepOptions(p, c);
+    case 'journey': return journeyStepOptions(p, c);
+    case 'bridge': return bridgeStepOptions(p);
+    case 'finale': return finaleStepOptions(p);
     case 'feel': return feelOptions(p, c);
     case 'voice': return voiceOptions(p, c);
     case 'colour': return colourOptions(p, step, c);

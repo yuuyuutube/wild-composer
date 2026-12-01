@@ -12,7 +12,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "e2e": "node scripts/e2e.mjs",
-    "e2e:wizard": "node scripts/e2e-wizard.mjs"
+    "e2e:wizard": "node scripts/e2e-wizard.mjs",
+    "e2e:2.1": "node scripts/e2e-2.1.mjs"
   },
   "dependencies": {
     "ajv": "8.17.1",

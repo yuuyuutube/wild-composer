@@ -10,6 +10,8 @@ import { usePalette } from '../app/palette';
 import { CategoryGlyph, ChordGlyph, SketchGlyph } from './glyphs';
 import { isLight } from './Library';
 import { NAME_OF_PC } from './theory';
+import { Alchemy } from './Alchemy';
+import { DeepTools, SurpriseSection, WorldsSection } from './Explore';
 
 const MODES: Array<{ id: Mode; name: string; hint: string }> = [
   { id: 'greenhouse', name: '溫室', hint: '照顧旋律和色票，給穩定與柔和的選擇' },
@@ -28,6 +30,10 @@ export function Drawer() {
         <button type="button" class="big-act" onClick={() => void s.drawCard()}><Icon name="dice" size={22} /><span>抽一張</span></button>
       </div>
       <button type="button" class="wide-act" onClick={() => void s.recolourAll()} disabled={!s.regions.length}><Icon name="wash" size={20} /><span>整段重新配色</span></button>
+      <Alchemy />
+      <SurpriseSection />
+      <WorldsSection />
+      <DeepTools />
 
       {sg && (
         <div class="suggest" aria-label="搭配候選">

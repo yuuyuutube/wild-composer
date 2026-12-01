@@ -10,6 +10,9 @@ import { Drawer } from './Drawer';
 import { Transport } from './Transport';
 import { ConfirmDialog, ExportDialog, ImportDialog, WorksDialog } from './dialogs';
 import { WizardButton, WizardPanel, WizardStart } from './Wizard';
+import { ApplyAskDialog, Recipes } from './Recipes';
+import { Collection } from './Collection';
+import { BreedPanel, JourneyPanel } from './Explore';
 
 type MobileTab = 'lib' | 'mix' | 'idea';
 
@@ -61,19 +64,19 @@ export function App() {
       </header>
 
       <main class="cp-main">
-        <aside class="cp-lib"><Library /></aside>
+        <aside class="cp-lib"><LeftPanel /></aside>
         <div class="cp-center">
           <VersionBar />
           <Band />
           {s.candidate?.kind !== 'wizard' && <CandidateBar />}
           {empty && !s.target && !s.wizard && <StartCard onImport={() => setDlg('import')} onWizard={() => setDlg('wizard')} />}
-          <div class="cp-mix">{s.wizard ? <WizardPanel onImport={() => setDlg('import')} /> : <Mixer />}</div>
+          <div class="cp-mix">{s.wizard ? <WizardPanel onImport={() => setDlg('import')} /> : s.ex.panel === 'breed' ? <BreedPanel /> : s.ex.panel === 'journey' ? <JourneyPanel /> : <Mixer />}</div>
         </div>
         <aside class="cp-idea"><Drawer /></aside>
       </main>
 
       <nav class="cp-tabs" aria-label="切換">
-        {([['lib', '色票', 'library'], ['mix', '調色', 'sliders'], ['idea', '靈感', 'sparkle']] as const).map(([id, name, icon]) => (
+        {([['lib', '素材', 'library'], ['mix', '調色', 'sliders'], ['idea', '靈感', 'sparkle']] as const).map(([id, name, icon]) => (
           <button type="button" class={`cp-tab${tab === id ? ' is-active' : ''}`} aria-pressed={tab === id} onClick={() => setTab(id)}><Icon name={icon} size={20} /><span>{name}</span></button>
         ))}
       </nav>
@@ -84,9 +87,26 @@ export function App() {
       <ImportDialog open={dlg === 'import'} onClose={() => setDlg(null)} />
       <ExportDialog open={dlg === 'export'} onClose={() => setDlg(null)} />
       <WizardStart open={dlg === 'wizard'} onClose={() => setDlg(null)} onImport={() => setDlg('import')} />
+      <ApplyAskDialog />
       <ConfirmDialog />
       {s.notice && <Toast key={s.notice.id} text={s.notice.text} kind={s.notice.kind} />}
       {s.audio === 'error' && <div class="toast is-error" role="alert">這個瀏覽器無法發出聲音</div>}
+    </div>
+  );
+}
+
+/** Left side: paint chips, the progression library, or the collection. */
+function LeftPanel() {
+  const s = usePalette();
+  const t = s.bp.libTab;
+  return (
+    <div class="left-panel">
+      <div class="left-tabs" role="tablist" aria-label="素材">
+        {([['chips', '色票'], ['recipes', '配方'], ['mine', '收藏']] as const).map(([id, name]) => (
+          <button type="button" role="tab" aria-selected={t === id} class={`left-tab${t === id ? ' is-active' : ''}`} onClick={() => s.bp.setLibTab(id)} data-lefttab={id}>{name}</button>
+        ))}
+      </div>
+      {t === 'chips' ? <Library /> : t === 'recipes' ? <Recipes /> : <Collection />}
     </div>
   );
 }
@@ -102,6 +122,7 @@ function StartCard({ onImport, onWizard }: { onImport: () => void; onWizard: () 
   return (
     <div class="start-card">
       <button type="button" class="big-act big-act-ink" onClick={onWizard}><Icon name="hand" size={22} /><span>帶我一步步做</span></button>
+      <button type="button" class="big-act" onClick={() => { s.bp.setLibTab('recipes'); void s.bp.drawCards('random'); }} data-start="draw"><Icon name="dice" size={22} /><span>今天沒有靈感：抽三組和聲</span></button>
       <button type="button" class="big-act" onClick={() => s.selectSlotAt(0)}><Icon name="arrowIn" size={22} /><span>從第一格開始</span></button>
       <button type="button" class="big-act" onClick={onImport}><Icon name="upload" size={22} /><span>帶入 01 的旋律</span></button>
       <button type="button" class="big-act" onClick={async () => { await s.openImported(demoWork()); s.selectRegion(null); }}><Icon name="play" size={22} /><span>試玩一段</span></button>

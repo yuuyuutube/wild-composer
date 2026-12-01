@@ -1,0 +1,191 @@
+{
+  "when": "2026-12-01T15:10:05.711Z",
+  "results": [
+    {
+      "id": "2/7",
+      "name": "40 recipes listed; one tap plays a whole recipe (first sound after opening the page)",
+      "ok": true,
+      "detail": "723 ms from page load (headless Chrome)"
+    },
+    {
+      "id": "3.1",
+      "name": "one strip of a card plays just that chord; the work is not touched",
+      "ok": true,
+      "detail": "rc:P11:1"
+    },
+    {
+      "id": "8",
+      "name": "three different recipes; keep one + reroll keeps it and replaces the others; 上一輪 returns; the work is unchanged",
+      "ok": true,
+      "detail": "P19,P23,P25 → P19,P27,P26"
+    },
+    {
+      "id": "3/6",
+      "name": "P12 goes in as Fmaj7 | E7 | Am7 ×2 | Gm7 C7 (5 bars, its tempo), one undo step",
+      "ok": true,
+      "detail": "{\"len\":19200,\"bpm\":90,\"regs\":[[0,1,\"Fmaj7\"],[1,1,\"E7\"],[2,2,\"Am7\"],[4,0.5,\"Gm7\"],[4.5,0.5,\"C7\"]],\"undo\":\"套用「都會迴廊」\"}"
+    },
+    {
+      "id": "6b",
+      "name": "a placed recipe is editable; the library recipe itself never changes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "10",
+      "name": "all ten alchemy tools offer ≥ 2 real variants on P08",
+      "ok": true,
+      "detail": "{\"density\":2,\"clear\":3,\"smooth\":2,\"foreign\":4,\"gravity\":3,\"detour\":4,\"suspense\":4,\"reverse\":3,\"release\":2,\"wild\":3}"
+    },
+    {
+      "id": "13",
+      "name": "accepting a variant is one undo step; undo restores, redo reproduces it exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "12",
+      "name": "a locked strip and a locked bass keep their exact events in every variant; all locked → no change, with a note",
+      "ok": true,
+      "detail": "{\"ok\":true,\"tried\":15,\"none\":true}"
+    },
+    {
+      "id": "15",
+      "name": "previewing a variant writes no history; a hand edit makes the open variants stale",
+      "ok": true,
+      "detail": "{\"candInHist\":true,\"stale\":true}"
+    },
+    {
+      "id": "9",
+      "name": "reference melody: 貼合/對比/意外 are three different harmonies; melody notes, strokes, curves and tempo stay exact",
+      "ok": true,
+      "detail": "{\"tags\":[\"fit\",\"contrast\",\"surprise\"],\"distinct\":3,\"melInCand\":true,\"after\":true,\"strokes\":true,\"tempo\":true,\"keepLen\":true}"
+    },
+    {
+      "id": "16",
+      "name": "collection: save / rename / copy; survives reload and deleting the source work; backup restores exact events",
+      "ok": true,
+      "detail": "{\"n\":2,\"same\":true,\"restored\":true}"
+    },
+    {
+      "id": "17a",
+      "name": "今天完全沒有靈感: draw → 改造 → 鼓點 → 音色 → done, a real piece",
+      "ok": true,
+      "detail": "draw>alchemy>feel>voice>done"
+    },
+    {
+      "id": "17c",
+      "name": "我想探索自己的音樂品味: blind → collect → 改造 → 育種 → done (the collect step really saves)",
+      "ok": true,
+      "detail": "blind>collect>alchemy>breed>done saved=3"
+    },
+    {
+      "id": "17b",
+      "name": "我有一段喜歡的旋律: import → 三組 → 鎖與改 → 音色 → done; the locked strip and every melody note are kept",
+      "ok": true,
+      "detail": "mymelody fit>alchemy>voice>done {\"lockedFirst\":true,\"mel\":true}"
+    },
+    {
+      "id": "18",
+      "name": "換一批 / 跳過 / 上一步 / 離開 / 繼續上次 all work; a free edit made in between is kept, the options rebuild from it",
+      "ok": true,
+      "detail": "{\"step\":\"alchemy\",\"n\":3}"
+    },
+    {
+      "id": "19",
+      "name": "previews and playback share one transport: each new preview replaces the last; stop stops everything",
+      "ok": true,
+      "detail": "{\"a\":true,\"b\":true,\"c\":true,\"stopped\":true}"
+    },
+    {
+      "id": "20",
+      "name": "02 P11 harmony-only WMF plays in 01 1.2 as a backing with a known guide; notes unchanged; E7 keeps G#, C7 keeps Bb",
+      "ok": true,
+      "detail": "{\"n\":4,\"core\":[[0,4,5,9],[2,4,8,11],[0,4,7,9],[0,4,7,10]]}"
+    },
+    {
+      "id": "22",
+      "name": "P05 in 01: the guide bass follows the real stepping line C B A G F E D G (slash chords are not re-guessed)",
+      "ok": true,
+      "detail": "[0,11,9,7,5,4,2,7]"
+    },
+    {
+      "id": "21",
+      "name": "01 melody → 02 + recipe → merged WMF → 01: melody exact and editable, harmony locked as backing → back in 02 with its strips",
+      "ok": true,
+      "detail": "{\"regions\":2,\"edited\":0,\"sent\":2,\"kept\":true,\"editable\":true}"
+    },
+    {
+      "id": "24",
+      "name": "both shared fixtures: import → export without edits is semantically equal (decimal pitch, curves, rests, extensions)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "27",
+      "name": "broken JSON / unknown version refused; a wrong collection backup is refused; the open work is untouched",
+      "ok": true,
+      "detail": "{\"a\":false,\"b\":false,\"same\":true} 不是和聲收藏的備份檔"
+    },
+    {
+      "id": "28",
+      "name": "harmony-only and merged WMF validate; MIDI and WAV render (no candidate in the file)",
+      "ok": true,
+      "detail": "{\"midi\":525,\"sec\":15.085578231292518,\"peak\":0.36939337849617004}"
+    },
+    {
+      "id": "29",
+      "name": "save → reopen: the same concrete notes (nothing recomputed)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "33",
+      "name": "the first six surprise cards each give a real preview on P14",
+      "ok": true,
+      "detail": "{\"bright-sad\":true,\"fake-home\":true,\"do-nothing\":true,\"stranger\":true,\"one-note\":true,\"no-ground\":true}"
+    },
+    {
+      "id": "34",
+      "name": "four worlds keep every chord pitch set and boundary; their playing and drums differ; 原本的 returns",
+      "ok": true,
+      "detail": "{\"bar\":{\"same\":true,\"onsets\":40,\"groove\":true},\"velvet\":{\"same\":true,\"onsets\":60,\"groove\":true},\"dream\":{\"same\":true,\"onsets\":20,\"groove\":false},\"odd\":{\"same\":true,\"onsets\":120,\"groove\":true}}"
+    },
+    {
+      "id": "32",
+      "name": "breeding: three children, a second generation, back to the ancestor; nodes are playable snapshots",
+      "ok": true,
+      "detail": "{\"g1\":3,\"g2\":3,\"depth\":3,\"backAtRoot\":true,\"heard\":true,\"nodes\":7}"
+    },
+    {
+      "id": "35",
+      "name": "journey: three sections on one timeline, reorder + undo, a smooth junction, exported as one valid harmony file",
+      "ok": true,
+      "detail": "{\"before\":76800,\"sections\":3,\"moved\":true,\"undone\":true,\"overlap\":false,\"unique\":true}"
+    },
+    {
+      "id": "36",
+      "name": "P1 journeys: 有故事的音樂 and 奇怪的實驗 walk to the end; leaving keeps the music for free editing",
+      "ok": true,
+      "detail": "draw>journey>bridge>finale>done | draw>surprise>mutate>world>collect>done"
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors (desktop)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "31",
+      "name": "phone: draw, play, use and alchemy by tapping; buttons ≥ 36 px, tools ≥ 40 px; no sideways scroll",
+      "ok": true,
+      "detail": "{\"n\":4,\"cand\":\"alchemy\",\"w\":390} use 38px tool 65×55"
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors (phone)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

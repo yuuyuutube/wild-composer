@@ -15,6 +15,7 @@ import { BassGlyph, ChordGlyph, PerfGlyph, SpreadGlyph, ThickGlyph } from './gly
 import { isLight } from './Library';
 import { noteName } from './theory';
 import { SaveSwatchDialog } from './dialogs';
+import { BassLockGlyph } from './bpGlyphs';
 
 const SPREADS: Array<{ id: Spread; name: string }> = [
   { id: 'close', name: '靠近' },
@@ -91,6 +92,7 @@ export function Mixer() {
           <IconButton icon="copy" label="重複到後面" size="sm" onClick={() => s.duplicateSel()} />
           <IconButton icon="fliph" label="分成兩格" size="sm" onClick={() => s.splitSel()} />
           <IconButton icon="pin" label={r.locked ? '解開鎖定' : '鎖住（整段重新配色和底稿不會改它）'} size="sm" active={!!r.locked} pressed={!!r.locked} onClick={() => s.toggleLock()} />
+          {r.bass !== null && <button type="button" class={`ibtn ibtn-sm${(r as { bassLock?: boolean }).bassLock ? ' is-active' : ''}`} aria-pressed={!!(r as { bassLock?: boolean }).bassLock} aria-label={(r as { bassLock?: boolean }).bassLock ? '解開低音' : '鎖住低音（煉金和育種不會改它）'} title={(r as { bassLock?: boolean }).bassLock ? '解開低音' : '鎖住低音'} onClick={() => s.bp.toggleBassLock()}><BassLockGlyph on={!!(r as { bassLock?: boolean }).bassLock} /></button>}
           {!rest && <IconButton icon="heart" label="收藏成我的色票" size="sm" onClick={() => setSaving(true)} />}
           <IconButton icon="trash" label="刪除這一格" size="sm" onClick={() => s.deleteSel()} />
         </div>

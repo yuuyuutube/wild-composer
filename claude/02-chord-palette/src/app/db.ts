@@ -1,14 +1,18 @@
 /**
  * 02's own local storage. Database `wild-composer-claude-02` (never opens 01's
- * database or any other one). Stores: works and private swatches. Settings in
- * localStorage under its own key.
+ * database or any other one). Stores: works, private swatches and (since 2.1,
+ * DB version 2) saved progressions. Upgrading only adds the new store: works
+ * and swatches are never cleared or rewritten. Settings in localStorage under
+ * its own key.
  */
 import type { Project } from '@core/domain/types';
+import type { Blueprint } from '../blueprint/blueprint';
 
 const DB = 'wild-composer-claude-02';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const WORKS = 'projects';
 const SWATCHES = 'swatches';
+const PROGRESSIONS = 'progressions';
 const SETTINGS = 'wild-composer-claude-02:settings';
 
 export interface WorkRecord {
@@ -50,6 +54,7 @@ function open(): Promise<IDBDatabase> {
       const db = req.result;
       if (!db.objectStoreNames.contains(WORKS)) db.createObjectStore(WORKS, { keyPath: 'key' }).createIndex('updatedAt', 'updatedAt');
       if (!db.objectStoreNames.contains(SWATCHES)) db.createObjectStore(SWATCHES, { keyPath: 'id' });
+      if (!db.objectStoreNames.contains(PROGRESSIONS)) db.createObjectStore(PROGRESSIONS, { keyPath: 'id' });
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error ?? new Error('無法開啟本機儲存'));
@@ -99,6 +104,44 @@ export async function deleteSwatch(id: string): Promise<void> {
   await tx(SWATCHES, 'readwrite', (s) => s.delete(id));
 }
 
+/**
+ * A saved progression (私人收藏). A playable snapshot with exact events: it
+ * never depends on the work it came from or on the recipe code. Saving the same
+ * material again makes a new record in the same `family` (rev + 1), never an
+ * overwrite.
+ */
+export interface SavedProgression {
+  id: string;
+  name: string;
+  color: string;
+  tags: string[];
+  createdAt: number;
+  updatedAt: number;
+  /** Record schema version. */
+  version: 1;
+  /** Lineage of versions of the same material. */
+  family: string;
+  rev: number;
+  /** 'skeleton': harmony only. 'full': also tempo, timbres, groove and playing style as they were. */
+  scope: 'skeleton' | 'full';
+  blueprint: Blueprint;
+  world?: { tempoBpm: number; groove?: Record<string, unknown> | null };
+  source: { kind: 'recipe' | 'work' | 'alchemy' | 'breed' | 'journey' | 'import'; title?: string; recipeId?: string; at: number };
+  parents?: string[];
+  starred?: boolean;
+}
+
+export async function listProgressions(): Promise<SavedProgression[]> {
+  const all = await tx<SavedProgression[]>(PROGRESSIONS, 'readonly', (s) => s.getAll());
+  return all.sort((a, b) => b.updatedAt - a.updatedAt);
+}
+export async function saveProgression(x: SavedProgression): Promise<void> {
+  await tx(PROGRESSIONS, 'readwrite', (s) => s.put(x));
+}
+export async function deleteProgression(id: string): Promise<void> {
+  await tx(PROGRESSIONS, 'readwrite', (s) => s.delete(id));
+}
+
 export interface Settings {
   lastWorkKey?: string;
   master?: number;
@@ -107,6 +150,12 @@ export interface Settings {
   metronomeSound?: string;
   showTheory?: boolean;
   wizardSeen?: boolean;
+  /** Recipe previews at the work's tempo and timbre, played flat (fair comparison). */
+  fixedCompare?: boolean;
+  /** Left panel: swatches, recipes or the collection. */
+  libTab?: 'chips' | 'recipes' | 'mine';
+  /** Resumable wizard sessions, per work. */
+  wizardSessions?: Record<string, { entry: string; index: number; page: number; seed: number; at: number }>;
 }
 export function loadSettings(): Settings {
   try { const raw = localStorage.getItem(SETTINGS); return raw ? (JSON.parse(raw) as Settings) : {}; } catch { return {}; }

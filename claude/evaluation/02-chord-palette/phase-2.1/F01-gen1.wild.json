@@ -1,0 +1,966 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "melody-coz3ttslp48",
+  "title": "轉個彎 · 2",
+  "ppq": 960,
+  "tempoBpm": 84,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "主旋律",
+      "patchId": "cw-amber",
+      "gain": 0.8
+    },
+    {
+      "id": "harmony",
+      "name": "和聲",
+      "patchId": "cw-felt",
+      "gain": 0.42
+    },
+    {
+      "id": "bass",
+      "name": "低音",
+      "patchId": "cw-roundbass",
+      "gain": 0.45
+    }
+  ],
+  "patches": [
+    {
+      "id": "cw-amber",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.22
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.08
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.04
+          }
+        ],
+        "attackSec": 0.005,
+        "decaySec": 1.2,
+        "sustain": 0.32,
+        "releaseSec": 0.4,
+        "gain": 0.36
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "amber",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 4,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.7
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.16
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.04
+                  }
+                ],
+                "gain": 0.55
+              },
+              {
+                "kind": "fm",
+                "ratio": 1,
+                "index": 2.4,
+                "indexSustain": 0.3,
+                "indexDecay": 0.8,
+                "gain": 0.38
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 7.02,
+                    "amplitude": 1,
+                    "decay": 0.09
+                  }
+                ],
+                "gain": 0.05
+              }
+            ],
+            "env": {
+              "a": 0.004,
+              "d": 1.6,
+              "s": 0.34,
+              "r": 0.45
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 7,
+              "q": 0.6,
+              "env": 2.2,
+              "envDecay": 0.45,
+              "keytrack": 1
+            },
+            "velToBright": 0.6,
+            "space": 0.18,
+            "gain": 0.57
+          }
+        }
+      }
+    },
+    {
+      "id": "cw-felt",
+      "name": "氈毯琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.62
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.24
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.08
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.04
+          }
+        ],
+        "attackSec": 0.006,
+        "decaySec": 2,
+        "sustain": 0.2,
+        "releaseSec": 0.6,
+        "gain": 0.34
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "felt",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 0,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.72
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.22,
+                    "decay": 1.4
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.07,
+                    "decay": 0.7
+                  },
+                  {
+                    "ratio": 4.01,
+                    "amplitude": 0.03,
+                    "decay": 0.35
+                  }
+                ],
+                "gain": 0.78
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 1
+                  }
+                ],
+                "gain": 0.16,
+                "detune": 4
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 2,
+                "q": 1.5,
+                "gain": 0.05,
+                "decay": 0.03
+              }
+            ],
+            "env": {
+              "a": 0.006,
+              "d": 2.6,
+              "s": 0.16,
+              "r": 0.65
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 4,
+              "q": 0.5,
+              "env": 2,
+              "envDecay": 0.5,
+              "keytrack": 1
+            },
+            "velToBright": 0.5,
+            "space": 0.26,
+            "gain": 0.5
+          }
+        }
+      }
+    },
+    {
+      "id": "cw-roundbass",
+      "name": "圓木低音",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.78
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.16
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.05
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.9,
+        "sustain": 0.55,
+        "releaseSec": 0.3,
+        "gain": 0.42
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "roundbass",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 33,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.85
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.2,
+                    "decay": 0.5
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.06,
+                    "decay": 0.2
+                  }
+                ],
+                "gain": 0.85
+              },
+              {
+                "kind": "wave",
+                "wave": "triangle",
+                "gain": 0.18
+              },
+              {
+                "kind": "noise",
+                "filter": "lowpass",
+                "freqRatio": 4,
+                "q": 0.7,
+                "gain": 0.04,
+                "decay": 0.02
+              }
+            ],
+            "env": {
+              "a": 0.01,
+              "d": 1,
+              "s": 0.58,
+              "r": 0.32
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 2.6,
+              "q": 0.8,
+              "env": 1.6,
+              "envDecay": 0.25,
+              "keytrack": 0.3
+            },
+            "drive": 0.08,
+            "space": 0.1,
+            "gain": 0.48
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "hr-coz3ttslp49.0",
+      "trackId": "bass",
+      "startTick": 0,
+      "durationTicks": 864,
+      "pitch": 48,
+      "velocity": 0.64
+    },
+    {
+      "id": "hr-coz3ttslp49.1",
+      "trackId": "harmony",
+      "startTick": 978,
+      "durationTicks": 691,
+      "pitch": 59,
+      "velocity": 0.448
+    },
+    {
+      "id": "hr-coz3ttslp49.2",
+      "trackId": "harmony",
+      "startTick": 978,
+      "durationTicks": 691,
+      "pitch": 60,
+      "velocity": 0.448
+    },
+    {
+      "id": "hr-coz3ttslp49.3",
+      "trackId": "harmony",
+      "startTick": 978,
+      "durationTicks": 691,
+      "pitch": 64,
+      "velocity": 0.448
+    },
+    {
+      "id": "hr-coz3ttslp49.4",
+      "trackId": "harmony",
+      "startTick": 978,
+      "durationTicks": 691,
+      "pitch": 67,
+      "velocity": 0.448
+    },
+    {
+      "id": "hr-coz3ttslp49.5",
+      "trackId": "bass",
+      "startTick": 1920,
+      "durationTicks": 864,
+      "pitch": 48,
+      "velocity": 0.541
+    },
+    {
+      "id": "hr-coz3ttslp49.6",
+      "trackId": "harmony",
+      "startTick": 2904,
+      "durationTicks": 691,
+      "pitch": 59,
+      "velocity": 0.398
+    },
+    {
+      "id": "hr-coz3ttslp49.7",
+      "trackId": "harmony",
+      "startTick": 2904,
+      "durationTicks": 691,
+      "pitch": 60,
+      "velocity": 0.398
+    },
+    {
+      "id": "hr-coz3ttslp49.8",
+      "trackId": "harmony",
+      "startTick": 2904,
+      "durationTicks": 691,
+      "pitch": 64,
+      "velocity": 0.398
+    },
+    {
+      "id": "hr-coz3ttslp49.9",
+      "trackId": "harmony",
+      "startTick": 2904,
+      "durationTicks": 691,
+      "pitch": 67,
+      "velocity": 0.398
+    },
+    {
+      "id": "hr-coz3ttslp4a.0",
+      "trackId": "bass",
+      "startTick": 3840,
+      "durationTicks": 864,
+      "pitch": 45,
+      "velocity": 0.64
+    },
+    {
+      "id": "hr-coz3ttslp4a.1",
+      "trackId": "harmony",
+      "startTick": 4837,
+      "durationTicks": 691,
+      "pitch": 57,
+      "velocity": 0.44
+    },
+    {
+      "id": "hr-coz3ttslp4a.2",
+      "trackId": "harmony",
+      "startTick": 4837,
+      "durationTicks": 691,
+      "pitch": 60,
+      "velocity": 0.44
+    },
+    {
+      "id": "hr-coz3ttslp4a.3",
+      "trackId": "harmony",
+      "startTick": 4837,
+      "durationTicks": 691,
+      "pitch": 64,
+      "velocity": 0.44
+    },
+    {
+      "id": "hr-coz3ttslp4a.4",
+      "trackId": "harmony",
+      "startTick": 4837,
+      "durationTicks": 691,
+      "pitch": 67,
+      "velocity": 0.44
+    },
+    {
+      "id": "hr-coz3ttslp4b.0",
+      "trackId": "bass",
+      "startTick": 5760,
+      "durationTicks": 864,
+      "pitch": 45,
+      "velocity": 0.64
+    },
+    {
+      "id": "hr-coz3ttslp4b.1",
+      "trackId": "harmony",
+      "startTick": 6757,
+      "durationTicks": 691,
+      "pitch": 57,
+      "velocity": 0.44
+    },
+    {
+      "id": "hr-coz3ttslp4b.2",
+      "trackId": "harmony",
+      "startTick": 6757,
+      "durationTicks": 691,
+      "pitch": 61,
+      "velocity": 0.44
+    },
+    {
+      "id": "hr-coz3ttslp4b.3",
+      "trackId": "harmony",
+      "startTick": 6757,
+      "durationTicks": 691,
+      "pitch": 64,
+      "velocity": 0.44
+    },
+    {
+      "id": "hr-coz3ttslp4b.4",
+      "trackId": "harmony",
+      "startTick": 6757,
+      "durationTicks": 691,
+      "pitch": 67,
+      "velocity": 0.44
+    },
+    {
+      "id": "hr-coz3ttslp4c.0",
+      "trackId": "bass",
+      "startTick": 7680,
+      "durationTicks": 864,
+      "pitch": 38,
+      "velocity": 0.64
+    },
+    {
+      "id": "hr-coz3ttslp4c.1",
+      "trackId": "harmony",
+      "startTick": 8673,
+      "durationTicks": 691,
+      "pitch": 57,
+      "velocity": 0.405
+    },
+    {
+      "id": "hr-coz3ttslp4c.2",
+      "trackId": "harmony",
+      "startTick": 8673,
+      "durationTicks": 691,
+      "pitch": 60,
+      "velocity": 0.405
+    },
+    {
+      "id": "hr-coz3ttslp4c.3",
+      "trackId": "harmony",
+      "startTick": 8673,
+      "durationTicks": 691,
+      "pitch": 62,
+      "velocity": 0.405
+    },
+    {
+      "id": "hr-coz3ttslp4c.4",
+      "trackId": "harmony",
+      "startTick": 8673,
+      "durationTicks": 691,
+      "pitch": 65,
+      "velocity": 0.405
+    },
+    {
+      "id": "hr-coz3ttslp4d.0",
+      "trackId": "bass",
+      "startTick": 9600,
+      "durationTicks": 864,
+      "pitch": 38,
+      "velocity": 0.64
+    },
+    {
+      "id": "hr-coz3ttslp4d.1",
+      "trackId": "harmony",
+      "startTick": 10593,
+      "durationTicks": 691,
+      "pitch": 57,
+      "velocity": 0.405
+    },
+    {
+      "id": "hr-coz3ttslp4d.2",
+      "trackId": "harmony",
+      "startTick": 10593,
+      "durationTicks": 691,
+      "pitch": 60,
+      "velocity": 0.405
+    },
+    {
+      "id": "hr-coz3ttslp4d.3",
+      "trackId": "harmony",
+      "startTick": 10593,
+      "durationTicks": 691,
+      "pitch": 62,
+      "velocity": 0.405
+    },
+    {
+      "id": "hr-coz3ttslp4d.4",
+      "trackId": "harmony",
+      "startTick": 10593,
+      "durationTicks": 691,
+      "pitch": 66,
+      "velocity": 0.405
+    },
+    {
+      "id": "hr-coz3ttslp4e.0",
+      "trackId": "bass",
+      "startTick": 11520,
+      "durationTicks": 864,
+      "pitch": 43,
+      "velocity": 0.64
+    },
+    {
+      "id": "hr-coz3ttslp4e.1",
+      "trackId": "harmony",
+      "startTick": 12512,
+      "durationTicks": 691,
+      "pitch": 59,
+      "velocity": 0.405
+    },
+    {
+      "id": "hr-coz3ttslp4e.2",
+      "trackId": "harmony",
+      "startTick": 12512,
+      "durationTicks": 691,
+      "pitch": 62,
+      "velocity": 0.405
+    },
+    {
+      "id": "hr-coz3ttslp4e.3",
+      "trackId": "harmony",
+      "startTick": 12512,
+      "durationTicks": 691,
+      "pitch": 65,
+      "velocity": 0.405
+    },
+    {
+      "id": "hr-coz3ttslp4e.4",
+      "trackId": "harmony",
+      "startTick": 12512,
+      "durationTicks": 691,
+      "pitch": 67,
+      "velocity": 0.405
+    },
+    {
+      "id": "hr-coz3ttslp4e.5",
+      "trackId": "bass",
+      "startTick": 13440,
+      "durationTicks": 864,
+      "pitch": 43,
+      "velocity": 0.541
+    },
+    {
+      "id": "hr-coz3ttslp4e.6",
+      "trackId": "harmony",
+      "startTick": 14423,
+      "durationTicks": 691,
+      "pitch": 59,
+      "velocity": 0.398
+    },
+    {
+      "id": "hr-coz3ttslp4e.7",
+      "trackId": "harmony",
+      "startTick": 14423,
+      "durationTicks": 691,
+      "pitch": 62,
+      "velocity": 0.398
+    },
+    {
+      "id": "hr-coz3ttslp4e.8",
+      "trackId": "harmony",
+      "startTick": 14423,
+      "durationTicks": 691,
+      "pitch": 65,
+      "velocity": 0.398
+    },
+    {
+      "id": "hr-coz3ttslp4e.9",
+      "trackId": "harmony",
+      "startTick": 14423,
+      "durationTicks": 691,
+      "pitch": 67,
+      "velocity": 0.398
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "claude.wild-composer": {
+      "harmony": {
+        "version": 1,
+        "harmonyTrackId": "harmony",
+        "bassTrackId": "bass",
+        "regions": [
+          {
+            "id": "hr-coz3ttslp49",
+            "start": 0,
+            "dur": 3840,
+            "swatch": {
+              "id": "photo",
+              "name": "舊照片",
+              "color": "#D9A9A0",
+              "intervals": [
+                0,
+                4,
+                7,
+                11
+              ],
+              "family": "soft"
+            },
+            "root": 0,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              59,
+              60,
+              64,
+              67
+            ],
+            "bass": 48,
+            "perf": "swing",
+            "velocity": 0.82,
+            "seed": 11,
+            "noteIds": [
+              "hr-coz3ttslp49.0",
+              "hr-coz3ttslp49.1",
+              "hr-coz3ttslp49.2",
+              "hr-coz3ttslp49.3",
+              "hr-coz3ttslp49.4",
+              "hr-coz3ttslp49.5",
+              "hr-coz3ttslp49.6",
+              "hr-coz3ttslp49.7",
+              "hr-coz3ttslp49.8",
+              "hr-coz3ttslp49.9"
+            ],
+            "source": {
+              "kind": "recipe",
+              "sketch": "breed:bn-coz3ttsbg2z",
+              "reason": "Cmaj7"
+            }
+          },
+          {
+            "id": "hr-coz3ttslp4a",
+            "start": 3840,
+            "dur": 1920,
+            "swatch": {
+              "id": "letter",
+              "name": "未寄出的信",
+              "color": "#A88FB0",
+              "intervals": [
+                48,
+                51,
+                55,
+                58
+              ],
+              "family": "soft"
+            },
+            "root": 9,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              57,
+              60,
+              64,
+              67
+            ],
+            "bass": 45,
+            "perf": "swing",
+            "velocity": 0.82,
+            "seed": 12,
+            "noteIds": [
+              "hr-coz3ttslp4a.0",
+              "hr-coz3ttslp4a.1",
+              "hr-coz3ttslp4a.2",
+              "hr-coz3ttslp4a.3",
+              "hr-coz3ttslp4a.4"
+            ],
+            "source": {
+              "kind": "recipe",
+              "sketch": "breed:bn-coz3ttsbg2z",
+              "reason": "Am7"
+            }
+          },
+          {
+            "id": "hr-coz3ttslp4b",
+            "start": 5760,
+            "dur": 1920,
+            "swatch": {
+              "id": "question",
+              "name": "問號",
+              "color": "#E07A3F",
+              "intervals": [
+                0,
+                4,
+                7,
+                10
+              ],
+              "family": "tension"
+            },
+            "root": 9,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              57,
+              61,
+              64,
+              67
+            ],
+            "bass": 45,
+            "perf": "swing",
+            "velocity": 0.82,
+            "seed": 12,
+            "noteIds": [
+              "hr-coz3ttslp4b.0",
+              "hr-coz3ttslp4b.1",
+              "hr-coz3ttslp4b.2",
+              "hr-coz3ttslp4b.3",
+              "hr-coz3ttslp4b.4"
+            ],
+            "source": {
+              "kind": "recipe",
+              "sketch": "breed:bn-coz3ttsbg2z",
+              "reason": "A7"
+            }
+          },
+          {
+            "id": "hr-coz3ttslp4c",
+            "start": 7680,
+            "dur": 1920,
+            "swatch": {
+              "id": "letter",
+              "name": "未寄出的信",
+              "color": "#A88FB0",
+              "intervals": [
+                55,
+                58,
+                60,
+                63
+              ],
+              "family": "soft"
+            },
+            "root": 2,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              57,
+              60,
+              62,
+              65
+            ],
+            "bass": 38,
+            "perf": "swing",
+            "velocity": 0.82,
+            "seed": 13,
+            "noteIds": [
+              "hr-coz3ttslp4c.0",
+              "hr-coz3ttslp4c.1",
+              "hr-coz3ttslp4c.2",
+              "hr-coz3ttslp4c.3",
+              "hr-coz3ttslp4c.4"
+            ],
+            "source": {
+              "kind": "recipe",
+              "sketch": "breed:bn-coz3ttsbg2z",
+              "reason": "Dm7"
+            }
+          },
+          {
+            "id": "hr-coz3ttslp4d",
+            "start": 9600,
+            "dur": 1920,
+            "swatch": {
+              "id": "question",
+              "name": "問號",
+              "color": "#E07A3F",
+              "intervals": [
+                0,
+                4,
+                7,
+                10
+              ],
+              "family": "tension"
+            },
+            "root": 2,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              57,
+              60,
+              62,
+              66
+            ],
+            "bass": 38,
+            "perf": "swing",
+            "velocity": 0.82,
+            "seed": 13,
+            "noteIds": [
+              "hr-coz3ttslp4d.0",
+              "hr-coz3ttslp4d.1",
+              "hr-coz3ttslp4d.2",
+              "hr-coz3ttslp4d.3",
+              "hr-coz3ttslp4d.4"
+            ],
+            "source": {
+              "kind": "recipe",
+              "sketch": "breed:bn-coz3ttsbg2z",
+              "reason": "D7"
+            }
+          },
+          {
+            "id": "hr-coz3ttslp4e",
+            "start": 11520,
+            "dur": 3840,
+            "swatch": {
+              "id": "question",
+              "name": "問號",
+              "color": "#E07A3F",
+              "intervals": [
+                0,
+                4,
+                7,
+                10
+              ],
+              "family": "tension"
+            },
+            "root": 7,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              59,
+              62,
+              65,
+              67
+            ],
+            "bass": 43,
+            "perf": "swing",
+            "velocity": 0.82,
+            "seed": 14,
+            "noteIds": [
+              "hr-coz3ttslp4e.0",
+              "hr-coz3ttslp4e.1",
+              "hr-coz3ttslp4e.2",
+              "hr-coz3ttslp4e.3",
+              "hr-coz3ttslp4e.4",
+              "hr-coz3ttslp4e.5",
+              "hr-coz3ttslp4e.6",
+              "hr-coz3ttslp4e.7",
+              "hr-coz3ttslp4e.8",
+              "hr-coz3ttslp4e.9"
+            ],
+            "source": {
+              "kind": "recipe",
+              "sketch": "breed:bn-coz3ttsbg2z",
+              "reason": "G7"
+            }
+          }
+        ]
+      },
+      "blueprint": {
+        "version": 1,
+        "applied": [
+          {
+            "source": {
+              "kind": "breed",
+              "id": "bn-coz3ttsbg2z"
+            },
+            "name": "轉個彎",
+            "start": 0,
+            "end": 15360,
+            "repeats": 1,
+            "at": 1796137390861
+          }
+        ]
+      }
+    }
+  }
+}

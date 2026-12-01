@@ -15,6 +15,7 @@ import { exportWild, parseWild, semanticEqual } from '@core/storage/wmf';
 import { harmonyOf, refTrackIds } from '@core/harmony/model';
 import { harmonyOnly, regionsOf } from '../app/ops';
 import { describe, freePitch, freePitchHarmony, originals, performanceSet, reference, story, STORIES, voicingSet, wizardSet } from './assets';
+import { aSet, bSet, chordLine, cSet, dSet, eSet, fSet, nodeWork } from './phase21';
 
 const log = (s: string) => { const el = document.getElementById('log')!; el.textContent += s + '\n'; };
 
@@ -156,7 +157,7 @@ function toMarkdown(doc: { generatedAt: string; browser: string; format: string;
     const a = f.audio as WavInfo | undefined;
     if (!a) { lines.push(`| ${f.file} | ${f.note ?? ''} ${f.semanticEqualToFixture !== undefined ? `(semantic equal: ${f.semanticEqualToFixture})` : ''} | | | | |`); continue; }
     const vs = (f.voices as Array<{ track: string; timbre: string; rich: boolean }>).map((v) => `${v.track}: ${v.timbre}${v.rich ? '' : ' (portable)'}`).join('<br>');
-    lines.push(`| ${f.file}${f.wmf ? `<br>${f.wmf}` : ''}${f.harmonyOnly ? `<br>${f.harmonyOnly}` : ''} | ${f.story ?? f.compare ?? f.source ?? f.how ?? ''}${f.why ? `<br>${f.why}` : ''}${f.path ? `<br>${(f.path as string[]).join(' → ')}` : ''}${f.drums ? '<br>（含鼓點：精靈選的律動）' : ''} | ${f.tempoBpm} / ${f.lengthTicks} | ${vs} | ${a.peakDb} | ${a.rmsDb} |`);
+    lines.push(`| ${f.file}${f.wmf ? `<br>${f.wmf}` : ''}${f.harmonyOnly ? `<br>${f.harmonyOnly}` : ''} | ${f.story ?? f.compare ?? f.source ?? f.how ?? f.what ?? f.world ?? (f.tendency ? `${f.tendency} · ${f.recipe}` : '')}${f.chords ? `<br>${(f.chords as string[]).join(' ')}` : ''}${f.why ? `<br>${f.why}` : ''}${f.path ? `<br>${(f.path as string[]).join(' → ')}` : ''}${f.drums ? '<br>（含鼓點：精靈選的律動）' : ''} | ${f.tempoBpm} / ${f.lengthTicks} | ${vs} | ${a.peakDb} | ${a.rmsDb} |`);
   }
   lines.push('', '## Chords', '');
   for (const f of doc.files) {
@@ -168,5 +169,44 @@ function toMarkdown(doc: { generatedAt: string; browser: string; format: string;
   return lines.join('\n');
 }
 
+/** Phase 2.1 shared listening set → evaluation/02-chord-palette/phase-2.1/ */
+async function phase21() {
+  log('rendering phase 2.1 set…');
+  manifest.length = 0;
+  const D = 'phase-2.1';
+  const ref = reference();
+  const refPatch = ref.patches[0];
+  const withRefPatch = (p: Project): Project => {
+    const h = harmonyOf(p)!;
+    const id = `ref-${refPatch.id}`;
+    return { ...p, patches: [...p.patches, { ...structuredClone(refPatch), id }], tracks: p.tracks.map((t) => (t.id === h.harmonyTrackId || t.id === h.bassTrackId ? { ...t, patchId: id } : t)) };
+  };
+  const harm = (p: Project) => { const h = harmonyOf(p)!; return [h.harmonyTrackId, h.bassTrackId]; };
+  const fixed = 'same tempo (84), 平塗 (held), harmony 氈毯琴 / bass 圓木低音, same track gains, no drums, no metronome';
+  for (const a of aSet()) {
+    const base = { recipe: a.id, chords: chordLine(a.project), passes: a.passes, fixed, alignment: 'recipe from bar 1; one cell = its written length; the last chord keeps its full value' };
+    await emit(`${D}/${a.name}`, a.project, base, { portable: true, trackIds: harm(a.project), wmf: true });
+    await emit(`${D}/${a.name}-refpatch`, withRefPatch(a.project), { ...base, fixed: `${fixed}; both voices use the starter kit reference patch (portable)` }, { portable: true, trackIds: harm(a.project) });
+  }
+  for (const b of bSet()) await emit(`${D}/${b.name}`, b.project, { what: b.what, chords: chordLine(b.project), fixed: `${fixed}; bass on every chord's root in all four` }, { portable: true, trackIds: harm(b.project), wmf: true });
+  for (const c of cSet()) {
+    const melodySame = semanticEqual(JSON.parse(JSON.stringify(c.project.notes.filter((n) => refTrackIds(c.project).includes(n.trackId)))), JSON.parse(JSON.stringify(ref.notes)));
+    await emit(`${D}/${c.name}`, c.project, { tendency: c.card.tendency, recipe: c.card.recipeId, transpose: c.card.transpose, fit: c.card.fit, reason: c.card.reason, chords: chordLine(c.project), repeats: c.repeats, cutAtEnd: c.cut, melodyUnchanged: melodySame, fixed: 'reference melody untouched (its own patch, its own tempo of the fixture), harmony 氈毯琴/圓木低音 平塗, no drums', alignment: 'recipe looped from bar 1 to the fixture length; transposed (never the melody)' }, { wmf: true, harmonyOnly: true });
+  }
+  for (const d of dSet()) await emit(`${D}/${d.name}`, d.project, { world: d.world.name, changes: `${d.world.hint}`, chords: chordLine(d.project), controlled: 'chord pitches, strip boundaries and tempo (84) are identical in all four; timbre, playing pattern, bass strategy and drums change' }, { wmf: true, drums: d.world.groove.on });
+  const e = eSet();
+  await emit(`${D}/E01-journey`, e.journey, { sections: e.j.sections.map((x) => `${x.name} ×${x.repeats} (${x.bp?.name})`), junctions: e.j.sections.map((x) => x.junction), ending: e.j.ending, chords: chordLine(e.journey), seconds: +(e.journey.lengthTicks / 960 * 60 / 84).toFixed(1) }, { wmf: true, harmonyOnly: true });
+  await emit(`${D}/E01-journey-with-melody`, e.withMelody, { how: 'my own contour, passed through 01\'s guide code (自由穿梭) the way 01 shapes a drawn stroke; scripted, not drawn by a person', chords: chordLine(e.withMelody) }, { wmf: true });
+  const f = fSet();
+  for (const [i, n] of f.picks.entries()) await emit(`${D}/F01-${['ancestor', 'gen1', 'gen2'][i]}`, nodeWork(n), { node: n.id, parents: n.parents, op: n.op, strength: n.strength, seed: n.seed, generator: n.generatorVersion, locks: n.locks, hint: n.hint ?? null, chords: chordLine(nodeWork(n)) }, { portable: true, trackIds: harm(nodeWork(n)), wmf: true });
+  await write(`${D}/F01-tree.json`, JSON.stringify({ version: 1, nodes: f.nodes, current: f.picks[2].id }, null, 2));
+  manifest.push({ file: `${D}/F01-tree.json`, note: 'breeding tree snapshot: every node with parents, op, seed, generator version, locks and exact events' });
+  const doc = { generatedAt: new Date().toISOString(), browser: navigator.userAgent, format: 'WAV PCM 16-bit, 44.1 kHz, stereo', files: manifest };
+  await write(`${D}/manifest.json`, JSON.stringify(doc, null, 2));
+  await write(`${D}/manifest.md`, toMarkdown(doc).replace('# 02 CHORD PALETTE · listening files (Claude track)', '# 02 CHORD PALETTE · Phase 2.1 shared listening set (Claude track)'));
+  log('done');
+  (window as unknown as { __evalDone: boolean }).__evalDone = true;
+}
+
 const task = new URLSearchParams(location.search).get('task') ?? 'all';
-(task === 'levels' ? levels() : all()).catch((e) => { log(`ERROR ${e?.stack ?? e}`); (window as unknown as { __evalError: string }).__evalError = String(e); });
+(task === 'levels' ? levels() : task === 'phase21' ? phase21() : all()).catch((e) => { log(`ERROR ${e?.stack ?? e}`); (window as unknown as { __evalError: string }).__evalError = String(e); });

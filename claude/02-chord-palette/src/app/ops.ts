@@ -130,7 +130,9 @@ export function editRegion(p: Project, id: string, patch: { voicing?: Partial<Re
     if (r.custom) next = { ...next, root: r.root + d, upper: r.upper.map((x) => x + d), bass: r.bass === null ? null : r.bass + d };
     else {
       const { prev } = neighbours(p, { start: r.start, end: r.start + r.dur }, r.id);
-      const v = voiceSpec({ intervals: r.swatch.intervals, root: r.root + d, voicing: r.voicing, prev: prev?.upper, pedalPc: p.assistance.rootPitchClass });
+      const bpc = (r.voicing as RegionVoicing & { bassPc?: number }).bassPc;
+      const v = voiceSpec({ intervals: r.swatch.intervals, root: r.root + d, voicing: r.voicing, prev: prev?.upper, pedalPc: bpc === undefined ? p.assistance.rootPitchClass : bpc + d });
+      if (bpc !== undefined) next = { ...next, voicing: { ...r.voicing, bassPc: (((bpc + d) % 12) + 12) % 12 } as RegionVoicing };
       next = { ...next, root: r.root + d, upper: v.upper, bass: v.bass };
     }
   }
@@ -143,7 +145,9 @@ export function editRegion(p: Project, id: string, patch: { voicing?: Partial<Re
     const voicing = { ...r.voicing, ...patch.voicing };
     const { prev } = neighbours(p, { start: r.start, end: r.start + r.dur }, r.id);
     const intervals = effectiveIntervals(r);
-    const v = voiceSpec({ intervals, root: r.root, voicing, prev: prev?.upper, pedalPc: p.assistance.rootPitchClass });
+    // a slash chord keeps its own bass pitch class (stored with the voicing) under 「不動的底」
+    const bpc = (voicing as RegionVoicing & { bassPc?: number }).bassPc;
+    const v = voiceSpec({ intervals, root: r.root, voicing, prev: prev?.upper, pedalPc: bpc ?? p.assistance.rootPitchClass });
     const onlyBass = Object.keys(patch.voicing).every((k) => k === 'bass');
     next = { ...next, voicing, bass: v.bass, upper: onlyBass ? r.upper : v.upper, custom: onlyBass ? r.custom : undefined };
   }

@@ -31,6 +31,8 @@ import { mixOptions, type Chord, type MixOption } from '@core/harmony/mixer';
 import { buildSketch, sketchById, type SketchChord } from '@core/harmony/sketches';
 import type { PerfId } from '@core/harmony/performance';
 import * as db from './db';
+import { Blueprints } from './blueprints';
+import { Explore } from './explore';
 import * as wiz from '../wizard/session';
 import type { WizOption } from '../wizard/flow';
 import {
@@ -50,7 +52,7 @@ export const DEFAULT_GROOVE_CFG: GrooveCfg = { ...DEFAULT_GROOVE, on: false, vol
 
 /** The one pending change. Never part of the work until accepted. */
 export interface Candidate {
-  kind: 'context' | 'draw' | 'chip' | 'sketch' | 'mix' | 'private' | 'recolour' | 'wizard';
+  kind: 'context' | 'draw' | 'chip' | 'sketch' | 'mix' | 'private' | 'recolour' | 'wizard' | 'recipe' | 'alchemy' | 'surprise' | 'world' | 'breed' | 'journey';
   label: string;
   reason: string;
   /** The work as it would be after accepting. */
@@ -243,6 +245,8 @@ class Palette {
     this.localKey = key;
     this.history.clear();
     this.sel = null; this.slot = null; this.candidate = null; this.suggestions = null; this.sketch = null; this.mix = null; this.wizard = null;
+    this.bp?.reset();
+    this.ex?.reset();
     this.cursorTick = 0;
     this.applyGroove();
     this.updateSettings({ lastWorkKey: key });
@@ -290,7 +294,9 @@ class Palette {
 
   get loop(): Span | null {
     const t = this.loopSel ? this.target : null;
-    return t ? { start: t.start, end: Math.min(t.end, this.project.lengthTicks) } : { start: 0, end: this.project.lengthTicks };
+    // a preview may be longer than the work (e.g. a recipe appended after it): loop what is heard
+    const len = (this.candidate && !this.stale ? this.candidate.project : this.project).lengthTicks;
+    return t ? { start: t.start, end: Math.min(t.end, len) } : { start: 0, end: len };
   }
 
   async togglePlay() {
@@ -301,7 +307,7 @@ class Palette {
     this.playing = true;
     this.emit();
   }
-  pause() { if (!this.playing) return; this.cursorTick = Math.round(engine.pause()); this.playing = false; this.emit(); }
+  pause() { if (!this.playing) return; this.cursorTick = Math.min(this.project.lengthTicks - 1, Math.round(engine.pause())); this.playing = false; this.auditionView = null; this.auditioning = null; this.emit(); }
   stop() { this.stopAll(); this.cursorTick = this.loopSel && this.target ? this.target.start : 0; this.emit(); }
   private stopAll() {
     if (this.auditionTimer) { clearTimeout(this.auditionTimer); this.auditionTimer = null; }
@@ -326,6 +332,8 @@ class Palette {
     if (!(await this.ensureAudio())) return;
     if (this.auditionTimer) clearTimeout(this.auditionTimer);
     engine.stopPreviews();
+    // stop first: restarting a running session reports 'stopped', which would clear the view set below
+    if (engine.playing) engine.stop();
     this.auditionView = view ? { project: view, keep: null } : null;
     this.auditioning = label;
     const end = Math.min(span.end, this.project.lengthTicks);
@@ -335,10 +343,35 @@ class Palette {
     this.auditionTimer = setTimeout(() => { if (this.auditioning === label) { engine.stop(); this.playing = false; this.auditioning = null; this.auditionView = null; this.emit(); } }, ms + 60);
     this.emit();
   }
+  /**
+   * Loop a project that is not the work (a recipe on its own, a saved progression):
+   * the one transport plays it until stopped or until anything else is played.
+   */
+  async previewWork(label: string, view: Project) {
+    if (!(await this.ensureAudio())) return;
+    if (this.auditionTimer) { clearTimeout(this.auditionTimer); this.auditionTimer = null; }
+    engine.stopPreviews();
+    if (engine.playing) engine.stop();
+    this.auditionView = { project: view, keep: null };
+    this.auditioning = label;
+    engine.play(0, () => this.shown, { start: 0, end: view.lengthTicks });
+    this.playing = true;
+    this.emit();
+  }
+  /** Stop a looping preview of another project (the work's own playback is not affected). */
+  stopPreview() {
+    if (!this.auditionView || this.auditionTimer) return;
+    engine.stop();
+    this.playing = false;
+    this.auditionView = null;
+    this.auditioning = null;
+    this.emit();
+  }
+  get previewing(): boolean { return !!this.auditionView && !this.auditionTimer; }
   /** End a one-off span audition (it owns the transport). A chip preview does not, so main playback is never stopped by it. */
   private endAudition() {
     if (!this.auditioning) return;
-    const ownsTransport = !!this.auditionTimer;
+    const ownsTransport = !!this.auditionTimer || !!this.auditionView;
     if (this.auditionTimer) clearTimeout(this.auditionTimer);
     this.auditionTimer = null;
     this.auditioning = null;
@@ -492,13 +525,17 @@ class Palette {
     this.stopAll();
     this.candidate = null;
     this.commit(next, c.kind === 'sketch' ? `採用底稿` : `採用${c.label}`);
+    if (c.kind === 'world') { this.applyGroove(); this.ex.world = null; }
+    if (c.kind === 'surprise') this.ex.surprise = null;
     if (c.regionIds.length === 1) { this.sel = c.regionIds[0]; this.slot = null; }
     if (this.suggestions) this.suggestions = { ...this.suggestions, picked: null, regionId: this.sel };
     this.emit();
   }
   cancelCandidate(emit = true) {
     if (!this.candidate) return;
+    const world = this.candidate.kind === 'world';
     this.candidate = null;
+    if (world) { this.applyGroove(); this.ex.world = null; }
     if (this.auditioning) this.endAudition();
     if (this.suggestions) this.suggestions = { ...this.suggestions, picked: null };
     if (emit) this.emit();
@@ -657,10 +694,28 @@ class Palette {
     if (res.project) { this.commit(res.project, '留白'); this.sel = r.id; this.slot = null; this.emit(); }
   }
 
+  // ── Phase 2.1: recipes, draw, alchemy, collection (see blueprints.ts) ──
+  bp: Blueprints = new Blueprints(this);
+  ex: Explore = new Explore(this);
+  /** Make a candidate from outside (blueprint tools); the work is not changed. */
+  propose(c: Omit<Candidate, 'base'>) { this.candidate = { ...c, base: this.project }; this.emit(); }
+  get previewSource(): Project { return this.candidate && !this.stale ? this.candidate.project : this.project; }
+  /** Loop the whole of what is heard (the candidate if there is one). */
+  async loopAll() {
+    this.endAudition();
+    this.loopSel = false;
+    if (!(await this.ensureAudio())) return;
+    engine.play(this.playing ? Math.min(this.position(), this.loop!.end - 1) : 0, () => this.shown, this.loop);
+    this.playing = true;
+    this.emit();
+  }
+
   // ── guided mode (精靈) ──
   wizard: wiz.WizardState | null = null;
   /** The user chose 「從我的旋律開始」 without a melody: start as soon as one is imported. */
   pendingWizard = false;
+  /** Which melody journey to start once a melody is imported. */
+  pendingEntry: wiz.WizardEntry = 'melody';
 
   async startWizard(entry: wiz.WizardEntry): Promise<boolean> {
     const w = await wiz.start(this, entry);
@@ -671,6 +726,25 @@ class Palette {
     this.selectWizardSpan();
     this.emit();
     return true;
+  }
+  /** Remember where the guided session is, per work, so it can be resumed later. */
+  private keepWizard() {
+    const w = this.wizard;
+    const all = { ...(this.settings.wizardSessions ?? {}) };
+    if (w && wiz.current(w).kind !== 'done') all[this.localKey] = { entry: w.entry, index: w.index, page: w.page, seed: w.seed, at: Date.now() };
+    else delete all[this.localKey];
+    // keep the newest twenty
+    const keys = Object.keys(all).sort((a, b) => all[b].at - all[a].at).slice(20);
+    for (const k of keys) delete all[k];
+    this.updateSettings({ wizardSessions: all });
+  }
+  get savedWizard() { return this.settings.wizardSessions?.[this.localKey] ?? null; }
+  resumeWizard() {
+    const sv = this.savedWizard;
+    if (!sv) return;
+    this.wizard = wiz.refresh(this, wiz.resume(this, sv));
+    this.selectWizardSpan();
+    this.emit();
   }
   /** Options for the current step (recomputed if the work changed under it). */
   get wizardOptions(): WizOption[] {
@@ -683,6 +757,7 @@ class Palette {
   private selectWizardSpan() {
     const st = this.wizard ? wiz.current(this.wizard) : null;
     if (st?.span) { this.sel = null; this.slot = st.span; }
+    if (this.wizard) this.keepWizard();
   }
   /** Tap an option: hear it in place. The work is not changed. */
   async wizardPick(id: string) {
@@ -713,6 +788,8 @@ class Palette {
       this.candidate = null;
       this.commit(o.result, `精靈：${st.name}`);
     } else this.cancelCandidate(false);
+    if (o?.action === 'collect') void this.bp.collectWork('all', 'skeleton', this.project.title);
+    if (o?.reveal) this.say(o.reveal, 'info');
     this.applyGroove();
     let next = o?.jumpTo ? wiz.indexOf(w, o.jumpTo) : w.index + 1;
     if (next <= w.index) next = w.index + 1;
@@ -722,6 +799,7 @@ class Palette {
     this.wizard = { ...w, index: next, page: 0, picked: null, seed: randomSeed() % 1_000_000, snapshots, options: [], shortcuts: [], base: null };
     this.selectWizardSpan();
     if (wiz.current(this.wizard).kind === 'done') { this.sel = null; this.slot = null; if (!this.playing) { this.cursorTick = 0; void this.togglePlay(); } }
+    this.keepWizard();
     this.emit();
   }
   wizardSkip() {
@@ -761,10 +839,11 @@ class Palette {
     this.wizard = { ...w, page: (w.page + 1) % Math.max(1, wiz.current(w).pages), seed: w.page + 1 >= wiz.current(w).pages ? randomSeed() % 1_000_000 : w.seed, picked: null, options: [], shortcuts: [], base: null };
     this.emit();
   }
-  /** Leave the guided mode: the work and everything chosen stay. */
+  /** Leave the guided mode: the work and everything chosen stay (and the session can be resumed). */
   wizardExit() {
     this.cancelCandidate(false);
     this.applyGroove();
+    this.keepWizard();
     this.wizard = null;
     this.pendingWizard = false;
     this.emit();
@@ -1055,7 +1134,7 @@ class Palette {
     const wantWizard = this.pendingWizard;
     this.setProject(reconcile(p), newId('local'));
     await this.saveNow();
-    if (wantWizard && melodyNotes(this.project).length) { this.pendingWizard = true; await this.startWizard('melody'); return; }
+    if (wantWizard && melodyNotes(this.project).length) { this.pendingWizard = true; await this.startWizard(this.pendingEntry); return; }
     this.say(harmonyOf(p) ? '已開啟，可以繼續調和聲' : '旋律已載入。先聽一次，再點一格「找搭配」', 'info');
   }
   /** Bring a harmony-only file in under the current melody (its notes get fresh ids if they collide). */
