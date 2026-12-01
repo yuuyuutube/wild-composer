@@ -210,7 +210,7 @@ canvas.addEventListener('keydown',safe(e=>{
  draw();
 }));
 document.addEventListener('keydown',e=>{
- const typing=e.target.matches('input,textarea,select')||e.target.isContentEditable;if(typing)return;
+ if(document.querySelector('.quick-dice[open]'))return;const typing=e.target.matches('input,textarea,select')||e.target.isContentEditable;if(typing)return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();(e.shiftKey?$('redo'):$('undo')).click();return;}
  if(e.key==='Escape'){cancelGesture();engine.stop();syncTransport();return;}
  if($('dialog').open)return;
