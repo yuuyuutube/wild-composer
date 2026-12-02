@@ -1,0 +1,724 @@
+{
+  "version": 1,
+  "date": "2026-12-03",
+  "sampleRate": 44100,
+  "channels": 1,
+  "bits": 16,
+  "humanListening": "NOT TESTED: objective checks and actual browser creation only; no guarantee of musical taste or learning gains",
+  "sources": "Original shared reference, existing authored Library seeds, and actual UI operations; not user private works",
+  "comparison": "Raw mixes unchanged; additional bounded RMS audition versions reuse Library preview matching, not LUFS certification",
+  "cases": [
+    {
+      "id": "01-reference/seed",
+      "description": "Exact 7-note common reference, 100 BPM, lead gain .8, fixed portable patch",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "musicSeconds": 4.8,
+      "durationSeconds": 4.8,
+      "notes": 7,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.0964280292391777,
+      "previewMatch": {
+        "rmsBefore": 0.03312683752686067,
+        "gain": 1.0565451643737647,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "01-reference/seed.wav",
+        "listen": "01-reference/seed-listen.wav",
+        "wmf": "01-reference/seed.wild.json",
+        "midi": "01-reference/seed.mid"
+      }
+    },
+    {
+      "id": "02-variants/variant-1",
+      "description": "sing; same reference, same patch, no backing",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "musicSeconds": 4.8,
+      "durationSeconds": 4.8,
+      "notes": 7,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.10242331773042679,
+      "previewMatch": {
+        "rmsBefore": 0.035482707920771066,
+        "gain": 0.9863959672455412,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "02-variants/variant-1.wav",
+        "listen": "02-variants/variant-1-listen.wav",
+        "wmf": "02-variants/variant-1.wild.json",
+        "midi": "02-variants/variant-1.mid"
+      }
+    },
+    {
+      "id": "02-variants/variant-2",
+      "description": "dance; same reference, same patch, no backing",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "musicSeconds": 4.8,
+      "durationSeconds": 4.8,
+      "notes": 7,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.09922041743993759,
+      "previewMatch": {
+        "rmsBefore": 0.027804251369794905,
+        "gain": 1.2588003012381834,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "02-variants/variant-2.wav",
+        "listen": "02-variants/variant-2-listen.wav",
+        "wmf": "02-variants/variant-2.wild.json",
+        "midi": "02-variants/variant-2.mid"
+      }
+    },
+    {
+      "id": "02-variants/variant-3",
+      "description": "soar; same reference, same patch, no backing",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "musicSeconds": 4.8,
+      "durationSeconds": 4.8,
+      "notes": 7,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.10381127148866653,
+      "previewMatch": {
+        "rmsBefore": 0.03312667216846532,
+        "gain": 1.0565504383298114,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "02-variants/variant-3.wav",
+        "listen": "02-variants/variant-3-listen.wav",
+        "wmf": "02-variants/variant-3.wild.json",
+        "midi": "02-variants/variant-3.mid"
+      }
+    },
+    {
+      "id": "02-variants/variant-4",
+      "description": "quiet; same reference, same patch, no backing",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "musicSeconds": 4.8,
+      "durationSeconds": 4.8,
+      "notes": 4,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.05927998945116997,
+      "previewMatch": {
+        "rmsBefore": 0.014254282886896313,
+        "gain": 2,
+        "estimatedRmsAfter": 0.028508565773792627,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "02-variants/variant-4.wav",
+        "listen": "02-variants/variant-4-listen.wav",
+        "wmf": "02-variants/variant-4.wild.json",
+        "midi": "02-variants/variant-4.mid"
+      }
+    },
+    {
+      "id": "02-variants/variant-5",
+      "description": "suspense; same reference, same patch, no backing",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "musicSeconds": 4.8,
+      "durationSeconds": 4.8,
+      "notes": 7,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.0964280292391777,
+      "previewMatch": {
+        "rmsBefore": 0.03211419837317723,
+        "gain": 1.0898606153355859,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "02-variants/variant-5.wav",
+        "listen": "02-variants/variant-5-listen.wav",
+        "wmf": "02-variants/variant-5.wild.json",
+        "midi": "02-variants/variant-5.mid"
+      }
+    },
+    {
+      "id": "02-variants/variant-6",
+      "description": "retell; same reference, same patch, no backing",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "musicSeconds": 4.8,
+      "durationSeconds": 4.8,
+      "notes": 7,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.09717963635921478,
+      "previewMatch": {
+        "rmsBefore": 0.03312526447029038,
+        "gain": 1.0565953377184671,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "02-variants/variant-6.wav",
+        "listen": "02-variants/variant-6-listen.wav",
+        "wmf": "02-variants/variant-6.wild.json",
+        "midi": "02-variants/variant-6.mid"
+      }
+    },
+    {
+      "id": "03-growth/8-bars",
+      "description": "Original phrase protected; staged answer, variation and ending with source rests",
+      "tempoBpm": 100,
+      "lengthTicks": 30720,
+      "musicSeconds": 19.2,
+      "durationSeconds": 19.2,
+      "notes": 28,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.0964280292391777,
+      "previewMatch": {
+        "rmsBefore": 0.02927161024841724,
+        "gain": 1.1956978008031691,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "03-growth/8-bars.wav",
+        "listen": "03-growth/8-bars-listen.wav",
+        "wmf": "03-growth/8-bars.wild.json",
+        "midi": "03-growth/8-bars.mid",
+        "garden": "03-growth/8-bars.garden.json"
+      }
+    },
+    {
+      "id": "03-growth/16-bars",
+      "description": "Original phrase protected; staged answer, variation and ending with source rests",
+      "tempoBpm": 100,
+      "lengthTicks": 61440,
+      "musicSeconds": 38.4,
+      "durationSeconds": 38.4,
+      "notes": 42,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.12608137726783752,
+      "previewMatch": {
+        "rmsBefore": 0.02560496225879141,
+        "gain": 1.3669225381491366,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "03-growth/16-bars.wav",
+        "listen": "03-growth/16-bars-listen.wav",
+        "wmf": "03-growth/16-bars.wild.json",
+        "midi": "03-growth/16-bars.mid",
+        "garden": "03-growth/16-bars.garden.json"
+      }
+    },
+    {
+      "id": "04-crossbreed/parent-B",
+      "description": "Existing original Library seed, not transposed reference",
+      "tempoBpm": 96,
+      "lengthTicks": 3840,
+      "musicSeconds": 2.5,
+      "durationSeconds": 2.533764172335601,
+      "notes": 5,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.07444128394126892,
+      "previewMatch": {
+        "rmsBefore": 0.020283738437527822,
+        "gain": 1.725520180010061,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "04-crossbreed/parent-B.wav",
+        "listen": "04-crossbreed/parent-B-listen.wav",
+        "wmf": "04-crossbreed/parent-B.wild.json",
+        "midi": "04-crossbreed/parent-B.mid"
+      }
+    },
+    {
+      "id": "04-crossbreed/child-1",
+      "description": "rhythm; A rhythm preserved for child1, differing note counts cycle B pitch sequence",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "musicSeconds": 4.8,
+      "durationSeconds": 4.8,
+      "notes": 7,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.1013711541891098,
+      "previewMatch": {
+        "rmsBefore": 0.033127028764447355,
+        "gain": 1.056539065090038,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "04-crossbreed/child-1.wav",
+        "listen": "04-crossbreed/child-1-listen.wav",
+        "wmf": "04-crossbreed/child-1.wild.json",
+        "midi": "04-crossbreed/child-1.mid"
+      }
+    },
+    {
+      "id": "04-crossbreed/child-2",
+      "description": "splice; A rhythm preserved for child1, differing note counts cycle B pitch sequence",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "musicSeconds": 4.8,
+      "durationSeconds": 4.800022675736962,
+      "notes": 9,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.0964280292391777,
+      "previewMatch": {
+        "rmsBefore": 0.028146798346673246,
+        "gain": 1.2434806818494424,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "04-crossbreed/child-2.wav",
+        "listen": "04-crossbreed/child-2-listen.wav",
+        "wmf": "04-crossbreed/child-2.wild.json",
+        "midi": "04-crossbreed/child-2.mid"
+      }
+    },
+    {
+      "id": "04-crossbreed/child-3",
+      "description": "question; A rhythm preserved for child1, differing note counts cycle B pitch sequence",
+      "tempoBpm": 100,
+      "lengthTicks": 11520,
+      "musicSeconds": 7.2,
+      "durationSeconds": 7.2,
+      "notes": 12,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.0964280292391777,
+      "previewMatch": {
+        "rmsBefore": 0.02988726703037638,
+        "gain": 1.1710672630062569,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "04-crossbreed/child-3.wav",
+        "listen": "04-crossbreed/child-3-listen.wav",
+        "wmf": "04-crossbreed/child-3.wild.json",
+        "midi": "04-crossbreed/child-3.mid"
+      }
+    },
+    {
+      "id": "05-environment/greenhouse-background-only",
+      "description": "Reference melody EXACT; only actual backing differs; follows melody beats",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "musicSeconds": 4.8,
+      "durationSeconds": 5.036258503401361,
+      "notes": 7,
+      "mode": "ensemble",
+      "environment": "greenhouse",
+      "peak": 0.1383167803287506,
+      "previewMatch": {
+        "rmsBefore": 0.03482766768055443,
+        "gain": 1.0049481441314485,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "05-environment/greenhouse-background-only.wav",
+        "listen": "05-environment/greenhouse-background-only-listen.wav",
+        "wmf": "05-environment/greenhouse-background-only.wild.json",
+        "midi": "05-environment/greenhouse-background-only.mid",
+        "backing": "05-environment/greenhouse-background-only-backing.wild.json"
+      }
+    },
+    {
+      "id": "05-environment/greenhouse-bred",
+      "description": "Actual new candidate under same environment; compare with background-only",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "musicSeconds": 4.8,
+      "durationSeconds": 5.036258503401361,
+      "notes": 7,
+      "mode": "ensemble",
+      "environment": "greenhouse",
+      "peak": 0.15748362243175507,
+      "previewMatch": {
+        "rmsBefore": 0.03845401803443278,
+        "gain": 0.9101779681036204,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "05-environment/greenhouse-bred.wav",
+        "listen": "05-environment/greenhouse-bred-listen.wav",
+        "wmf": "05-environment/greenhouse-bred.wild.json",
+        "midi": "05-environment/greenhouse-bred.mid",
+        "backing": "05-environment/greenhouse-bred-backing.wild.json"
+      }
+    },
+    {
+      "id": "05-environment/forest-background-only",
+      "description": "Reference melody EXACT; only actual backing differs; follows melody beats",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "musicSeconds": 4.8,
+      "durationSeconds": 5.18,
+      "notes": 7,
+      "mode": "ensemble",
+      "environment": "forest",
+      "peak": 0.12073393911123276,
+      "previewMatch": {
+        "rmsBefore": 0.03584415066977338,
+        "gain": 0.9764494163203807,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "05-environment/forest-background-only.wav",
+        "listen": "05-environment/forest-background-only-listen.wav",
+        "wmf": "05-environment/forest-background-only.wild.json",
+        "midi": "05-environment/forest-background-only.mid",
+        "backing": "05-environment/forest-background-only-backing.wild.json"
+      }
+    },
+    {
+      "id": "05-environment/forest-bred",
+      "description": "Actual new candidate under same environment; compare with background-only",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "musicSeconds": 4.8,
+      "durationSeconds": 5.18,
+      "notes": 7,
+      "mode": "ensemble",
+      "environment": "forest",
+      "peak": 0.12236900627613068,
+      "previewMatch": {
+        "rmsBefore": 0.038223175206044804,
+        "gain": 0.9156748441575029,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "05-environment/forest-bred.wav",
+        "listen": "05-environment/forest-bred-listen.wav",
+        "wmf": "05-environment/forest-bred.wild.json",
+        "midi": "05-environment/forest-bred.mid",
+        "backing": "05-environment/forest-bred-backing.wild.json"
+      }
+    },
+    {
+      "id": "05-environment/desert-background-only",
+      "description": "Reference melody EXACT; only actual backing differs; follows melody beats",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "musicSeconds": 4.8,
+      "durationSeconds": 4.8,
+      "notes": 7,
+      "mode": "ensemble",
+      "environment": "desert",
+      "peak": 0.09670817106962204,
+      "previewMatch": {
+        "rmsBefore": 0.03325184878992972,
+        "gain": 1.0525730530387745,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "05-environment/desert-background-only.wav",
+        "listen": "05-environment/desert-background-only-listen.wav",
+        "wmf": "05-environment/desert-background-only.wild.json",
+        "midi": "05-environment/desert-background-only.mid",
+        "backing": "05-environment/desert-background-only-backing.wild.json"
+      }
+    },
+    {
+      "id": "05-environment/desert-bred",
+      "description": "Actual new candidate under same environment; compare with background-only",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "musicSeconds": 4.8,
+      "durationSeconds": 4.8,
+      "notes": 7,
+      "mode": "ensemble",
+      "environment": "desert",
+      "peak": 0.10238626599311829,
+      "previewMatch": {
+        "rmsBefore": 0.03544941843748486,
+        "gain": 0.987322262048462,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "05-environment/desert-bred.wav",
+        "listen": "05-environment/desert-bred-listen.wav",
+        "wmf": "05-environment/desert-bred.wild.json",
+        "midi": "05-environment/desert-bred.mid",
+        "backing": "05-environment/desert-bred-backing.wild.json"
+      }
+    },
+    {
+      "id": "06-wild-gym/actual-ui-1",
+      "description": "hand-gym-handmade; real browser actions, not user personal work",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "musicSeconds": 10,
+      "durationSeconds": 10,
+      "notes": 20,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.08547364920377731,
+      "previewMatch": {
+        "rmsBefore": 0.019998115027609405,
+        "gain": 1.7501649506305466,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "06-wild-gym/actual-ui-1.wav",
+        "listen": "06-wild-gym/actual-ui-1-listen.wav",
+        "wmf": "06-wild-gym/actual-ui-1.wild.json",
+        "midi": "06-wild-gym/actual-ui-1.mid",
+        "garden": "06-wild-gym/actual-ui-1.garden.json"
+      }
+    },
+    {
+      "id": "06-wild-gym/actual-ui-2",
+      "description": "hand-gym-three; real browser actions, not user personal work",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "musicSeconds": 10,
+      "durationSeconds": 10,
+      "notes": 20,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.0856788158416748,
+      "previewMatch": {
+        "rmsBefore": 0.01999578381076696,
+        "gain": 1.7503689943453904,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "06-wild-gym/actual-ui-2.wav",
+        "listen": "06-wild-gym/actual-ui-2-listen.wav",
+        "wmf": "06-wild-gym/actual-ui-2.wild.json",
+        "midi": "06-wild-gym/actual-ui-2.mid"
+      }
+    },
+    {
+      "id": "06-wild-gym/actual-ui-3",
+      "description": "hand-gym-unfinished; real browser actions, not user personal work",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "musicSeconds": 10,
+      "durationSeconds": 10,
+      "notes": 16,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.0856788158416748,
+      "previewMatch": {
+        "rmsBefore": 0.017506076382857415,
+        "gain": 1.9993057972872363,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "06-wild-gym/actual-ui-3.wav",
+        "listen": "06-wild-gym/actual-ui-3-listen.wav",
+        "wmf": "06-wild-gym/actual-ui-3.wild.json",
+        "midi": "06-wild-gym/actual-ui-3.mid"
+      }
+    },
+    {
+      "id": "06-wild-gym/actual-ui-4",
+      "description": "hand-gym-forbidden; real browser actions, not user personal work",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "musicSeconds": 10,
+      "durationSeconds": 10,
+      "notes": 11,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.0856788158416748,
+      "previewMatch": {
+        "rmsBefore": 0.015118842283235269,
+        "gain": 2,
+        "estimatedRmsAfter": 0.030237684566470538,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "06-wild-gym/actual-ui-4.wav",
+        "listen": "06-wild-gym/actual-ui-4-listen.wav",
+        "wmf": "06-wild-gym/actual-ui-4.wild.json",
+        "midi": "06-wild-gym/actual-ui-4.mid"
+      }
+    },
+    {
+      "id": "06-wild-gym/actual-ui-5",
+      "description": "hand-gym-continue; real browser actions, not user personal work",
+      "tempoBpm": 96,
+      "lengthTicks": 30720,
+      "musicSeconds": 20,
+      "durationSeconds": 20,
+      "notes": 11,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.0856788158416748,
+      "previewMatch": {
+        "rmsBefore": 0.010690635902165563,
+        "gain": 2,
+        "estimatedRmsAfter": 0.021381271804331126,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "06-wild-gym/actual-ui-5.wav",
+        "listen": "06-wild-gym/actual-ui-5-listen.wav",
+        "wmf": "06-wild-gym/actual-ui-5.wild.json",
+        "midi": "06-wild-gym/actual-ui-5.mid"
+      }
+    },
+    {
+      "id": "06-wild-gym/actual-ui-6",
+      "description": "hand-gym-continue; real browser actions, not user personal work",
+      "tempoBpm": 96,
+      "lengthTicks": 61440,
+      "musicSeconds": 40,
+      "durationSeconds": 40,
+      "notes": 12,
+      "mode": "solo",
+      "environment": null,
+      "peak": 0.0856788158416748,
+      "previewMatch": {
+        "rmsBefore": 0.008018147516389037,
+        "gain": 2,
+        "estimatedRmsAfter": 0.016036295032778074,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "06-wild-gym/actual-ui-6.wav",
+        "listen": "06-wild-gym/actual-ui-6-listen.wav",
+        "wmf": "06-wild-gym/actual-ui-6.wild.json",
+        "midi": "06-wild-gym/actual-ui-6.mid"
+      }
+    },
+    {
+      "id": "07-integration/garden-melody",
+      "description": "05 melody + actual 02 preset harmony + exact 03 rhythm fixture repeated once per 2 bars",
+      "tempoBpm": 100,
+      "lengthTicks": 30720,
+      "musicSeconds": 19.2,
+      "durationSeconds": 19.58,
+      "notes": 21,
+      "mode": "ensemble",
+      "environment": "forest",
+      "peak": 0.18872857093811035,
+      "previewMatch": {
+        "rmsBefore": 0.0329751636168023,
+        "gain": 1.0614048926861415,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "07-integration/garden-melody.wav",
+        "listen": "07-integration/garden-melody-listen.wav",
+        "wmf": "07-integration/garden-melody.wild.json",
+        "midi": "07-integration/garden-melody.mid",
+        "garden": "07-integration/garden-melody.garden.json",
+        "backing": "07-integration/garden-melody-backing.wild.json",
+        "rhythm": "07-integration/garden-melody.wild-rhythm.json"
+      }
+    },
+    {
+      "id": "08-artistic/study-1",
+      "description": "Authored study: motif, contrast and breath using concrete source snapshots; taste not rated",
+      "tempoBpm": 96,
+      "lengthTicks": 34560,
+      "musicSeconds": 22.5,
+      "durationSeconds": 22.730272108843536,
+      "notes": 13,
+      "mode": "ensemble",
+      "environment": "underwater",
+      "peak": 0.13148188591003418,
+      "previewMatch": {
+        "rmsBefore": 0.0171077946595114,
+        "gain": 2,
+        "estimatedRmsAfter": 0.0342155893190228,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "08-artistic/study-1.wav",
+        "listen": "08-artistic/study-1-listen.wav",
+        "wmf": "08-artistic/study-1.wild.json",
+        "midi": "08-artistic/study-1.mid",
+        "backing": "08-artistic/study-1-backing.wild.json"
+      }
+    },
+    {
+      "id": "08-artistic/study-2",
+      "description": "Authored study: motif, contrast and breath using concrete source snapshots; taste not rated",
+      "tempoBpm": 96,
+      "lengthTicks": 34560,
+      "musicSeconds": 22.5,
+      "durationSeconds": 22.7237641723356,
+      "notes": 12,
+      "mode": "ensemble",
+      "environment": "city",
+      "peak": 0.1545044332742691,
+      "previewMatch": {
+        "rmsBefore": 0.02114530669287208,
+        "gain": 1.6552136371613015,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "08-artistic/study-2.wav",
+        "listen": "08-artistic/study-2-listen.wav",
+        "wmf": "08-artistic/study-2.wild.json",
+        "midi": "08-artistic/study-2.mid",
+        "backing": "08-artistic/study-2-backing.wild.json",
+        "rhythm": "08-artistic/study-2.wild-rhythm.json"
+      }
+    },
+    {
+      "id": "08-artistic/study-3",
+      "description": "Authored study: motif, contrast and breath using concrete source snapshots; taste not rated",
+      "tempoBpm": 96,
+      "lengthTicks": 38400,
+      "musicSeconds": 25,
+      "durationSeconds": 25.20424036281179,
+      "notes": 13,
+      "mode": "ensemble",
+      "environment": "planet",
+      "peak": 0.10486987233161926,
+      "previewMatch": {
+        "rmsBefore": 0.014405335835228919,
+        "gain": 2,
+        "estimatedRmsAfter": 0.028810671670457838,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "08-artistic/study-3.wav",
+        "listen": "08-artistic/study-3-listen.wav",
+        "wmf": "08-artistic/study-3.wild.json",
+        "midi": "08-artistic/study-3.mid",
+        "backing": "08-artistic/study-3-backing.wild.json"
+      }
+    }
+  ]
+}

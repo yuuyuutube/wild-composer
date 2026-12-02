@@ -1,0 +1,1 @@
+import {renderGarden} from './render.mjs';self.onmessage=({data})=>{try{const out=renderGarden(data.asset,data.environment,data.options);self.postMessage(out,[out.samples.buffer]);}catch(e){self.postMessage({error:e.message});}};

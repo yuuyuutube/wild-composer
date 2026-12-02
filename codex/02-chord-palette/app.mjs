@@ -1,3 +1,5 @@
+import {rhythmFromGroove} from '../src/rhythm/adapters.mjs';
+import {installGardenBridge} from '../src/garden/bridge-ui.mjs';
 import {installRhythmBridge} from '../src/rhythm/bridge-ui.mjs';
 import {installCurator} from '../src/library/curator.mjs';
 import {adoptHarmonyEntry} from '../src/library/adopt.mjs';
@@ -254,3 +256,5 @@ installCollageLink({host:document.querySelector('header nav')??document.querySel
 installCurator({schema,defaultType:'recipe',base:'../',host:document.querySelector('header nav'),notify:toast,stop:()=>{mainAudio.stop();stopPreview();},persist:saveNamed,download:(text,name)=>download(name,text),newWork:async(e,{seed})=>{await saveNamed();const p=entryProject(e,{seed});p.source.notes=[];commit(p);await saveNamed();},adoptLabel:e=>['stamp','dice','sketch'].includes(e.type)?'下載素材給 01 使用':e.type==='recipe'?'將配方適配到目前全長':e.type==='world'?'採用這個世界（保留旋律與鎖定）':e.type==='groove'?'讓鼓點陪目前作品':'只修改目前選段',adopt:async(e,{seed})=>{if(['stamp','dice','sketch'].includes(e.type)){download(e.name+'.wild.json',exportWild(entryAsset(e,{seed})));toast('已下載給 01 的原型，現在的和聲作品保留。');return false;}const next=adoptHarmonyEntry(project,e,{range,seed});validateProject(next,schema);commit(next);await saveNamed();}});
 
 await installRhythmBridge({host:document.querySelector('#grooves').parentElement,target:'02',base:'../',get:()=>({groove:project.groove,backing:compose(project,{includeGroove:false})}),set:groove=>{const p=clone(project);p.groove=groove;commit(p,{keepWork:true});},notify:toast,persist:saveNamed});
+
+await installGardenBridge({host:document.querySelector('header nav'),get:()=>compose(project,{harmonyOnly:true,includeGroove:false}),getRhythm:()=>project.groove?.enabled?rhythmFromGroove(project.groove,project.source.tempoBpm,project.source.lengthTicks):null,set:()=>{},replace:async a=>loadFile({size:new Blob([JSON.stringify(a)]).size,text:async()=>JSON.stringify(a)}),persist:saveNamed,notify:toast,schema,target:'02',base:'../'});

@@ -1,0 +1,237 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "garden-seed-reference",
+  "title": "Garden seed reference・有人回答・說完了",
+  "ppq": 960,
+  "tempoBpm": 100,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 30720,
+  "tracks": [
+    {
+      "id": "garden-lead",
+      "name": "Lead",
+      "patchId": "garden-reference-patch",
+      "gain": 0.8
+    }
+  ],
+  "patches": [
+    {
+      "id": "garden-reference-patch",
+      "name": "Garden reference portable",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.7
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.2
+          }
+        ],
+        "attackSec": 0.02,
+        "decaySec": 0.1,
+        "sustain": 0.7,
+        "releaseSec": 0.15,
+        "gain": 0.65
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "g1",
+      "trackId": "garden-lead",
+      "startTick": 240,
+      "durationTicks": 480,
+      "pitch": 60,
+      "velocity": 0.72
+    },
+    {
+      "id": "g2",
+      "trackId": "garden-lead",
+      "startTick": 960,
+      "durationTicks": 720,
+      "pitch": 64,
+      "velocity": 0.82
+    },
+    {
+      "id": "g3",
+      "trackId": "garden-lead",
+      "startTick": 1980,
+      "durationTicks": 360,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "g4",
+      "trackId": "garden-lead",
+      "startTick": 2460,
+      "durationTicks": 600,
+      "pitch": 65,
+      "velocity": 0.74
+    },
+    {
+      "id": "g5",
+      "trackId": "garden-lead",
+      "startTick": 3840,
+      "durationTicks": 720,
+      "pitch": 64,
+      "velocity": 0.78
+    },
+    {
+      "id": "g6",
+      "trackId": "garden-lead",
+      "startTick": 4800,
+      "durationTicks": 480,
+      "pitch": 62,
+      "velocity": 0.68
+    },
+    {
+      "id": "g7",
+      "trackId": "garden-lead",
+      "startTick": 5520,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.8
+    },
+    {
+      "id": "growth-mx6f5evo-2g",
+      "trackId": "garden-lead",
+      "startTick": 7920,
+      "durationTicks": 408,
+      "pitch": 58,
+      "velocity": 0.576
+    },
+    {
+      "id": "growth-mx6f5evo-2h",
+      "trackId": "garden-lead",
+      "startTick": 8640,
+      "durationTicks": 612,
+      "pitch": 55.2,
+      "velocity": 0.656
+    },
+    {
+      "id": "growth-mx6f5evo-2i",
+      "trackId": "garden-lead",
+      "startTick": 9660,
+      "durationTicks": 306,
+      "pitch": 53.1,
+      "velocity": 0.52
+    },
+    {
+      "id": "growth-mx6f5evo-2j",
+      "trackId": "garden-lead",
+      "startTick": 10140,
+      "durationTicks": 510,
+      "pitch": 54.5,
+      "velocity": 0.592
+    },
+    {
+      "id": "growth-mx6f5evo-2k",
+      "trackId": "garden-lead",
+      "startTick": 11520,
+      "durationTicks": 612,
+      "pitch": 55.2,
+      "velocity": 0.6240000000000001
+    },
+    {
+      "id": "growth-mx6f5evo-2l",
+      "trackId": "garden-lead",
+      "startTick": 12480,
+      "durationTicks": 408,
+      "pitch": 56.6,
+      "velocity": 0.544
+    },
+    {
+      "id": "growth-mx6f5evo-2m",
+      "trackId": "garden-lead",
+      "startTick": 13200,
+      "durationTicks": 816,
+      "pitch": 58,
+      "velocity": 0.6400000000000001
+    },
+    {
+      "id": "growth-mx6f5evo-2n",
+      "trackId": "garden-lead",
+      "startTick": 15600,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.612
+    },
+    {
+      "id": "growth-mx6f5evo-2o",
+      "trackId": "garden-lead",
+      "startTick": 16320,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.697
+    },
+    {
+      "id": "growth-mx6f5evo-2p",
+      "trackId": "garden-lead",
+      "startTick": 17340,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.5525
+    },
+    {
+      "id": "growth-mx6f5evo-2q",
+      "trackId": "garden-lead",
+      "startTick": 17820,
+      "durationTicks": 960,
+      "pitch": 65,
+      "velocity": 0.629
+    },
+    {
+      "id": "growth-mx6f5evo-2r",
+      "trackId": "garden-lead",
+      "startTick": 19200,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.663
+    },
+    {
+      "id": "growth-mx6f5evo-2s",
+      "trackId": "garden-lead",
+      "startTick": 20160,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.5780000000000001
+    },
+    {
+      "id": "growth-mx6f5evo-2t",
+      "trackId": "garden-lead",
+      "startTick": 20880,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.68
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "test.garden": {
+      "preserveMe": [
+        "seed",
+        7
+      ]
+    }
+  }
+}

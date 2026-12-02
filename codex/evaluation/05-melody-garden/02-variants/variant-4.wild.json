@@ -1,0 +1,107 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "garden-seed-reference",
+  "title": "Garden seed reference・安靜一點",
+  "ppq": 960,
+  "tempoBpm": 100,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 7680,
+  "tracks": [
+    {
+      "id": "garden-lead",
+      "name": "Lead",
+      "patchId": "garden-reference-patch",
+      "gain": 0.8
+    }
+  ],
+  "patches": [
+    {
+      "id": "garden-reference-patch",
+      "name": "Garden reference portable",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.7
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.2
+          }
+        ],
+        "attackSec": 0.02,
+        "decaySec": 0.1,
+        "sustain": 0.7,
+        "releaseSec": 0.15,
+        "gain": 0.65
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "g1",
+      "trackId": "garden-lead",
+      "startTick": 240,
+      "durationTicks": 336,
+      "pitch": 60,
+      "velocity": 0.46799999999999997
+    },
+    {
+      "id": "g3",
+      "trackId": "garden-lead",
+      "startTick": 1980,
+      "durationTicks": 252,
+      "pitch": 67,
+      "velocity": 0.42250000000000004
+    },
+    {
+      "id": "g5",
+      "trackId": "garden-lead",
+      "startTick": 3840,
+      "durationTicks": 504,
+      "pitch": 64,
+      "velocity": 0.507
+    },
+    {
+      "id": "g7",
+      "trackId": "garden-lead",
+      "startTick": 5520,
+      "durationTicks": 672,
+      "pitch": 60,
+      "velocity": 0.52
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "test.garden": {
+      "preserveMe": [
+        "seed",
+        7
+      ]
+    },
+    "codex.gardenOperation": {
+      "operation": "quiet",
+      "amount": "unknown",
+      "seed": 716,
+      "algorithm": "garden-1.0"
+    }
+  }
+}

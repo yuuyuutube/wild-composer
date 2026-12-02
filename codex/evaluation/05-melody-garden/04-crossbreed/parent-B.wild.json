@@ -1,0 +1,178 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "garden-seed-08",
+  "title": "口袋裡的節拍",
+  "ppq": 960,
+  "tempoBpm": 96,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 3840,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "第一層",
+      "patchId": "codex-wood",
+      "gain": 0.8
+    }
+  ],
+  "patches": [
+    {
+      "id": "codex-wood",
+      "name": "溫木",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.65
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.19
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.09
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.03
+          }
+        ],
+        "attackSec": 0.006,
+        "decaySec": 0.24,
+        "sustain": 0.13,
+        "releaseSec": 0.19,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "乾燥、輕巧的敲擊"
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "creative-713-0",
+      "trackId": "lead",
+      "startTick": 0,
+      "durationTicks": 240,
+      "pitch": 60,
+      "velocity": 0.644,
+      "extensions": {
+        "codex.inspiration": {
+          "version": "1.1.0",
+          "seed": 713,
+          "template": "l01-stamp-005",
+          "intent": "靈感",
+          "materialVersion": 1
+        }
+      }
+    },
+    {
+      "id": "creative-713-1",
+      "trackId": "lead",
+      "startTick": 720,
+      "durationTicks": 240,
+      "pitch": 60,
+      "velocity": 0.504,
+      "extensions": {
+        "codex.inspiration": {
+          "version": "1.1.0",
+          "seed": 713,
+          "template": "l01-stamp-005",
+          "intent": "靈感",
+          "materialVersion": 1
+        }
+      }
+    },
+    {
+      "id": "creative-713-2",
+      "trackId": "lead",
+      "startTick": 1440,
+      "durationTicks": 240,
+      "pitch": 67,
+      "velocity": 0.588,
+      "extensions": {
+        "codex.inspiration": {
+          "version": "1.1.0",
+          "seed": 713,
+          "template": "l01-stamp-005",
+          "intent": "靈感",
+          "materialVersion": 1
+        }
+      }
+    },
+    {
+      "id": "creative-713-3",
+      "trackId": "lead",
+      "startTick": 2640,
+      "durationTicks": 240,
+      "pitch": 62,
+      "velocity": 0.5599999999999999,
+      "extensions": {
+        "codex.inspiration": {
+          "version": "1.1.0",
+          "seed": 713,
+          "template": "l01-stamp-005",
+          "intent": "靈感",
+          "materialVersion": 1
+        }
+      }
+    },
+    {
+      "id": "creative-713-4",
+      "trackId": "lead",
+      "startTick": 3360,
+      "durationTicks": 240,
+      "pitch": 60,
+      "velocity": 0.644,
+      "extensions": {
+        "codex.inspiration": {
+          "version": "1.1.0",
+          "seed": 713,
+          "template": "l01-stamp-005",
+          "intent": "靈感",
+          "materialVersion": 1
+        }
+      }
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "codex.paint": {
+      "version": 1
+    },
+    "codex.librarySelection": {
+      "version": 1,
+      "key": "stamp/l01-stamp-005",
+      "materialVersion": 1,
+      "comparison": "solo",
+      "seed": 713
+    },
+    "codex.gardenSeed": {
+      "id": "garden-seed-08",
+      "source": "stamp/l01-stamp-005",
+      "version": 1,
+      "category": "問句",
+      "reused": true
+    }
+  }
+}

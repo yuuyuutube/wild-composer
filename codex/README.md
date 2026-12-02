@@ -227,3 +227,9 @@ node scripts/evaluate-melody-guide.mjs
 新增獨立 `/03-rhythm-stamp/#guide` 七步 Wizard、`#studio` 4×4 演奏台、`#lab` 律動實驗。親手疊錄的 raw 時間可以保留、比較及復原；24 個局部印章、三 kit、四個家族、回溯捕捉與 Rhythm First。01／02 的律動夥伴加入 WRF 匯入／匯出／送03，04 支援真正鼓點積木與指定片段返回替換。WMF 契約及舊資料不變。
 
 先在02開自己的和聲 →「到03親手改鼓點」→ 開始疊錄或蓋印章 → 比較與保存家族 → 帶到04安排段落。也能從03空白直接玩。詳細說明：[03 README](03-rhythm-stamp/README.md)、[WRF契約](contracts/WRF-V0.1.md)、[實際驗收](evaluation/03-rhythm-stamp/REPORT.md)。201項自動檢查、307.245秒真實AudioContext測試、14份WAV及native／WRF／WMF／MIDI素材；人耳美學與硬體仍需試玩。
+
+## 05 MELODY GARDEN · 旋律育種花園
+
+[Wizard 從種子到自己的旋律](https://yuuyuutube.github.io/wild-composer/codex/05-melody-garden/#guide) · [自由花園](https://yuuyuutube.github.io/wild-composer/codex/05-melody-garden/#studio) · [WILD GYM Lite](https://yuuyuutube.github.io/wild-composer/codex/05-melody-garden/#lab)。24顆種子、手工三音、基因保護、六子代、三種接句／雜交比較、2→16小節、植物標本、多父家族、01–04互通及完整備份。原作不重新生成，背景／旋律／鼓點分開交換。
+
+[操作說明](05-melody-garden/README.md) · [逐項驗收與限制](evaluation/05-melody-garden/REPORT.md) · [共同聽測標本館](evaluation/05-melody-garden/index.html)。229測試、29比較與60WAV；真人聽感、另一Agent交換及真機Safari仍未測。

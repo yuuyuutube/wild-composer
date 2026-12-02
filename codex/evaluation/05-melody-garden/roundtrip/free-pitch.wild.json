@@ -1,0 +1,158 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "fixture-free",
+  "title": "共同旋律：漂浮的金屬",
+  "ppq": 960,
+  "tempoBpm": 96,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 7680,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "Lead",
+      "patchId": "ref-soft",
+      "gain": 0.8
+    },
+    {
+      "id": "reply",
+      "name": "Reply",
+      "patchId": "ref-bell",
+      "gain": 0.65
+    }
+  ],
+  "patches": [
+    {
+      "id": "ref-soft",
+      "name": "Reference Soft",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.65
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.2
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.05
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.22,
+        "sustain": 0.44,
+        "releaseSec": 0.18,
+        "gain": 0.28
+      }
+    },
+    {
+      "id": "ref-bell",
+      "name": "Reference Bell",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.56
+          },
+          {
+            "ratio": 2.4,
+            "amplitude": 0.18
+          },
+          {
+            "ratio": 3.1,
+            "amplitude": 0.08
+          }
+        ],
+        "attackSec": 0.005,
+        "decaySec": 0.45,
+        "sustain": 0.15,
+        "releaseSec": 0.3,
+        "gain": 0.24
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "f1",
+      "trackId": "lead",
+      "startTick": 137,
+      "durationTicks": 1000,
+      "pitch": 60.25,
+      "velocity": 0.74,
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 0
+        },
+        {
+          "tickOffset": 400,
+          "semitones": 1.35
+        },
+        {
+          "tickOffset": 1000,
+          "semitones": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "trackId": "reply",
+      "startTick": 480,
+      "durationTicks": 843,
+      "pitch": 66.5,
+      "velocity": 0.5
+    },
+    {
+      "id": "f3",
+      "trackId": "lead",
+      "startTick": 1751,
+      "durationTicks": 1300,
+      "pitch": 58.75,
+      "velocity": 0.82,
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 0.2
+        },
+        {
+          "tickOffset": 1300,
+          "semitones": 5.1
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "trackId": "lead",
+      "startTick": 5001,
+      "durationTicks": 912,
+      "pitch": 63.125,
+      "velocity": 0.56
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "zero-gravity",
+    "pitchSnap": "off",
+    "timeSnapTicks": 0,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "fixture.example": {
+      "preserve": "這個未知 extension 必須原樣保留"
+    }
+  },
+  "seed": 1729
+}
