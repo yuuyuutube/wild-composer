@@ -1,0 +1,4905 @@
+{
+  "format": "codex-music-collage",
+  "version": 1,
+  "id": "collage-mx67nx1z-1",
+  "title": "色紙走過的地方",
+  "tempoBpm": 100,
+  "ppq": 960,
+  "meter": [
+    4,
+    4
+  ],
+  "assets": [
+    {
+      "id": "revision-mx67o2nc-3",
+      "assetId": "block-mx67o2nc-4",
+      "revisionId": "revision-mx67o2nc-3",
+      "parentRevisionIds": [],
+      "createdAt": 1796221104744,
+      "name": "主題 A",
+      "color": "#c48d70",
+      "favorite": true,
+      "sourceTool": "共同原創測試素材",
+      "transformRecipe": null,
+      "sourceSnapshot": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "collage-reference-A",
+        "title": "共同素材 A",
+        "ppq": 960,
+        "tempoBpm": 100,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 15360,
+        "patches": [
+          {
+            "id": "reference-soft",
+            "name": "Reference Soft",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.75
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.18
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.07
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.28,
+              "sustain": 0.35,
+              "releaseSec": 0.35,
+              "gain": 0.7
+            }
+          }
+        ],
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "主旋律",
+            "patchId": "reference-soft",
+            "gain": 0.72
+          },
+          {
+            "id": "harmony",
+            "name": "和聲",
+            "patchId": "reference-soft",
+            "gain": 0.55
+          },
+          {
+            "id": "bass",
+            "name": "低音",
+            "patchId": "reference-soft",
+            "gain": 0.65
+          }
+        ],
+        "notes": [
+          {
+            "id": "h0",
+            "trackId": "harmony",
+            "startTick": 0,
+            "durationTicks": 3840,
+            "pitch": 55,
+            "velocity": 0.42
+          },
+          {
+            "id": "h1",
+            "trackId": "harmony",
+            "startTick": 0,
+            "durationTicks": 3840,
+            "pitch": 59,
+            "velocity": 0.42
+          },
+          {
+            "id": "h2",
+            "trackId": "harmony",
+            "startTick": 0,
+            "durationTicks": 3840,
+            "pitch": 64,
+            "velocity": 0.42
+          },
+          {
+            "id": "b3",
+            "trackId": "bass",
+            "startTick": 0,
+            "durationTicks": 3840,
+            "pitch": 36,
+            "velocity": 0.5
+          },
+          {
+            "id": "m4",
+            "trackId": "lead",
+            "startTick": 0,
+            "durationTicks": 960,
+            "pitch": 64,
+            "velocity": 0.65
+          },
+          {
+            "id": "m5",
+            "trackId": "lead",
+            "startTick": 960,
+            "durationTicks": 960,
+            "pitch": 67,
+            "velocity": 0.65
+          },
+          {
+            "id": "m6",
+            "trackId": "lead",
+            "startTick": 1920,
+            "durationTicks": 1920,
+            "pitch": 64,
+            "velocity": 0.65
+          },
+          {
+            "id": "h7",
+            "trackId": "harmony",
+            "startTick": 3840,
+            "durationTicks": 3840,
+            "pitch": 55,
+            "velocity": 0.42
+          },
+          {
+            "id": "h8",
+            "trackId": "harmony",
+            "startTick": 3840,
+            "durationTicks": 3840,
+            "pitch": 60,
+            "velocity": 0.42
+          },
+          {
+            "id": "h9",
+            "trackId": "harmony",
+            "startTick": 3840,
+            "durationTicks": 3840,
+            "pitch": 64,
+            "velocity": 0.42
+          },
+          {
+            "id": "b10",
+            "trackId": "bass",
+            "startTick": 3840,
+            "durationTicks": 3840,
+            "pitch": 45,
+            "velocity": 0.5
+          },
+          {
+            "id": "m11",
+            "trackId": "lead",
+            "startTick": 3840,
+            "durationTicks": 960,
+            "pitch": 64,
+            "velocity": 0.65
+          },
+          {
+            "id": "m12",
+            "trackId": "lead",
+            "startTick": 4800,
+            "durationTicks": 960,
+            "pitch": 60,
+            "velocity": 0.65
+          },
+          {
+            "id": "m13",
+            "trackId": "lead",
+            "startTick": 5760,
+            "durationTicks": 1920,
+            "pitch": 57,
+            "velocity": 0.65
+          },
+          {
+            "id": "h14",
+            "trackId": "harmony",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 53,
+            "velocity": 0.42
+          },
+          {
+            "id": "h15",
+            "trackId": "harmony",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 57,
+            "velocity": 0.42
+          },
+          {
+            "id": "h16",
+            "trackId": "harmony",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 60,
+            "velocity": 0.42
+          },
+          {
+            "id": "h17",
+            "trackId": "harmony",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 64,
+            "velocity": 0.42
+          },
+          {
+            "id": "b18",
+            "trackId": "bass",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 41,
+            "velocity": 0.5
+          },
+          {
+            "id": "m19",
+            "trackId": "lead",
+            "startTick": 7680,
+            "durationTicks": 960,
+            "pitch": 60,
+            "velocity": 0.65
+          },
+          {
+            "id": "m20",
+            "trackId": "lead",
+            "startTick": 8640,
+            "durationTicks": 960,
+            "pitch": 57,
+            "velocity": 0.65
+          },
+          {
+            "id": "m21",
+            "trackId": "lead",
+            "startTick": 9600,
+            "durationTicks": 1920,
+            "pitch": 65,
+            "velocity": 0.65
+          },
+          {
+            "id": "h22",
+            "trackId": "harmony",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 53,
+            "velocity": 0.42
+          },
+          {
+            "id": "h23",
+            "trackId": "harmony",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 55,
+            "velocity": 0.42
+          },
+          {
+            "id": "h24",
+            "trackId": "harmony",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 59,
+            "velocity": 0.42
+          },
+          {
+            "id": "h25",
+            "trackId": "harmony",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 62,
+            "velocity": 0.42
+          },
+          {
+            "id": "b26",
+            "trackId": "bass",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 43,
+            "velocity": 0.5
+          },
+          {
+            "id": "m27",
+            "trackId": "lead",
+            "startTick": 11520,
+            "durationTicks": 960,
+            "pitch": 62,
+            "velocity": 0.65
+          },
+          {
+            "id": "m28",
+            "trackId": "lead",
+            "startTick": 12480,
+            "durationTicks": 960,
+            "pitch": 59,
+            "velocity": 0.65
+          },
+          {
+            "id": "m29",
+            "trackId": "lead",
+            "startTick": 13440,
+            "durationTicks": 1920,
+            "pitch": 55,
+            "velocity": 0.65
+          }
+        ],
+        "strokes": [],
+        "assistance": {
+          "mode": "zero-gravity",
+          "pitchSnap": "off",
+          "timeSnapTicks": 0,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "extensions": {
+          "codex.collageReference": {
+            "version": 1,
+            "notUserWork": true
+          }
+        }
+      },
+      "roles": {
+        "lead": "melody",
+        "harmony": "harmony",
+        "bass": "bass"
+      },
+      "drumEvents": []
+    },
+    {
+      "id": "revision-mx67o2nd-5",
+      "assetId": "block-mx67o2nd-6",
+      "revisionId": "revision-mx67o2nd-5",
+      "parentRevisionIds": [],
+      "createdAt": 1796221104745,
+      "name": "變體 A′",
+      "color": "#8a9d89",
+      "favorite": true,
+      "sourceTool": "共同原創測試素材",
+      "transformRecipe": null,
+      "sourceSnapshot": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "collage-reference-A1",
+        "title": "共同素材 A1",
+        "ppq": 960,
+        "tempoBpm": 100,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 15360,
+        "patches": [
+          {
+            "id": "reference-soft",
+            "name": "Reference Soft",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.75
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.18
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.07
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.28,
+              "sustain": 0.35,
+              "releaseSec": 0.35,
+              "gain": 0.7
+            }
+          }
+        ],
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "主旋律",
+            "patchId": "reference-soft",
+            "gain": 0.72
+          },
+          {
+            "id": "harmony",
+            "name": "和聲",
+            "patchId": "reference-soft",
+            "gain": 0.55
+          },
+          {
+            "id": "bass",
+            "name": "低音",
+            "patchId": "reference-soft",
+            "gain": 0.65
+          }
+        ],
+        "notes": [
+          {
+            "id": "h0",
+            "trackId": "harmony",
+            "startTick": 0,
+            "durationTicks": 3840,
+            "pitch": 55,
+            "velocity": 0.42
+          },
+          {
+            "id": "h1",
+            "trackId": "harmony",
+            "startTick": 0,
+            "durationTicks": 3840,
+            "pitch": 59,
+            "velocity": 0.42
+          },
+          {
+            "id": "h2",
+            "trackId": "harmony",
+            "startTick": 0,
+            "durationTicks": 3840,
+            "pitch": 64,
+            "velocity": 0.42
+          },
+          {
+            "id": "b3",
+            "trackId": "bass",
+            "startTick": 0,
+            "durationTicks": 3840,
+            "pitch": 36,
+            "velocity": 0.5
+          },
+          {
+            "id": "m4",
+            "trackId": "lead",
+            "startTick": 0,
+            "durationTicks": 960,
+            "pitch": 64,
+            "velocity": 0.65
+          },
+          {
+            "id": "m5",
+            "trackId": "lead",
+            "startTick": 960,
+            "durationTicks": 960,
+            "pitch": 67,
+            "velocity": 0.65
+          },
+          {
+            "id": "m6",
+            "trackId": "lead",
+            "startTick": 1920,
+            "durationTicks": 1920,
+            "pitch": 64,
+            "velocity": 0.65
+          },
+          {
+            "id": "h7",
+            "trackId": "harmony",
+            "startTick": 3840,
+            "durationTicks": 3840,
+            "pitch": 55,
+            "velocity": 0.42
+          },
+          {
+            "id": "h8",
+            "trackId": "harmony",
+            "startTick": 3840,
+            "durationTicks": 3840,
+            "pitch": 60,
+            "velocity": 0.42
+          },
+          {
+            "id": "h9",
+            "trackId": "harmony",
+            "startTick": 3840,
+            "durationTicks": 3840,
+            "pitch": 64,
+            "velocity": 0.42
+          },
+          {
+            "id": "b10",
+            "trackId": "bass",
+            "startTick": 3840,
+            "durationTicks": 3840,
+            "pitch": 45,
+            "velocity": 0.5
+          },
+          {
+            "id": "m11",
+            "trackId": "lead",
+            "startTick": 3840,
+            "durationTicks": 960,
+            "pitch": 64,
+            "velocity": 0.65
+          },
+          {
+            "id": "m12",
+            "trackId": "lead",
+            "startTick": 4800,
+            "durationTicks": 960,
+            "pitch": 60,
+            "velocity": 0.65
+          },
+          {
+            "id": "m13",
+            "trackId": "lead",
+            "startTick": 5760,
+            "durationTicks": 1920,
+            "pitch": 57,
+            "velocity": 0.65
+          },
+          {
+            "id": "h14",
+            "trackId": "harmony",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 53,
+            "velocity": 0.42
+          },
+          {
+            "id": "h15",
+            "trackId": "harmony",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 57,
+            "velocity": 0.42
+          },
+          {
+            "id": "h16",
+            "trackId": "harmony",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 60,
+            "velocity": 0.42
+          },
+          {
+            "id": "h17",
+            "trackId": "harmony",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 64,
+            "velocity": 0.42
+          },
+          {
+            "id": "b18",
+            "trackId": "bass",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 41,
+            "velocity": 0.5
+          },
+          {
+            "id": "m19",
+            "trackId": "lead",
+            "startTick": 7680,
+            "durationTicks": 960,
+            "pitch": 60,
+            "velocity": 0.65
+          },
+          {
+            "id": "m20",
+            "trackId": "lead",
+            "startTick": 8640,
+            "durationTicks": 960,
+            "pitch": 57,
+            "velocity": 0.65
+          },
+          {
+            "id": "m21",
+            "trackId": "lead",
+            "startTick": 9600,
+            "durationTicks": 1920,
+            "pitch": 65,
+            "velocity": 0.65
+          },
+          {
+            "id": "h22",
+            "trackId": "harmony",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 53,
+            "velocity": 0.42
+          },
+          {
+            "id": "h23",
+            "trackId": "harmony",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 55,
+            "velocity": 0.42
+          },
+          {
+            "id": "h24",
+            "trackId": "harmony",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 59,
+            "velocity": 0.42
+          },
+          {
+            "id": "h25",
+            "trackId": "harmony",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 62,
+            "velocity": 0.42
+          },
+          {
+            "id": "b26",
+            "trackId": "bass",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 43,
+            "velocity": 0.5
+          },
+          {
+            "id": "m27",
+            "trackId": "lead",
+            "startTick": 11520,
+            "durationTicks": 960,
+            "pitch": 62,
+            "velocity": 0.65
+          },
+          {
+            "id": "m28",
+            "trackId": "lead",
+            "startTick": 12480,
+            "durationTicks": 960,
+            "pitch": 67,
+            "velocity": 0.65
+          },
+          {
+            "id": "m29",
+            "trackId": "lead",
+            "startTick": 13440,
+            "durationTicks": 1920,
+            "pitch": 71,
+            "velocity": 0.65
+          }
+        ],
+        "strokes": [],
+        "assistance": {
+          "mode": "zero-gravity",
+          "pitchSnap": "off",
+          "timeSnapTicks": 0,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "extensions": {
+          "codex.collageReference": {
+            "version": 1,
+            "notUserWork": true
+          }
+        }
+      },
+      "roles": {
+        "lead": "melody",
+        "harmony": "harmony",
+        "bass": "bass"
+      },
+      "drumEvents": []
+    },
+    {
+      "id": "revision-mx67o2nd-7",
+      "assetId": "block-mx67o2nd-8",
+      "revisionId": "revision-mx67o2nd-7",
+      "parentRevisionIds": [],
+      "createdAt": 1796221104745,
+      "name": "變體 A″",
+      "color": "#ad9cba",
+      "favorite": true,
+      "sourceTool": "共同原創測試素材",
+      "transformRecipe": null,
+      "sourceSnapshot": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "collage-reference-A2",
+        "title": "共同素材 A2",
+        "ppq": 960,
+        "tempoBpm": 100,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 15360,
+        "patches": [
+          {
+            "id": "reference-soft",
+            "name": "Reference Soft",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.75
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.18
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.07
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.28,
+              "sustain": 0.35,
+              "releaseSec": 0.35,
+              "gain": 0.7
+            }
+          }
+        ],
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "主旋律",
+            "patchId": "reference-soft",
+            "gain": 0.72
+          },
+          {
+            "id": "harmony",
+            "name": "和聲",
+            "patchId": "reference-soft",
+            "gain": 0.55
+          },
+          {
+            "id": "bass",
+            "name": "低音",
+            "patchId": "reference-soft",
+            "gain": 0.65
+          }
+        ],
+        "notes": [
+          {
+            "id": "h0",
+            "trackId": "harmony",
+            "startTick": 0,
+            "durationTicks": 3840,
+            "pitch": 55,
+            "velocity": 0.42
+          },
+          {
+            "id": "h1",
+            "trackId": "harmony",
+            "startTick": 0,
+            "durationTicks": 3840,
+            "pitch": 59,
+            "velocity": 0.42
+          },
+          {
+            "id": "h2",
+            "trackId": "harmony",
+            "startTick": 0,
+            "durationTicks": 3840,
+            "pitch": 64,
+            "velocity": 0.42
+          },
+          {
+            "id": "b3",
+            "trackId": "bass",
+            "startTick": 0,
+            "durationTicks": 3840,
+            "pitch": 36,
+            "velocity": 0.5
+          },
+          {
+            "id": "m4",
+            "trackId": "lead",
+            "startTick": 0,
+            "durationTicks": 960,
+            "pitch": 64,
+            "velocity": 0.65
+          },
+          {
+            "id": "m5",
+            "trackId": "lead",
+            "startTick": 960,
+            "durationTicks": 960,
+            "pitch": 67,
+            "velocity": 0.65
+          },
+          {
+            "id": "m6",
+            "trackId": "lead",
+            "startTick": 1920,
+            "durationTicks": 1920,
+            "pitch": 64,
+            "velocity": 0.65
+          },
+          {
+            "id": "h7",
+            "trackId": "harmony",
+            "startTick": 3840,
+            "durationTicks": 3840,
+            "pitch": 55,
+            "velocity": 0.42
+          },
+          {
+            "id": "h8",
+            "trackId": "harmony",
+            "startTick": 3840,
+            "durationTicks": 3840,
+            "pitch": 60,
+            "velocity": 0.42
+          },
+          {
+            "id": "h9",
+            "trackId": "harmony",
+            "startTick": 3840,
+            "durationTicks": 3840,
+            "pitch": 64,
+            "velocity": 0.42
+          },
+          {
+            "id": "b10",
+            "trackId": "bass",
+            "startTick": 3840,
+            "durationTicks": 3840,
+            "pitch": 45,
+            "velocity": 0.5
+          },
+          {
+            "id": "m11",
+            "trackId": "lead",
+            "startTick": 3840,
+            "durationTicks": 960,
+            "pitch": 64,
+            "velocity": 0.65
+          },
+          {
+            "id": "m12",
+            "trackId": "lead",
+            "startTick": 4800,
+            "durationTicks": 960,
+            "pitch": 60,
+            "velocity": 0.65
+          },
+          {
+            "id": "m13",
+            "trackId": "lead",
+            "startTick": 5760,
+            "durationTicks": 1920,
+            "pitch": 57,
+            "velocity": 0.65
+          },
+          {
+            "id": "h14",
+            "trackId": "harmony",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 53,
+            "velocity": 0.42
+          },
+          {
+            "id": "h15",
+            "trackId": "harmony",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 56,
+            "velocity": 0.42
+          },
+          {
+            "id": "h16",
+            "trackId": "harmony",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 60,
+            "velocity": 0.42
+          },
+          {
+            "id": "h17",
+            "trackId": "harmony",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 62,
+            "velocity": 0.42
+          },
+          {
+            "id": "b18",
+            "trackId": "bass",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 41,
+            "velocity": 0.5
+          },
+          {
+            "id": "m19",
+            "trackId": "lead",
+            "startTick": 7680,
+            "durationTicks": 960,
+            "pitch": 60,
+            "velocity": 0.65
+          },
+          {
+            "id": "m20",
+            "trackId": "lead",
+            "startTick": 8640,
+            "durationTicks": 960,
+            "pitch": 56,
+            "velocity": 0.65
+          },
+          {
+            "id": "m21",
+            "trackId": "lead",
+            "startTick": 9600,
+            "durationTicks": 1920,
+            "pitch": 65,
+            "velocity": 0.65
+          },
+          {
+            "id": "h22",
+            "trackId": "harmony",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 53,
+            "velocity": 0.42
+          },
+          {
+            "id": "h23",
+            "trackId": "harmony",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 55,
+            "velocity": 0.42
+          },
+          {
+            "id": "h24",
+            "trackId": "harmony",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 59,
+            "velocity": 0.42
+          },
+          {
+            "id": "h25",
+            "trackId": "harmony",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 62,
+            "velocity": 0.42
+          },
+          {
+            "id": "b26",
+            "trackId": "bass",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 43,
+            "velocity": 0.5
+          },
+          {
+            "id": "m27",
+            "trackId": "lead",
+            "startTick": 11520,
+            "durationTicks": 960,
+            "pitch": 62,
+            "velocity": 0.65
+          },
+          {
+            "id": "m28",
+            "trackId": "lead",
+            "startTick": 12480,
+            "durationTicks": 960,
+            "pitch": 59,
+            "velocity": 0.65
+          },
+          {
+            "id": "m29",
+            "trackId": "lead",
+            "startTick": 13440,
+            "durationTicks": 1920,
+            "pitch": 55,
+            "velocity": 0.65
+          }
+        ],
+        "strokes": [],
+        "assistance": {
+          "mode": "zero-gravity",
+          "pitchSnap": "off",
+          "timeSnapTicks": 0,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "extensions": {
+          "codex.collageReference": {
+            "version": 1,
+            "notUserWork": true
+          }
+        }
+      },
+      "roles": {
+        "lead": "melody",
+        "harmony": "harmony",
+        "bass": "bass"
+      },
+      "drumEvents": []
+    },
+    {
+      "id": "revision-mx67oh0h-3g",
+      "assetId": "block-mx67oh0h-3h",
+      "revisionId": "revision-mx67oh0h-3g",
+      "parentRevisionIds": [
+        "revision-mx67o2nc-3"
+      ],
+      "createdAt": 1796221123361,
+      "name": "主題 A・換個結尾",
+      "color": "#c48d70",
+      "favorite": false,
+      "sourceTool": "04 Grow",
+      "transformRecipe": {
+        "operation": "ending",
+        "variant": 0,
+        "sourceTrackId": "lead",
+        "start": 0,
+        "end": 15360
+      },
+      "sourceSnapshot": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "grown-mx67oh0h-3f",
+        "title": "主題 A・換個結尾",
+        "ppq": 960,
+        "tempoBpm": 100,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 15360,
+        "patches": [
+          {
+            "id": "reference-soft",
+            "name": "Reference Soft",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.75
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.18
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.07
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.28,
+              "sustain": 0.35,
+              "releaseSec": 0.35,
+              "gain": 0.7
+            }
+          }
+        ],
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "主旋律",
+            "patchId": "reference-soft",
+            "gain": 0.72
+          },
+          {
+            "id": "harmony",
+            "name": "和聲",
+            "patchId": "reference-soft",
+            "gain": 0.55
+          },
+          {
+            "id": "bass",
+            "name": "低音",
+            "patchId": "reference-soft",
+            "gain": 0.65
+          }
+        ],
+        "notes": [
+          {
+            "id": "h0",
+            "trackId": "harmony",
+            "startTick": 0,
+            "durationTicks": 3840,
+            "pitch": 55,
+            "velocity": 0.42
+          },
+          {
+            "id": "h1",
+            "trackId": "harmony",
+            "startTick": 0,
+            "durationTicks": 3840,
+            "pitch": 59,
+            "velocity": 0.42
+          },
+          {
+            "id": "h2",
+            "trackId": "harmony",
+            "startTick": 0,
+            "durationTicks": 3840,
+            "pitch": 64,
+            "velocity": 0.42
+          },
+          {
+            "id": "b3",
+            "trackId": "bass",
+            "startTick": 0,
+            "durationTicks": 3840,
+            "pitch": 36,
+            "velocity": 0.5
+          },
+          {
+            "id": "m4",
+            "trackId": "lead",
+            "startTick": 0,
+            "durationTicks": 960,
+            "pitch": 64,
+            "velocity": 0.65
+          },
+          {
+            "id": "m5",
+            "trackId": "lead",
+            "startTick": 960,
+            "durationTicks": 960,
+            "pitch": 67,
+            "velocity": 0.65
+          },
+          {
+            "id": "m6",
+            "trackId": "lead",
+            "startTick": 1920,
+            "durationTicks": 1920,
+            "pitch": 64,
+            "velocity": 0.65
+          },
+          {
+            "id": "h7",
+            "trackId": "harmony",
+            "startTick": 3840,
+            "durationTicks": 3840,
+            "pitch": 55,
+            "velocity": 0.42
+          },
+          {
+            "id": "h8",
+            "trackId": "harmony",
+            "startTick": 3840,
+            "durationTicks": 3840,
+            "pitch": 60,
+            "velocity": 0.42
+          },
+          {
+            "id": "h9",
+            "trackId": "harmony",
+            "startTick": 3840,
+            "durationTicks": 3840,
+            "pitch": 64,
+            "velocity": 0.42
+          },
+          {
+            "id": "b10",
+            "trackId": "bass",
+            "startTick": 3840,
+            "durationTicks": 3840,
+            "pitch": 45,
+            "velocity": 0.5
+          },
+          {
+            "id": "m11",
+            "trackId": "lead",
+            "startTick": 3840,
+            "durationTicks": 960,
+            "pitch": 64,
+            "velocity": 0.65
+          },
+          {
+            "id": "m12",
+            "trackId": "lead",
+            "startTick": 4800,
+            "durationTicks": 960,
+            "pitch": 60,
+            "velocity": 0.65
+          },
+          {
+            "id": "m13",
+            "trackId": "lead",
+            "startTick": 5760,
+            "durationTicks": 1920,
+            "pitch": 57,
+            "velocity": 0.65
+          },
+          {
+            "id": "h14",
+            "trackId": "harmony",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 53,
+            "velocity": 0.42
+          },
+          {
+            "id": "h15",
+            "trackId": "harmony",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 57,
+            "velocity": 0.42
+          },
+          {
+            "id": "h16",
+            "trackId": "harmony",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 60,
+            "velocity": 0.42
+          },
+          {
+            "id": "h17",
+            "trackId": "harmony",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 64,
+            "velocity": 0.42
+          },
+          {
+            "id": "b18",
+            "trackId": "bass",
+            "startTick": 7680,
+            "durationTicks": 3840,
+            "pitch": 41,
+            "velocity": 0.5
+          },
+          {
+            "id": "m19",
+            "trackId": "lead",
+            "startTick": 7680,
+            "durationTicks": 960,
+            "pitch": 60,
+            "velocity": 0.65
+          },
+          {
+            "id": "m20",
+            "trackId": "lead",
+            "startTick": 8640,
+            "durationTicks": 960,
+            "pitch": 57,
+            "velocity": 0.65
+          },
+          {
+            "id": "m21",
+            "trackId": "lead",
+            "startTick": 9600,
+            "durationTicks": 1920,
+            "pitch": 65,
+            "velocity": 0.65
+          },
+          {
+            "id": "h22",
+            "trackId": "harmony",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 53,
+            "velocity": 0.42
+          },
+          {
+            "id": "h23",
+            "trackId": "harmony",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 55,
+            "velocity": 0.42
+          },
+          {
+            "id": "h24",
+            "trackId": "harmony",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 59,
+            "velocity": 0.42
+          },
+          {
+            "id": "h25",
+            "trackId": "harmony",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 62,
+            "velocity": 0.42
+          },
+          {
+            "id": "b26",
+            "trackId": "bass",
+            "startTick": 11520,
+            "durationTicks": 3840,
+            "pitch": 43,
+            "velocity": 0.5
+          },
+          {
+            "id": "m27",
+            "trackId": "lead",
+            "startTick": 11520,
+            "durationTicks": 960,
+            "pitch": 62,
+            "velocity": 0.65
+          },
+          {
+            "id": "m28",
+            "trackId": "lead",
+            "startTick": 12480,
+            "durationTicks": 960,
+            "pitch": 57,
+            "velocity": 0.65
+          },
+          {
+            "id": "m29",
+            "trackId": "lead",
+            "startTick": 13440,
+            "durationTicks": 1920,
+            "pitch": 53,
+            "velocity": 0.65
+          }
+        ],
+        "strokes": [],
+        "assistance": {
+          "mode": "zero-gravity",
+          "pitchSnap": "off",
+          "timeSnapTicks": 0,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "extensions": {
+          "codex.collageReference": {
+            "version": 1,
+            "notUserWork": true
+          }
+        }
+      },
+      "roles": {
+        "lead": "melody",
+        "harmony": "harmony",
+        "bass": "bass"
+      },
+      "drumEvents": []
+    },
+    {
+      "id": "revision-mx67qgkg-2",
+      "assetId": "block-mx67qgkg-3",
+      "revisionId": "revision-mx67qgkg-2",
+      "parentRevisionIds": [],
+      "createdAt": 1796221216096,
+      "name": "三張色紙・發展・旋律練習",
+      "color": "#c48d70",
+      "favorite": false,
+      "sourceTool": "01 返回",
+      "transformRecipe": {
+        "kind": "external-return",
+        "sectionId": "section-mx67o32m-g",
+        "ticket": "return-mx67owrc-3w"
+      },
+      "sourceSnapshot": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "work-mx67p6zf-3",
+        "title": "三張色紙・發展・旋律練習",
+        "ppq": 960,
+        "tempoBpm": 100,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 15360,
+        "tracks": [
+          {
+            "id": "melody-mx67p6zf-4",
+            "name": "新的旋律",
+            "patchId": "patch-1",
+            "gain": 0.8
+          }
+        ],
+        "patches": [
+          {
+            "id": "patch-1",
+            "name": "Reference Soft",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.75
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.18
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.07
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.28,
+              "sustain": 0.35,
+              "releaseSec": 0.35,
+              "gain": 0.7
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "n-mx67p701-6",
+            "trackId": "melody-mx67p6zf-4",
+            "startTick": 0,
+            "durationTicks": 240,
+            "pitch": 60,
+            "velocity": 0.7
+          }
+        ],
+        "strokes": [],
+        "assistance": {
+          "mode": "zero-gravity",
+          "pitchSnap": "off",
+          "timeSnapTicks": 0,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "extensions": {
+          "codex.collage": {
+            "version": 1,
+            "projectId": "collage-mx67nx1z-1",
+            "start": 15360,
+            "end": 30720,
+            "sourceIds": [
+              "collage-reference-A",
+              "collage-reference-A1",
+              "collage-reference-A2",
+              "grown-mx67oh0h-3f"
+            ],
+            "sourceExtensions": [
+              {
+                "revisionId": "revision-mx67o2nc-3",
+                "extensions": {
+                  "codex.collageReference": {
+                    "version": 1,
+                    "notUserWork": true
+                  }
+                }
+              },
+              {
+                "revisionId": "revision-mx67o2nd-5",
+                "extensions": {
+                  "codex.collageReference": {
+                    "version": 1,
+                    "notUserWork": true
+                  }
+                }
+              },
+              {
+                "revisionId": "revision-mx67o2nd-7",
+                "extensions": {
+                  "codex.collageReference": {
+                    "version": 1,
+                    "notUserWork": true
+                  }
+                }
+              },
+              {
+                "revisionId": "revision-mx67oh0h-3g",
+                "extensions": {
+                  "codex.collageReference": {
+                    "version": 1,
+                    "notUserWork": true
+                  }
+                }
+              }
+            ],
+            "warning": "具體音高音符與固定音量；不交換鼓、聲像、淡入淡出或完整編排。裁切筆觸保留於完整來源備份，輸出以音符為準。"
+          },
+          "codex.collageReturn": {
+            "version": 1,
+            "ticket": "return-mx67owrc-3w",
+            "projectId": "collage-mx67nx1z-1",
+            "sectionId": "section-mx67o32m-g",
+            "sourceRevision": "7c1ba40e:20846",
+            "lengthTicks": 15360,
+            "tempoBpm": 100,
+            "tool": "melody",
+            "baselineTrackIds": [
+              "part-0",
+              "part-1"
+            ],
+            "baselineNoteIds": [
+              "event-26",
+              "event-27",
+              "event-28",
+              "event-29",
+              "event-30",
+              "event-31",
+              "event-32",
+              "event-33",
+              "event-34",
+              "event-35",
+              "event-36",
+              "event-37",
+              "event-38",
+              "event-39",
+              "event-40",
+              "event-41",
+              "event-42",
+              "event-43"
+            ]
+          },
+          "codex.harmonyGuide": {
+            "version": 1,
+            "source": {
+              "format": "wild-music",
+              "version": "0.1.0",
+              "kind": "melody",
+              "id": "collage-mx67nx1z-1-pitched",
+              "title": "三張色紙・發展",
+              "ppq": 960,
+              "tempoBpm": 100,
+              "meter": [
+                4,
+                4
+              ],
+              "lengthTicks": 15360,
+              "tracks": [
+                {
+                  "id": "part-0",
+                  "name": "和聲",
+                  "patchId": "patch-1",
+                  "gain": 0.55,
+                  "extensions": {
+                    "codex.collage": {
+                      "role": "harmony",
+                      "playerId": "player-mx67o32m-c"
+                    }
+                  }
+                },
+                {
+                  "id": "part-1",
+                  "name": "低音",
+                  "patchId": "patch-2",
+                  "gain": 0.65,
+                  "extensions": {
+                    "codex.collage": {
+                      "role": "bass",
+                      "playerId": "player-mx67o32m-e"
+                    }
+                  }
+                }
+              ],
+              "patches": [
+                {
+                  "id": "patch-1",
+                  "name": "Reference Soft",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.75
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.18
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.07
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.28,
+                    "sustain": 0.35,
+                    "releaseSec": 0.35,
+                    "gain": 0.7
+                  }
+                },
+                {
+                  "id": "patch-2",
+                  "name": "Reference Soft",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.75
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.18
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.07
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.28,
+                    "sustain": 0.35,
+                    "releaseSec": 0.35,
+                    "gain": 0.7
+                  }
+                }
+              ],
+              "notes": [
+                {
+                  "id": "event-26",
+                  "trackId": "part-0",
+                  "startTick": 0,
+                  "durationTicks": 3840,
+                  "pitch": 55,
+                  "velocity": 0.42
+                },
+                {
+                  "id": "event-27",
+                  "trackId": "part-0",
+                  "startTick": 0,
+                  "durationTicks": 3840,
+                  "pitch": 59,
+                  "velocity": 0.42
+                },
+                {
+                  "id": "event-28",
+                  "trackId": "part-0",
+                  "startTick": 0,
+                  "durationTicks": 3840,
+                  "pitch": 64,
+                  "velocity": 0.42
+                },
+                {
+                  "id": "event-29",
+                  "trackId": "part-0",
+                  "startTick": 3840,
+                  "durationTicks": 3840,
+                  "pitch": 55,
+                  "velocity": 0.42
+                },
+                {
+                  "id": "event-30",
+                  "trackId": "part-0",
+                  "startTick": 3840,
+                  "durationTicks": 3840,
+                  "pitch": 60,
+                  "velocity": 0.42
+                },
+                {
+                  "id": "event-31",
+                  "trackId": "part-0",
+                  "startTick": 3840,
+                  "durationTicks": 3840,
+                  "pitch": 64,
+                  "velocity": 0.42
+                },
+                {
+                  "id": "event-32",
+                  "trackId": "part-0",
+                  "startTick": 7680,
+                  "durationTicks": 3840,
+                  "pitch": 53,
+                  "velocity": 0.42
+                },
+                {
+                  "id": "event-33",
+                  "trackId": "part-0",
+                  "startTick": 7680,
+                  "durationTicks": 3840,
+                  "pitch": 57,
+                  "velocity": 0.42
+                },
+                {
+                  "id": "event-34",
+                  "trackId": "part-0",
+                  "startTick": 7680,
+                  "durationTicks": 3840,
+                  "pitch": 60,
+                  "velocity": 0.42
+                },
+                {
+                  "id": "event-35",
+                  "trackId": "part-0",
+                  "startTick": 7680,
+                  "durationTicks": 3840,
+                  "pitch": 64,
+                  "velocity": 0.42
+                },
+                {
+                  "id": "event-36",
+                  "trackId": "part-0",
+                  "startTick": 11520,
+                  "durationTicks": 3840,
+                  "pitch": 53,
+                  "velocity": 0.42
+                },
+                {
+                  "id": "event-37",
+                  "trackId": "part-0",
+                  "startTick": 11520,
+                  "durationTicks": 3840,
+                  "pitch": 55,
+                  "velocity": 0.42
+                },
+                {
+                  "id": "event-38",
+                  "trackId": "part-0",
+                  "startTick": 11520,
+                  "durationTicks": 3840,
+                  "pitch": 59,
+                  "velocity": 0.42
+                },
+                {
+                  "id": "event-39",
+                  "trackId": "part-0",
+                  "startTick": 11520,
+                  "durationTicks": 3840,
+                  "pitch": 62,
+                  "velocity": 0.42
+                },
+                {
+                  "id": "event-40",
+                  "trackId": "part-1",
+                  "startTick": 0,
+                  "durationTicks": 3840,
+                  "pitch": 36,
+                  "velocity": 0.5
+                },
+                {
+                  "id": "event-41",
+                  "trackId": "part-1",
+                  "startTick": 3840,
+                  "durationTicks": 3840,
+                  "pitch": 45,
+                  "velocity": 0.5
+                },
+                {
+                  "id": "event-42",
+                  "trackId": "part-1",
+                  "startTick": 7680,
+                  "durationTicks": 3840,
+                  "pitch": 41,
+                  "velocity": 0.5
+                },
+                {
+                  "id": "event-43",
+                  "trackId": "part-1",
+                  "startTick": 11520,
+                  "durationTicks": 3840,
+                  "pitch": 43,
+                  "velocity": 0.5
+                }
+              ],
+              "strokes": [],
+              "assistance": {
+                "mode": "zero-gravity",
+                "pitchSnap": "off",
+                "timeSnapTicks": 0,
+                "rootPitchClass": 0,
+                "scaleIntervals": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11
+                ]
+              },
+              "extensions": {
+                "codex.collage": {
+                  "version": 1,
+                  "projectId": "collage-mx67nx1z-1",
+                  "start": 15360,
+                  "end": 30720,
+                  "sourceIds": [
+                    "collage-reference-A",
+                    "collage-reference-A1",
+                    "collage-reference-A2",
+                    "grown-mx67oh0h-3f"
+                  ],
+                  "sourceExtensions": [
+                    {
+                      "revisionId": "revision-mx67o2nc-3",
+                      "extensions": {
+                        "codex.collageReference": {
+                          "version": 1,
+                          "notUserWork": true
+                        }
+                      }
+                    },
+                    {
+                      "revisionId": "revision-mx67o2nd-5",
+                      "extensions": {
+                        "codex.collageReference": {
+                          "version": 1,
+                          "notUserWork": true
+                        }
+                      }
+                    },
+                    {
+                      "revisionId": "revision-mx67o2nd-7",
+                      "extensions": {
+                        "codex.collageReference": {
+                          "version": 1,
+                          "notUserWork": true
+                        }
+                      }
+                    },
+                    {
+                      "revisionId": "revision-mx67oh0h-3g",
+                      "extensions": {
+                        "codex.collageReference": {
+                          "version": 1,
+                          "notUserWork": true
+                        }
+                      }
+                    }
+                  ],
+                  "warning": "具體音高音符與固定音量；不交換鼓、聲像、淡入淡出或完整編排。裁切筆觸保留於完整來源備份，輸出以音符為準。"
+                },
+                "codex.collageReturn": {
+                  "version": 1,
+                  "ticket": "return-mx67owrc-3w",
+                  "projectId": "collage-mx67nx1z-1",
+                  "sectionId": "section-mx67o32m-g",
+                  "sourceRevision": "7c1ba40e:20846",
+                  "lengthTicks": 15360,
+                  "tempoBpm": 100,
+                  "tool": "melody",
+                  "baselineTrackIds": [
+                    "part-0",
+                    "part-1"
+                  ],
+                  "baselineNoteIds": [
+                    "event-26",
+                    "event-27",
+                    "event-28",
+                    "event-29",
+                    "event-30",
+                    "event-31",
+                    "event-32",
+                    "event-33",
+                    "event-34",
+                    "event-35",
+                    "event-36",
+                    "event-37",
+                    "event-38",
+                    "event-39",
+                    "event-40",
+                    "event-41",
+                    "event-42",
+                    "event-43"
+                  ]
+                }
+              }
+            },
+            "trackIds": [
+              "part-0",
+              "part-1"
+            ],
+            "regions": [
+              {
+                "startTick": 0,
+                "endTick": 3840,
+                "corePitchClasses": [
+                  7,
+                  11,
+                  4,
+                  0
+                ],
+                "label": "音群（估計）",
+                "confidence": "estimated",
+                "source": "inferred",
+                "sourceTrackIds": [
+                  "part-0",
+                  "part-1"
+                ],
+                "color": "#adc2b4"
+              },
+              {
+                "startTick": 3840,
+                "endTick": 7680,
+                "corePitchClasses": [
+                  7,
+                  0,
+                  4,
+                  9
+                ],
+                "label": "音群（估計）",
+                "confidence": "estimated",
+                "source": "inferred",
+                "sourceTrackIds": [
+                  "part-0",
+                  "part-1"
+                ],
+                "color": "#adc2b4"
+              },
+              {
+                "startTick": 7680,
+                "endTick": 11520,
+                "corePitchClasses": [
+                  5,
+                  9,
+                  0,
+                  4
+                ],
+                "label": "音群（估計）",
+                "confidence": "estimated",
+                "source": "inferred",
+                "sourceTrackIds": [
+                  "part-0",
+                  "part-1"
+                ],
+                "color": "#adc2b4"
+              },
+              {
+                "startTick": 11520,
+                "endTick": 15360,
+                "corePitchClasses": [
+                  5,
+                  7,
+                  11,
+                  2
+                ],
+                "label": "音群（估計）",
+                "confidence": "estimated",
+                "source": "inferred",
+                "sourceTrackIds": [
+                  "part-0",
+                  "part-1"
+                ],
+                "color": "#adc2b4"
+              }
+            ],
+            "enabled": true,
+            "visible": true,
+            "strength": "flow",
+            "live": false
+          }
+        }
+      },
+      "roles": {
+        "melody-mx67p6zf-4": "melody"
+      },
+      "drumEvents": []
+    },
+    {
+      "id": "revision-mx67t030-2",
+      "assetId": "block-mx67t030-3",
+      "revisionId": "revision-mx67t030-2",
+      "parentRevisionIds": [],
+      "createdAt": 1796221334700,
+      "name": "色紙走過的地方・發展・和聲",
+      "color": "#c48d70",
+      "favorite": false,
+      "sourceTool": "02 返回",
+      "transformRecipe": {
+        "kind": "external-return",
+        "sectionId": "section-mx67o32m-g",
+        "ticket": "return-mx67s628-3"
+      },
+      "sourceSnapshot": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "harmony-mx67s63z-4-ensemble",
+        "title": "色紙走過的地方・發展・和聲",
+        "ppq": 960,
+        "tempoBpm": 100,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 15360,
+        "tracks": [
+          {
+            "id": "region-mx67spin-6-upper",
+            "name": "琥珀・上方",
+            "patchId": "region-mx67spin-6-upper-patch",
+            "gain": 0.44,
+            "extensions": {
+              "codex.harmony": {
+                "role": "upper",
+                "regionId": "region-mx67spin-6"
+              }
+            }
+          }
+        ],
+        "patches": [
+          {
+            "id": "region-mx67spin-6-upper-patch",
+            "name": "琥珀琴",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.6
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.17
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.13
+                },
+                {
+                  "ratio": 5,
+                  "amplitude": 0.06
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.65,
+              "sustain": 0.25,
+              "releaseSec": 0.38,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "柔軟、有彈性的琴鍵"
+              }
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "region-mx67spin-6-n0",
+            "startTick": 0,
+            "durationTicks": 3610,
+            "pitch": 48,
+            "velocity": 0.45701203485247516,
+            "trackId": "region-mx67spin-6-upper"
+          },
+          {
+            "id": "region-mx67spin-6-n1",
+            "startTick": 0,
+            "durationTicks": 3610,
+            "pitch": 51,
+            "velocity": 0.45701203485247516,
+            "trackId": "region-mx67spin-6-upper"
+          },
+          {
+            "id": "region-mx67spin-6-n2",
+            "startTick": 0,
+            "durationTicks": 3610,
+            "pitch": 55,
+            "velocity": 0.45701203485247516,
+            "trackId": "region-mx67spin-6-upper"
+          },
+          {
+            "id": "region-mx67spin-6-n3",
+            "startTick": 0,
+            "durationTicks": 3610,
+            "pitch": 58,
+            "velocity": 0.45701203485247516,
+            "trackId": "region-mx67spin-6-upper"
+          },
+          {
+            "id": "region-mx67spin-6-n4",
+            "startTick": 0,
+            "durationTicks": 3610,
+            "pitch": 62,
+            "velocity": 0.45701203485247516,
+            "trackId": "region-mx67spin-6-upper"
+          }
+        ],
+        "strokes": [],
+        "assistance": {
+          "mode": "zero-gravity",
+          "pitchSnap": "off",
+          "timeSnapTicks": 0,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "extensions": {
+          "codex.collage": {
+            "version": 1,
+            "projectId": "collage-mx67nx1z-1",
+            "start": 16320,
+            "end": 31680,
+            "sourceIds": [
+              "collage-reference-A",
+              "collage-reference-A1",
+              "collage-reference-A2",
+              "grown-mx67oh0h-3f",
+              "work-mx67p6zf-3"
+            ],
+            "sourceExtensions": [
+              {
+                "revisionId": "revision-mx67o2nc-3",
+                "extensions": {
+                  "codex.collageReference": {
+                    "version": 1,
+                    "notUserWork": true
+                  }
+                }
+              },
+              {
+                "revisionId": "revision-mx67o2nd-5",
+                "extensions": {
+                  "codex.collageReference": {
+                    "version": 1,
+                    "notUserWork": true
+                  }
+                }
+              },
+              {
+                "revisionId": "revision-mx67o2nd-7",
+                "extensions": {
+                  "codex.collageReference": {
+                    "version": 1,
+                    "notUserWork": true
+                  }
+                }
+              },
+              {
+                "revisionId": "revision-mx67oh0h-3g",
+                "extensions": {
+                  "codex.collageReference": {
+                    "version": 1,
+                    "notUserWork": true
+                  }
+                }
+              },
+              {
+                "revisionId": "revision-mx67qgkg-2",
+                "extensions": {
+                  "codex.collage": {
+                    "version": 1,
+                    "projectId": "collage-mx67nx1z-1",
+                    "start": 15360,
+                    "end": 30720,
+                    "sourceIds": [
+                      "collage-reference-A",
+                      "collage-reference-A1",
+                      "collage-reference-A2",
+                      "grown-mx67oh0h-3f"
+                    ],
+                    "sourceExtensions": [
+                      {
+                        "revisionId": "revision-mx67o2nc-3",
+                        "extensions": {
+                          "codex.collageReference": {
+                            "version": 1,
+                            "notUserWork": true
+                          }
+                        }
+                      },
+                      {
+                        "revisionId": "revision-mx67o2nd-5",
+                        "extensions": {
+                          "codex.collageReference": {
+                            "version": 1,
+                            "notUserWork": true
+                          }
+                        }
+                      },
+                      {
+                        "revisionId": "revision-mx67o2nd-7",
+                        "extensions": {
+                          "codex.collageReference": {
+                            "version": 1,
+                            "notUserWork": true
+                          }
+                        }
+                      },
+                      {
+                        "revisionId": "revision-mx67oh0h-3g",
+                        "extensions": {
+                          "codex.collageReference": {
+                            "version": 1,
+                            "notUserWork": true
+                          }
+                        }
+                      }
+                    ],
+                    "warning": "具體音高音符與固定音量；不交換鼓、聲像、淡入淡出或完整編排。裁切筆觸保留於完整來源備份，輸出以音符為準。"
+                  },
+                  "codex.collageReturn": {
+                    "version": 1,
+                    "ticket": "return-mx67owrc-3w",
+                    "projectId": "collage-mx67nx1z-1",
+                    "sectionId": "section-mx67o32m-g",
+                    "sourceRevision": "7c1ba40e:20846",
+                    "lengthTicks": 15360,
+                    "tempoBpm": 100,
+                    "tool": "melody",
+                    "baselineTrackIds": [
+                      "part-0",
+                      "part-1"
+                    ],
+                    "baselineNoteIds": [
+                      "event-26",
+                      "event-27",
+                      "event-28",
+                      "event-29",
+                      "event-30",
+                      "event-31",
+                      "event-32",
+                      "event-33",
+                      "event-34",
+                      "event-35",
+                      "event-36",
+                      "event-37",
+                      "event-38",
+                      "event-39",
+                      "event-40",
+                      "event-41",
+                      "event-42",
+                      "event-43"
+                    ]
+                  },
+                  "codex.harmonyGuide": {
+                    "version": 1,
+                    "source": {
+                      "format": "wild-music",
+                      "version": "0.1.0",
+                      "kind": "melody",
+                      "id": "collage-mx67nx1z-1-pitched",
+                      "title": "三張色紙・發展",
+                      "ppq": 960,
+                      "tempoBpm": 100,
+                      "meter": [
+                        4,
+                        4
+                      ],
+                      "lengthTicks": 15360,
+                      "tracks": [
+                        {
+                          "id": "part-0",
+                          "name": "和聲",
+                          "patchId": "patch-1",
+                          "gain": 0.55,
+                          "extensions": {
+                            "codex.collage": {
+                              "role": "harmony",
+                              "playerId": "player-mx67o32m-c"
+                            }
+                          }
+                        },
+                        {
+                          "id": "part-1",
+                          "name": "低音",
+                          "patchId": "patch-2",
+                          "gain": 0.65,
+                          "extensions": {
+                            "codex.collage": {
+                              "role": "bass",
+                              "playerId": "player-mx67o32m-e"
+                            }
+                          }
+                        }
+                      ],
+                      "patches": [
+                        {
+                          "id": "patch-1",
+                          "name": "Reference Soft",
+                          "portable": {
+                            "partials": [
+                              {
+                                "ratio": 1,
+                                "amplitude": 0.75
+                              },
+                              {
+                                "ratio": 2,
+                                "amplitude": 0.18
+                              },
+                              {
+                                "ratio": 3,
+                                "amplitude": 0.07
+                              }
+                            ],
+                            "attackSec": 0.012,
+                            "decaySec": 0.28,
+                            "sustain": 0.35,
+                            "releaseSec": 0.35,
+                            "gain": 0.7
+                          }
+                        },
+                        {
+                          "id": "patch-2",
+                          "name": "Reference Soft",
+                          "portable": {
+                            "partials": [
+                              {
+                                "ratio": 1,
+                                "amplitude": 0.75
+                              },
+                              {
+                                "ratio": 2,
+                                "amplitude": 0.18
+                              },
+                              {
+                                "ratio": 3,
+                                "amplitude": 0.07
+                              }
+                            ],
+                            "attackSec": 0.012,
+                            "decaySec": 0.28,
+                            "sustain": 0.35,
+                            "releaseSec": 0.35,
+                            "gain": 0.7
+                          }
+                        }
+                      ],
+                      "notes": [
+                        {
+                          "id": "event-26",
+                          "trackId": "part-0",
+                          "startTick": 0,
+                          "durationTicks": 3840,
+                          "pitch": 55,
+                          "velocity": 0.42
+                        },
+                        {
+                          "id": "event-27",
+                          "trackId": "part-0",
+                          "startTick": 0,
+                          "durationTicks": 3840,
+                          "pitch": 59,
+                          "velocity": 0.42
+                        },
+                        {
+                          "id": "event-28",
+                          "trackId": "part-0",
+                          "startTick": 0,
+                          "durationTicks": 3840,
+                          "pitch": 64,
+                          "velocity": 0.42
+                        },
+                        {
+                          "id": "event-29",
+                          "trackId": "part-0",
+                          "startTick": 3840,
+                          "durationTicks": 3840,
+                          "pitch": 55,
+                          "velocity": 0.42
+                        },
+                        {
+                          "id": "event-30",
+                          "trackId": "part-0",
+                          "startTick": 3840,
+                          "durationTicks": 3840,
+                          "pitch": 60,
+                          "velocity": 0.42
+                        },
+                        {
+                          "id": "event-31",
+                          "trackId": "part-0",
+                          "startTick": 3840,
+                          "durationTicks": 3840,
+                          "pitch": 64,
+                          "velocity": 0.42
+                        },
+                        {
+                          "id": "event-32",
+                          "trackId": "part-0",
+                          "startTick": 7680,
+                          "durationTicks": 3840,
+                          "pitch": 53,
+                          "velocity": 0.42
+                        },
+                        {
+                          "id": "event-33",
+                          "trackId": "part-0",
+                          "startTick": 7680,
+                          "durationTicks": 3840,
+                          "pitch": 57,
+                          "velocity": 0.42
+                        },
+                        {
+                          "id": "event-34",
+                          "trackId": "part-0",
+                          "startTick": 7680,
+                          "durationTicks": 3840,
+                          "pitch": 60,
+                          "velocity": 0.42
+                        },
+                        {
+                          "id": "event-35",
+                          "trackId": "part-0",
+                          "startTick": 7680,
+                          "durationTicks": 3840,
+                          "pitch": 64,
+                          "velocity": 0.42
+                        },
+                        {
+                          "id": "event-36",
+                          "trackId": "part-0",
+                          "startTick": 11520,
+                          "durationTicks": 3840,
+                          "pitch": 53,
+                          "velocity": 0.42
+                        },
+                        {
+                          "id": "event-37",
+                          "trackId": "part-0",
+                          "startTick": 11520,
+                          "durationTicks": 3840,
+                          "pitch": 55,
+                          "velocity": 0.42
+                        },
+                        {
+                          "id": "event-38",
+                          "trackId": "part-0",
+                          "startTick": 11520,
+                          "durationTicks": 3840,
+                          "pitch": 59,
+                          "velocity": 0.42
+                        },
+                        {
+                          "id": "event-39",
+                          "trackId": "part-0",
+                          "startTick": 11520,
+                          "durationTicks": 3840,
+                          "pitch": 62,
+                          "velocity": 0.42
+                        },
+                        {
+                          "id": "event-40",
+                          "trackId": "part-1",
+                          "startTick": 0,
+                          "durationTicks": 3840,
+                          "pitch": 36,
+                          "velocity": 0.5
+                        },
+                        {
+                          "id": "event-41",
+                          "trackId": "part-1",
+                          "startTick": 3840,
+                          "durationTicks": 3840,
+                          "pitch": 45,
+                          "velocity": 0.5
+                        },
+                        {
+                          "id": "event-42",
+                          "trackId": "part-1",
+                          "startTick": 7680,
+                          "durationTicks": 3840,
+                          "pitch": 41,
+                          "velocity": 0.5
+                        },
+                        {
+                          "id": "event-43",
+                          "trackId": "part-1",
+                          "startTick": 11520,
+                          "durationTicks": 3840,
+                          "pitch": 43,
+                          "velocity": 0.5
+                        }
+                      ],
+                      "strokes": [],
+                      "assistance": {
+                        "mode": "zero-gravity",
+                        "pitchSnap": "off",
+                        "timeSnapTicks": 0,
+                        "rootPitchClass": 0,
+                        "scaleIntervals": [
+                          0,
+                          1,
+                          2,
+                          3,
+                          4,
+                          5,
+                          6,
+                          7,
+                          8,
+                          9,
+                          10,
+                          11
+                        ]
+                      },
+                      "extensions": {
+                        "codex.collage": {
+                          "version": 1,
+                          "projectId": "collage-mx67nx1z-1",
+                          "start": 15360,
+                          "end": 30720,
+                          "sourceIds": [
+                            "collage-reference-A",
+                            "collage-reference-A1",
+                            "collage-reference-A2",
+                            "grown-mx67oh0h-3f"
+                          ],
+                          "sourceExtensions": [
+                            {
+                              "revisionId": "revision-mx67o2nc-3",
+                              "extensions": {
+                                "codex.collageReference": {
+                                  "version": 1,
+                                  "notUserWork": true
+                                }
+                              }
+                            },
+                            {
+                              "revisionId": "revision-mx67o2nd-5",
+                              "extensions": {
+                                "codex.collageReference": {
+                                  "version": 1,
+                                  "notUserWork": true
+                                }
+                              }
+                            },
+                            {
+                              "revisionId": "revision-mx67o2nd-7",
+                              "extensions": {
+                                "codex.collageReference": {
+                                  "version": 1,
+                                  "notUserWork": true
+                                }
+                              }
+                            },
+                            {
+                              "revisionId": "revision-mx67oh0h-3g",
+                              "extensions": {
+                                "codex.collageReference": {
+                                  "version": 1,
+                                  "notUserWork": true
+                                }
+                              }
+                            }
+                          ],
+                          "warning": "具體音高音符與固定音量；不交換鼓、聲像、淡入淡出或完整編排。裁切筆觸保留於完整來源備份，輸出以音符為準。"
+                        },
+                        "codex.collageReturn": {
+                          "version": 1,
+                          "ticket": "return-mx67owrc-3w",
+                          "projectId": "collage-mx67nx1z-1",
+                          "sectionId": "section-mx67o32m-g",
+                          "sourceRevision": "7c1ba40e:20846",
+                          "lengthTicks": 15360,
+                          "tempoBpm": 100,
+                          "tool": "melody",
+                          "baselineTrackIds": [
+                            "part-0",
+                            "part-1"
+                          ],
+                          "baselineNoteIds": [
+                            "event-26",
+                            "event-27",
+                            "event-28",
+                            "event-29",
+                            "event-30",
+                            "event-31",
+                            "event-32",
+                            "event-33",
+                            "event-34",
+                            "event-35",
+                            "event-36",
+                            "event-37",
+                            "event-38",
+                            "event-39",
+                            "event-40",
+                            "event-41",
+                            "event-42",
+                            "event-43"
+                          ]
+                        }
+                      }
+                    },
+                    "trackIds": [
+                      "part-0",
+                      "part-1"
+                    ],
+                    "regions": [
+                      {
+                        "startTick": 0,
+                        "endTick": 3840,
+                        "corePitchClasses": [
+                          7,
+                          11,
+                          4,
+                          0
+                        ],
+                        "label": "音群（估計）",
+                        "confidence": "estimated",
+                        "source": "inferred",
+                        "sourceTrackIds": [
+                          "part-0",
+                          "part-1"
+                        ],
+                        "color": "#adc2b4"
+                      },
+                      {
+                        "startTick": 3840,
+                        "endTick": 7680,
+                        "corePitchClasses": [
+                          7,
+                          0,
+                          4,
+                          9
+                        ],
+                        "label": "音群（估計）",
+                        "confidence": "estimated",
+                        "source": "inferred",
+                        "sourceTrackIds": [
+                          "part-0",
+                          "part-1"
+                        ],
+                        "color": "#adc2b4"
+                      },
+                      {
+                        "startTick": 7680,
+                        "endTick": 11520,
+                        "corePitchClasses": [
+                          5,
+                          9,
+                          0,
+                          4
+                        ],
+                        "label": "音群（估計）",
+                        "confidence": "estimated",
+                        "source": "inferred",
+                        "sourceTrackIds": [
+                          "part-0",
+                          "part-1"
+                        ],
+                        "color": "#adc2b4"
+                      },
+                      {
+                        "startTick": 11520,
+                        "endTick": 15360,
+                        "corePitchClasses": [
+                          5,
+                          7,
+                          11,
+                          2
+                        ],
+                        "label": "音群（估計）",
+                        "confidence": "estimated",
+                        "source": "inferred",
+                        "sourceTrackIds": [
+                          "part-0",
+                          "part-1"
+                        ],
+                        "color": "#adc2b4"
+                      }
+                    ],
+                    "enabled": true,
+                    "visible": true,
+                    "strength": "flow",
+                    "live": false
+                  }
+                }
+              }
+            ],
+            "warning": "具體音高音符與固定音量；不交換鼓、聲像、淡入淡出或完整編排。裁切筆觸保留於完整來源備份，輸出以音符為準。"
+          },
+          "codex.collageReturn": {
+            "version": 1,
+            "ticket": "return-mx67s628-3",
+            "projectId": "collage-mx67nx1z-1",
+            "sectionId": "section-mx67o32m-g",
+            "sourceRevision": "a24917ed:28964",
+            "lengthTicks": 15360,
+            "tempoBpm": 100,
+            "tool": "harmony",
+            "baselineTrackIds": [
+              "part-0",
+              "part-1",
+              "part-2",
+              "part-3"
+            ],
+            "baselineNoteIds": [
+              "event-14",
+              "event-15",
+              "event-16",
+              "event-17",
+              "event-18",
+              "event-19",
+              "event-20",
+              "event-21",
+              "event-22",
+              "event-23",
+              "event-24",
+              "event-25",
+              "event-26",
+              "event-27",
+              "event-28",
+              "event-29",
+              "event-30",
+              "event-31",
+              "event-32",
+              "event-33",
+              "event-34",
+              "event-35",
+              "event-36",
+              "event-37",
+              "event-38",
+              "event-39",
+              "event-40",
+              "event-41",
+              "event-42",
+              "event-43",
+              "event-100"
+            ]
+          },
+          "codex.groove": {
+            "version": 1,
+            "enabled": false
+          }
+        }
+      },
+      "roles": {
+        "region-mx67spin-6-upper": "harmony"
+      },
+      "drumEvents": []
+    },
+    {
+      "id": "revision-mx6cc352-3",
+      "assetId": "block-mx6cc352-4",
+      "revisionId": "revision-mx6cc352-3",
+      "parentRevisionIds": [],
+      "createdAt": 1796228943590,
+      "name": "我的第一段律動",
+      "color": "#c48d70",
+      "favorite": false,
+      "sourceTool": "03 WRF",
+      "transformRecipe": null,
+      "sourceSnapshot": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "work-mx6cc352-2",
+        "title": "我的第一段律動",
+        "ppq": 960,
+        "tempoBpm": 100,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 7680,
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "節奏交換容器（無音高事件）",
+            "patchId": "codex-wood",
+            "gain": 0.8
+          }
+        ],
+        "patches": [
+          {
+            "id": "codex-wood",
+            "name": "溫木",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.65
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.19
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.09
+                },
+                {
+                  "ratio": 4,
+                  "amplitude": 0.03
+                }
+              ],
+              "attackSec": 0.006,
+              "decaySec": 0.24,
+              "sustain": 0.13,
+              "releaseSec": 0.19,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "乾燥、輕巧的敲擊"
+              }
+            }
+          },
+          {
+            "id": "codex-glass",
+            "name": "玻璃微光",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.56
+                },
+                {
+                  "ratio": 2.01,
+                  "amplitude": 0.2
+                },
+                {
+                  "ratio": 3.97,
+                  "amplitude": 0.11
+                },
+                {
+                  "ratio": 6.1,
+                  "amplitude": 0.05
+                }
+              ],
+              "attackSec": 0.004,
+              "decaySec": 0.7,
+              "sustain": 0.1,
+              "releaseSec": 0.65,
+              "gain": 0.7
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "透明、細碎的共鳴"
+              }
+            }
+          },
+          {
+            "id": "codex-amber",
+            "name": "琥珀琴",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.6
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.17
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.13
+                },
+                {
+                  "ratio": 5,
+                  "amplitude": 0.06
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.65,
+              "sustain": 0.25,
+              "releaseSec": 0.38,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "柔軟、有彈性的琴鍵"
+              }
+            }
+          },
+          {
+            "id": "codex-mist",
+            "name": "月霧",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.37
+                },
+                {
+                  "ratio": 1.004,
+                  "amplitude": 0.34
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.17
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.06
+                }
+              ],
+              "attackSec": 0.32,
+              "decaySec": 0.7,
+              "sustain": 0.72,
+              "releaseSec": 1.2,
+              "gain": 0.65
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "緩慢浮現的長音"
+              }
+            }
+          },
+          {
+            "id": "codex-whisper",
+            "name": "低語",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.48
+                },
+                {
+                  "ratio": 0.998,
+                  "amplitude": 0.29
+                },
+                {
+                  "ratio": 2.003,
+                  "amplitude": 0.13
+                }
+              ],
+              "attackSec": 0.08,
+              "decaySec": 0.3,
+              "sustain": 0.65,
+              "releaseSec": 0.4,
+              "gain": 0.7
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "貼近耳邊的細顫"
+              }
+            }
+          },
+          {
+            "id": "codex-metal",
+            "name": "黑色金屬",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.48
+                },
+                {
+                  "ratio": 1.414,
+                  "amplitude": 0.25
+                },
+                {
+                  "ratio": 2.76,
+                  "amplitude": 0.14
+                },
+                {
+                  "ratio": 5.4,
+                  "amplitude": 0.08
+                }
+              ],
+              "attackSec": 0.003,
+              "decaySec": 0.42,
+              "sustain": 0.12,
+              "releaseSec": 0.6,
+              "gain": 0.67
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "不規則泛音、冷冽尾韻"
+              }
+            }
+          },
+          {
+            "id": "codex-rubber",
+            "name": "橡皮糖",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.45
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.25
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.16
+                },
+                {
+                  "ratio": 4,
+                  "amplitude": 0.08
+                },
+                {
+                  "ratio": 6,
+                  "amplitude": 0.03
+                }
+              ],
+              "attackSec": 0.016,
+              "decaySec": 0.16,
+              "sustain": 0.22,
+              "releaseSec": 0.12,
+              "gain": 0.75
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "圓潤、帶鼻音的彈跳"
+              }
+            }
+          },
+          {
+            "id": "codex-paper",
+            "name": "紙上顆粒",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.3
+                },
+                {
+                  "ratio": 1.37,
+                  "amplitude": 0.23
+                },
+                {
+                  "ratio": 2.19,
+                  "amplitude": 0.17
+                },
+                {
+                  "ratio": 3.51,
+                  "amplitude": 0.13
+                },
+                {
+                  "ratio": 7.13,
+                  "amplitude": 0.1
+                }
+              ],
+              "attackSec": 0.003,
+              "decaySec": 0.07,
+              "sustain": 0.03,
+              "releaseSec": 0.07,
+              "gain": 0.85
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "短促、沙沙的摩擦"
+              }
+            }
+          },
+          {
+            "id": "codex-ocean",
+            "name": "深海",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 0.5,
+                  "amplitude": 0.27
+                },
+                {
+                  "ratio": 1,
+                  "amplitude": 0.48
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.14
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.07
+                }
+              ],
+              "attackSec": 0.05,
+              "decaySec": 0.4,
+              "sustain": 0.6,
+              "releaseSec": 0.55,
+              "gain": 0.7
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "厚實低頻與柔和輪廓"
+              }
+            }
+          },
+          {
+            "id": "codex-orbit",
+            "name": "軌道琴",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.48
+                },
+                {
+                  "ratio": 1.501,
+                  "amplitude": 0.24
+                },
+                {
+                  "ratio": 2.003,
+                  "amplitude": 0.16
+                },
+                {
+                  "ratio": 4.09,
+                  "amplitude": 0.07
+                }
+              ],
+              "attackSec": 0.035,
+              "decaySec": 0.9,
+              "sustain": 0.35,
+              "releaseSec": 0.9,
+              "gain": 0.7
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "交錯漂浮的金屬弦"
+              }
+            }
+          }
+        ],
+        "notes": [],
+        "strokes": [],
+        "assistance": {
+          "mode": "greenhouse",
+          "pitchSnap": "scale",
+          "timeSnapTicks": 240,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ]
+        },
+        "extensions": {
+          "codex.wrf": {
+            "format": "wild-rhythm",
+            "version": "0.1.0",
+            "kind": "rhythm",
+            "id": "rhythm-mx6c6elu-1",
+            "title": "我的第一段律動",
+            "ppq": 960,
+            "meter": [
+              4,
+              4
+            ],
+            "tempoBpm": 100,
+            "lengthTicks": 7680,
+            "voices": [
+              {
+                "id": "pad-0",
+                "name": "低鼓",
+                "role": "kick",
+                "gain": 0.8
+              },
+              {
+                "id": "pad-1",
+                "name": "軍鼓",
+                "role": "snare",
+                "gain": 0.8
+              },
+              {
+                "id": "pad-2",
+                "name": "短鈸",
+                "role": "closed-hat",
+                "gain": 0.6
+              },
+              {
+                "id": "pad-3",
+                "name": "開鈸",
+                "role": "open-hat",
+                "gain": 0.6
+              },
+              {
+                "id": "pad-4",
+                "name": "手掌",
+                "role": "clap",
+                "gain": 0.6
+              },
+              {
+                "id": "pad-5",
+                "name": "鼓框",
+                "role": "rim",
+                "gain": 0.6
+              },
+              {
+                "id": "pad-6",
+                "name": "低通鼓",
+                "role": "low-tom",
+                "gain": 0.6
+              },
+              {
+                "id": "pad-7",
+                "name": "高通鼓",
+                "role": "high-tom",
+                "gain": 0.6
+              },
+              {
+                "id": "pad-8",
+                "name": "碎鈸",
+                "role": "crash",
+                "gain": 0.6
+              },
+              {
+                "id": "pad-9",
+                "name": "叮叮鈸",
+                "role": "ride",
+                "gain": 0.6
+              },
+              {
+                "id": "pad-10",
+                "name": "沙鈴",
+                "role": "shaker",
+                "gain": 0.6
+              },
+              {
+                "id": "pad-11",
+                "name": "鈴鼓",
+                "role": "tambourine",
+                "gain": 0.6
+              },
+              {
+                "id": "pad-12",
+                "name": "牛鈴",
+                "role": "cowbell",
+                "gain": 0.6
+              },
+              {
+                "id": "pad-13",
+                "name": "木塊",
+                "role": "woodblock",
+                "gain": 0.6
+              },
+              {
+                "id": "pad-14",
+                "name": "手鼓",
+                "role": "hand-drum",
+                "gain": 0.6
+              },
+              {
+                "id": "pad-15",
+                "name": "星塵",
+                "role": "fx",
+                "gain": 0.6
+              }
+            ],
+            "hits": [
+              {
+                "id": "played-mx6c6jov-4",
+                "voiceId": "pad-0",
+                "tick": 311,
+                "velocity": 0.72
+              },
+              {
+                "id": "played-mx6c6jwi-6",
+                "voiceId": "pad-1",
+                "tick": 755,
+                "velocity": 0.72
+              },
+              {
+                "id": "played-mx6c6k3w-8",
+                "voiceId": "pad-2",
+                "tick": 1182,
+                "velocity": 0.72
+              },
+              {
+                "id": "played-mx6c6ouh-c",
+                "voiceId": "pad-13",
+                "tick": 3324,
+                "velocity": 0.72
+              },
+              {
+                "id": "played-mx6c6p1y-e",
+                "voiceId": "pad-4",
+                "tick": 3750,
+                "velocity": 0.72
+              }
+            ],
+            "extensions": {
+              "codex.rhythmKit": {
+                "id": "paper"
+              }
+            }
+          },
+          "codex.collageDrums": {
+            "version": 1,
+            "events": [
+              {
+                "tick": 311,
+                "voiceId": "kick",
+                "velocity": 0.72,
+                "gain": 0.48,
+                "kit": "paper"
+              },
+              {
+                "tick": 755,
+                "voiceId": "snare",
+                "velocity": 0.72,
+                "gain": 0.48,
+                "kit": "paper"
+              },
+              {
+                "tick": 1182,
+                "voiceId": "closed-hat",
+                "velocity": 0.72,
+                "gain": 0.36,
+                "kit": "paper"
+              },
+              {
+                "tick": 3324,
+                "voiceId": "woodblock",
+                "velocity": 0.72,
+                "gain": 0.36,
+                "kit": "paper"
+              },
+              {
+                "tick": 3750,
+                "voiceId": "clap",
+                "velocity": 0.72,
+                "gain": 0.36,
+                "kit": "paper"
+              }
+            ]
+          }
+        }
+      },
+      "roles": {
+        "lead": "unknown"
+      },
+      "drumEvents": [
+        {
+          "tick": 311,
+          "voiceId": "kick",
+          "velocity": 0.72,
+          "gain": 0.48,
+          "kit": "paper"
+        },
+        {
+          "tick": 755,
+          "voiceId": "snare",
+          "velocity": 0.72,
+          "gain": 0.48,
+          "kit": "paper"
+        },
+        {
+          "tick": 1182,
+          "voiceId": "closed-hat",
+          "velocity": 0.72,
+          "gain": 0.36,
+          "kit": "paper"
+        },
+        {
+          "tick": 3324,
+          "voiceId": "woodblock",
+          "velocity": 0.72,
+          "gain": 0.36,
+          "kit": "paper"
+        },
+        {
+          "tick": 3750,
+          "voiceId": "clap",
+          "velocity": 0.72,
+          "gain": 0.36,
+          "kit": "paper"
+        }
+      ]
+    },
+    {
+      "id": "revision-mx6ccfkz-3",
+      "assetId": "block-mx6ccfkz-4",
+      "revisionId": "revision-mx6ccfkz-3",
+      "parentRevisionIds": [
+        "revision-mx6cc352-3"
+      ],
+      "createdAt": 1796228959715,
+      "name": "色紙走過的地方・開場",
+      "color": "#c48d70",
+      "favorite": false,
+      "sourceTool": "03 節奏返回",
+      "transformRecipe": null,
+      "sourceSnapshot": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "work-mx6ccfky-2",
+        "title": "色紙走過的地方・開場",
+        "ppq": 960,
+        "tempoBpm": 100,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 15360,
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "節奏交換容器（無音高事件）",
+            "patchId": "codex-wood",
+            "gain": 0.8
+          }
+        ],
+        "patches": [
+          {
+            "id": "codex-wood",
+            "name": "溫木",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.65
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.19
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.09
+                },
+                {
+                  "ratio": 4,
+                  "amplitude": 0.03
+                }
+              ],
+              "attackSec": 0.006,
+              "decaySec": 0.24,
+              "sustain": 0.13,
+              "releaseSec": 0.19,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "乾燥、輕巧的敲擊"
+              }
+            }
+          },
+          {
+            "id": "codex-glass",
+            "name": "玻璃微光",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.56
+                },
+                {
+                  "ratio": 2.01,
+                  "amplitude": 0.2
+                },
+                {
+                  "ratio": 3.97,
+                  "amplitude": 0.11
+                },
+                {
+                  "ratio": 6.1,
+                  "amplitude": 0.05
+                }
+              ],
+              "attackSec": 0.004,
+              "decaySec": 0.7,
+              "sustain": 0.1,
+              "releaseSec": 0.65,
+              "gain": 0.7
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "透明、細碎的共鳴"
+              }
+            }
+          },
+          {
+            "id": "codex-amber",
+            "name": "琥珀琴",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.6
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.17
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.13
+                },
+                {
+                  "ratio": 5,
+                  "amplitude": 0.06
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.65,
+              "sustain": 0.25,
+              "releaseSec": 0.38,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "柔軟、有彈性的琴鍵"
+              }
+            }
+          },
+          {
+            "id": "codex-mist",
+            "name": "月霧",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.37
+                },
+                {
+                  "ratio": 1.004,
+                  "amplitude": 0.34
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.17
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.06
+                }
+              ],
+              "attackSec": 0.32,
+              "decaySec": 0.7,
+              "sustain": 0.72,
+              "releaseSec": 1.2,
+              "gain": 0.65
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "緩慢浮現的長音"
+              }
+            }
+          },
+          {
+            "id": "codex-whisper",
+            "name": "低語",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.48
+                },
+                {
+                  "ratio": 0.998,
+                  "amplitude": 0.29
+                },
+                {
+                  "ratio": 2.003,
+                  "amplitude": 0.13
+                }
+              ],
+              "attackSec": 0.08,
+              "decaySec": 0.3,
+              "sustain": 0.65,
+              "releaseSec": 0.4,
+              "gain": 0.7
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "貼近耳邊的細顫"
+              }
+            }
+          },
+          {
+            "id": "codex-metal",
+            "name": "黑色金屬",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.48
+                },
+                {
+                  "ratio": 1.414,
+                  "amplitude": 0.25
+                },
+                {
+                  "ratio": 2.76,
+                  "amplitude": 0.14
+                },
+                {
+                  "ratio": 5.4,
+                  "amplitude": 0.08
+                }
+              ],
+              "attackSec": 0.003,
+              "decaySec": 0.42,
+              "sustain": 0.12,
+              "releaseSec": 0.6,
+              "gain": 0.67
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "不規則泛音、冷冽尾韻"
+              }
+            }
+          },
+          {
+            "id": "codex-rubber",
+            "name": "橡皮糖",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.45
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.25
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.16
+                },
+                {
+                  "ratio": 4,
+                  "amplitude": 0.08
+                },
+                {
+                  "ratio": 6,
+                  "amplitude": 0.03
+                }
+              ],
+              "attackSec": 0.016,
+              "decaySec": 0.16,
+              "sustain": 0.22,
+              "releaseSec": 0.12,
+              "gain": 0.75
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "圓潤、帶鼻音的彈跳"
+              }
+            }
+          },
+          {
+            "id": "codex-paper",
+            "name": "紙上顆粒",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.3
+                },
+                {
+                  "ratio": 1.37,
+                  "amplitude": 0.23
+                },
+                {
+                  "ratio": 2.19,
+                  "amplitude": 0.17
+                },
+                {
+                  "ratio": 3.51,
+                  "amplitude": 0.13
+                },
+                {
+                  "ratio": 7.13,
+                  "amplitude": 0.1
+                }
+              ],
+              "attackSec": 0.003,
+              "decaySec": 0.07,
+              "sustain": 0.03,
+              "releaseSec": 0.07,
+              "gain": 0.85
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "短促、沙沙的摩擦"
+              }
+            }
+          },
+          {
+            "id": "codex-ocean",
+            "name": "深海",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 0.5,
+                  "amplitude": 0.27
+                },
+                {
+                  "ratio": 1,
+                  "amplitude": 0.48
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.14
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.07
+                }
+              ],
+              "attackSec": 0.05,
+              "decaySec": 0.4,
+              "sustain": 0.6,
+              "releaseSec": 0.55,
+              "gain": 0.7
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "厚實低頻與柔和輪廓"
+              }
+            }
+          },
+          {
+            "id": "codex-orbit",
+            "name": "軌道琴",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.48
+                },
+                {
+                  "ratio": 1.501,
+                  "amplitude": 0.24
+                },
+                {
+                  "ratio": 2.003,
+                  "amplitude": 0.16
+                },
+                {
+                  "ratio": 4.09,
+                  "amplitude": 0.07
+                }
+              ],
+              "attackSec": 0.035,
+              "decaySec": 0.9,
+              "sustain": 0.35,
+              "releaseSec": 0.9,
+              "gain": 0.7
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "交錯漂浮的金屬弦"
+              }
+            }
+          }
+        ],
+        "notes": [],
+        "strokes": [],
+        "assistance": {
+          "mode": "greenhouse",
+          "pitchSnap": "scale",
+          "timeSnapTicks": 240,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ]
+        },
+        "extensions": {
+          "codex.wrf": {
+            "format": "wild-rhythm",
+            "version": "0.1.0",
+            "kind": "rhythm",
+            "id": "rhythm-variant-mx6ccbeq-c",
+            "title": "色紙走過的地方・開場",
+            "ppq": 960,
+            "meter": [
+              4,
+              4
+            ],
+            "tempoBpm": 100,
+            "lengthTicks": 15360,
+            "voices": [
+              {
+                "id": "pad-0",
+                "name": "低鼓",
+                "role": "kick",
+                "gain": 1
+              },
+              {
+                "id": "pad-1",
+                "name": "軍鼓",
+                "role": "snare",
+                "gain": 1
+              },
+              {
+                "id": "pad-2",
+                "name": "短鈸",
+                "role": "closed-hat",
+                "gain": 1
+              },
+              {
+                "id": "pad-3",
+                "name": "開鈸",
+                "role": "open-hat",
+                "gain": 1
+              },
+              {
+                "id": "pad-4",
+                "name": "手掌",
+                "role": "clap",
+                "gain": 1
+              },
+              {
+                "id": "pad-5",
+                "name": "鼓框",
+                "role": "rim",
+                "gain": 1
+              },
+              {
+                "id": "pad-6",
+                "name": "低通鼓",
+                "role": "low-tom",
+                "gain": 1
+              },
+              {
+                "id": "pad-7",
+                "name": "高通鼓",
+                "role": "high-tom",
+                "gain": 1
+              },
+              {
+                "id": "pad-8",
+                "name": "碎鈸",
+                "role": "crash",
+                "gain": 1
+              },
+              {
+                "id": "pad-9",
+                "name": "叮叮鈸",
+                "role": "ride",
+                "gain": 1
+              },
+              {
+                "id": "pad-10",
+                "name": "沙鈴",
+                "role": "shaker",
+                "gain": 1
+              },
+              {
+                "id": "pad-11",
+                "name": "鈴鼓",
+                "role": "tambourine",
+                "gain": 1
+              },
+              {
+                "id": "pad-12",
+                "name": "牛鈴",
+                "role": "cowbell",
+                "gain": 1
+              },
+              {
+                "id": "pad-13",
+                "name": "木塊",
+                "role": "woodblock",
+                "gain": 1
+              },
+              {
+                "id": "pad-14",
+                "name": "手鼓",
+                "role": "hand-drum",
+                "gain": 1
+              },
+              {
+                "id": "pad-15",
+                "name": "星塵",
+                "role": "fx",
+                "gain": 1
+              }
+            ],
+            "hits": [
+              {
+                "id": "selected-drum-mx6cc663-8",
+                "voiceId": "pad-0",
+                "tick": 311,
+                "velocity": 0.576
+              },
+              {
+                "id": "selected-drum-mx6cc663-9",
+                "voiceId": "pad-1",
+                "tick": 755,
+                "velocity": 0.576
+              },
+              {
+                "id": "selected-drum-mx6cc663-a",
+                "voiceId": "pad-2",
+                "tick": 1182,
+                "velocity": 0.432
+              },
+              {
+                "id": "selected-drum-mx6cc663-b",
+                "voiceId": "pad-13",
+                "tick": 3324,
+                "velocity": 0.432
+              },
+              {
+                "id": "selected-drum-mx6cc663-c",
+                "voiceId": "pad-4",
+                "tick": 3750,
+                "velocity": 0.432
+              },
+              {
+                "id": "selected-drum-mx6cc663-d",
+                "voiceId": "pad-0",
+                "tick": 7991,
+                "velocity": 0.576
+              },
+              {
+                "id": "selected-drum-mx6cc663-e",
+                "voiceId": "pad-1",
+                "tick": 8435,
+                "velocity": 0.576
+              },
+              {
+                "id": "selected-drum-mx6cc663-f",
+                "voiceId": "pad-2",
+                "tick": 8862,
+                "velocity": 0.432
+              },
+              {
+                "id": "selected-drum-mx6cc663-g",
+                "voiceId": "pad-13",
+                "tick": 11004,
+                "velocity": 0.432
+              },
+              {
+                "id": "selected-drum-mx6cc663-h",
+                "voiceId": "pad-4",
+                "tick": 11430,
+                "velocity": 0.432
+              },
+              {
+                "id": "hit-mx6ccbeq-4",
+                "voiceId": "pad-6",
+                "tick": 13560,
+                "velocity": 0.375
+              },
+              {
+                "id": "hit-mx6ccbeq-5",
+                "voiceId": "pad-6",
+                "tick": 13800,
+                "velocity": 0.425
+              },
+              {
+                "id": "hit-mx6ccbeq-6",
+                "voiceId": "pad-6",
+                "tick": 14040,
+                "velocity": 0.475
+              },
+              {
+                "id": "hit-mx6ccbeq-7",
+                "voiceId": "pad-6",
+                "tick": 14280,
+                "velocity": 0.5249999999999999
+              },
+              {
+                "id": "hit-mx6ccbeq-8",
+                "voiceId": "pad-6",
+                "tick": 14520,
+                "velocity": 0.575
+              },
+              {
+                "id": "hit-mx6ccbeq-9",
+                "voiceId": "pad-6",
+                "tick": 14760,
+                "velocity": 0.625
+              },
+              {
+                "id": "hit-mx6ccbeq-a",
+                "voiceId": "pad-6",
+                "tick": 15000,
+                "velocity": 0.675
+              },
+              {
+                "id": "hit-mx6ccbeq-b",
+                "voiceId": "pad-6",
+                "tick": 15240,
+                "velocity": 0.725
+              }
+            ],
+            "extensions": {
+              "codex.collageRhythmSource": {
+                "projectId": "collage-mx67nx1z-1",
+                "sectionId": "section-mx67o32m-9",
+                "clipId": "clip-mx6cc353-6",
+                "sourceRevisionId": "revision-mx6cc352-3",
+                "original": {
+                  "format": "wild-rhythm",
+                  "version": "0.1.0",
+                  "kind": "rhythm",
+                  "id": "rhythm-mx6c6elu-1",
+                  "title": "我的第一段律動",
+                  "ppq": 960,
+                  "meter": [
+                    4,
+                    4
+                  ],
+                  "tempoBpm": 100,
+                  "lengthTicks": 7680,
+                  "voices": [
+                    {
+                      "id": "pad-0",
+                      "name": "低鼓",
+                      "role": "kick",
+                      "gain": 0.8
+                    },
+                    {
+                      "id": "pad-1",
+                      "name": "軍鼓",
+                      "role": "snare",
+                      "gain": 0.8
+                    },
+                    {
+                      "id": "pad-2",
+                      "name": "短鈸",
+                      "role": "closed-hat",
+                      "gain": 0.6
+                    },
+                    {
+                      "id": "pad-3",
+                      "name": "開鈸",
+                      "role": "open-hat",
+                      "gain": 0.6
+                    },
+                    {
+                      "id": "pad-4",
+                      "name": "手掌",
+                      "role": "clap",
+                      "gain": 0.6
+                    },
+                    {
+                      "id": "pad-5",
+                      "name": "鼓框",
+                      "role": "rim",
+                      "gain": 0.6
+                    },
+                    {
+                      "id": "pad-6",
+                      "name": "低通鼓",
+                      "role": "low-tom",
+                      "gain": 0.6
+                    },
+                    {
+                      "id": "pad-7",
+                      "name": "高通鼓",
+                      "role": "high-tom",
+                      "gain": 0.6
+                    },
+                    {
+                      "id": "pad-8",
+                      "name": "碎鈸",
+                      "role": "crash",
+                      "gain": 0.6
+                    },
+                    {
+                      "id": "pad-9",
+                      "name": "叮叮鈸",
+                      "role": "ride",
+                      "gain": 0.6
+                    },
+                    {
+                      "id": "pad-10",
+                      "name": "沙鈴",
+                      "role": "shaker",
+                      "gain": 0.6
+                    },
+                    {
+                      "id": "pad-11",
+                      "name": "鈴鼓",
+                      "role": "tambourine",
+                      "gain": 0.6
+                    },
+                    {
+                      "id": "pad-12",
+                      "name": "牛鈴",
+                      "role": "cowbell",
+                      "gain": 0.6
+                    },
+                    {
+                      "id": "pad-13",
+                      "name": "木塊",
+                      "role": "woodblock",
+                      "gain": 0.6
+                    },
+                    {
+                      "id": "pad-14",
+                      "name": "手鼓",
+                      "role": "hand-drum",
+                      "gain": 0.6
+                    },
+                    {
+                      "id": "pad-15",
+                      "name": "星塵",
+                      "role": "fx",
+                      "gain": 0.6
+                    }
+                  ],
+                  "hits": [
+                    {
+                      "id": "played-mx6c6jov-4",
+                      "voiceId": "pad-0",
+                      "tick": 311,
+                      "velocity": 0.72
+                    },
+                    {
+                      "id": "played-mx6c6jwi-6",
+                      "voiceId": "pad-1",
+                      "tick": 755,
+                      "velocity": 0.72
+                    },
+                    {
+                      "id": "played-mx6c6k3w-8",
+                      "voiceId": "pad-2",
+                      "tick": 1182,
+                      "velocity": 0.72
+                    },
+                    {
+                      "id": "played-mx6c6ouh-c",
+                      "voiceId": "pad-13",
+                      "tick": 3324,
+                      "velocity": 0.72
+                    },
+                    {
+                      "id": "played-mx6c6p1y-e",
+                      "voiceId": "pad-4",
+                      "tick": 3750,
+                      "velocity": 0.72
+                    }
+                  ],
+                  "extensions": {
+                    "codex.rhythmKit": {
+                      "id": "paper"
+                    }
+                  }
+                }
+              },
+              "codex.rhythmLineage": {
+                "parentId": "rhythm-mx6cc662-7",
+                "operation": "fill",
+                "grid": 240,
+                "strength": 0.25,
+                "swing": 0.6,
+                "subdivision": 480,
+                "start": 0,
+                "end": 15360,
+                "boundary": "crop"
+              },
+              "codex.rhythmKit": {
+                "id": "paper"
+              }
+            }
+          },
+          "codex.collageDrums": {
+            "version": 1,
+            "events": [
+              {
+                "tick": 311,
+                "voiceId": "kick",
+                "velocity": 0.576,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 755,
+                "voiceId": "snare",
+                "velocity": 0.576,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 1182,
+                "voiceId": "closed-hat",
+                "velocity": 0.432,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 3324,
+                "voiceId": "woodblock",
+                "velocity": 0.432,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 3750,
+                "voiceId": "clap",
+                "velocity": 0.432,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 7991,
+                "voiceId": "kick",
+                "velocity": 0.576,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 8435,
+                "voiceId": "snare",
+                "velocity": 0.576,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 8862,
+                "voiceId": "closed-hat",
+                "velocity": 0.432,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 11004,
+                "voiceId": "woodblock",
+                "velocity": 0.432,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 11430,
+                "voiceId": "clap",
+                "velocity": 0.432,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 13560,
+                "voiceId": "low-tom",
+                "velocity": 0.375,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 13800,
+                "voiceId": "low-tom",
+                "velocity": 0.425,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 14040,
+                "voiceId": "low-tom",
+                "velocity": 0.475,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 14280,
+                "voiceId": "low-tom",
+                "velocity": 0.5249999999999999,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 14520,
+                "voiceId": "low-tom",
+                "velocity": 0.575,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 14760,
+                "voiceId": "low-tom",
+                "velocity": 0.625,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 15000,
+                "voiceId": "low-tom",
+                "velocity": 0.675,
+                "gain": 0.6,
+                "kit": "paper"
+              },
+              {
+                "tick": 15240,
+                "voiceId": "low-tom",
+                "velocity": 0.725,
+                "gain": 0.6,
+                "kit": "paper"
+              }
+            ]
+          }
+        }
+      },
+      "roles": {
+        "lead": "unknown"
+      },
+      "drumEvents": [
+        {
+          "tick": 311,
+          "voiceId": "kick",
+          "velocity": 0.576,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 755,
+          "voiceId": "snare",
+          "velocity": 0.576,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 1182,
+          "voiceId": "closed-hat",
+          "velocity": 0.432,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 3324,
+          "voiceId": "woodblock",
+          "velocity": 0.432,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 3750,
+          "voiceId": "clap",
+          "velocity": 0.432,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 7991,
+          "voiceId": "kick",
+          "velocity": 0.576,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 8435,
+          "voiceId": "snare",
+          "velocity": 0.576,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 8862,
+          "voiceId": "closed-hat",
+          "velocity": 0.432,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 11004,
+          "voiceId": "woodblock",
+          "velocity": 0.432,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 11430,
+          "voiceId": "clap",
+          "velocity": 0.432,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 13560,
+          "voiceId": "low-tom",
+          "velocity": 0.375,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 13800,
+          "voiceId": "low-tom",
+          "velocity": 0.425,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 14040,
+          "voiceId": "low-tom",
+          "velocity": 0.475,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 14280,
+          "voiceId": "low-tom",
+          "velocity": 0.5249999999999999,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 14520,
+          "voiceId": "low-tom",
+          "velocity": 0.575,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 14760,
+          "voiceId": "low-tom",
+          "velocity": 0.625,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 15000,
+          "voiceId": "low-tom",
+          "velocity": 0.675,
+          "gain": 0.6,
+          "kit": "paper"
+        },
+        {
+          "tick": 15240,
+          "voiceId": "low-tom",
+          "velocity": 0.725,
+          "gain": 0.6,
+          "kit": "paper"
+        }
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "player-mx67o32m-a",
+      "role": "melody",
+      "name": "主旋律",
+      "gain": 1,
+      "mute": false,
+      "solo": false,
+      "locked": false
+    },
+    {
+      "id": "player-mx67o32m-c",
+      "role": "harmony",
+      "name": "和聲",
+      "gain": 1,
+      "mute": false,
+      "solo": false,
+      "locked": false
+    },
+    {
+      "id": "player-mx67o32m-e",
+      "role": "bass",
+      "name": "低音",
+      "gain": 1,
+      "mute": false,
+      "solo": false,
+      "locked": false
+    },
+    {
+      "id": "player-mx6cc353-5",
+      "role": "rhythm",
+      "name": "鼓",
+      "gain": 1,
+      "mute": false,
+      "solo": false,
+      "locked": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "section-mx67o32m-9",
+      "title": "開場",
+      "lengthTicks": 15360,
+      "gain": 1,
+      "color": "#c48d70"
+    },
+    {
+      "id": "section-mx67qgry-7",
+      "title": "一口氣",
+      "lengthTicks": 960,
+      "gain": 1,
+      "color": "#dfd8c9",
+      "silence": true
+    },
+    {
+      "id": "section-mx67o32m-g",
+      "title": "發展",
+      "lengthTicks": 15360,
+      "gain": 1,
+      "color": "#8a9d89"
+    },
+    {
+      "id": "section-mx67o32m-k",
+      "title": "綻放",
+      "lengthTicks": 15360,
+      "gain": 1,
+      "color": "#ad9cba"
+    },
+    {
+      "id": "section-mx67o32n-o",
+      "title": "歸途",
+      "lengthTicks": 15360,
+      "gain": 1,
+      "color": "#c48d70"
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip-mx67o32m-b",
+      "sectionId": "section-mx67o32m-9",
+      "revisionId": "revision-mx67oh0h-3g",
+      "sourceTrackId": "lead",
+      "trackId": "player-mx67o32m-a",
+      "startTick": 0,
+      "sourceOffsetTick": 0,
+      "sourceLengthTicks": 15360,
+      "lengthTicks": 15360,
+      "timeScale": 1,
+      "repeat": false,
+      "gain": 1,
+      "muted": true,
+      "gates": []
+    },
+    {
+      "id": "clip-mx67o32m-d",
+      "sectionId": "section-mx67o32m-9",
+      "revisionId": "revision-mx67o2nc-3",
+      "sourceTrackId": "harmony",
+      "trackId": "player-mx67o32m-c",
+      "startTick": 0,
+      "sourceOffsetTick": 0,
+      "sourceLengthTicks": 15360,
+      "lengthTicks": 15360,
+      "timeScale": 1,
+      "repeat": false,
+      "gain": 1,
+      "muted": false,
+      "gates": []
+    },
+    {
+      "id": "clip-mx67o32m-f",
+      "sectionId": "section-mx67o32m-9",
+      "revisionId": "revision-mx67o2nc-3",
+      "sourceTrackId": "bass",
+      "trackId": "player-mx67o32m-e",
+      "startTick": 0,
+      "sourceOffsetTick": 0,
+      "sourceLengthTicks": 15360,
+      "lengthTicks": 15360,
+      "timeScale": 1,
+      "repeat": false,
+      "gain": 1,
+      "muted": true,
+      "gates": []
+    },
+    {
+      "id": "clip-mx67o32m-h",
+      "sectionId": "section-mx67o32m-g",
+      "revisionId": "revision-mx67o2nd-5",
+      "sourceTrackId": "lead",
+      "trackId": "player-mx67o32m-a",
+      "startTick": 0,
+      "sourceOffsetTick": 0,
+      "sourceLengthTicks": 15360,
+      "lengthTicks": 15360,
+      "timeScale": 1,
+      "repeat": false,
+      "gain": 1,
+      "muted": false,
+      "gates": []
+    },
+    {
+      "id": "clip-mx67o32m-j",
+      "sectionId": "section-mx67o32m-g",
+      "revisionId": "revision-mx67o2nd-5",
+      "sourceTrackId": "bass",
+      "trackId": "player-mx67o32m-e",
+      "startTick": 0,
+      "sourceOffsetTick": 0,
+      "sourceLengthTicks": 15360,
+      "lengthTicks": 15360,
+      "timeScale": 1,
+      "repeat": false,
+      "gain": 1,
+      "muted": false,
+      "gates": []
+    },
+    {
+      "id": "clip-mx67o32n-l",
+      "sectionId": "section-mx67o32m-k",
+      "revisionId": "revision-mx67o2nd-7",
+      "sourceTrackId": "lead",
+      "trackId": "player-mx67o32m-a",
+      "startTick": 0,
+      "sourceOffsetTick": 0,
+      "sourceLengthTicks": 15360,
+      "lengthTicks": 15360,
+      "timeScale": 1,
+      "repeat": false,
+      "gain": 1,
+      "muted": false,
+      "gates": []
+    },
+    {
+      "id": "clip-mx67o32n-m",
+      "sectionId": "section-mx67o32m-k",
+      "revisionId": "revision-mx67o2nd-7",
+      "sourceTrackId": "harmony",
+      "trackId": "player-mx67o32m-c",
+      "startTick": 0,
+      "sourceOffsetTick": 0,
+      "sourceLengthTicks": 15360,
+      "lengthTicks": 15360,
+      "timeScale": 1,
+      "repeat": false,
+      "gain": 1,
+      "muted": false,
+      "gates": []
+    },
+    {
+      "id": "clip-mx67o32n-n",
+      "sectionId": "section-mx67o32m-k",
+      "revisionId": "revision-mx67o2nd-7",
+      "sourceTrackId": "bass",
+      "trackId": "player-mx67o32m-e",
+      "startTick": 0,
+      "sourceOffsetTick": 0,
+      "sourceLengthTicks": 15360,
+      "lengthTicks": 15360,
+      "timeScale": 1,
+      "repeat": false,
+      "gain": 1,
+      "muted": false,
+      "gates": []
+    },
+    {
+      "id": "clip-mx67o32n-p",
+      "sectionId": "section-mx67o32n-o",
+      "revisionId": "revision-mx67o2nc-3",
+      "sourceTrackId": "lead",
+      "trackId": "player-mx67o32m-a",
+      "startTick": 0,
+      "sourceOffsetTick": 0,
+      "sourceLengthTicks": 15360,
+      "lengthTicks": 15360,
+      "timeScale": 1,
+      "repeat": false,
+      "gain": 1,
+      "muted": false,
+      "gates": []
+    },
+    {
+      "id": "clip-mx67o32n-q",
+      "sectionId": "section-mx67o32n-o",
+      "revisionId": "revision-mx67o2nc-3",
+      "sourceTrackId": "harmony",
+      "trackId": "player-mx67o32m-c",
+      "startTick": 0,
+      "sourceOffsetTick": 0,
+      "sourceLengthTicks": 15360,
+      "lengthTicks": 15360,
+      "timeScale": 1,
+      "repeat": false,
+      "gain": 1,
+      "muted": false,
+      "gates": []
+    },
+    {
+      "id": "clip-mx67o32n-r",
+      "sectionId": "section-mx67o32n-o",
+      "revisionId": "revision-mx67o2nc-3",
+      "sourceTrackId": "bass",
+      "trackId": "player-mx67o32m-e",
+      "startTick": 0,
+      "sourceOffsetTick": 0,
+      "sourceLengthTicks": 15360,
+      "lengthTicks": 15360,
+      "timeScale": 1,
+      "repeat": false,
+      "gain": 1,
+      "muted": true,
+      "gates": []
+    },
+    {
+      "id": "clip-mx67qgkg-4",
+      "sectionId": "section-mx67o32m-g",
+      "revisionId": "revision-mx67qgkg-2",
+      "sourceTrackId": "melody-mx67p6zf-4",
+      "trackId": "player-mx67o32m-a",
+      "startTick": 0,
+      "sourceOffsetTick": 0,
+      "sourceLengthTicks": 15360,
+      "lengthTicks": 15360,
+      "timeScale": 1,
+      "repeat": false,
+      "gain": 1,
+      "muted": false,
+      "gates": []
+    },
+    {
+      "id": "clip-mx67t030-4",
+      "sectionId": "section-mx67o32m-g",
+      "revisionId": "revision-mx67t030-2",
+      "sourceTrackId": "region-mx67spin-6-upper",
+      "trackId": "player-mx67o32m-c",
+      "startTick": 0,
+      "sourceOffsetTick": 0,
+      "sourceLengthTicks": 15360,
+      "lengthTicks": 15360,
+      "timeScale": 1,
+      "repeat": false,
+      "gain": 1,
+      "muted": false,
+      "gates": []
+    },
+    {
+      "id": "clip-mx6cc353-6",
+      "sectionId": "section-mx67o32m-9",
+      "revisionId": "revision-mx6ccfkz-3",
+      "sourceTrackId": "@drums",
+      "trackId": "player-mx6cc353-5",
+      "startTick": 0,
+      "sourceOffsetTick": 0,
+      "sourceLengthTicks": 15360,
+      "lengthTicks": 15360,
+      "timeScale": 1,
+      "repeat": true,
+      "gain": 1,
+      "muted": false,
+      "gates": [],
+      "phaseTick": 0
+    }
+  ],
+  "transitions": [
+    {
+      "id": "transition-mx67qgry-8",
+      "rightId": "section-mx67o32m-g",
+      "operation": "breath",
+      "durationTicks": 960,
+      "trackIds": [
+        "player-mx67o32m-a",
+        "player-mx67o32m-c",
+        "player-mx67o32m-e"
+      ]
+    }
+  ],
+  "masterGain": 0.28,
+  "wizard": {
+    "step": 6,
+    "path": "seed",
+    "theme": "revision-mx67o2nc-3"
+  },
+  "arrangements": [],
+  "provenance": [
+    {
+      "kind": "layout",
+      "layout": "journey",
+      "revisionIds": [
+        "revision-mx67o2nc-3",
+        "revision-mx67o2nd-5",
+        "revision-mx67o2nd-7"
+      ],
+      "createdAt": 1796221105295
+    },
+    {
+      "kind": "return",
+      "ticket": "return-mx67owrc-3w",
+      "sectionId": "section-mx67o32m-g",
+      "trackIds": [
+        "melody-mx67p6zf-4"
+      ],
+      "role": "melody",
+      "mode": "add",
+      "createdAt": 1796221216096
+    },
+    {
+      "kind": "return",
+      "ticket": "return-mx67s628-3",
+      "sectionId": "section-mx67o32m-g",
+      "trackIds": [
+        "region-mx67spin-6-upper"
+      ],
+      "role": "harmony",
+      "mode": "replace",
+      "createdAt": 1796221334700
+    }
+  ],
+  "createdAt": 1796221104744,
+  "observationMarkers": [],
+  "blueprintCollection": [
+    {
+      "format": "codex-song-blueprint",
+      "version": 1,
+      "id": "observation-mx6bnwss-c",
+      "name": "驗收：主題與留白",
+      "createdAt": 1796227815628,
+      "sourceProjectId": "collage-mx67nx1z-1",
+      "lengthTicks": 62400,
+      "tempoBpm": 100,
+      "sections": [
+        {
+          "name": "開場",
+          "lengthTicks": 15360,
+          "roles": [
+            "harmony"
+          ],
+          "energy": 0.5
+        },
+        {
+          "name": "一口氣",
+          "lengthTicks": 960,
+          "roles": [],
+          "energy": 0.5
+        },
+        {
+          "name": "發展",
+          "lengthTicks": 15360,
+          "roles": [
+            "melody",
+            "bass",
+            "harmony"
+          ],
+          "energy": 0.5
+        },
+        {
+          "name": "綻放",
+          "lengthTicks": 15360,
+          "roles": [
+            "melody",
+            "harmony",
+            "bass"
+          ],
+          "energy": 0.5
+        },
+        {
+          "name": "歸途",
+          "lengthTicks": 15360,
+          "roles": [
+            "melody",
+            "harmony"
+          ],
+          "energy": 0.5
+        }
+      ],
+      "markers": []
+    }
+  ],
+  "space": 0.2
+}

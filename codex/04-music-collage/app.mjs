@@ -1,3 +1,4 @@
+import {installCollageRhythm} from './rhythm.mjs';
 import {installAdvanced} from './advanced-ui.mjs';
 import {scaleSourceSeconds,allInstancesChoice} from './advanced.mjs';
 import {clone,uid,History,allPresets as presets,ticksToSeconds} from '../src/domain.mjs';
@@ -133,3 +134,5 @@ window.addEventListener('hashchange',()=>{engine.stop();drafts=[];accepted=false
 advanced=installAdvanced({get:()=>project,commit,dialog,close:closeDialog,play,stop:()=>engine.stop(),position:()=>engine.position(),schema,notify,download,playBlock:a=>play(blockProject(a)),addBlock:addBlockDialog,candidates:(title,cs)=>{drafts=cs;dialog(title,host=>candidates(host,cs));},readShelf:async()=>db?(await S.run(db,'settings','readonly',s=>s.get('blueprints'))??[]):[],writeShelf:async items=>{if(!db)throw Error('請先下載觀察記錄，本機儲存不可用');await S.run(db,'settings','readwrite',s=>s.put(items,'blueprints'));}});
 try{db=await S.openStore();const saved=await S.last(db);if(saved){M.validateProject(saved,schema);project=saved;}$('save-state').textContent='已準備本機儲存';}catch(e){notify('無法載入上次作品：'+e.message+'。原儲存資料保留，可匯入完整備份。');}
 render();frame();const query=new URL(location.href).searchParams;if(query.get('handoff')||query.get('return')){try{const a=await receiveAsset(query.get('return')??query.get('handoff'),'collage');validateAsset(a,schema);if(query.get('return')||returnInfo(a)){const meta=returnInfo(a);if(meta&&db&&meta.projectId!==project.id){const original=await S.run(db,'projects','readonly',s=>s.get(meta.projectId));if(original){M.validateProject(original,schema);await replace(original);}}returnDialog(a);}else previewImport(a,'01／02 快速傳遞');window.history.replaceState(null,'',location.pathname+location.hash);}catch(e){notify(e.message+'；請改用 WMF 檔案匯入。');}}
+
+await installCollageRhythm({host:document.querySelector('header nav'),get:()=>project,selected:()=>selected,commit,dialog,close:closeDialog,play,notify,save:persist,restore:async id=>{const original=await S.run(db,'projects','readonly',s=>s.get(id));if(!original)throw Error('找不到原作品，請手動選段落');await replace(original);}});

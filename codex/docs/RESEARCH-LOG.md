@@ -49,3 +49,11 @@
 ## 04 完成增量（2026-12-03）
 
 先發佈 04 與 Library Vol.01（main 07e6bdd，Pages 成功），再補完所有剩餘功能：四維曲線、共同短反射、保留原秒數、局部接續與增補、熟悉的陌生人、相關素材、構圖觀察與私人抽象結構收藏。保護來源、鎖定與舊音色路徑。新增八項資料／實際音訊測試及 11 組比較 WAV／WMF／備份。真實 UI 採用／Undo 與構圖保存通過；人耳與真機觸控未測。先提交 04，再開始 03 與獨立 WRF，不修改 WMF v0.1。
+
+## 03 RHYTHM STAMP（2026-12-03）
+
+目的由選別人的Groove進入親手創作自己的時間。延續16種可攜角色及既有鼓聲，Paper低鼓／軍鼓／hat／ride／wood保持波形，新增獨立body/noise／共振／瞬態與三kit。4×4面板是聲音；時間畫布才是時間。七步Wizard共享作品、raw takes與Undo，進階實驗收進實驗桌，避免同一步塞滿選擇。
+
+WRF v0.1 獨立新增，不改WMF；具體事件、role fallback、未知extensions保存、duplicate與velocity0不去重。01／02以WRF companion接03，04映射真正鼓片段，返回只明示修改選定clip。實際走通03→02→03、03→01→03、03→04→03→04，以及回溯節奏→真正WMF→01可編輯音符。
+
+四個非空實際take、201tests、32個完整循環307.245秒，停止後0sources；離格raw/light/grid/swing、家族、同和聲三鼓、38.75秒整曲與RhythmFirst共14份44.1kHz WAV。使用原創共同基準及agent實際按pad事件，未宣稱使用者真實作品或人耳喜好。真機多指／壓力、MIDI／Gamepad、Safari及另一Agent交換仍未測。修正首次position NaN、停止錄製Undo更新、01旋律誤鎖伴奏、WMF容器及04聲部gain後重測。

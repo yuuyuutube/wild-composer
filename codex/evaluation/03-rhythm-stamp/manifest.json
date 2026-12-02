@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "date": "2026-12-03",
+  "rate": 44100,
+  "channels": 1,
+  "bits": 16,
+  "normalization": "none; fixed .6 drum mix and .28 pitched master; measured raw gain; no loudness certification",
+  "subjective": "NOT TESTED: no human aesthetic listening claimed",
+  "sources": {
+    "reference": "exact common fixture; 13 hits and 3 voices",
+    "timing": "actual UI pad recording across four nonempty takes, with inherited source; raw timestamps in ui-raw.rhythm-project.json",
+    "harmony": "original common 04 reference A"
+  },
+  "cases": [
+    {
+      "id": "reference-groove",
+      "mode": "drums",
+      "kit": "paper",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "hits": 13,
+      "musicSeconds": 4.8,
+      "seconds": 4.8,
+      "peak": 0.11460793763399124,
+      "rms": 0.012057014434461324,
+      "limitedSamples": 0,
+      "files": {
+        "wav": "reference-groove.wav",
+        "wrf": "reference-groove.wild-rhythm.json",
+        "native": "reference-groove.rhythm-project.json",
+        "midi": "reference-groove.mid"
+      }
+    },
+    {
+      "id": "section-family/raw",
+      "mode": "drums",
+      "kit": "paper",
+      "tempoBpm": 100,
+      "lengthTicks": 15360,
+      "hits": 26,
+      "musicSeconds": 9.6,
+      "seconds": 9.61251700680272,
+      "peak": 0.20327872037887573,
+      "rms": 0.009220299293254719,
+      "limitedSamples": 0,
+      "files": {
+        "wav": "section-family/raw.wav",
+        "wrf": "section-family/raw.wild-rhythm.json",
+        "native": "section-family/raw.rhythm-project.json",
+        "midi": "section-family/raw.mid"
+      }
+    },
+    {
+      "id": "section-family/quiet",
+      "mode": "drums",
+      "kit": "paper",
+      "tempoBpm": 100,
+      "lengthTicks": 15360,
+      "hits": 15,
+      "musicSeconds": 9.6,
+      "seconds": 9.6,
+      "peak": 0.20327872037887573,
+      "rms": 0.007462154826074107,
+      "limitedSamples": 0,
+      "files": {
+        "wav": "section-family/quiet.wav",
+        "wrf": "section-family/quiet.wild-rhythm.json",
+        "native": "section-family/quiet.rhythm-project.json",
+        "midi": "section-family/quiet.mid"
+      }
+    },
+    {
+      "id": "section-family/climax",
+      "mode": "drums",
+      "kit": "paper",
+      "tempoBpm": 100,
+      "lengthTicks": 15360,
+      "hits": 58,
+      "musicSeconds": 9.6,
+      "seconds": 9.61251700680272,
+      "peak": 0.20195528864860535,
+      "rms": 0.009812389316568559,
+      "limitedSamples": 0,
+      "files": {
+        "wav": "section-family/climax.wav",
+        "wrf": "section-family/climax.wild-rhythm.json",
+        "native": "section-family/climax.rhythm-project.json",
+        "midi": "section-family/climax.mid"
+      }
+    },
+    {
+      "id": "section-family/fill",
+      "mode": "drums",
+      "kit": "paper",
+      "tempoBpm": 100,
+      "lengthTicks": 15360,
+      "hits": 34,
+      "musicSeconds": 9.6,
+      "seconds": 10.02501133786848,
+      "peak": 0.2332751452922821,
+      "rms": 0.015402643001014387,
+      "limitedSamples": 0,
+      "files": {
+        "wav": "section-family/fill.wav",
+        "wrf": "section-family/fill.wild-rhythm.json",
+        "native": "section-family/fill.rhythm-project.json",
+        "midi": "section-family/fill.mid"
+      }
+    },
+    {
+      "id": "timing-study/raw",
+      "mode": "drums",
+      "kit": "paper",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "hits": 13,
+      "musicSeconds": 4.8,
+      "seconds": 4.812517006802721,
+      "peak": 0.20327872037887573,
+      "rms": 0.010175494337517427,
+      "limitedSamples": 0,
+      "files": {
+        "wav": "timing-study/raw.wav",
+        "wrf": "timing-study/raw.wild-rhythm.json",
+        "native": "timing-study/raw.rhythm-project.json",
+        "midi": "timing-study/raw.mid"
+      }
+    },
+    {
+      "id": "timing-study/light",
+      "mode": "drums",
+      "kit": "paper",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "hits": 13,
+      "musicSeconds": 4.8,
+      "seconds": 4.8,
+      "peak": 0.15931881964206696,
+      "rms": 0.010163377693604909,
+      "limitedSamples": 0,
+      "files": {
+        "wav": "timing-study/light.wav",
+        "wrf": "timing-study/light.wild-rhythm.json",
+        "native": "timing-study/light.rhythm-project.json",
+        "midi": "timing-study/light.mid"
+      }
+    },
+    {
+      "id": "timing-study/grid",
+      "mode": "drums",
+      "kit": "paper",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "hits": 13,
+      "musicSeconds": 4.8,
+      "seconds": 4.8,
+      "peak": 0.27034246921539307,
+      "rms": 0.011137876644196966,
+      "limitedSamples": 0,
+      "files": {
+        "wav": "timing-study/grid.wav",
+        "wrf": "timing-study/grid.wild-rhythm.json",
+        "native": "timing-study/grid.rhythm-project.json",
+        "midi": "timing-study/grid.mid"
+      }
+    },
+    {
+      "id": "timing-study/swing",
+      "mode": "drums",
+      "kit": "paper",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "hits": 13,
+      "musicSeconds": 4.8,
+      "seconds": 4.85750566893424,
+      "peak": 0.14892694354057312,
+      "rms": 0.010125835306057061,
+      "limitedSamples": 0,
+      "files": {
+        "wav": "timing-study/swing.wav",
+        "wrf": "timing-study/swing.wild-rhythm.json",
+        "native": "timing-study/swing.rhythm-project.json",
+        "midi": "timing-study/swing.mid"
+      }
+    },
+    {
+      "id": "same-harmony/raw",
+      "mode": "ensemble",
+      "kit": "paper",
+      "tempoBpm": 100,
+      "lengthTicks": 15360,
+      "hits": 26,
+      "musicSeconds": 9.6,
+      "seconds": 9.95,
+      "peak": 0.25491151213645935,
+      "rms": 0.04057189949949522,
+      "limitedSamples": 0,
+      "files": {
+        "wav": "same-harmony/raw.wav",
+        "wrf": "same-harmony/raw.wild-rhythm.json",
+        "native": "same-harmony/raw.rhythm-project.json",
+        "midi": "same-harmony/raw.mid"
+      }
+    },
+    {
+      "id": "same-harmony/quiet",
+      "mode": "ensemble",
+      "kit": "paper",
+      "tempoBpm": 100,
+      "lengthTicks": 15360,
+      "hits": 15,
+      "musicSeconds": 9.6,
+      "seconds": 9.95,
+      "peak": 0.25491151213645935,
+      "rms": 0.04022298284362799,
+      "limitedSamples": 0,
+      "files": {
+        "wav": "same-harmony/quiet.wav",
+        "wrf": "same-harmony/quiet.wild-rhythm.json",
+        "native": "same-harmony/quiet.rhythm-project.json",
+        "midi": "same-harmony/quiet.mid"
+      }
+    },
+    {
+      "id": "same-harmony/climax",
+      "mode": "ensemble",
+      "kit": "paper",
+      "tempoBpm": 100,
+      "lengthTicks": 15360,
+      "hits": 58,
+      "musicSeconds": 9.6,
+      "seconds": 9.95,
+      "peak": 0.25491151213645935,
+      "rms": 0.04070604837078393,
+      "limitedSamples": 0,
+      "files": {
+        "wav": "same-harmony/climax.wav",
+        "wrf": "same-harmony/climax.wild-rhythm.json",
+        "native": "same-harmony/climax.rhythm-project.json",
+        "midi": "same-harmony/climax.mid"
+      }
+    },
+    {
+      "id": "rhythm-first/melody",
+      "mode": "backing",
+      "kit": "paper",
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "hits": 13,
+      "musicSeconds": 4.8,
+      "seconds": 4.99,
+      "peak": 0.1402924358844757,
+      "rms": 0.02032372452534782,
+      "limitedSamples": 0,
+      "files": {
+        "wav": "rhythm-first/melody.wav",
+        "wrf": "rhythm-first/melody.wild-rhythm.json",
+        "native": "rhythm-first/melody.rhythm-project.json",
+        "midi": "rhythm-first/melody.mid"
+      }
+    }
+  ],
+  "song": {
+    "seconds": 38.75,
+    "musicSeconds": 38.4,
+    "peak": 0.25491148233413696,
+    "source": "four actual derived family patterns + common backing; first melody muted and final beat silent",
+    "files": [
+      "first-rhythm-song/song.wav",
+      "first-rhythm-song/song.collage.json",
+      "first-rhythm-song/song.rhythm-project.json",
+      "first-rhythm-song/pitched.wild.json",
+      "first-rhythm-song/drums.mid",
+      "first-rhythm-song/drums.wild-rhythm.json"
+    ]
+  }
+}

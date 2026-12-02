@@ -221,3 +221,9 @@ node scripts/evaluate-melody-guide.mjs
 兩批新增 240 個材料或策略：印章總數 80、骰子 26、01 底稿 20、Groove 30、合成音色 34、色票 49、配方 72、演奏 27、世界 16、煉金 22。沒有勉強填滿長期數量目標。舊定義與作品快照保持原樣，WMF Schema 不變；新材料可帶到 04 作積木。配方可明示 fit 或另開自然長度作品，八小節不默默縮短。
 
 175 項測試通過，240 個新增材料逐批完整技術渲染，32 份代表性 WAV／WMF 與兩首編排小品；真人美學、真機觸控、另一 Agent 成品互匯未測。操作、盤點與研究來源：[Library Vol.01](docs/LIBRARY-01.md)；證據：[驗收報告](evaluation/library-01/REPORT.md)；盲聽入口 `/evaluation/library-01/`。
+
+## 03 節奏印章工作室
+
+新增獨立 `/03-rhythm-stamp/#guide` 七步 Wizard、`#studio` 4×4 演奏台、`#lab` 律動實驗。親手疊錄的 raw 時間可以保留、比較及復原；24 個局部印章、三 kit、四個家族、回溯捕捉與 Rhythm First。01／02 的律動夥伴加入 WRF 匯入／匯出／送03，04 支援真正鼓點積木與指定片段返回替換。WMF 契約及舊資料不變。
+
+先在02開自己的和聲 →「到03親手改鼓點」→ 開始疊錄或蓋印章 → 比較與保存家族 → 帶到04安排段落。也能從03空白直接玩。詳細說明：[03 README](03-rhythm-stamp/README.md)、[WRF契約](contracts/WRF-V0.1.md)、[實際驗收](evaluation/03-rhythm-stamp/REPORT.md)。201項自動檢查、307.245秒真實AudioContext測試、14份WAV及native／WRF／WMF／MIDI素材；人耳美學與硬體仍需試玩。
