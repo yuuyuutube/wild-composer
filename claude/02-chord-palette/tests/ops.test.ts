@@ -128,12 +128,14 @@ describe('editing one strip', () => {
   it('voicing / bass / performance edits change only that strip’s notes (H05, H07)', () => {
     const p = base();
     const rs = regionsOf(p);
-    const id = rs[0].id;
-    const other = new Set(rs.slice(1).flatMap((r) => r.noteIds));
+    // a strip whose colour has a third: "third in the bass" is a no-op for sus / quartal / open-fifth colours by design
+    const k = Math.max(0, rs.findIndex((r) => r.swatch.intervals.some((i) => i % 12 === 3 || i % 12 === 4)));
+    const id = rs[k].id;
+    const other = new Set(rs.filter((_, i) => i !== k).flatMap((r) => r.noteIds));
     for (const patch of [{ voicing: { spread: 'open' as const } }, { voicing: { thickness: 1 } }, { voicing: { bass: 'third' as const } }, { perf: 'rain' as const }, { velocity: 0.6 }]) {
       const q = editRegion(p, id, patch);
       expect(q.notes.filter((n) => other.has(n.id))).toEqual(p.notes.filter((n) => other.has(n.id)));
-      const before = p.notes.filter((n) => rs[0].noteIds.includes(n.id)).map((n) => [n.startTick, n.durationTicks, n.pitch, n.velocity]);
+      const before = p.notes.filter((n) => rs[k].noteIds.includes(n.id)).map((n) => [n.startTick, n.durationTicks, n.pitch, n.velocity]);
       const r2 = regionsOf(q).find((r) => r.id === id)!;
       const after = q.notes.filter((n) => r2.noteIds.includes(n.id)).map((n) => [n.startTick, n.durationTicks, n.pitch, n.velocity]);
       expect(after).not.toEqual(before);

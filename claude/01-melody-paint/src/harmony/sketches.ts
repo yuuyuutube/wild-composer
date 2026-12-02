@@ -6,6 +6,7 @@
  * A sketch is only a preview until the user accepts it.
  */
 import { makeRng } from '../domain/rng';
+import { LIB01_HSKETCHES } from './sketches-lib01';
 import type { Mode, Note } from '../domain/types';
 import { TICKS_PER_BAR } from '../domain/types';
 import { suggest, type Category, type Neighbour } from './context';
@@ -14,9 +15,9 @@ import type { PerfId } from './performance';
 import { DEFAULT_REGION_VOICING, type RegionVoicing } from './model';
 import { voice } from './voicing';
 
-interface RootCtx { home: number; prev: number | null; first: number | null; i: number; n: number; rng: () => number }
+export interface RootCtx { home: number; prev: number | null; first: number | null; i: number; n: number; rng: () => number }
 
-interface Slot {
+export interface Slot {
   cat: Category;
   families?: SwatchFamily[];
   ids?: string[];
@@ -41,7 +42,7 @@ const home = (c: RootCtx) => [c.home];
 const away = (c: RootCtx) => [m12(c.home + 5), m12(c.home + 9), m12(c.home + 2), m12(c.home + 7), m12(c.home + 4)];
 const far = (c: RootCtx) => [m12(c.home + 8), m12(c.home + 3), m12(c.home + 10), m12(c.home + 6), m12(c.home + 1)];
 
-export const SKETCHES: SketchDef[] = [
+const BASE_SKETCHES: SketchDef[] = [
   {
     id: 'qa', name: '一問一答', hint: '前半懸著，後半回應',
     slots: [
@@ -115,6 +116,10 @@ export const SKETCHES: SketchDef[] = [
     ],
   },
 ];
+
+/** Base progression sketches (unchanged) + Library Expansion Vol. 01 (see harmony/sketches-lib01.ts). */
+export const SKETCHES: SketchDef[] = [...BASE_SKETCHES, ...LIB01_HSKETCHES];
+export { BASE_SKETCHES };
 
 export const sketchById = (id: string) => SKETCHES.find((s) => s.id === id);
 

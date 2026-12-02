@@ -317,6 +317,8 @@ function realize(evs: AbsEv[], ctx: PhraseContext, o: PhraseOptions, p: Personal
 }
 
 const signature = (ev: PhraseEvent[]) => ev.map((e) => `${e.tick % 3840}:${Math.round(e.pitch)}`).join(',');
+/** Same reroll signature the dice use (exported for the lib-01 strategies). */
+export const phraseSignature = signature;
 
 function score(ph: { events: PhraseEvent[]; compressed: boolean }, p: Personality, ctx: PhraseContext, o: PhraseOptions): number {
   const ev = ph.events;
@@ -365,7 +367,7 @@ export function generatePhrase(o: PhraseOptions, ctx: PhraseContext, seed: numbe
 // ── context uses (continue / answer / ornament / vary) ─────────────────
 
 /** Scale-degree index of a pitch in the pool (nearest, fractional remainder kept separately). */
-function degreeOf(pool: number[], pitch: number): number {
+export function degreeOf(pool: number[], pitch: number): number {
   let best = 0;
   for (let i = 0; i < pool.length; i++) if (Math.abs(pool[i] - pitch) < Math.abs(pool[best] - pitch)) best = i;
   return best;

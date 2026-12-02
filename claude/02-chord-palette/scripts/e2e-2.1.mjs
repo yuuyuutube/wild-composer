@@ -57,7 +57,7 @@ try {
   await page.locator('.rlist .rcard').first().locator('.rplay').click();
   await page.waitForFunction(() => window.__palette.previewing && window.__engine.position() > 0, null, { timeout: 10000 });
   const firstSound = Date.now() - t0;
-  check('2/7', '40 recipes listed; one tap plays a whole recipe (first sound after opening the page)', cards === 40, `${firstSound} ms from page load (headless Chrome)`);
+  check('2/7', 'the whole recipe library is listed (≥ 40, now with the Vol. 01 recipes); one tap plays a whole recipe (first sound after opening the page)', cards >= 40 && cards === await S(page, () => window.__palette.bp.list().length), `${firstSound} ms from page load (headless Chrome)`);
   await page.screenshot({ path: join(out, '01-library.png') });
   const blankWork = await S(page, () => JSON.stringify(window.__palette.project));
   // a cell plays one chord
@@ -421,7 +421,7 @@ try {
   await mp.goto(APP);
   await mp.waitForFunction(() => window.__palette?.ready === true);
   await S(mp, () => window.__palette.newWork());
-  await mp.getByRole('button', { name: '素材' }).tap();
+  await mp.getByRole('button', { name: '素材', exact: true }).tap();
   await mp.locator('[data-lefttab="recipes"]').tap();
   await mp.locator('[data-draw="random"]').tap();
   await mp.locator('.draw-round .rcard .rplay').first().tap();

@@ -8,6 +8,8 @@
  * engineering notes only (`theory`), hidden in the default UI.
  */
 
+import { LIB01_SWATCHES } from './swatches-lib01';
+
 export type SwatchFamily = 'bright' | 'soft' | 'dream' | 'tension' | 'still';
 export type SwatchKind = 'home' | 'rest' | 'pedal';
 
@@ -33,7 +35,7 @@ export const FAMILY_NAMES: Record<SwatchFamily, string> = {
   still: '安定與留白',
 };
 
-export const SWATCHES: SwatchDef[] = [
+const BASE_SWATCHES: SwatchDef[] = [
   // 明亮與開放
   { id: 'dawn', name: '晨光', family: 'bright', intervals: [0, 4, 7], color: '#F2C14E', hint: '清晰、開朗的起點', theory: 'major', featured: true },
   { id: 'window', name: '開窗', family: 'bright', intervals: [0, 4, 7, 14], color: '#F5D97A', hint: '有風、有空間', theory: 'add9', featured: true },
@@ -69,6 +71,10 @@ export const SWATCHES: SwatchDef[] = [
   { id: 'bluepane', name: '藍窗', family: 'tension', intervals: [0, 4, 10, 15], color: '#3F6E9E', hint: '明與暗同時在場', theory: '7#9 (no 5)' },
   { id: 'glow', name: '微光', family: 'bright', intervals: [0, 2, 4, 7], color: '#F7E7B0', hint: '靠得很近的溫暖', theory: 'add2 (close)' },
 ];
+
+/** Base swatches (unchanged) + Library Expansion Vol. 01 (see harmony/swatches-lib01.ts). */
+export const SWATCHES: SwatchDef[] = [...BASE_SWATCHES, ...LIB01_SWATCHES];
+export { BASE_SWATCHES };
 
 export const swatchById = (id: string): SwatchDef | undefined => SWATCHES.find((s) => s.id === id);
 

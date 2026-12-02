@@ -29,6 +29,8 @@ repo 根目錄的 `.claude/launch.json` 也有 `chord-palette-claude` 這個設�
 | `npm run e2e:2.1` | Phase 2.1 端對端測試（31 項，含 02 ↔ 01 互通）。執行前 02 和 01 都要先 build |
 | `npm run e2e:step6` | STEP 6：02 精靈 → 01 → 02 的完整創作旅程（14 項，照正式網站的目錄擺放，含一鍵交接） |
 | `node scripts/stress-2.1.mjs` | 2.1 的 3 分鐘壓力測試：煉金 A/B、世界、配方預聽、跳位、停止再播 |
+| `npm run e2e:library` | 素材庫第一冊：01 與 02 的素材館、標記共用、隱藏、盲聽、A/B、精靈候選、手機（11 項）。執行前 02 和 01 都要先 build |
+| `/eval.html?task=library01` | 產生素材庫第一冊的聽測包（響度對齊的 `S###.wav`＋`manifest.json`）到 `../evaluation/02-chord-palette/library-01/` |
 | `/eval.html?task=phase21` | 產生 2.1 共同聽測素材 A01–F01 到 `../evaluation/02-chord-palette/phase-2.1/` |
 
 ## Phase 2.1 音樂骨架（最值得先玩的三個入口）

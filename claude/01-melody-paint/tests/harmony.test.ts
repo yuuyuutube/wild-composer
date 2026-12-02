@@ -4,7 +4,7 @@ import { voice, DEFAULT_VOICING } from '../src/harmony/voicing';
 import { perform, PERFORMANCES, type PerfId } from '../src/harmony/performance';
 import { suggest, profile, signature, drawOne, type ContextInput } from '../src/harmony/context';
 import { mixOptions, addVoice, moveVoice, removeVoice } from '../src/harmony/mixer';
-import { SKETCHES, buildSketch } from '../src/harmony/sketches';
+import { SKETCHES, BASE_SKETCHES, buildSketch } from '../src/harmony/sketches';
 import {
   ensureHarmony, harmonyOf, makeRegion, placeRegion, putRegion, removeRegion, moveRegion, resizeRegion,
   duplicateRegion, splitRegion, reconcile, snapOf, DEFAULT_REGION_VOICING, refTrackIds,
@@ -204,11 +204,11 @@ describe('mixing', () => {
 });
 
 describe('sketches', () => {
-  it('8 sketches; each gives one colour per bar inside the clip', () => {
-    expect(SKETCHES.length).toBe(8);
+  it('the 8 base sketches come first; each sketch gives one colour per (non-rest) bar inside the clip', () => {
+    expect(SKETCHES.slice(0, BASE_SKETCHES.length).map((s) => s.id)).toEqual(['qa', 'roundtrip', 'float', 'shadow', 'sink', 'twocolor', 'swerve', 'unsaid']);
     for (const s of SKETCHES) {
       const out = buildSketch(s, { lengthTicks: 15360, melody: [], root: 0, scale: MAJOR, mode: 'greenhouse', seed: 3 });
-      expect(out.length).toBe(4);
+      expect(out.length, s.id).toBe(s.slots.filter((x) => !x.rest).length);
       for (const c of out) { expect(c.start + c.dur).toBeLessThanOrEqual(15360); expect(c.upper.length).toBeGreaterThan(0); }
     }
   });

@@ -14,6 +14,7 @@ import type { PerfId } from '@core/harmony/performance';
 import { setVoiceTimbre } from '../app/ops';
 import { facts, m12 } from './chords';
 import { regionIntervals, type BpHarmonyRegion } from './blueprint';
+import { LIB01_WORLDS } from './worlds-lib01';
 
 export type BassStyle = 'keep' | 'fifth' | 'low' | 'none';
 
@@ -30,7 +31,7 @@ export interface World {
   groove: { on: boolean; preset?: string };
 }
 
-export const WORLDS: World[] = [
+const BASE_WORLDS: World[] = [
   { id: 'bar', name: '深夜酒吧', hint: '電鋼琴、搖擺的和聲、刷子鼓', harmony: 'amber', bass: 'roundbass', perf: 'swing', velocity: 0.8, bassStyle: 'keep', groove: { on: true, preset: 'jazz' } },
   { id: 'velvet', name: '絲絨律動', hint: '溫暖的電鋼琴，鬆鬆的切分，鼓和低音互相呼應', harmony: 'amber', bass: 'deep', perf: 'cut', density: 0.4, velocity: 0.78, bassStyle: 'keep', groove: { on: true, preset: 'velvet' } },
   { id: 'dream', name: '夢境深處', hint: '慢慢浮現的長音，很多留白，沒有鼓', harmony: 'mist', bass: 'deep', perf: 'breath', velocity: 0.75, bassStyle: 'low', groove: { on: false } },
@@ -40,6 +41,10 @@ export const WORLDS: World[] = [
   { id: 'film', name: '青春電影', hint: '鋼琴一個一個落下，鼓很輕，層次清楚', harmony: 'felt', bass: 'deep', perf: 'rain', velocity: 0.86, bassStyle: 'keep', groove: { on: true, preset: 'dream' } },
   { id: 'retro', name: '復古電子', hint: '彈跳的電子音、短短的聲音、電玩鼓', harmony: 'gummy', bass: 'deep', perf: 'cut', density: 0.7, velocity: 0.8, bassStyle: 'keep', groove: { on: true, preset: 'arcade' } },
 ];
+
+/** Base worlds (unchanged) + Library Expansion Vol. 01 (see worlds-lib01.ts). */
+export const WORLDS: World[] = [...BASE_WORLDS, ...LIB01_WORLDS];
+export { BASE_WORLDS };
 
 export const worldById = (id: string) => WORLDS.find((w) => w.id === id);
 

@@ -4,6 +4,10 @@ import { suggestRoles } from '../harmony/importBacking';
 import { useEffect, useState } from 'preact/hooks';
 import { engine } from '../audio/engine';
 import { timbreById, timbreIdOf, TIMBRES } from '../audio/patches';
+import { TIMBRE_META } from '../library/timbres-lib01';
+import { TIMBRE_FAMILIES } from '../library/meta';
+import { prefs } from '../library/prefs';
+import { FamilyChips, familiesOf } from './FamilyChips';
 import { brushById, BRUSHES } from '../domain/brushes';
 import { DEMOS } from '../domain/demos';
 import { ticksToSec } from '../domain/music';
@@ -101,6 +105,7 @@ export function PalettePanel({ open, onClose }: { open: boolean; onClose: () => 
 }
 
 export function TimbrePanel({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [tFamily, setTFamily] = useState<string | null>(null);
   const s = useStudio();
   const track = s.activeTrack;
   const patch = s.project.patches.find((x) => x.id === track.patchId);
@@ -115,11 +120,13 @@ export function TimbrePanel({ open, onClose }: { open: boolean; onClose: () => v
       for (const [pitch, at, dur] of seq) engine.playNote(pp, { pitch, durationTicks: Math.round(dur * 1600), velocity: 0.72 }, track.gain, 100, at);
     });
   };
+  const timbreList = TIMBRES.filter((t) => !prefs().hidden.includes(`timbre:${t.id}`) || t.id === tid);
   return (
     <Panel open={open} onClose={onClose} title={`音色 · ${track.name}`} class="panel-timbre">
       {foreign && <p class="panel-note warn">目前的「{patch!.name}」來自匯入的檔案，以可攜近似版本播放，可能和原作的聲音不同。</p>}
+      <FamilyChips families={familiesOf(timbreList, TIMBRE_META)} value={tFamily} onChange={setTFamily} names={TIMBRE_FAMILIES} total={timbreList.length} />
       <div class="timbre-list">
-        {TIMBRES.map((t) => (
+        {(tFamily ? timbreList.filter((t) => TIMBRE_META[t.id]?.family === tFamily) : timbreList).map((t) => (
           <div class={`timbre-row${tid === t.id && !foreign ? ' is-active' : ''}`}>
             <button type="button" class="timbre-pick" aria-pressed={tid === t.id} onClick={() => { s.setTimbre(t.id); tryTimbre(t.id); }}>
               <TimbreGlyph t={t} />

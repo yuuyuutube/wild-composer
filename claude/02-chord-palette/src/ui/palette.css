@@ -263,7 +263,7 @@ body { background-image: var(--linen); }
   .cp-lib, .cp-idea { order: 2; max-height: none; overflow: visible; }
   .cp-tabs {
     grid-row: 3; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0 12px 6px;
-    position: sticky; bottom: 92px; z-index: 5;
+    position: sticky; bottom: var(--dock-h, 120px); z-index: 5;
   }
   .cp-tab { display: flex; align-items: center; justify-content: center; gap: 6px; border: 0; background: var(--card); border-radius: 12px; padding: 10px; font-size: 14px; box-shadow: var(--shadow); cursor: pointer; }
   .cp-tab.is-active { background: var(--ink); color: var(--paper); }
@@ -279,7 +279,7 @@ body { background-image: var(--linen); }
   .mixer-tools { width: 100%; justify-content: space-between; }
   .mixer-body { grid-template-columns: 1fr; }
   .sketches { grid-template-columns: 1fr 1fr; }
-  .toast { bottom: 150px; }
+  .toast { bottom: calc(var(--dock-h, 120px) + 56px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .pchip, .big-act { transition: none; }
@@ -444,3 +444,4 @@ body { background-image: var(--linen); }
   .rplay { width: 40px; height: 40px; }
   .rstrip { height: 46px; }
 }
+.stamp-families { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; }

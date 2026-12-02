@@ -25,6 +25,7 @@ npm run dev          # http://localhost:5180
 | `npm run e2e:wizard` | 精靈模式端對端測試（12 項） |
 | `npm run e2e:1.2` | Phase 1.2 端對端測試（21 項；需要先 build 01 和 02） |
 | `npm run e2e:wizard-1.2` | 精靈七種開始的端對端測試（18 項）；會把每種開始做出的作品存進 `evaluation/01-phase-1.2/wizard/` |
+| 素材館 | 上方「素材館」：印章、骰子策略、律動、音色、底稿逐一試聽與標記。端對端測試在 02 的 `npm run e2e:library`，說明見 [`../docs/LIBRARY-01.md`](../docs/LIBRARY-01.md) |
 | `npm run e2e:1.1` | Phase 1.1 端對端測試（I01–I21、I24、I25）。截圖與交叉匯入檔會寫到 `evaluation/phase-1.1/` |
 | `node scripts/stress.mjs` | 壓力測試（需要先開 dev server） |
 

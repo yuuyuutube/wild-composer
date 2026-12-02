@@ -5,6 +5,8 @@
 import { newId } from '@core/domain/ids';
 import { EXT, TICKS_PER_BAR, type Note, type Project } from '@core/domain/types';
 import { ensureTimbrePatch, updateTrack, prunePatches } from '@core/domain/project';
+import { TIMBRES } from '@core/audio/patches';
+import { TIMBRE_META } from '@core/library/timbres-lib01';
 import { SWATCHES, swatchById, type SwatchDef, type SwatchFamily } from '@core/harmony/swatches';
 import { bestRoot, signature, suggest, drawOne, type ContextInput, type HarmonyCandidate, type Neighbour, type Category } from '@core/harmony/context';
 import {
@@ -215,8 +217,12 @@ export function nextSlot(p: Project, after: number): Span | null {
 
 // ── harmony timbre ──
 
-export const HARMONY_TIMBRE_CHOICES = ['felt', 'amber', 'velvet', 'mist', 'glass', 'lantern', 'wood'];
-export const BASS_TIMBRE_CHOICES = ['roundbass', 'deep', 'felt'];
+const BASE_HARMONY_CHOICES = ['felt', 'amber', 'velvet', 'mist', 'glass', 'lantern', 'wood'];
+const BASE_BASS_CHOICES = ['roundbass', 'deep', 'felt'];
+const CHORD_FAMILIES = ['piano', 'epiano', 'organ', 'pad', 'strings', 'mallet', 'guitar', 'texture', 'brass', 'woodwind'];
+/** The 2.0 voices first, then library timbres that can hold chords (Library Expansion Vol. 01); hidden ones left out. */
+export const HARMONY_TIMBRE_CHOICES = [...BASE_HARMONY_CHOICES, ...TIMBRES.filter((t) => TIMBRE_META[t.id]?.added === 'lib-01' && CHORD_FAMILIES.includes(TIMBRE_META[t.id]!.family) && TIMBRE_META[t.id]!.role !== 'bass').map((t) => t.id)];
+export const BASS_TIMBRE_CHOICES = [...BASE_BASS_CHOICES, ...TIMBRES.filter((t) => TIMBRE_META[t.id]?.added === 'lib-01' && (TIMBRE_META[t.id]!.family === 'bass' || TIMBRE_META[t.id]!.role === 'bass')).map((t) => t.id)];
 
 export function setVoiceTimbre(p: Project, which: 'harmony' | 'bass', timbreId: string): Project {
   const { project, h } = ensureHarmony(p);

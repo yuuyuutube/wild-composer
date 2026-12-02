@@ -1089,6 +1089,8 @@ class Palette {
     if (!grooveById(cfg.preset)) cfg.preset = DEFAULT_GROOVE_CFG.preset;
     return cfg;
   }
+  /** Put the work's own drums back on the engine (after a Curator preview). */
+  restoreGroove() { this.applyGroove(); }
   private applyGroove() {
     const c = this.grooveCfg;
     engine.setGroove(c.on, { preset: c.preset, variant: c.variant, swing: c.swing, density: c.density, dynamics: c.dynamics });

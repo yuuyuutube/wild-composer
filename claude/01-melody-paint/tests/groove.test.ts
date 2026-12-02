@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { expandGroove, GROOVES, hitsInRange, DEFAULT_GROOVE } from '../src/domain/grooves';
-import { SKETCHES, sectionTicks } from '../src/domain/sketch';
+import { expandGroove, GROOVES, BASE_GROOVES, hitsInRange, DEFAULT_GROOVE } from '../src/domain/grooves';
+import { SKETCHES, sectionTicks, BASE_SKETCHES } from '../src/domain/sketch';
 import { exportLibrary, importLibrary, privateToDef, stampFromSelection, stampToProject } from '../src/domain/privateStamps';
 import { newProject } from '../src/domain/project';
 import { exportWild, parseWild } from '../src/storage/wmf';
@@ -8,15 +8,19 @@ import { exportWild, parseWild } from '../src/storage/wmf';
 const base = { variant: 0, swing: null, density: 1, dynamics: 0.5 };
 
 describe('grooves', () => {
-  it('12 presets, each with variants, at least 4 distinct drum sounds across the kit', () => {
-    expect(GROOVES.length).toBe(12);
-    for (const g of GROOVES) expect(g.variants.length).toBeGreaterThanOrEqual(2);
-    const voices = new Set(GROOVES.flatMap((g) => g.variants.flatMap((v) => Object.keys(v.steps))));
+  it('12 base presets (still first), every preset with variants, at least 12 distinct drum sounds across the base kit', () => {
+    // Library Expansion Vol. 01 appends presets after the base 12; the base set itself must not change.
+    expect(BASE_GROOVES.length).toBe(12);
+    expect(GROOVES.slice(0, 12).map((g) => g.id)).toEqual(['velvet', 'jazz', 'funk', 'lazy', 'dream', 'bossa', 'arcade', 'ritual', 'broken', 'floating', 'cinematic', 'minimal']);
+    expect(GROOVES.slice(0, 12)).toEqual(BASE_GROOVES);
+    for (const g of GROOVES) expect(g.variants.length, g.id).toBeGreaterThanOrEqual(2);
+    const voices = new Set(BASE_GROOVES.flatMap((g) => g.variants.flatMap((v) => Object.keys(v.steps))));
     expect(voices.size).toBeGreaterThanOrEqual(12);
   });
   it('every pattern is genuinely different (not one pattern at another speed)', () => {
+    // applies to every preset, base and library alike
     const sigs = GROOVES.map((g) => JSON.stringify(expandGroove(g, base).hits.map((h) => [h.tick % 3840, h.voice])));
-    expect(new Set(sigs).size).toBe(12);
+    expect(new Set(sigs).size).toBe(GROOVES.length);
     // the six P0 styles differ in kit and density
     const p0 = ['velvet', 'jazz', 'funk', 'lazy', 'arcade', 'minimal'].map((id) => expandGroove(GROOVES.find((g) => g.id === id)!, base));
     const kits = p0.map((e) => [...new Set(e.hits.map((h) => h.voice))].sort().join());
@@ -78,8 +82,9 @@ describe('grooves', () => {
 });
 
 describe('sketches', () => {
-  it('8 sketches, sections inside the clip and in order, never altering the length', () => {
-    expect(SKETCHES.length).toBe(8);
+  it('the 8 base sketches stay first and in order; every sketch keeps its sections inside the clip, in order', () => {
+    expect(BASE_SKETCHES).toHaveLength(8);
+    expect(SKETCHES.slice(0, 8).map((x) => x.id)).toEqual(BASE_SKETCHES.map((x) => x.id));
     for (const sk of SKETCHES) for (const len of [7680, 15360, 30720]) {
       let prev = 0;
       for (const sec of sk.sections) {

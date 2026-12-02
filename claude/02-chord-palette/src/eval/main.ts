@@ -16,6 +16,7 @@ import { harmonyOf, refTrackIds } from '@core/harmony/model';
 import { harmonyOnly, regionsOf } from '../app/ops';
 import { describe, freePitch, freePitchHarmony, originals, performanceSet, reference, story, STORIES, voicingSet, wizardSet } from './assets';
 import { aSet, bSet, chordLine, cSet, dSet, eSet, fSet, nodeWork } from './phase21';
+import { buildPiece, packMaterials, pieceDefs, type PackItem } from './library01';
 
 const log = (s: string) => { const el = document.getElementById('log')!; el.textContent += s + '\n'; };
 
@@ -208,5 +209,41 @@ async function phase21() {
   (window as unknown as { __evalDone: boolean }).__evalDone = true;
 }
 
+/** LIBRARY EXPANSION VOL. 01 listening pack → evaluation/library-01/ (loudness-normalised; blind copies with neutral names). */
+async function library01() {
+  log('rendering library-01 pack…');
+  const D = 'library-01';
+  const TARGET = 0.1; // ≈ −20 dBFS RMS
+  const CEIL = 0.89; // −1 dBFS
+  const entries: Entry[] = [];
+  const items: PackItem[] = [...packMaterials(), ...pieceDefs().map(buildPiece)];
+  const counts: Record<string, number> = {};
+  let blind = 0;
+  for (const it of items) {
+    counts[it.kind] = (counts[it.kind] ?? 0) + 1;
+    const n = String(counts[it.kind]).padStart(2, '0');
+    const safe = it.kind === 'piece' ? 'piece' : it.id.replace(/[^a-z0-9-]/gi, '_');
+    const buf = await renderProject(it.project, { groove: it.groove, trackIds: new Set(it.project.tracks.map((t) => t.id)), maxTailSec: 1.5 });
+    const chs = bufferChannels(buf);
+    const pre = audioStats(chs, buf.sampleRate);
+    const gain = pre.rms > 1e-5 ? Math.min(TARGET / pre.rms, CEIL / Math.max(1e-5, pre.peak)) : 1;
+    for (const c of chs) for (let i = 0; i < c.length; i++) c[i] *= gain;
+    const post = audioStats(chs, buf.sampleRate);
+    const bytes = encodeWav(chs, buf.sampleRate);
+    // one copy only, under a neutral name (blind listening); the manifest says what each file is
+    const file = `${D}/${it.kind}-${n}-${safe}`;
+    const blindFile = `${D}/S${String(++blind).padStart(3, '0')}.wav`;
+    await write(blindFile, bytes);
+    if (it.kind === 'piece') await write(`${D}/piece/${n}-${safe}.wild.json`, exportWild(it.project));
+    const db = (v: number) => +(20 * Math.log10(Math.max(1e-9, v))).toFixed(2);
+    entries.push({ file, blind: blindFile, kind: it.kind, id: it.id, title: it.title, what: it.what, family: it.meta?.family, styles: it.meta?.styles, added: it.meta?.added, tempoBpm: it.project.tempoBpm, lengthTicks: it.project.lengthTicks, drums: !!it.groove, seconds: +(chs[0].length / buf.sampleRate).toFixed(2), rawRmsDb: db(pre.rms), gainDb: db(gain), rmsDb: db(post.rms), peakDb: db(post.peak), nonFinite: post.nonFinite, tested: 'rendered offline and measured; not listened to by the developer' });
+    log(`${file}  ${db(post.rms)} dB rms  ${db(post.peak)} dBFS peak`);
+  }
+  const doc = { generatedAt: new Date().toISOString(), browser: navigator.userAgent, format: 'WAV PCM 16-bit, 44.1 kHz, stereo; loudness-normalised to about −20 dBFS RMS (peak ceiling −1 dBFS); reverb tail capped at 1.5 s', blindNote: 'S###.wav are neutral names for blind listening; this manifest is the only place that says what each one is (field `file` is the descriptive name)', files: entries };
+  await write(`${D}/manifest.json`, JSON.stringify(doc, null, 2));
+  log('done');
+  (window as unknown as { __evalDone: boolean }).__evalDone = true;
+}
+
 const task = new URLSearchParams(location.search).get('task') ?? 'all';
-(task === 'levels' ? levels() : task === 'phase21' ? phase21() : all()).catch((e) => { log(`ERROR ${e?.stack ?? e}`); (window as unknown as { __evalError: string }).__evalError = String(e); });
+(task === 'levels' ? levels() : task === 'phase21' ? phase21() : task === 'library01' ? library01() : all()).catch((e) => { log(`ERROR ${e?.stack ?? e}`); (window as unknown as { __evalError: string }).__evalError = String(e); });

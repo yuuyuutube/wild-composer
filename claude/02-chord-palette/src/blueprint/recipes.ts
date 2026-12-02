@@ -16,17 +16,24 @@
 import { TICKS_PER_BAR } from '@core/domain/types';
 import type { PerfId } from '@core/harmony/performance';
 import { parseChord, type ParsedChord } from './chords';
+import { LIB01_DEFS } from './recipes-lib01';
 
 export type Style =
   | 'pop' | 'jpop' | 'citypop' | 'rnb' | 'neosoul' | 'jazz' | 'blues' | 'funk'
-  | 'classical' | 'cinematic' | 'ambient' | 'artpop' | 'experimental';
+  | 'classical' | 'cinematic' | 'ambient' | 'artpop' | 'experimental'
+  // LIBRARY EXPANSION VOL. 01
+  | 'gospel' | 'bossa' | 'latin' | 'rock' | 'impressionism' | 'minimalism' | 'game' | 'folk' | 'chamber' | 'electronic';
 
 export const STYLE_NAMES: Record<Style, string> = {
   pop: '流行', jpop: '日系', citypop: '城市流行', rnb: 'R&B', neosoul: 'Neo Soul', jazz: '爵士', blues: '藍調爵士',
   funk: '放克', classical: '古典感', cinematic: '電影感', ambient: '氛圍', artpop: '藝術流行', experimental: '實驗',
+  gospel: '福音', bossa: '巴薩諾瓦', latin: '拉丁', rock: '搖滾', impressionism: '印象派', minimalism: '極簡',
+  game: '遊戲音樂', folk: '民謠', chamber: '室內樂', electronic: '電子',
 };
 
-export type Mood = 'lonely' | 'danger' | 'summer' | 'city' | 'tears' | 'dream' | 'room' | 'move';
+export type Mood = 'lonely' | 'danger' | 'summer' | 'city' | 'tears' | 'dream' | 'room' | 'move'
+  // LIBRARY EXPANSION VOL. 01
+  | 'morning' | 'tale' | 'play';
 
 /** Images to look for (several per recipe, allowed to contradict). One image is never one formula. */
 export const MOOD_NAMES: Record<Mood, string> = {
@@ -38,9 +45,13 @@ export const MOOD_NAMES: Record<Mood, string> = {
   dream: '無法預測的夢',
   room: '安靜的房間',
   move: '想動起來',
+  morning: '清晨出發',
+  tale: '很久以前的故事',
+  play: '一起玩耍',
 };
 
 export type Ending = 'loop' | 'cadence' | 'open';
+/** Base recipes P01–P40 are DEFS; Library Expansion Vol. 01 adds LIB01_DEFS (recipes-lib01.ts). */
 
 export interface RecipeChord extends ParsedChord {
   /** Offset and length inside the recipe (ticks). */
@@ -74,7 +85,7 @@ export interface Recipe {
   notation: string;
 }
 
-interface Def {
+export interface Def {
   id: string; name: string; style: Style; moods: Mood[]; center: string; centerPc: number; notation: string;
   tempo: number; ending?: Ending; perf: PerfId; tension: 1 | 2 | 3; focus: string; register?: number;
   timbre?: { harmony: string; bass: string };
@@ -94,6 +105,17 @@ const TIMBRE: Record<Style, { harmony: string; bass: string }> = {
   ambient: { harmony: 'mist', bass: 'deep' },
   artpop: { harmony: 'glass', bass: 'roundbass' },
   experimental: { harmony: 'lantern', bass: 'deep' },
+  // LIBRARY EXPANSION VOL. 01 (base timbres only)
+  gospel: { harmony: 'lantern', bass: 'roundbass' },
+  bossa: { harmony: 'wood', bass: 'roundbass' },
+  latin: { harmony: 'wood', bass: 'roundbass' },
+  rock: { harmony: 'amber', bass: 'deep' },
+  impressionism: { harmony: 'glass', bass: 'roundbass' },
+  minimalism: { harmony: 'wood', bass: 'deep' },
+  game: { harmony: 'gummy', bass: 'roundbass' },
+  folk: { harmony: 'felt', bass: 'roundbass' },
+  chamber: { harmony: 'velvet', bass: 'roundbass' },
+  electronic: { harmony: 'mist', bass: 'deep' },
 };
 
 const DEFS: Def[] = [
@@ -141,7 +163,8 @@ const DEFS: Def[] = [
 
 /** Parse the notation into timed chords. Throws on a symbol it does not know. */
 export function parseNotation(notation: string): { chords: RecipeChord[]; lengthTicks: number } {
-  const tokens = notation.match(/\([^)]*\)|\S+/g) ?? [];
+  // a shared bar may hold chords with their own brackets: (E7(#9) A7)
+  const tokens = notation.match(/\((?:[^()]|\([^()]*\))*\)|\S+/g) ?? [];
   const chords: RecipeChord[] = [];
   let t = 0;
   for (const tok of tokens) {
@@ -160,7 +183,7 @@ export function parseNotation(notation: string): { chords: RecipeChord[]; length
   return { chords, lengthTicks: t };
 }
 
-export const RECIPES: Recipe[] = DEFS.map((d) => {
+export const RECIPES: Recipe[] = [...DEFS, ...LIB01_DEFS].map((d) => {
   const { chords, lengthTicks } = parseNotation(d.notation);
   return {
     id: d.id, version: 1, name: d.name, style: d.style, moods: d.moods, center: d.center, centerPc: d.centerPc, tempo: d.tempo,

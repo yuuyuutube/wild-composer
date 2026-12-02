@@ -9,6 +9,7 @@ import { noteEnd } from './music';
 import { addTrack } from './project';
 import * as ops from './ops';
 import { generateFromReference, generatePhrase, PHRASE_VERSION, type DiceUse, type PhraseEvent, type PhraseOptions } from './phrase';
+import { generateStrategy, strategyById, STRATEGY_VERSION } from './strategies';
 import { guideEvents, type GuideProvider, type GuideStrength } from '../harmony/guide';
 import { backingOf } from '../harmony/backings';
 import { harmonyOf } from '../harmony/model';
@@ -36,6 +37,8 @@ export interface DiceSpec {
   region?: [number, number];
   /** Put it on the answer voice (sketch "答" sections). */
   voice?: 'answer';
+  /** Library Expansion Vol. 01: generate with this strategy (domain/strategies.ts) instead of a personality. */
+  strategy?: string;
 }
 
 export interface StampSpec {
@@ -157,7 +160,8 @@ export function buildCandidate(p: Project, spec: CandidateSpec, ctx: BuildCtx): 
 function buildDice(p: Project, spec: DiceSpec, ctx: BuildCtx, ref: Note[]): Built | { error: string } {
   const a = p.assistance;
   const m = ctx.magnet;
-  const usesRef = spec.use === 'continue' || spec.use === 'answer' || spec.use === 'ornament' || spec.use === 'vary';
+  const strat = spec.strategy ? strategyById(spec.strategy) : undefined;
+  const usesRef = strat ? strat.refUse === 'required' : spec.use === 'continue' || spec.use === 'answer' || spec.use === 'ornament' || spec.use === 'vary';
   if (usesRef && !ref.length) return { error: '先選一段旋律（選取工具框起來），或改用「靈感」。' };
   const opts: PhraseOptions = { ...spec.options };
   if (m.on && m.flavor === 'surprise') opts.surprise = Math.min(1, opts.surprise + 0.25);
@@ -230,7 +234,10 @@ function buildDice(p: Project, spec: DiceSpec, ctx: BuildCtx, ref: Note[]): Buil
   let evs: PhraseEvent[];
   let personality = opts.personality === 'any' ? undefined : opts.personality;
   let signature: string;
-  if (usesRef) {
+  if (strat) {
+    const r = generateStrategy(strat.id, { start, bars: Math.max(0.5, opts.bars), low: reg.low, high: reg.high, anchorPitch: reg.anchor, assistance: a, density: opts.density, surprise: opts.surprise, reference: strat.refUse !== 'none' && ref.length ? ref : undefined, guide: ctx.guide?.provider ?? null }, spec.seed, ctx.previousSignature);
+    evs = r.events; signature = r.signature;
+  } else if (usesRef) {
     const ph = generateFromReference({ use: spec.use as 'continue', reference: ref, start, low: reg.low, high: reg.high, assistance: a, surprise: opts.surprise, personality: opts.personality }, spec.seed);
     evs = ph.events; signature = ph.signature;
   } else {
@@ -240,16 +247,17 @@ function buildDice(p: Project, spec: DiceSpec, ctx: BuildCtx, ref: Note[]): Buil
   evs = shiftSteps(evs, spec.steps, a);
   const others = nearbyNotes(work, start, start + length, target);
   evs = harmonize(evs, others, a, m);
-  if (ctx.guide && m.on && m.harmony && a.pitchSnap !== 'off') evs = guideEvents(evs, ctx.guide.provider, ctx.guide.strength);
+  // strategies that place their own tension on chord tones are not snapped again (that would erase it)
+  if (ctx.guide && m.on && m.harmony && a.pitchSnap !== 'off' && !strat?.selfGuided) evs = guideEvents(evs, ctx.guide.provider, ctx.guide.strength);
   evs = thinAgainst(evs, others, role, m);
   const velScale = m.on && m.space ? ROLE_VELOCITY[role] : 1;
-  const notes = toNotes(evs, target, spec.group, { src: 'dice', use: spec.use, t: personality ?? 'any', seed: spec.seed, v: PHRASE_VERSION }, p.lengthTicks, velScale);
+  const notes = toNotes(evs, target, spec.group, strat ? { src: 'dice', use: 'strategy' as never, t: strat.id, seed: spec.seed, v: STRATEGY_VERSION } : { src: 'dice', use: spec.use, t: personality ?? 'any', seed: spec.seed, v: PHRASE_VERSION }, p.lengthTicks, velScale);
   if (!notes.length) return { error: '這裡放不下任何音，換個位置或延長片段試試。' };
   const { newTracks, newPatches } = diffNew(p, work);
   const s = Math.min(...notes.map((n) => n.startTick));
   const e = Math.max(...notes.map(noteEnd));
   const overlapCount = p.notes.filter((n) => n.trackId === target && n.startTick < e && noteEnd(n) > s).length;
-  return { notes, newTracks, newPatches, targetTrackId: target, start: s, end: e, overlapCount, label: personality ?? '', message, signature, bars: opts.bars };
+  return { notes, newTracks, newPatches, targetTrackId: target, start: s, end: e, overlapCount, label: strat?.name ?? personality ?? '', message, signature, bars: opts.bars };
 }
 
 function buildStamp(p: Project, spec: StampSpec, ctx: BuildCtx, ref: Note[]): Built | { error: string } {

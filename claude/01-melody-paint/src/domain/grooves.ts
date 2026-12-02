@@ -6,11 +6,15 @@
  * All patterns are original, written for this tool.
  */
 
+import { LIB01_GROOVES } from '../library/grooves-lib01';
+
 export type DrumVoice =
   | 'kick' | 'kickSoft' | 'chipKick' | 'taiko'
   | 'snare' | 'snareSoft' | 'brush' | 'clap' | 'rim' | 'chipSnare'
   | 'hatC' | 'hatO' | 'hatSoft' | 'chipHat' | 'ride' | 'shaker'
-  | 'tomLow' | 'conga' | 'woodLow' | 'woodHigh' | 'knock';
+  | 'tomLow' | 'conga' | 'woodLow' | 'woodHigh' | 'knock'
+  // Library Expansion Vol. 01 (synthesised in audio/drums.ts, listed in EXTRA_DRUM_VOICES)
+  | 'tomMid' | 'tomHigh' | 'cowbell' | 'tambourine' | 'clave' | 'bongo' | 'snap' | 'crash' | 'guiro' | 'triangle';
 
 export interface GrooveVariant {
   name: string;
@@ -23,7 +27,7 @@ export interface GroovePreset {
   /** What to listen for, in plain words. */
   feel: string;
   suggestedBpm: number;
-  bars: 1 | 2;
+  bars: 1 | 2 | 4;
   /** Swing as a fraction of the swing grid (0 = straight; 0.33 ≈ triplet feel on 8ths). */
   swing: number;
   swingGrid: 240 | 480;
@@ -31,12 +35,18 @@ export interface GroovePreset {
   humanize: number;
   /** Fixed per-voice timing offsets in ticks (laid back > 0). */
   offsets?: Partial<Record<DrumVoice, number>>;
+  /**
+   * Lib-01: a timing feel in ticks per sixteenth position (cycled), applied to
+   * every hit that falls on that sixteenth — e.g. late "and"s, a rushed 4. A
+   * designed push and pull, not randomness. Absent = straight (base grooves).
+   */
+  micro?: number[];
   variants: GrooveVariant[];
 }
 
 const twice = (s: string) => s + s;
 
-export const GROOVES: GroovePreset[] = [
+const BASE_GROOVES: GroovePreset[] = [
   {
     id: 'velvet', name: 'Velvet Groove', feel: '細膩有彈性：慵懶落後一點的小鼓、輕輕的鬼音，接近 Neo Soul。',
     suggestedBpm: 86, bars: 1, swing: 0.16, swingGrid: 240, humanize: 6, offsets: { snare: 22, rim: 14 },
@@ -135,6 +145,10 @@ export const GROOVES: GroovePreset[] = [
   },
 ];
 
+/** Base grooves (unchanged) + Library Expansion Vol. 01 (see library/grooves-lib01.ts). */
+export const GROOVES: GroovePreset[] = [...BASE_GROOVES, ...LIB01_GROOVES];
+export { BASE_GROOVES };
+
 export const grooveById = (id: string): GroovePreset | undefined => GROOVES.find((g) => g.id === id);
 
 export interface GrooveSettings {
@@ -159,7 +173,18 @@ function hash01(a: number, b: number, c: number): number {
   return (h >>> 0) / 4294967296;
 }
 
+/**
+ * Fixed per-voice index for the deterministic hand-drift hash. It used to be
+ * filled in the order voices were first played in a session, so the same groove
+ * could drift differently depending on what was played before. Now it is fixed:
+ * the order the base grooves introduce their voices (exactly the order the frozen
+ * fingerprints were made in, so base grooves keep their timing), then any other
+ * voice in first-use order.
+ */
 const VOICE_INDEX = new Map<string, number>();
+function seedVoiceIndex() {
+  for (const g of BASE_GROOVES) for (const v of g.variants) for (const voice of Object.keys(v.steps)) if (!VOICE_INDEX.has(voice)) VOICE_INDEX.set(voice, VOICE_INDEX.size + 1);
+}
 
 /**
  * Concrete hits of one pattern cycle, ticks in [0, lengthTicks).
@@ -174,6 +199,7 @@ export function expandGroove(preset: GroovePreset, s: Pick<GrooveSettings, 'vari
   const threshold = (1 - Math.max(0, Math.min(1, s.density))) * 0.6; // density 1 keeps everything
   const dyn = Math.max(0, Math.min(1, s.dynamics));
   for (const [voice, str] of Object.entries(v.steps) as Array<[DrumVoice, string]>) {
+    if (!VOICE_INDEX.size) seedVoiceIndex();
     if (!VOICE_INDEX.has(voice)) VOICE_INDEX.set(voice, VOICE_INDEX.size + 1);
     const vi = VOICE_INDEX.get(voice)!;
     const steps = str.length;
@@ -190,6 +216,10 @@ export function expandGroove(preset: GroovePreset, s: Pick<GrooveSettings, 'vari
       // swing: every odd subdivision of the swing grid moves later
       if (swing > 0 && Math.round(tick / g) % 2 === 1 && Math.abs(tick % g) < 1e-6) tick += swing * g;
       tick += preset.offsets?.[voice] ?? 0;
+      if (preset.micro?.length) {
+        const k = i * stepTicks / 240;
+        if (Math.abs(k - Math.round(k)) < 1e-6) tick += preset.micro[Math.round(k) % preset.micro.length];
+      }
       if (preset.humanize) tick += Math.round((hash01(i, vi, preset.id.length) * 2 - 1) * preset.humanize);
       tick = Math.max(0, Math.min(lengthTicks - 1, Math.round(tick)));
       hits.push({ tick, voice, vel: Math.round(vel * 1000) / 1000 });

@@ -232,7 +232,9 @@ export function buildVoice(g: Graph, patch: Patch, spec: VoiceSpec, dest: AudioN
     };
     const v = spec.velocity;
     const bright = 1 - (r.velToBright ?? 0) + (r.velToBright ?? 0) * v;
-    for (const L of r.layers) buildLayer(g, L, baseHz, maxCents, on, spec.hold, v, sum, pitchAll, sources, track);
+    // lib-01: key-tracked decay (1 when absent, so every decay below is unchanged)
+    const dScale = r.keyDecay ? Math.min(3, Math.max(0.25, 2 ** (-r.keyDecay * (spec.pitch - 60) / 12))) : 1;
+    for (const L of r.layers) buildLayer(g, L, baseHz, maxCents, on, spec.hold, v, sum, pitchAll, sources, track, dScale);
 
     let chain: AudioNode = sum;
     if (r.filter) {
@@ -246,8 +248,45 @@ export function buildVoice(g: Graph, patch: Patch, spec: VoiceSpec, dest: AudioN
       f.frequency.setValueAtTime(peak, on);
       if (r.filter.env) f.frequency.setTargetAtTime(cut, on + 0.004, Math.max(0.01, (r.filter.envDecay ?? 0.3) / 3));
       pitchAll(f.detune, k);
+      if (r.filterLfo) {
+        const lfo = track(ctx.createOscillator());
+        lfo.frequency.value = r.filterLfo.rate;
+        const lg = track(ctx.createGain());
+        const dl = r.filterLfo.delay ?? 0;
+        lg.gain.setValueAtTime(dl > 0 ? 0 : r.filterLfo.depth, on);
+        if (dl > 0) { lg.gain.setValueAtTime(0, on + dl); lg.gain.linearRampToValueAtTime(r.filterLfo.depth, on + dl + 0.6); }
+        lfo.connect(lg).connect(f.detune);
+        sources.push(lfo);
+      }
       chain.connect(f);
       chain = f;
+    }
+    if (r.body) {
+      for (const b of r.body) {
+        if (b.hz >= nyq * 0.9) continue;
+        const bf = track(ctx.createBiquadFilter());
+        bf.type = 'peaking';
+        bf.frequency.value = b.hz;
+        bf.Q.value = b.q;
+        bf.gain.value = b.db;
+        chain.connect(bf);
+        chain = bf;
+      }
+    }
+    if (r.tremolo) {
+      const tg = track(ctx.createGain());
+      const depth = Math.min(1, Math.max(0, r.tremolo.depth));
+      tg.gain.value = 1 - depth / 2;
+      const lfo = track(ctx.createOscillator());
+      lfo.frequency.value = r.tremolo.rate;
+      const lg = track(ctx.createGain());
+      const dl = r.tremolo.delay ?? 0;
+      lg.gain.setValueAtTime(dl > 0 ? 0 : depth / 2, on);
+      if (dl > 0) { lg.gain.setValueAtTime(0, on + dl); lg.gain.linearRampToValueAtTime(depth / 2, on + dl + 0.3); }
+      lfo.connect(lg).connect(tg.gain);
+      sources.push(lfo);
+      chain.connect(tg);
+      chain = tg;
     }
     if (r.drive) {
       const ws = track(ctx.createWaveShaper());
@@ -258,7 +297,7 @@ export function buildVoice(g: Graph, patch: Patch, spec: VoiceSpec, dest: AudioN
     }
     chain.connect(env);
     const soft = spec.soft ?? 0;
-    envShape = { a: r.env.a * (1 + soft * 5) + soft * 0.03, d: r.env.d, s: r.env.s, r: r.env.r * (1 + soft * 1.5) };
+    envShape = { a: r.env.a * (1 + soft * 5) + soft * 0.03, d: r.env.d * dScale, s: r.env.s, r: r.env.r * (1 + soft * 1.5) };
     outGain = r.gain * v * spec.gain * highAtten(effMax);
     if (r.space) {
       const send = track(ctx.createGain());
@@ -339,12 +378,22 @@ function buildLayer(
   pitchAll: (p: AudioParam, amount?: number) => void,
   sources: AudioScheduledSourceNode[],
   track: <T extends AudioNode>(n: T) => T,
+  dScale = 1,
 ) {
   const ctx = g.ctx;
   const nyq = ctx.sampleRate / 2;
   const up = 2 ** (maxCents / 1200);
   const lg = track(ctx.createGain());
   lg.gain.value = L.gain;
+  if (L.shape) {
+    // lib-01 per-layer amplitude shape (absent: constant gain, as before)
+    const a = Math.max(0, L.shape.a ?? 0);
+    const s = L.shape.s ?? 1;
+    const d = (L.shape.d ?? 0) * dScale;
+    lg.gain.setValueAtTime(a > 0 ? 0 : L.gain, on);
+    if (a > 0) lg.gain.linearRampToValueAtTime(L.gain, on + a);
+    if (d > 0 && s !== 1) lg.gain.setTargetAtTime(L.gain * s, on + a, d / 3);
+  }
   lg.connect(sum);
   switch (L.kind) {
     case 'partials': {
@@ -376,7 +425,7 @@ function buildLayer(
           pitchAll(o.detune);
           const pg = track(ctx.createGain());
           pg.gain.setValueAtTime(p.amplitude, on);
-          if (p.decay) pg.gain.setTargetAtTime(0, on, p.decay / 3);
+          if (p.decay) pg.gain.setTargetAtTime(0, on, (p.decay * dScale) / 3);
           o.connect(pg).connect(lg);
           sources.push(o);
         }

@@ -47,6 +47,19 @@ export const QUALITIES: Quality[] = [
   { suffix: '7sus4', intervals: [0, 5, 7, 10], swatch: 'unsaid' },
   /** Fourths stacked on the root; not named as a functional chord. */
   { suffix: 'q', intervals: [0, 5, 10], swatch: 'astral' },
+  // ── LIBRARY EXPANSION VOL. 01 (appended; earlier entries unchanged). Interval sets that NAME_ONLY
+  // already knew keep its swatch. '69' is written without a slash so it never reads as a slash bass.
+  { suffix: 'dim7', intervals: [0, 3, 6, 9], swatch: 'crack' },
+  { suffix: '69', intervals: [0, 4, 7, 9, 14], swatch: 'afternoon' },
+  { suffix: 'm69', intervals: [0, 3, 7, 9, 14], swatch: 'dusk' },
+  { suffix: 'm(maj7)', intervals: [0, 3, 7, 11], swatch: 'darkdoor' },
+  { suffix: '7(#11)', intervals: [0, 4, 7, 10, 18], swatch: 'moonedge' },
+  { suffix: '7(#9)', intervals: [0, 4, 7, 10, 15], swatch: 'shards' },
+  { suffix: '7(b13)', intervals: [0, 4, 7, 10, 20], swatch: 'bluepane' },
+  { suffix: '7(#5)', intervals: [0, 4, 8, 10], swatch: 'otherworld' },
+  { suffix: 'maj7(#5)', intervals: [0, 4, 8, 11], swatch: 'otherworld' },
+  /** Root and fifth only (no third): the open "power" sound. */
+  { suffix: '5', intervals: [0, 7], swatch: 'clear' },
 ];
 
 const BY_SUFFIX = new Map(QUALITIES.map((q) => [q.suffix, q]));

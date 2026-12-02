@@ -16,6 +16,8 @@ import { BackingPanel } from './backingPanel';
 import { followHarmony } from '../harmony/guide';
 import { startWizard, WizardPanel } from './wizard';
 import { receiveHandoff } from './handoff';
+import { Curator } from './curator/Curator';
+import { curatorShelves01 } from './curator/shelves01';
 import { grooveById } from '../domain/grooves';
 import { studio, useStudio } from './studio';
 import { pigment } from './theme';
@@ -39,6 +41,7 @@ export function App() {
   const [panel, setPanel] = useState<PanelId>(null);
   const [exportOpen, setExportOpen] = useState(false);
   const [imp, setImp] = useState<ImportResult | null>(null);
+  const [curatorOpen, setCuratorOpen] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const tempoBase = useRef<typeof s.project | null>(null);
   const toggle = (id: PanelId) => setPanel((p) => (p === id ? null : id));
@@ -149,6 +152,7 @@ export function App() {
           <span data-panel-toggle><IconButton icon="folder" label="作品" showLabel active={panel === 'works'} onClick={() => toggle('works')} /></span>
           <IconButton icon="upload" label="匯入" showLabel onClick={() => fileRef.current?.click()} />
           <IconButton icon="download" label="匯出" showLabel onClick={() => setExportOpen(true)} />
+          <IconButton icon="library" label="素材館" showLabel onClick={() => setCuratorOpen(true)} />
           <input ref={fileRef} type="file" accept=".json,.wild.json,application/json" class="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => { const f = (e.currentTarget as HTMLInputElement).files?.[0]; if (f) readFile(f); (e.currentTarget as HTMLInputElement).value = ''; }} />
         </div>
       </header>
@@ -347,6 +351,7 @@ export function App() {
         <GroovePanel open={panel === 'groove'} onClose={() => setPanel(null)} />
       </footer>
       <WorksPanel open={panel === 'works'} onClose={() => setPanel(null)} />
+      <Curator open={curatorOpen} onClose={() => setCuratorOpen(false)} shelves={() => curatorShelves01(studio)} host={{ baseMaster: studio.settings.master ?? 0.7, stopApp: () => studio.stop(), restoreGroove: () => studio.restoreGroove() }} />
       <ExportDialog open={exportOpen} onClose={() => setExportOpen(false)} />
       <ImportDialog result={imp} onClose={() => setImp(null)} />
       <ConfirmDialog />

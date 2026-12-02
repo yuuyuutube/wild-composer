@@ -360,12 +360,14 @@ class Studio {
     return this.selNotes.map((n) => n.id);
   }
 
-  async rollDice(use: DiceUse = this.diceUse) {
+  /** Library Expansion Vol. 01: the chosen generation strategy (null = the personality dice). */
+  diceStrategy: string | null = null;
+  async rollDice(use: DiceUse = this.diceUse, strategy: string | null = use === 'inspire' ? this.diceStrategy : null) {
     this.diceUse = use;
     const prev = this.candidate?.spec.kind === 'dice' ? this.candidate.built.signature : undefined;
     const spec: CandidateSpec = {
       kind: 'dice', group: newId('g'), use, options: { ...this.diceOptions }, seed: Math.floor(Math.random() * 4294967295),
-      refIds: this.selectionRef, steps: 0, overlap: this.layer ? 'layer' : 'layer',
+      refIds: this.selectionRef, steps: 0, overlap: this.layer ? 'layer' : 'layer', ...(strategy ? { strategy } : {}),
     };
     if (this.setCandidate(spec, true, prev)) await this.auditionCandidate('solo');
   }
@@ -625,6 +627,9 @@ class Studio {
     engine.setGroove(c.on, { preset: c.preset, variant: c.variant, swing: c.swing, density: c.density, dynamics: c.dynamics });
     engine.setGrooveVolume(c.volume);
   }
+
+  /** Put the work's own drums back on the engine (after a Curator preview). */
+  restoreGroove() { this.applyGrooveFromProject(); }
 
   setGroove(patch: Partial<GrooveCfg>): number | null {
     const next = { ...this.grooveCfg, ...patch };

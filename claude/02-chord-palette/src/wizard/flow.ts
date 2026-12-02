@@ -10,12 +10,17 @@
  */
 import { TICKS_PER_BAR, EXT, type Project } from '@core/domain/types';
 import { GROOVES, grooveById } from '@core/domain/grooves';
+import { GROOVE_META } from '@core/library/grooves-lib01';
+import { TIMBRE_META } from '@core/library/timbres-lib01';
+import { TIMBRES, HARMONY_TIMBRES, timbreById } from '@core/audio/patches';
 import { swatchById, type SwatchDef } from '@core/harmony/swatches';
 import { mixOptions } from '@core/harmony/mixer';
 import { SKETCHES, buildSketch } from '@core/harmony/sketches';
 import { CATEGORY_NAMES, type Category } from '@core/harmony/context';
 import { harmonyOf, makeRegion, putRegion, snapOf, withHarmony, type HarmonyRegion } from '@core/harmony/model';
-import { recipeById } from '../blueprint/recipes';
+import { RECIPES, recipeById } from '../blueprint/recipes';
+import { RECIPE_META } from '../blueprint/recipes-lib01';
+import { explore, WHY_NAMES } from '@core/library/explore';
 import { applyBlueprint, realize } from '../blueprint/blueprint';
 import { drawForMelody, drawRandom, TENDENCY_NAMES } from '../blueprint/draw';
 import { alchemy, TOOLS, type ToolId } from '../blueprint/alchemy';
@@ -91,8 +96,8 @@ const BAR = TICKS_PER_BAR;
 /** Phase 2.1 journeys: each is a route of steps; the words live here so a story version can swap them. */
 export function journeySteps(entry: string): StepDef[] | null {
   const done: StepDef = { kind: 'done', ask: '完成了。要怎麼留下它？', name: '完成', pages: 1 };
-  const feel: StepDef = { kind: 'feel', ask: '要不要加上鼓？', name: '鼓點', pages: 2 };
-  const voice: StepDef = { kind: 'voice', ask: '和聲用什麼聲音？', name: '音色', pages: 2 };
+  const feel: StepDef = { kind: 'feel', ask: '要不要加上鼓？', name: '鼓點', pages: 4 };
+  const voice: StepDef = { kind: 'voice', ask: '和聲用什麼聲音？', name: '音色', pages: 4 };
   const alc: StepDef = { kind: 'alchemy', ask: '想讓它往哪裡變？', name: '改造', pages: 3 };
   switch (entry) {
     case 'noidea': return [{ kind: 'draw', ask: '先聽聽看，喜歡哪一組？', name: '抽和聲', pages: 4 }, alc, feel, voice, done];
@@ -121,8 +126,8 @@ export function journeySteps(entry: string): StepDef[] | null {
 export function stepsFor(p: Project): StepDef[] {
   const bars = Math.max(1, Math.ceil(p.lengthTicks / BAR));
   const steps: StepDef[] = [
-    { kind: 'feel', ask: '想要什麼樣的身體感？', name: '身體感', pages: 2 },
-    { kind: 'voice', ask: '和聲用什麼聲音？', name: '聲音', pages: 2 },
+    { kind: 'feel', ask: '想要什麼樣的身體感？', name: '身體感', pages: 4 },
+    { kind: 'voice', ask: '和聲用什麼聲音？', name: '聲音', pages: 4 },
   ];
   for (let i = 0; i < Math.max(1, bars - 1); i++) {
     const span = { start: i * BAR, end: Math.min(p.lengthTicks, (i + 1) * BAR) };
@@ -143,7 +148,9 @@ const withGroove = (p: Project, g: Record<string, unknown>): Project => ({ ...p,
 const FEELS: string[][] = [['velvet', 'lazy', 'floating'], ['jazz', 'bossa', 'dream']];
 
 function feelOptions(p: Project, c: FlowCtx): WizOption[] {
-  const ids = (FEELS[c.page % FEELS.length] ?? FEELS[0]).filter((id) => grooveById(id));
+  // after the original pages: library rounds (a familiar, a refined/bold, an exploratory groove)
+  const lib = c.page >= FEELS.length ? explore(GROOVES, (id) => GROOVE_META[id], 'groove', c.seed + c.page).map((x) => x.item.id) : null;
+  const ids = (lib ?? FEELS[c.page % FEELS.length] ?? FEELS[0]).filter((id) => grooveById(id));
   const fill = GROOVES.filter((g) => !ids.includes(g.id)).map((g) => g.id);
   while (ids.length < 3 && fill.length) ids.push(fill.shift()!);
   const out: WizOption[] = ids.slice(0, 3).map((id) => {
@@ -159,9 +166,14 @@ function feelOptions(p: Project, c: FlowCtx): WizOption[] {
 const VOICES = [['felt', 'velvet', 'amber'], ['lantern', 'glass', 'mist']];
 const VOICE_HINT: Record<string, string> = { felt: '柔軟的鋼琴', velvet: '一層溫暖的布', amber: '有彈性的電鋼琴', lantern: '像風琴，帶一點亮光', glass: '清透的鐘聲', mist: '慢慢浮現的長音' };
 
+/** Timbre families that can hold chords. */
+const CHORD_FAMILIES = ['piano', 'epiano', 'organ', 'pad', 'strings', 'mallet', 'guitar', 'texture', 'brass', 'woodwind'];
 function voiceOptions(p: Project, c: FlowCtx): WizOption[] {
-  return VOICES[c.page % VOICES.length].map((t) => ({
-    id: `v:${t}`, name: '', hint: VOICE_HINT[t], art: { kind: 'timbre', timbre: t },
+  const lib = c.page >= VOICES.length
+    ? explore([...TIMBRES, ...HARMONY_TIMBRES], (id) => TIMBRE_META[id], 'timbre', c.seed + c.page, { filter: (_, m) => !!m && CHORD_FAMILIES.includes(m.family) && m.role !== 'bass' }).map((x) => x.item.id)
+    : null;
+  return (lib ?? VOICES[c.page % VOICES.length]).map((t) => ({
+    id: `v:${t}`, name: '', hint: VOICE_HINT[t] ?? timbreById(t)?.feel, art: { kind: 'timbre', timbre: t },
     result: setVoiceTimbre(p, 'harmony', t), listen: { kind: 'loop' },
   }));
 }
@@ -293,15 +305,15 @@ export function recipeResult(p: Project, id: string, transpose = 0): Project {
 }
 
 function drawStepOptions(p: Project, c: FlowCtx, blind: boolean): WizOption[] {
-  const seen: string[] = [];
-  let cards = drawRandom({ mode: 'random', seed: c.seed });
-  for (let k = 0; k < c.page; k++) { seen.push(...cards.map((x) => x.recipeId)); cards = drawRandom({ mode: 'random', seed: c.seed + (k + 1) * 7919, exclude: seen }); }
+  // a familiar, a refined/bold and an exploratory recipe each round (favourites sometimes; hidden / disliked never)
+  const picks = explore(RECIPES, (id) => RECIPE_META[id], 'recipe', c.seed + c.page * 7919);
+  const cards = picks.map((x) => ({ recipeId: x.item.id, transpose: 0, why: x.why }));
   return cards.map((card, i) => {
     const r = recipeById(card.recipeId)!;
     const q = recipeResult(p, r.id, card.transpose);
     return blind
       ? { id: `b:${r.id}`, name: ['一', '二', '三'][i], hint: '', art: { kind: 'blind', n: i + 1 }, result: q, listen: { kind: 'loop' }, reveal: `剛剛選的是「${r.name}」` }
-      : { id: `d:${r.id}`, name: r.name, hint: `${r.lengthTicks / TICKS_PER_BAR} 小節`, art: recipeArt(q), result: q, listen: { kind: 'loop' } };
+      : { id: `d:${r.id}`, name: r.name, hint: [WHY_NAMES[card.why], `${r.lengthTicks / TICKS_PER_BAR} 小節`].filter(Boolean).join(' · '), art: recipeArt(q), result: q, listen: { kind: 'loop' } };
   });
 }
 

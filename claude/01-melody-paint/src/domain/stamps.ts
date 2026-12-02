@@ -13,6 +13,7 @@ import { makeRng } from './rng';
 import { scalePitches, snapToScale } from './scales';
 import type { Assistance, CurvePoint, Note } from './types';
 import type { PhraseEvent } from './phrase';
+import { LIB01_STAMPS } from '../library/stamps-lib01';
 
 export const STAMP_VERSION = 1;
 
@@ -44,7 +45,7 @@ export interface StampDef {
 const D = (d: number) => ({ d });
 const S = (s: number) => ({ s });
 
-export const STAMPS: StampDef[] = [
+const BASE_STAMPS: StampDef[] = [
   // 主角
   { id: 'hill', name: '山丘', role: 'lead', register: 'mid', hint: '慢慢爬上去再下來，輪廓清楚', lengthTicks: 3840,
     events: [[0, 720, D(0), 0.75], [960, 480, D(1), 0.7], [1440, 720, D(3), 0.82], [2400, 480, D(1), 0.65], [2880, 480, D(0), 0.7]] },
@@ -108,6 +109,10 @@ export const STAMPS: StampDef[] = [
   { id: 'ellipsis', name: '省略號', role: 'form', register: 'mid', hint: '三個越來越輕的音，留下想像', lengthTicks: 3840,
     events: [[0, 240, D(1), 0.5], [960, 240, D(1), 0.38], [1920, 240, D(2), 0.28]] },
 ];
+
+/** Base stamps (unchanged since 1.1) + Library Expansion Vol. 01 (see library/stamps-lib01.ts). */
+export const STAMPS: StampDef[] = [...BASE_STAMPS, ...LIB01_STAMPS];
+export { BASE_STAMPS };
 
 export const stampById = (id: string) => STAMPS.find((x) => x.id === id);
 

@@ -6,6 +6,12 @@ import { useState } from 'preact/hooks';
 import { IconButton } from '@core/ui/controls';
 import { Icon } from '@core/ui/icons';
 import { PERFORMANCES, type PerfId } from '@core/harmony/performance';
+import { PERF_META } from '@core/harmony/patterns-lib01';
+import { PERF_FAMILIES } from '@core/library/meta';
+import { FamilyChips, familiesOf } from '@core/ui/FamilyChips';
+
+/** The seven styles from 2.0 stay in view; the library's others open with 「更多」. */
+const BASE_PERF_COUNT = 7;
 import type { BassChoice, Spread } from '@core/harmony/voicing';
 import { addVoice, moveVoice, removeVoice } from '@core/harmony/mixer';
 import { isInScale } from '@core/domain/scales';
@@ -32,6 +38,8 @@ const BASSES: Array<{ id: BassChoice; name: string }> = [
 ];
 
 export function Mixer() {
+  const [morePerf, setMorePerf] = useState(false);
+  const [perfFamily, setPerfFamily] = useState<string | null>(null);
   const s = usePalette();
   const r = s.selected;
   const [saving, setSaving] = useState(false);
@@ -169,12 +177,14 @@ export function Mixer() {
       {!rest && (
         <div class="mix-group">
           <span class="mix-label">演奏</span>
+          {morePerf && <FamilyChips families={familiesOf(PERFORMANCES, PERF_META)} value={perfFamily} onChange={setPerfFamily} names={PERF_FAMILIES} total={PERFORMANCES.length} />}
           <div class="opt-row opt-wrap">
-            {PERFORMANCES.map((o) => (
+            {(morePerf ? PERFORMANCES.filter((o) => !perfFamily || PERF_META[o.id]?.family === perfFamily) : PERFORMANCES.filter((o, i) => i < BASE_PERF_COUNT || o.id === r.perf)).map((o) => (
               <button type="button" class={`opt opt-perf${r.perf === o.id ? ' is-active' : ''}`} aria-pressed={r.perf === o.id} title={o.hint} onClick={() => void s.editSel({ perf: o.id as PerfId }, o.name)}>
                 <PerfGlyph perf={o.id} /><span>{o.name}</span>
               </button>
             ))}
+            {PERFORMANCES.length > BASE_PERF_COUNT && <button type="button" class={`opt opt-small${morePerf ? ' is-active' : ''}`} aria-expanded={morePerf} onClick={() => setMorePerf(!morePerf)}><Icon name="more" size={18} /><span>{morePerf ? '收起' : `更多演奏方式 ${PERFORMANCES.length - BASE_PERF_COUNT}`}</span></button>}
           </div>
           <div class="opt-row">
             <button type="button" class="opt opt-small" disabled={r.velocity <= 0.4} onClick={() => void s.editSel({ velocity: Math.round((r.velocity - 0.15) * 100) / 100 }, '輕一點')}><Icon name="quieter" size={18} /><span>輕</span></button>

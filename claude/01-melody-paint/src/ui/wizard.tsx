@@ -21,6 +21,13 @@ import { noteEnd } from '../domain/music';
 import { DEFAULT_PHRASE_OPTIONS, type DiceUse, type Personality } from '../domain/phrase';
 import { MODE_DEFAULTS, PALETTES, paletteMotif } from '../domain/scales';
 import { STAMPS } from '../domain/stamps';
+import { STAMP_META } from '../library/stamps-lib01';
+import { TIMBRE_META } from '../library/timbres-lib01';
+import { GROOVE_META } from '../library/grooves-lib01';
+import { GROOVES } from '../domain/grooves';
+import { explore, WHY_NAMES } from '../library/explore';
+import { STRATEGIES } from '../domain/strategies';
+import { DICE_META } from '../library/dice-meta';
 import { TICKS_PER_BAR, type Project } from '../domain/types';
 import { PhraseGlyph, TimbreGlyph } from './artGlyphs';
 import { GrooveGlyph } from './groovePanel';
@@ -155,6 +162,14 @@ function playPalette(s: Studio, intervals: number[]) {
 
 const BACKING_PAGES = [['pop-loop', 'nostalgic', 'city-night'], ['royal', 'return-home', 'minor-start'], ['canon-variant', 'city-night', 'pop-loop']];
 const STAMP_PAGES = [['hill', 'stairs', 'swing'], ['question', 'whisper', 'declare'], ['reply', 'meteor', 'hill']];
+/** Library rounds after the original pages: three stamps of these families, mixed familiar / exploratory (see library/explore.ts). */
+const LIB_ROUNDS = 3;
+function libraryStamps(families: string[], seed: number, roles: string[] = ['lead', 'form']) {
+  return explore(STAMPS.filter((st) => !st.relative && roles.includes(st.role)), (id) => STAMP_META[id], 'stamp', seed, {
+    filter: (_, m) => !!m && families.includes(m.family),
+  });
+}
+const whyHint = (why: keyof typeof WHY_NAMES, hint: string) => (WHY_NAMES[why] ? `${WHY_NAMES[why]} · ${hint}` : hint);
 
 /** Backing cards as wizard options: tap = hear it under the work (looping), 下一步 = keep it. Always 4 bars here. */
 function backingOptions(s: Studio, page: number): Option[] {
@@ -180,9 +195,11 @@ const PERS_NAME: Record<Personality, string> = { hop: '小跳步', sigh: '嘆息
 
 const LIB: Record<string, StepDef> = {
   feel: {
-    title: '身體感', question: '想要什麼樣的步伐？', pages: GROOVE_PAGES.length,
-    options: (s, page) => [
-      ...GROOVE_PAGES[page].map(([id, name, hint]) => {
+    title: '身體感', question: '想要什麼樣的步伐？', pages: GROOVE_PAGES.length + LIB_ROUNDS,
+    options: (s, page, seed) => [
+      ...(page >= GROOVE_PAGES.length
+        ? explore(GROOVES, (id) => GROOVE_META[id], 'groove', seed + page).map(({ item: g, why }) => [g.id, g.name, whyHint(why, g.feel)] as [string, string, string])
+        : GROOVE_PAGES[page]).map(([id, name, hint]) => {
         const g = grooveById(id)!;
         return {
           id, name, hint,
@@ -210,16 +227,25 @@ const LIB: Record<string, StepDef> = {
     }),
   },
   timbre: {
-    title: '主角的聲音', question: '誰來唱這段旋律？', pages: TIMBRE_PAGES.length,
-    options: (s, page) => TIMBRE_PAGES[page].map((id) => {
-      const t = TIMBRES.find((x) => x.id === id)!;
-      return { id, name: t.name, hint: t.feel, art: <TimbreGlyph t={t} />, preview: () => playScaleWith(s, id), choose: () => s.setTimbre(id, s.project.tracks[0].id) };
-    }),
+    title: '主角的聲音', question: '誰來唱這段旋律？', pages: TIMBRE_PAGES.length + LIB_ROUNDS,
+    options: (s, page, seed) => {
+      // library rounds: melodic voices only (no basses, no pads), mixed familiar / exploratory
+      const ids = page >= TIMBRE_PAGES.length
+        ? explore(TIMBRES, (id) => TIMBRE_META[id], 'timbre', seed + page, { filter: (_, m) => !!m && m.role !== 'bass' && !['pad', 'texture', 'bass'].includes(m.family) }).map((x) => x.item.id)
+        : TIMBRE_PAGES[page];
+      return ids.map((id) => {
+        const t = TIMBRES.find((x) => x.id === id)!;
+        return { id, name: t.name, hint: t.feel, art: <TimbreGlyph t={t} />, preview: () => playScaleWith(s, id), choose: () => s.setTimbre(id, s.project.tracks[0].id) };
+      });
+    },
   },
   phrase1: {
-    title: '第一句', question: '哪一句最像你想說的？', pages: PHRASE_PAGES.length,
-    options: (s, page, seed) => PHRASE_PAGES[page]
-      .map((p, i) => candidateOption(s, p, PERS_NAME[p], [dice('inspire', p, 2, seed + i * 101, { start: 0 })], undefined, [0, 2 * BAR]))
+    title: '第一句', question: '哪一句最像你想說的？', pages: PHRASE_PAGES.length + LIB_ROUNDS,
+    options: (s, page, seed) => (page >= PHRASE_PAGES.length
+      // library rounds: phrases built by different strategies (a motif that moves, a question and its answer, a phrase that opens up…)
+      ? explore(STRATEGIES.filter((x) => x.refUse !== 'required' && x.register !== 'low'), (id) => DICE_META[id], 'dice', seed + page).map(({ item: x, why }, i) =>
+        candidateOption(s, x.id, x.name, [dice('inspire', 'any', 2, seed + i * 101, { start: 0, strategy: x.id })], whyHint(why, x.hint), [0, 2 * BAR]))
+      : PHRASE_PAGES[page].map((p, i) => candidateOption(s, p, PERS_NAME[p], [dice('inspire', p, 2, seed + i * 101, { start: 0 })], undefined, [0, 2 * BAR])))
       .filter((o): o is Option => !!o),
     extra: (s) => (
       <button type="button" class="pill" onClick={() => { s.cancelCandidate(); s.setTool('draw'); if (s.wizard) s.wizard = { ...s.wizard, picked: 'draw' }; s.say('在前兩小節畫一句，畫好按「下一步」。', 'info', 4200); s.emit(); }}>
@@ -228,8 +254,13 @@ const LIB: Record<string, StepDef> = {
     ),
   },
   phrase2: {
-    title: '第二句', question: '接下來想怎麼說？', pages: 2,
+    title: '第二句', question: '接下來想怎麼說？', pages: 2 + LIB_ROUNDS,
     options: (s, page, seed) => {
+      if (page >= 2) {
+        // material made for developing the next phrase: answers, echoes, continuations, returns
+        return libraryStamps(['answer', 'echo', 'tobe', 'counter', 'falling', 'sigh'], seed + page).map(({ item: st, why }) =>
+          candidateOption(s, st.id, st.name, [stamp(st.id, 2 * BAR)], whyHint(why, st.hint), [2 * BAR, 4 * BAR])).filter((o): o is Option => !!o);
+      }
       const ref = leadNotes(s, 0, BAR).map((n) => n.id);
       const region: [number, number] = [2 * BAR, 3 * BAR];
       const at = { start: 2 * BAR };
@@ -264,8 +295,15 @@ const LIB: Record<string, StepDef> = {
     },
   },
   sparkle: {
-    title: '點綴', question: '要不要一點光？', pages: 1,
-    options: (s) => {
+    title: '點綴', question: '要不要一點光？', pages: 1 + LIB_ROUNDS,
+    options: (s, page, seed) => {
+      if (page >= 1) {
+        return [
+          ...libraryStamps(['ornament', 'echo', 'ostinato'], seed + page, ['deco', 'bg']).map(({ item: st, why }) =>
+            candidateOption(s, st.id, st.name, [stamp(st.id, 0, { stamp: { ...st, role: st.role === 'bg' ? 'bg' : 'deco' } }), stamp(st.id, 2 * BAR, { variant: 2, stamp: { ...st, role: st.role === 'bg' ? 'bg' : 'deco' } })], whyHint(why, st.hint))),
+          { id: 'none', name: '不要', hint: '乾乾淨淨', art: <NoneArt />, preview: () => s.cancelCandidate(), choose: () => s.cancelCandidate() },
+        ].filter((o): o is Option => !!o);
+      }
       const longest = [...leadNotes(s)].sort((a, b) => b.durationTicks - a.durationTicks).slice(0, 1).map((n) => n.id);
       return [
         // in the wizard the stars are a decoration (bright voice above), not part of the low floor
@@ -277,8 +315,11 @@ const LIB: Record<string, StepDef> = {
     },
   },
   ending: {
-    title: '結尾', question: '最後怎麼結束？', pages: 1,
-    options: (s) => [
+    title: '結尾', question: '最後怎麼結束？', pages: 1 + LIB_ROUNDS,
+    options: (s, page, seed) => page >= 1
+      ? libraryStamps(['ending', 'answer', 'tobe', 'climax'], seed + page).map(({ item: st, why }) =>
+        candidateOption(s, st.id, st.name, [stamp(st.id, Math.max(0, 4 * BAR - Math.ceil(st.lengthTicks / BAR) * BAR), { overlap: 'replace' })], whyHint(why, st.hint))).filter((o): o is Option => !!o)
+      : [
       candidateOption(s, 'period', '句點', [stamp('period', 3 * BAR, { overlap: 'replace' })], '清楚地停下來'),
       candidateOption(s, 'ellipsis', '省略號', [stamp('ellipsis', 3 * BAR, { overlap: 'replace' })], '越來越輕，留下想像'),
       candidateOption(s, 'suspense', '懸念', [stamp('suspense', 3 * BAR, { overlap: 'replace' })], '停在還沒說完的地方，適合一直循環'),
@@ -290,11 +331,14 @@ const LIB: Record<string, StepDef> = {
     options: (s, page) => backingOptions(s, page),
   },
   stamp1: {
-    title: '第一句', question: '從哪一個形狀開始？', pages: STAMP_PAGES.length,
-    options: (s, page) => STAMP_PAGES[page].map((id) => {
+    title: '第一句', question: '從哪一個形狀開始？', pages: STAMP_PAGES.length + LIB_ROUNDS,
+    options: (s, page, seed) => (page >= STAMP_PAGES.length
+      ? libraryStamps(['opening', 'main', 'hook', 'singing', 'dance', 'rising', 'leap', 'speech', 'question'], seed + page).map(({ item: st, why }) =>
+        candidateOption(s, st.id, st.name, [stamp(st.id, 0), ...(st.lengthTicks <= BAR ? [stamp(st.id, BAR, { variant: 1 })] : [])], whyHint(why, st.hint), [0, 2 * BAR]))
+      : STAMP_PAGES[page].map((id) => {
       const st = STAMPS.find((x) => x.id === id)!;
       return candidateOption(s, id, st.name, [stamp(id, 0), ...(st.lengthTicks <= BAR ? [stamp(id, BAR, { variant: 1 })] : [])], st.hint, [0, 2 * BAR]);
-    }).filter((o): o is Option => !!o),
+    })).filter((o): o is Option => !!o),
   },
   improv: {
     title: '即興', question: '跟著伴奏按按看，錄一輪下來', pages: 1,

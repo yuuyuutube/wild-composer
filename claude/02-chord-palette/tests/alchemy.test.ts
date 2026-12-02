@@ -130,3 +130,17 @@ describe('draw', () => {
     expect(r.cards).toHaveLength(3);
   });
 });
+
+import { realize as realize2, applyBlueprint as apply2 } from '../src/blueprint/blueprint';
+import refFixture from '../../../docs/wild-composer-kit/fixtures/melody-reference.wild.json';
+import { parseWild } from '@core/storage/wmf';
+describe('melody fits stay audibly different', () => {
+  it('貼合 / 對比 / 意外 are three different harmonies under the reference melody (many seeds)', () => {
+    const ref = parseWild(JSON.stringify(refFixture)).project!;
+    for (let seed = 1; seed <= 12; seed++) {
+      const cards = drawForMelody(ref, { mode: 'melody', seed }).cards;
+      const sigs = cards.map((c) => { const q = apply2(ref, realize2(recipeById(c.recipeId)!, { transpose: c.transpose }), { at: 0, fill: ref.lengthTicks }).project; return harmonyOf(q)!.regions.map((r) => r.upper.map((x) => x % 12).sort().join('.')).join('|'); });
+      expect(new Set(sigs).size, `seed ${seed}: ${cards.map((c) => c.recipeId).join(',')}`).toBe(3);
+    }
+  });
+});

@@ -1,5 +1,6 @@
 import { EXT, type Patch, type PortablePatch } from '../domain/types';
 import { RECIPE_ENGINE, type Recipe } from './recipe';
+import { LIB01_TIMBRES } from '../library/timbres-lib01';
 
 export interface Timbre {
   id: string;
@@ -19,7 +20,7 @@ const P = (partials: Array<[number, number]>, attackSec: number, decaySec: numbe
  * The house timbres. Gains were calibrated by rendering the same phrase through
  * every patch and matching RMS (see docs/TEST-REPORT.md, "loudness").
  */
-export const TIMBRES: Timbre[] = [
+const BASE_TIMBRES: Timbre[] = [
   {
     id: 'amber', name: '琥珀琴', feel: '溫和、有彈性的電鋼琴感，越用力越亮。',
     portable: P([[1, 0.6], [2, 0.22], [3, 0.08], [4, 0.04]], 0.005, 1.2, 0.32, 0.4, 0.36),
@@ -185,6 +186,10 @@ export const TIMBRES: Timbre[] = [
     },
   },
 ];
+
+/** Base timbres (unchanged) + Library Expansion Vol. 01 (see library/timbres-lib01.ts). */
+export const TIMBRES: Timbre[] = [...BASE_TIMBRES, ...LIB01_TIMBRES];
+export { BASE_TIMBRES };
 
 /**
  * Voices made for chords (02 CHORD PALETTE). Kept out of `TIMBRES` so 01's

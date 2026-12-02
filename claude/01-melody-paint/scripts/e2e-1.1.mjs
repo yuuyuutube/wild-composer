@@ -229,7 +229,7 @@ try {
   await page.mouse.move(box.x + 400, box.y + box.height * 0.3, { steps: 12 }); await page.mouse.up();
   await S(page, () => window.__studio.rollDice());
   const one = await S(page, () => ({ playing: window.__studio.playing, sessionGrooves: window.__engine.session?.grooves.length, notes: window.__studio.project.notes.length, shownHasCand: window.__studio.shown.notes.length > window.__studio.project.notes.length, preset: window.__engine.groove.preset }));
-  check('I12', '12 groove cards; choosing one plays it', grooveCards === 12 && gp.peak > 0.05 && one.preset === 'velvet', `${grooveCards} cards, peak ${gp.peak.toFixed(2)}`);
+  check('I12', 'every groove has a card (the 12 base + Library Vol. 01); choosing one plays it', grooveCards >= 12 && gp.peak > 0.05 && one.preset === 'velvet', `${grooveCards} cards, peak ${gp.peak.toFixed(2)}`);
   check('I13', 'groove alone on an empty canvas, draw and roll dice while it plays, one transport', /只有律動/.test(only ?? '') && one.playing && one.notes > 0 && one.shownHasCand, JSON.stringify({ only, ...one }));
   await btn(page, '採用').click();
 

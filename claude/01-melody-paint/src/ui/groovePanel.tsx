@@ -1,5 +1,10 @@
+import { useState } from 'preact/hooks';
 import { engine } from '../audio/engine';
 import { GROOVES, grooveById, METRONOME_SOUNDS } from '../domain/grooves';
+import { GROOVE_META } from '../library/grooves-lib01';
+import { GROOVE_FAMILIES } from '../library/meta';
+import { prefs } from '../library/prefs';
+import { FamilyChips, familiesOf } from './FamilyChips';
 import { Panel, Segmented, Slider, Switch } from './controls';
 import { Icon } from './icons';
 import { ListenGlyph, MetroGlyph } from './artGlyphs';
@@ -15,13 +20,16 @@ export function GroovePanel({ open, onClose }: { open: boolean; onClose: () => v
   const switchAt = engine.grooveSwitchAt;
   const empty = s.project.notes.length === 0;
   const st = s.settings;
+  const [gFamily, setGFamily] = useState<string | null>(null);
+  const grooveList = GROOVES.filter((g) => !prefs().hidden.includes(`groove:${g.id}`) || g.id === c.preset);
   return (
     <Panel open={open} onClose={onClose} title="律動" class="panel-groove">
       <Switch checked={c.on} label="鼓點" hint={empty ? '空白畫布也能先放著鼓點，邊聽邊畫。' : '只是創作參考，預設不會進入匯出的作品。'} onChange={(v) => s.setGroove({ on: v })} />
       <Segmented label="聽什麼" class="seg-art" value={s.listen} onChange={(v) => s.setListen(v)} options={[{ value: 'all', label: '全部', art: <ListenGlyph mode="all" /> }, { value: 'groove', label: '只聽鼓點', art: <ListenGlyph mode="groove" /> }, { value: 'melody', label: '只聽旋律', art: <ListenGlyph mode="melody" /> }]} />
       {switchAt !== null && s.playing && <p class="panel-note">下一小節換成「{preset.name}」。</p>}
+      <FamilyChips families={familiesOf(grooveList, GROOVE_META)} value={gFamily} onChange={setGFamily} names={GROOVE_FAMILIES} total={grooveList.length} />
       <div class="groove-grid">
-        {GROOVES.map((g) => {
+        {(gFamily ? grooveList.filter((g) => GROOVE_META[g.id]?.family === gFamily) : grooveList).map((g) => {
           const active = g.id === c.preset;
           return (
             <button type="button" class={`groove-card${active ? ' is-active' : ''}${active && c.on ? ' is-on' : ''}`} aria-pressed={active} onClick={() => s.auditionGroove(g.id)} title={g.feel}>

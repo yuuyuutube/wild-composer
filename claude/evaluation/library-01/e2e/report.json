@@ -1,0 +1,71 @@
+{
+  "when": "2026-12-02T16:55:36.940Z",
+  "results": [
+    {
+      "id": "L1",
+      "name": "Curator opens with every shelf; choosing another item replaces the previous preview (one session)",
+      "ok": true,
+      "detail": "和聲配方110 | 色票59 | 演奏方式31 | 平行世界20 | 煉金30 | 律動53 | 音色48 | 底稿16"
+    },
+    {
+      "id": "L2",
+      "name": "previews are loudness-matched (master trim varies per item); closing restores master and stops",
+      "ok": true,
+      "detail": "{\"trims\":[0.71,0.8,0.98,0.8]}"
+    },
+    {
+      "id": "L3",
+      "name": "keyboard: 1 marks 最愛, → goes to the next, H hides it (it leaves the list)",
+      "ok": true,
+      "detail": "recipe:P03 love, recipe:P04 hidden; inPrefs=true stillListed=0"
+    },
+    {
+      "id": "L4",
+      "name": "a hidden recipe never shows up in draws; 「全部恢復」 brings it back",
+      "ok": true,
+      "detail": "{\"has\":false,\"n\":54}"
+    },
+    {
+      "id": "L4b",
+      "name": "restore brings hidden items back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "L5",
+      "name": "隨機盲聽 hides the name until 揭曉",
+      "ok": true,
+      "detail": "再見之前"
+    },
+    {
+      "id": "L6",
+      "name": "A/B: pin A, browse to B, one button switches between them while playing",
+      "ok": true,
+      "detail": "recipe:P04 正在聽 A，換聽 B"
+    },
+    {
+      "id": "L7",
+      "name": "01 has its own Curator (stamps, grooves, timbres, sketches…) and sees the marks made in 02",
+      "ok": true,
+      "detail": "旋律印章153 | 骰子33 | 律動53 | 音色48 | 底稿16"
+    },
+    {
+      "id": "L8",
+      "name": "01 wizard: after the original pages, 換一批 offers library stamps (few, with familiar / exploratory labels)",
+      "ok": true,
+      "detail": " 紙風箏熟悉而舒服 · 輕快地往上飄，在高處轉一圈再慢慢落下 /  霓虹強烈個性 · 一個音不停閃回來，上面的音一次比一次低 /  斜跳陌生值得探索 · 搖擺的節奏裡忽高忽低地跳，聽起來有點斜"
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors (desktop)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "L9",
+      "name": "phone: Curator works by tapping, no sideways scroll, big play button",
+      "ok": true,
+      "detail": "{\"w\":390,\"playing\":true}"
+    }
+  ]
+}

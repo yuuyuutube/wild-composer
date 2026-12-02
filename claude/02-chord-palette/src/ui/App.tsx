@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { IconButton, TextField } from '@core/ui/controls';
 import { Icon } from '@core/ui/icons';
 import { palette, usePalette } from '../app/palette';
@@ -14,12 +14,14 @@ import { ApplyAskDialog, Recipes } from './Recipes';
 import { Collection } from './Collection';
 import { BreedPanel, JourneyPanel } from './Explore';
 import { receiveHandoff } from '../app/handoff';
+import { Curator } from '@core/ui/curator/Curator';
+import { curatorShelves02 } from './curatorShelves02';
 
 type MobileTab = 'lib' | 'mix' | 'idea';
 
 export function App() {
   const s = usePalette();
-  const [dlg, setDlg] = useState<null | 'works' | 'import' | 'export' | 'wizard'>(null);
+  const [dlg, setDlg] = useState<null | 'works' | 'import' | 'export' | 'wizard' | 'curator'>(null);
   const [tab, setTab] = useState<MobileTab>('lib');
 
   // ./#guide (the homepage's 「引導創作」 link) opens 「帶我一步步做」
@@ -45,6 +47,15 @@ export function App() {
   }, []);
   // a selection moves the phone view to the mixer
   useEffect(() => { if (s.sel || s.wizard) setTab('mix'); }, [s.sel, !!s.wizard]);
+  // the phone tab bar sits right above the transport, whatever height the transport wraps to
+  const dock = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = dock.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--dock-h', `${Math.ceil(el.getBoundingClientRect().height)}px`));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const empty = !s.regions.length && !s.hasMelody;
   return (
@@ -62,6 +73,7 @@ export function App() {
           <span class="sep" />
           <IconButton icon="upload" label="匯入" onClick={() => setDlg('import')} />
           <IconButton icon="download" label="匯出" onClick={() => setDlg('export')} />
+          <IconButton icon="library" label="素材館" onClick={() => setDlg('curator')} />
         </div>
       </header>
 
@@ -83,12 +95,13 @@ export function App() {
         ))}
       </nav>
 
-      <footer class="cp-dock"><Transport /></footer>
+      <footer class="cp-dock" ref={dock}><Transport /></footer>
 
       <WorksDialog open={dlg === 'works'} onClose={() => setDlg(null)} />
       <ImportDialog open={dlg === 'import'} onClose={() => setDlg(null)} />
       <ExportDialog open={dlg === 'export'} onClose={() => setDlg(null)} />
       <WizardStart open={dlg === 'wizard'} onClose={() => setDlg(null)} onImport={() => setDlg('import')} />
+      <Curator open={dlg === 'curator'} onClose={() => setDlg(null)} shelves={() => curatorShelves02(palette)} host={{ baseMaster: palette.settings.master ?? 0.7, stopApp: () => palette.stop(), restoreGroove: () => palette.restoreGroove() }} />
       <ApplyAskDialog />
       <ConfirmDialog />
       {s.notice && <Toast key={s.notice.id} text={s.notice.text} kind={s.notice.kind} />}

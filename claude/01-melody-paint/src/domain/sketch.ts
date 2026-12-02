@@ -4,6 +4,7 @@
  * notes by itself. A section may offer a demo phrase (as a normal candidate).
  */
 import type { Personality } from './phrase';
+import { LIB01_SKETCHES } from '../library/sketches-lib01';
 
 export interface SketchSection {
   from: number;
@@ -16,7 +17,7 @@ export interface SketchSection {
 
 export interface Sketch { id: string; name: string; hint: string; sections: SketchSection[] }
 
-export const SKETCHES: Sketch[] = [
+const BASE_SKETCHES: Sketch[] = [
   { id: 'qa', name: '一問一答', hint: '前面提一個問題，後面留位置回答', sections: [
     { from: 0, to: 0.5, label: '問', kind: 'lead', demo: { personality: 'unfinished', density: 0.5 } },
     { from: 0.5, to: 1, label: '答', kind: 'answer', demo: { personality: 'sigh', density: 0.4, role: 'answer' } },
@@ -59,6 +60,10 @@ export const SKETCHES: Sketch[] = [
     { from: 0.75, to: 1, label: '留白', kind: 'rest' },
   ] },
 ];
+
+/** Base sketches (unchanged) + Library Expansion Vol. 01 (see library/sketches-lib01.ts). */
+export const SKETCHES: Sketch[] = [...BASE_SKETCHES, ...LIB01_SKETCHES];
+export { BASE_SKETCHES };
 
 export const sketchById = (id: string | null | undefined) => SKETCHES.find((s) => s.id === id);
 

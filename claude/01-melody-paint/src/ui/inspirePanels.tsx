@@ -6,6 +6,11 @@ import { DICE_USES, PERSONALITIES, type PhraseEvent } from '../domain/phrase';
 import { SKETCHES, sketchById } from '../domain/sketch';
 import { BarsGlyph, DirectionGlyph, FlavorGlyph, MagnetGlyph, OverlapGlyph, PersonalityGlyph, RandomGlyph, RoleGlyph, SketchGlyph, UseGlyph } from './artGlyphs';
 import { realizeStamp, ROLE_NAMES, ROLE_TRACK, STAMPS, type StampDef, type StampRole } from '../domain/stamps';
+import { STAMP_META } from '../library/stamps-lib01';
+import { STRATEGIES } from '../domain/strategies';
+import { DICE_FAMILIES } from '../library/meta';
+import { STAMP_FAMILIES } from '../library/meta';
+import { prefs } from '../library/prefs';
 import { Panel, Segmented, Slider, Switch, IconButton, TextField } from './controls';
 import { Icon } from './icons';
 import { useStudio, studio, download } from './studio';
@@ -48,16 +53,27 @@ function auditionStampRaw(st: StampDef) {
 export function StampPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const s = useStudio();
   const [role, setRole] = useState<StampRole | 'mine'>('lead');
-  const list = role === 'mine' ? [] : STAMPS.filter((x) => x.role === role);
+  const [family, setFamily] = useState<string | null>(null);
+  const hidden = prefs().hidden;
+  const ofRole = role === 'mine' ? [] : STAMPS.filter((x) => x.role === role && !hidden.includes(`stamp:${x.id}`));
+  // big library: by creative purpose (主旋律, 提問, 回答, 結尾…) inside each role
+  const families = [...new Set(ofRole.map((x) => STAMP_META[x.id]?.family).filter((f): f is string => !!f))];
+  const list = family ? ofRole.filter((x) => STAMP_META[x.id]?.family === family) : ofRole;
   const hasSel = s.sel.size > 0;
   useEffect(() => { if (open && role === 'mine') s.refreshStamps(); }, [open, role]);
   return (
     <Panel open={open} onClose={onClose} title="旋律印章" class="panel-stamps" anchor="rail">
-      <Segmented label="印章分類" class="seg-art seg-stack" value={role} onChange={setRole} options={[...(['lead', 'bg', 'deco', 'form'] as StampRole[]).map((r) => ({ value: r as StampRole | 'mine', label: ROLE_NAMES[r], art: <RoleGlyph role={r} /> })), { value: 'mine' as const, label: '我的', art: <RoleGlyph role="mine" /> }]} />
+      <Segmented label="印章分類" class="seg-art seg-stack" value={role} onChange={(r) => { setRole(r); setFamily(null); }} options={[...(['lead', 'bg', 'deco', 'form'] as StampRole[]).map((r) => ({ value: r as StampRole | 'mine', label: ROLE_NAMES[r], art: <RoleGlyph role={r} /> })), { value: 'mine' as const, label: '我的', art: <RoleGlyph role="mine" /> }]} />
       {role === 'mine' ? <MyStamps onPlaced={onClose} /> : <>
       <p class="panel-note">
         {role === 'lead' ? '主旋律的形狀，會放在目前的聲部。' : role === 'bg' ? '墊在下面的聲音，會放在「背景」聲部（沒有的話會先準備一個）。' : role === 'deco' ? '小小的點綴，放在「裝飾」聲部。' + (hasSel ? '漣漪、花瓣、拖尾、殘影會跟著你選取的旋律。' : '先選一段旋律，漣漪、花瓣、拖尾、殘影會跟著它。') : '開頭、轉折、結尾等樂句的形狀。'}
       </p>
+      {families.length > 1 && (
+        <div class="stamp-families" role="group" aria-label="用途">
+          <button type="button" class={`pill pill-sm${!family ? ' is-active' : ''}`} aria-pressed={!family} onClick={() => setFamily(null)}>全部 {ofRole.length}</button>
+          {families.map((f) => <button type="button" class={`pill pill-sm${family === f ? ' is-active' : ''}`} aria-pressed={family === f} onClick={() => setFamily(family === f ? null : f)}>{STAMP_FAMILIES[f] ?? f}</button>)}
+        </div>
+      )}
       <div class="stamp-grid">
         {list.map((st) => {
           const evs = realizeStamp(st, { anchorTick: 0, anchorPitch: 62, stretch: 1, steps: 0, variant: 0, assistance: REF_ASSIST, lengthTicks: st.lengthTicks + 3840 });
@@ -100,6 +116,7 @@ export function DicePanel({ open, onClose }: { open: boolean; onClose: () => voi
           ))}
         </div>
       </section>
+      <StrategySection hasSel={hasSel} />
       <section>
         <h3>性格</h3>
         <div class="pers-grid" role="radiogroup" aria-label="性格">
@@ -293,3 +310,40 @@ export function SketchPanel({ open, onClose }: { open: boolean; onClose: () => v
     </Panel>
   );
 }
+
+/**
+ * Library Expansion Vol. 01: generation strategies (how a phrase is built —
+ * a motif that moves, a question then an answer, a phrase that opens wider…).
+ * 「性格骰子」 keeps the original dice. Tapping a strategy rolls a new phrase with it.
+ */
+function StrategySection({ hasSel }: { hasSel: boolean }) {
+  const s = useStudio();
+  const [fam, setFam] = useState<string | null>(null);
+  const hidden = prefs().hidden;
+  const list = STRATEGIES.filter((x) => !hidden.includes(`dice:${x.id}`));
+  const fams = [...new Set(list.map((x) => x.family))];
+  const cur = s.diceStrategy;
+  return (
+    <section>
+      <h3>生成方式</h3>
+      <div class="stamp-families" role="radiogroup" aria-label="生成方式的種類">
+        <button type="button" role="radio" aria-checked={!cur} class={`pill pill-sm${!cur ? ' is-active' : ''}`} onClick={() => { s.diceStrategy = null; s.emit(); }}>性格骰子</button>
+        {fams.map((f) => <button type="button" class={`pill pill-sm${fam === f ? ' is-active' : ''}`} aria-pressed={fam === f} onClick={() => setFam(fam === f ? null : f)}>{DICE_FAMILIES[f] ?? f}</button>)}
+      </div>
+      {(fam || cur) && (
+        <div class="strategy-list">
+          {list.filter((x) => (fam ? x.family === fam : x.id === cur)).map((x) => {
+            const needs = x.refUse === 'required' && !hasSel;
+            return (
+              <button type="button" class={`strategy${cur === x.id ? ' is-active' : ''}`} aria-pressed={cur === x.id} disabled={needs} title={needs ? '先選一段旋律' : x.hint}
+                onClick={() => { s.diceStrategy = x.id; s.emit(); void s.rollDice('inspire', x.id); }} data-strategy={x.id}>
+                <strong>{x.name}</strong><small>{needs ? '先選一段旋律' : x.hint}</small>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
+

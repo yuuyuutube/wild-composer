@@ -31,9 +31,10 @@ describe('chord symbols', () => {
 });
 
 describe('library', () => {
-  it('has 40 recipes with stable ids, parsed chords and whole-bar lengths', () => {
-    expect(RECIPES).toHaveLength(40);
-    expect(new Set(RECIPES.map((r) => r.id)).size).toBe(40);
+  it('keeps the 40 base recipes P01–P40 first; ids unique; parsed chords and whole-bar lengths', () => {
+    expect(RECIPES.length).toBeGreaterThanOrEqual(40);
+    expect(RECIPES.slice(0, 40).map((r) => r.id)).toEqual(Array.from({ length: 40 }, (_, i) => `P${String(i + 1).padStart(2, '0')}`));
+    expect(new Set(RECIPES.map((r) => r.id)).size).toBe(RECIPES.length);
     for (const r of RECIPES) {
       expect(r.lengthTicks % 3840, r.id).toBe(0);
       expect(r.chords.reduce((s, c) => s + c.dur, 0), r.id).toBe(r.lengthTicks);
@@ -41,7 +42,7 @@ describe('library', () => {
   });
   it('no two recipes are a transposed copy of each other', () => {
     const shape = (id: string) => { const r = recipeById(id)!; const c0 = r.chords[0].root; return r.chords.map((c) => `${c.start}:${c.dur}:${m12(c.root - c0)}:${c.intervals.join('.')}:${c.bassPc === null ? '-' : m12(c.bassPc - c0)}`).join(' '); };
-    expect(new Set(RECIPES.map((r) => shape(r.id))).size).toBe(40);
+    expect(new Set(RECIPES.map((r) => shape(r.id))).size).toBe(RECIPES.length);
   });
   it('benchmarks keep the brief skeleton and time', () => {
     const syms = (id: string) => recipeById(id)!.chords.map((c) => `${c.sym}@${c.start / 3840}+${c.dur / 3840}`).join(' ');
