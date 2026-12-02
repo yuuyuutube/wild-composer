@@ -57,3 +57,7 @@
 WRF v0.1 獨立新增，不改WMF；具體事件、role fallback、未知extensions保存、duplicate與velocity0不去重。01／02以WRF companion接03，04映射真正鼓片段，返回只明示修改選定clip。實際走通03→02→03、03→01→03、03→04→03→04，以及回溯節奏→真正WMF→01可編輯音符。
 
 四個非空實際take、201tests、32個完整循環307.245秒，停止後0sources；離格raw/light/grid/swing、家族、同和聲三鼓、38.75秒整曲與RhythmFirst共14份44.1kHz WAV。使用原創共同基準及agent實際按pad事件，未宣稱使用者真實作品或人耳喜好。真機多指／壓力、MIDI／Gamepad、Safari及另一Agent交換仍未測。修正首次position NaN、停止錄製Undo更新、01旋律誤鎖伴奏、WMF容器及04聲部gain後重測。
+
+## 03 發佈前補完與05 gate
+
+204項回歸及Library240素材、04共同素材、03音訊驗證通過。03私人印章／take、短鏈異聲部、Swing後手動編輯保護、跨循環snapshot及重入播放修正；實際UI分軌下載與混合transport操作完成。保存本次版本後先正式發佈03／04，再進05。05已完整閱讀550行規格，將優先親手編輯、鎖定、下一句與正式Wizard，植物來自音樂資料，保留WMF／WRF及舊庫。
