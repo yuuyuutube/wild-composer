@@ -1,3 +1,4 @@
+import {newGrooves} from './library/sound.mjs';
 import {random,ticksToSeconds} from './domain.mjs';
 const patterns=[
  ['Velvet Groove',[0,1680,2640],[1000,2940],[0,480,960,1560,1920,2400,2880,3480]],
@@ -8,6 +9,7 @@ const patterns=[
  ['Minimal',[0],[1920],[960,2880]]
 ];
 export const grooves=patterns.map(([name,k,s,h],i)=>({id:`groove-${i}`,name,lengthTicks:3840,hits:[...k.map(offsetTick=>({offsetTick,voiceId:'kick',velocity:.8})),...s.map((offsetTick,j)=>({offsetTick,voiceId:i===1?'brush':i===5?'wood':'snare',velocity:j%2?.65:.8})),...h.map((offsetTick,j)=>({offsetTick,voiceId:i===1?'ride':'hat',velocity:j%2?.32:.5}))].sort((a,b)=>a.offsetTick-b.offsetTick)}));
+export const allGrooves=[...grooves,...newGrooves];
 export function drum(voice,rate=44100,velocity=1){const duration=voice==='kick'?.42:voice==='ride'?.32:voice==='snare'||voice==='brush'?.2:.09;const out=new Float32Array(Math.ceil(rate*duration)),rnd=random(417);let phase=0,previous=0;
  for(let i=0;i<out.length;i++){const t=i/rate,noise=rnd()*2-1;let v;
  if(voice==='kick'){phase+=2*Math.PI*(48+100*Math.exp(-t*38))/rate;v=Math.sin(phase)*Math.exp(-t*13);}

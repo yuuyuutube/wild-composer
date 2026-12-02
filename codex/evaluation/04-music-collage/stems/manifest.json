@@ -1,0 +1,32 @@
+{
+  "rate": 44100,
+  "channels": 1,
+  "bits": 16,
+  "frames": 1708875,
+  "mix": "stems/mix.wav",
+  "masterGain": 0.28,
+  "limitedSamples": 0,
+  "files": [
+    {
+      "name": "stems/part-1.wav",
+      "player": "主旋律",
+      "role": "melody"
+    },
+    {
+      "name": "stems/part-2.wav",
+      "player": "和聲",
+      "role": "harmony"
+    },
+    {
+      "name": "stems/part-3.wav",
+      "player": "低音",
+      "role": "bass"
+    },
+    {
+      "name": "stems/part-4.wav",
+      "player": "鼓",
+      "role": "rhythm"
+    }
+  ],
+  "policy": "same origin and longest natural release; no per-stem limiter or normalization; PCM quantization means sum is approximate"
+}

@@ -1,3 +1,4 @@
+import {newPresets} from './library/sound.mjs';
 export const PPQ = 960;
 export const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
 export const clone = v => structuredClone(v);
@@ -23,6 +24,7 @@ const spec = [
  ['orbit','軌道琴','交錯漂浮的金屬弦',[1,1.501,2.003,4.09],[.48,.24,.16,.07],.035,.9,.35,.9,.7]
 ];
 export const presets=spec.map(([id,name,description,ratios,amps,a,d,s,r,g])=>({id:`codex-${id}`,name,portable:{partials:ratios.map((ratio,i)=>({ratio,amplitude:amps[i]})),attackSec:a,decaySec:d,sustain:s,releaseSec:r,gain:g},extensions:{'codex.paint':{description}}}));
+export const allPresets=[...presets,...newPresets];
 export function blank(title='未命名的旋律') {
  return {format:'wild-music',version:'0.1.0',kind:'melody',id:uid('work'),title,ppq:960,tempoBpm:96,meter:[4,4],lengthTicks:15360,tracks:[{id:'lead',name:'第一層',patchId:presets[0].id,gain:.8}],patches:clone(presets),notes:[],strokes:[],assistance:{mode:'greenhouse',pitchSnap:'scale',timeSnapTicks:240,rootPitchClass:0,scaleIntervals:[0,2,4,7,9]},extensions:{'codex.paint':{version:1}}};
 }

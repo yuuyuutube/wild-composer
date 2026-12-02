@@ -1,15 +1,19 @@
+import {installCurator} from '../src/library/curator.mjs';
+import {adoptHarmonyEntry} from '../src/library/adopt.mjs';
+import {entryAsset,entryProject} from '../src/library/catalog.mjs';
+import {installCollageLink} from '../src/collage-link.mjs';
 import {installQuickDice} from '../src/quick-dice-ui.mjs';
 import {capturePatch} from './blueprints.mjs';
 import {selectedAsset} from '../src/asset-range.mjs';
 import {installBlueprint,COLLECTION_KEY,WIZARD_KEY} from './blueprint-ui.mjs';
 import {receiveAsset} from '../src/exchange.mjs';
 import {rebaseWizardState,assertLocks} from './blueprint-model.mjs';
-import {clone,uid,History,clamp,presets} from '../src/domain.mjs';
+import {clone,uid,History,clamp,allPresets as presets} from '../src/domain.mjs';
 import {AudioEngine,renderAsync,wavBytes} from '../src/audio.mjs';
-import {grooves} from '../src/groove.mjs';
+import {allGrooves as grooves} from '../src/groove.mjs';
 import {importWild,validateAsset,exportWild} from '../src/validation.mjs';
 import {midiBytes,midiLoss} from '../src/midi.mjs';
-import {swatches,groups,featured,performances,defaults,newProject,materialize,regionFromSwatch,compose,replaceRegions,moveRegion,blend,candidates,sketchNames,sketch,fingerprint,validateProject} from './harmony.mjs';
+import {allSwatches as swatches,groups,featured,allPerformances as performances,defaults,newProject,materialize,regionFromSwatch,compose,replaceRegions,moveRegion,blend,candidates,sketchNames,sketch,fingerprint,validateProject} from './harmony.mjs';
 import {openHarmonyStore,stored,validateSwatch} from './storage.mjs';
 import {installGuide} from './guide.mjs';
 import {GUIDE_KEY} from './guide-model.mjs';
@@ -99,7 +103,7 @@ function renderMixer(){if(!working)return;
  illustrated('spread',[['close','靠近'],['open','展開'],['wide','很開闊']],working.settings.spread,v=>updateDraft(w=>w.settings.spread=v),'spread');
  illustrated('density',[['thin','更薄'],['original','原色'],['thick','更厚']],working.settings.density,v=>updateDraft(w=>w.settings.density=v),'density');
  $('inversion').replaceChildren(...[0,1,2,3].map(i=>{const b=button(i?'排列 '+i:'原始排列',()=>updateDraft(w=>w.settings.inversion=i));b.setAttribute('aria-pressed',String(i===working.settings.inversion));return b;}));
- illustrated('performance',performances.map(x=>[x[0],x[1]]),working.settings.performance,v=>updateDraft(w=>w.settings.performance=v),'performance');
+ illustrated('performance',performances.filter((x,i)=>i<7||x[0]===working.settings.performance).map(x=>[x[0],x[1]]),working.settings.performance,v=>updateDraft(w=>w.settings.performance=v),'performance');$('performance').append(button('探索更多演奏方式',()=>document.dispatchEvent(new CustomEvent('composer:library',{detail:{type:'performance'}}))));
  illustrated('patches',presets.filter(p=>['codex-amber','codex-wood','codex-mist','codex-glass','codex-whisper','codex-orbit'].includes(p.id)).map(p=>[p.id,p.name]),working.settings.patchId,v=>updateDraft(w=>w.settings.patchId=v),'patch');
  $('particles').replaceChildren(...working.pitches.map((pitch,i)=>{
   const row=document.createElement('div');row.className='particle';row.style.setProperty('--swatch',color(working.color));const play=button('♪',async()=>{stopPreview();await mainAudio.audition(pitch,presets.find(p=>p.id===working.settings.patchId)??presets[2]);},'particle-listen');play.setAttribute('aria-label',`試聽聲音 ${i+1}`);
@@ -119,7 +123,7 @@ function renderInspiration(){
  $('sketch-preview').hidden=!sketchDraft;if(sketchDraft)$('sketch-title').textContent=sketchNames[sketchDraft.index]+(sketchDraft.revision===fingerprint(project)?'':' · 已過期，請重新試色');
  $('versions').replaceChildren(...project.versions.map((v,i)=>{const d=document.createElement('div');d.className='version';const title=document.createElement('strong');title.textContent=v.name;const r=document.createElement('div');r.className='row';r.append(button('試聽',()=>previewVersion(v)),button('開啟整套',()=>switchVersion(v)),button('只用選段',()=>adoptVersionPart(v)),button('刪除',async()=>{if(await ask('刪除配色快照？',v.name)){const p=clone(project);p.versions.splice(i,1);commit(p,{keepWork:true});}}));d.append(title,r);return d;}));$('version-save').disabled=project.versions.length>=3;
 }
-function renderGrooves(){illustrated('grooves',[['off','安靜'],...grooves.map((g,i)=>[g.id,['絲絨','午夜','跳步','午後','遊戲','極簡'][i]])],project.groove?.enabled?project.groove.id:'off',async id=>{const p=clone(project);p.groove=id==='off'?null:{...clone(grooves.find(g=>g.id===id)),version:1,enabled:true,volume:Number($('groove-volume').value),swing:Number($('swing').value)};commit(p,{keepWork:true});},'groove');if(project.groove){$('groove-volume').value=project.groove.volume;$('swing').value=project.groove.swing||0;}}
+function renderGrooves(){illustrated('grooves',[['off','安靜'],...grooves.filter((g,i)=>i<6||g.id===project.groove?.id).map((g,i)=>[g.id,(['絲絨','午夜','跳步','午後','遊戲','極簡'][i]??g.name)])],project.groove?.enabled?project.groove.id:'off',async id=>{const p=clone(project);p.groove=id==='off'?null:{...clone(grooves.find(g=>g.id===id)),version:1,enabled:true,volume:Number($('groove-volume').value),swing:Number($('swing').value)};commit(p,{keepWork:true});},'groove');$('grooves').append(button('探索更多律動',()=>document.dispatchEvent(new CustomEvent('composer:library',{detail:{type:'groove'}}))));if(project.groove){$('groove-volume').value=project.groove.volume;$('swing').value=project.groove.swing||0;}}
 function render(){blueprintController?.sync();renderSwatches();renderCanvas();renderMixer();renderInspiration();renderGrooves();$('listen-modes').replaceChildren(...[['melody','原旋律'],['harmony','和聲'],['ensemble','合奏']].map(([id,label])=>{const b=button(label,async()=>{listen=id;render();if(mainAudio.playing)await startPlayback(range.start);});b.setAttribute('aria-pressed',String(id===listen));return b;}));}
 function updatePlayback(){$('play').textContent=mainAudio.playing?'▶ 播放中':'▶ 播放';}
 async function startPlayback(from){stopPreview();const a=compose(project,{listen,includeGroove:true});validateAsset(a,schema);const local=$('local-loop').checked;await mainAudio.play(a,{from:from??(local?range.start:mainAudio.positionTick||0),to:local?range.start+range.duration:a.lengthTicks,loop:$('loop').checked});updatePlayback();}
@@ -243,3 +247,7 @@ if(location.hash==='#guide')guideController.open();
 const handoff=new URL(location.href).searchParams.get('handoff');if(handoff){try{const incoming=await receiveAsset(handoff,'harmony');validateAsset(incoming,schema);await loadFile({size:new Blob([JSON.stringify(incoming)]).size,text:async()=>JSON.stringify(incoming)});window.history.replaceState(null,'',location.pathname+location.hash);}catch(error){toast(error.message+'；仍可使用 WMF 檔案匯入。');}}
 
 installQuickDice({notify:toast,melody:false,anchor:'#guide-open',preview:a=>playPreviewAsset(a,0,a.lengthTicks,{loop:false}),stop:stopPreview,beforeAdopt:()=>{if($('guide-dialog').open)$('guide-close').click();},validate:d=>{validateProject(d.project,schema);validateAsset(d.asset,schema);},adopt:async d=>{await saveNamed();commit(d.project);await saveNamed();}});
+
+installCollageLink({host:document.querySelector('header nav')??document.querySelector('header'),get:()=>compose(project,{includeGroove:true}),persist:saveNamed,notify:toast,base:'../'});
+
+installCurator({schema,defaultType:'recipe',base:'../',host:document.querySelector('header nav'),notify:toast,stop:()=>{mainAudio.stop();stopPreview();},persist:saveNamed,download:(text,name)=>download(name,text),newWork:async(e,{seed})=>{await saveNamed();const p=entryProject(e,{seed});p.source.notes=[];commit(p);await saveNamed();},adoptLabel:e=>['stamp','dice','sketch'].includes(e.type)?'下載素材給 01 使用':e.type==='recipe'?'將配方適配到目前全長':e.type==='world'?'採用這個世界（保留旋律與鎖定）':e.type==='groove'?'讓鼓點陪目前作品':'只修改目前選段',adopt:async(e,{seed})=>{if(['stamp','dice','sketch'].includes(e.type)){download(e.name+'.wild.json',exportWild(entryAsset(e,{seed})));toast('已下載給 01 的原型，現在的和聲作品保留。');return false;}const next=adoptHarmonyEntry(project,e,{range,seed});validateProject(next,schema);commit(next);await saveNamed();}});

@@ -1,0 +1,1572 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "collage-mx67nx1z-1-pitched",
+  "title": "色紙走過的地方",
+  "ppq": 960,
+  "tempoBpm": 100,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 62400,
+  "tracks": [
+    {
+      "id": "part-0",
+      "name": "和聲",
+      "patchId": "patch-1",
+      "gain": 0.55,
+      "extensions": {
+        "codex.collage": {
+          "role": "harmony",
+          "playerId": "player-mx67o32m-c"
+        }
+      }
+    },
+    {
+      "id": "part-1",
+      "name": "主旋律",
+      "patchId": "patch-2",
+      "gain": 0.72,
+      "extensions": {
+        "codex.collage": {
+          "role": "melody",
+          "playerId": "player-mx67o32m-a"
+        }
+      }
+    },
+    {
+      "id": "part-2",
+      "name": "低音",
+      "patchId": "patch-3",
+      "gain": 0.65,
+      "extensions": {
+        "codex.collage": {
+          "role": "bass",
+          "playerId": "player-mx67o32m-e"
+        }
+      }
+    },
+    {
+      "id": "part-3",
+      "name": "主旋律",
+      "patchId": "patch-4",
+      "gain": 0.8,
+      "extensions": {
+        "codex.collage": {
+          "role": "melody",
+          "playerId": "player-mx67o32m-a"
+        }
+      }
+    }
+  ],
+  "patches": [
+    {
+      "id": "patch-1",
+      "name": "Reference Soft",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.75
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.18
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.07
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.28,
+        "sustain": 0.35,
+        "releaseSec": 0.35,
+        "gain": 0.7
+      }
+    },
+    {
+      "id": "patch-2",
+      "name": "Reference Soft",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.75
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.18
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.07
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.28,
+        "sustain": 0.35,
+        "releaseSec": 0.35,
+        "gain": 0.7
+      }
+    },
+    {
+      "id": "patch-3",
+      "name": "Reference Soft",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.75
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.18
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.07
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.28,
+        "sustain": 0.35,
+        "releaseSec": 0.35,
+        "gain": 0.7
+      }
+    },
+    {
+      "id": "patch-4",
+      "name": "Reference Soft",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.75
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.18
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.07
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.28,
+        "sustain": 0.35,
+        "releaseSec": 0.35,
+        "gain": 0.7
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "event-0",
+      "trackId": "part-0",
+      "startTick": 0,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-1",
+      "trackId": "part-0",
+      "startTick": 0,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-2",
+      "trackId": "part-0",
+      "startTick": 0,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-3",
+      "trackId": "part-0",
+      "startTick": 3840,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-4",
+      "trackId": "part-0",
+      "startTick": 3840,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-5",
+      "trackId": "part-0",
+      "startTick": 3840,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-6",
+      "trackId": "part-0",
+      "startTick": 7680,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-7",
+      "trackId": "part-0",
+      "startTick": 7680,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-8",
+      "trackId": "part-0",
+      "startTick": 7680,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-9",
+      "trackId": "part-0",
+      "startTick": 7680,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-10",
+      "trackId": "part-0",
+      "startTick": 11520,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-11",
+      "trackId": "part-0",
+      "startTick": 11520,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-12",
+      "trackId": "part-0",
+      "startTick": 11520,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-13",
+      "trackId": "part-0",
+      "startTick": 11520,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-14",
+      "trackId": "part-1",
+      "startTick": 16320,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-15",
+      "trackId": "part-1",
+      "startTick": 17280,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-16",
+      "trackId": "part-1",
+      "startTick": 18240,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-17",
+      "trackId": "part-1",
+      "startTick": 20160,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-18",
+      "trackId": "part-1",
+      "startTick": 21120,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-19",
+      "trackId": "part-1",
+      "startTick": 22080,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-20",
+      "trackId": "part-1",
+      "startTick": 24000,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-21",
+      "trackId": "part-1",
+      "startTick": 24960,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-22",
+      "trackId": "part-1",
+      "startTick": 25920,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-23",
+      "trackId": "part-1",
+      "startTick": 27840,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-24",
+      "trackId": "part-1",
+      "startTick": 28800,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-25",
+      "trackId": "part-1",
+      "startTick": 29760,
+      "durationTicks": 1920,
+      "pitch": 71,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-26",
+      "trackId": "part-0",
+      "startTick": 16320,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-27",
+      "trackId": "part-0",
+      "startTick": 16320,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-28",
+      "trackId": "part-0",
+      "startTick": 16320,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-29",
+      "trackId": "part-0",
+      "startTick": 20160,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-30",
+      "trackId": "part-0",
+      "startTick": 20160,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-31",
+      "trackId": "part-0",
+      "startTick": 20160,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-32",
+      "trackId": "part-0",
+      "startTick": 24000,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-33",
+      "trackId": "part-0",
+      "startTick": 24000,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-34",
+      "trackId": "part-0",
+      "startTick": 24000,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-35",
+      "trackId": "part-0",
+      "startTick": 24000,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-36",
+      "trackId": "part-0",
+      "startTick": 27840,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-37",
+      "trackId": "part-0",
+      "startTick": 27840,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-38",
+      "trackId": "part-0",
+      "startTick": 27840,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-39",
+      "trackId": "part-0",
+      "startTick": 27840,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-40",
+      "trackId": "part-2",
+      "startTick": 16320,
+      "durationTicks": 3840,
+      "pitch": 36,
+      "velocity": 0.5
+    },
+    {
+      "id": "event-41",
+      "trackId": "part-2",
+      "startTick": 20160,
+      "durationTicks": 3840,
+      "pitch": 45,
+      "velocity": 0.5
+    },
+    {
+      "id": "event-42",
+      "trackId": "part-2",
+      "startTick": 24000,
+      "durationTicks": 3840,
+      "pitch": 41,
+      "velocity": 0.5
+    },
+    {
+      "id": "event-43",
+      "trackId": "part-2",
+      "startTick": 27840,
+      "durationTicks": 3840,
+      "pitch": 43,
+      "velocity": 0.5
+    },
+    {
+      "id": "event-44",
+      "trackId": "part-1",
+      "startTick": 31680,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-45",
+      "trackId": "part-1",
+      "startTick": 32640,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-46",
+      "trackId": "part-1",
+      "startTick": 33600,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-47",
+      "trackId": "part-1",
+      "startTick": 35520,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-48",
+      "trackId": "part-1",
+      "startTick": 36480,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-49",
+      "trackId": "part-1",
+      "startTick": 37440,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-50",
+      "trackId": "part-1",
+      "startTick": 39360,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-51",
+      "trackId": "part-1",
+      "startTick": 40320,
+      "durationTicks": 960,
+      "pitch": 56,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-52",
+      "trackId": "part-1",
+      "startTick": 41280,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-53",
+      "trackId": "part-1",
+      "startTick": 43200,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-54",
+      "trackId": "part-1",
+      "startTick": 44160,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-55",
+      "trackId": "part-1",
+      "startTick": 45120,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-56",
+      "trackId": "part-0",
+      "startTick": 31680,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-57",
+      "trackId": "part-0",
+      "startTick": 31680,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-58",
+      "trackId": "part-0",
+      "startTick": 31680,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-59",
+      "trackId": "part-0",
+      "startTick": 35520,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-60",
+      "trackId": "part-0",
+      "startTick": 35520,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-61",
+      "trackId": "part-0",
+      "startTick": 35520,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-62",
+      "trackId": "part-0",
+      "startTick": 39360,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-63",
+      "trackId": "part-0",
+      "startTick": 39360,
+      "durationTicks": 3840,
+      "pitch": 56,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-64",
+      "trackId": "part-0",
+      "startTick": 39360,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-65",
+      "trackId": "part-0",
+      "startTick": 39360,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-66",
+      "trackId": "part-0",
+      "startTick": 43200,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-67",
+      "trackId": "part-0",
+      "startTick": 43200,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-68",
+      "trackId": "part-0",
+      "startTick": 43200,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-69",
+      "trackId": "part-0",
+      "startTick": 43200,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-70",
+      "trackId": "part-2",
+      "startTick": 31680,
+      "durationTicks": 3840,
+      "pitch": 36,
+      "velocity": 0.5
+    },
+    {
+      "id": "event-71",
+      "trackId": "part-2",
+      "startTick": 35520,
+      "durationTicks": 3840,
+      "pitch": 45,
+      "velocity": 0.5
+    },
+    {
+      "id": "event-72",
+      "trackId": "part-2",
+      "startTick": 39360,
+      "durationTicks": 3840,
+      "pitch": 41,
+      "velocity": 0.5
+    },
+    {
+      "id": "event-73",
+      "trackId": "part-2",
+      "startTick": 43200,
+      "durationTicks": 3840,
+      "pitch": 43,
+      "velocity": 0.5
+    },
+    {
+      "id": "event-74",
+      "trackId": "part-1",
+      "startTick": 47040,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-75",
+      "trackId": "part-1",
+      "startTick": 48000,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-76",
+      "trackId": "part-1",
+      "startTick": 48960,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-77",
+      "trackId": "part-1",
+      "startTick": 50880,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-78",
+      "trackId": "part-1",
+      "startTick": 51840,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-79",
+      "trackId": "part-1",
+      "startTick": 52800,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-80",
+      "trackId": "part-1",
+      "startTick": 54720,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-81",
+      "trackId": "part-1",
+      "startTick": 55680,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-82",
+      "trackId": "part-1",
+      "startTick": 56640,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-83",
+      "trackId": "part-1",
+      "startTick": 58560,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-84",
+      "trackId": "part-1",
+      "startTick": 59520,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-85",
+      "trackId": "part-1",
+      "startTick": 60480,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    },
+    {
+      "id": "event-86",
+      "trackId": "part-0",
+      "startTick": 47040,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-87",
+      "trackId": "part-0",
+      "startTick": 47040,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-88",
+      "trackId": "part-0",
+      "startTick": 47040,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-89",
+      "trackId": "part-0",
+      "startTick": 50880,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-90",
+      "trackId": "part-0",
+      "startTick": 50880,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-91",
+      "trackId": "part-0",
+      "startTick": 50880,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-92",
+      "trackId": "part-0",
+      "startTick": 54720,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-93",
+      "trackId": "part-0",
+      "startTick": 54720,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-94",
+      "trackId": "part-0",
+      "startTick": 54720,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-95",
+      "trackId": "part-0",
+      "startTick": 54720,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-96",
+      "trackId": "part-0",
+      "startTick": 58560,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-97",
+      "trackId": "part-0",
+      "startTick": 58560,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-98",
+      "trackId": "part-0",
+      "startTick": 58560,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-99",
+      "trackId": "part-0",
+      "startTick": 58560,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "event-100",
+      "trackId": "part-3",
+      "startTick": 16320,
+      "durationTicks": 240,
+      "pitch": 60,
+      "velocity": 0.7
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "zero-gravity",
+    "pitchSnap": "off",
+    "timeSnapTicks": 0,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "extensions": {
+    "codex.collage": {
+      "version": 1,
+      "projectId": "collage-mx67nx1z-1",
+      "start": 0,
+      "end": 62400,
+      "sourceIds": [
+        "collage-reference-A",
+        "collage-reference-A1",
+        "collage-reference-A2",
+        "grown-mx67oh0h-3f",
+        "work-mx67p6zf-3"
+      ],
+      "sourceExtensions": [
+        {
+          "revisionId": "revision-mx67o2nc-3",
+          "extensions": {
+            "codex.collageReference": {
+              "version": 1,
+              "notUserWork": true
+            }
+          }
+        },
+        {
+          "revisionId": "revision-mx67o2nd-5",
+          "extensions": {
+            "codex.collageReference": {
+              "version": 1,
+              "notUserWork": true
+            }
+          }
+        },
+        {
+          "revisionId": "revision-mx67o2nd-7",
+          "extensions": {
+            "codex.collageReference": {
+              "version": 1,
+              "notUserWork": true
+            }
+          }
+        },
+        {
+          "revisionId": "revision-mx67oh0h-3g",
+          "extensions": {
+            "codex.collageReference": {
+              "version": 1,
+              "notUserWork": true
+            }
+          }
+        },
+        {
+          "revisionId": "revision-mx67qgkg-2",
+          "extensions": {
+            "codex.collage": {
+              "version": 1,
+              "projectId": "collage-mx67nx1z-1",
+              "start": 15360,
+              "end": 30720,
+              "sourceIds": [
+                "collage-reference-A",
+                "collage-reference-A1",
+                "collage-reference-A2",
+                "grown-mx67oh0h-3f"
+              ],
+              "sourceExtensions": [
+                {
+                  "revisionId": "revision-mx67o2nc-3",
+                  "extensions": {
+                    "codex.collageReference": {
+                      "version": 1,
+                      "notUserWork": true
+                    }
+                  }
+                },
+                {
+                  "revisionId": "revision-mx67o2nd-5",
+                  "extensions": {
+                    "codex.collageReference": {
+                      "version": 1,
+                      "notUserWork": true
+                    }
+                  }
+                },
+                {
+                  "revisionId": "revision-mx67o2nd-7",
+                  "extensions": {
+                    "codex.collageReference": {
+                      "version": 1,
+                      "notUserWork": true
+                    }
+                  }
+                },
+                {
+                  "revisionId": "revision-mx67oh0h-3g",
+                  "extensions": {
+                    "codex.collageReference": {
+                      "version": 1,
+                      "notUserWork": true
+                    }
+                  }
+                }
+              ],
+              "warning": "具體音高音符與固定音量；不交換鼓、聲像、淡入淡出或完整編排。裁切筆觸保留於完整來源備份，輸出以音符為準。"
+            },
+            "codex.collageReturn": {
+              "version": 1,
+              "ticket": "return-mx67owrc-3w",
+              "projectId": "collage-mx67nx1z-1",
+              "sectionId": "section-mx67o32m-g",
+              "sourceRevision": "7c1ba40e:20846",
+              "lengthTicks": 15360,
+              "tempoBpm": 100,
+              "tool": "melody",
+              "baselineTrackIds": [
+                "part-0",
+                "part-1"
+              ],
+              "baselineNoteIds": [
+                "event-26",
+                "event-27",
+                "event-28",
+                "event-29",
+                "event-30",
+                "event-31",
+                "event-32",
+                "event-33",
+                "event-34",
+                "event-35",
+                "event-36",
+                "event-37",
+                "event-38",
+                "event-39",
+                "event-40",
+                "event-41",
+                "event-42",
+                "event-43"
+              ]
+            },
+            "codex.harmonyGuide": {
+              "version": 1,
+              "source": {
+                "format": "wild-music",
+                "version": "0.1.0",
+                "kind": "melody",
+                "id": "collage-mx67nx1z-1-pitched",
+                "title": "三張色紙・發展",
+                "ppq": 960,
+                "tempoBpm": 100,
+                "meter": [
+                  4,
+                  4
+                ],
+                "lengthTicks": 15360,
+                "tracks": [
+                  {
+                    "id": "part-0",
+                    "name": "和聲",
+                    "patchId": "patch-1",
+                    "gain": 0.55,
+                    "extensions": {
+                      "codex.collage": {
+                        "role": "harmony",
+                        "playerId": "player-mx67o32m-c"
+                      }
+                    }
+                  },
+                  {
+                    "id": "part-1",
+                    "name": "低音",
+                    "patchId": "patch-2",
+                    "gain": 0.65,
+                    "extensions": {
+                      "codex.collage": {
+                        "role": "bass",
+                        "playerId": "player-mx67o32m-e"
+                      }
+                    }
+                  }
+                ],
+                "patches": [
+                  {
+                    "id": "patch-1",
+                    "name": "Reference Soft",
+                    "portable": {
+                      "partials": [
+                        {
+                          "ratio": 1,
+                          "amplitude": 0.75
+                        },
+                        {
+                          "ratio": 2,
+                          "amplitude": 0.18
+                        },
+                        {
+                          "ratio": 3,
+                          "amplitude": 0.07
+                        }
+                      ],
+                      "attackSec": 0.012,
+                      "decaySec": 0.28,
+                      "sustain": 0.35,
+                      "releaseSec": 0.35,
+                      "gain": 0.7
+                    }
+                  },
+                  {
+                    "id": "patch-2",
+                    "name": "Reference Soft",
+                    "portable": {
+                      "partials": [
+                        {
+                          "ratio": 1,
+                          "amplitude": 0.75
+                        },
+                        {
+                          "ratio": 2,
+                          "amplitude": 0.18
+                        },
+                        {
+                          "ratio": 3,
+                          "amplitude": 0.07
+                        }
+                      ],
+                      "attackSec": 0.012,
+                      "decaySec": 0.28,
+                      "sustain": 0.35,
+                      "releaseSec": 0.35,
+                      "gain": 0.7
+                    }
+                  }
+                ],
+                "notes": [
+                  {
+                    "id": "event-26",
+                    "trackId": "part-0",
+                    "startTick": 0,
+                    "durationTicks": 3840,
+                    "pitch": 55,
+                    "velocity": 0.42
+                  },
+                  {
+                    "id": "event-27",
+                    "trackId": "part-0",
+                    "startTick": 0,
+                    "durationTicks": 3840,
+                    "pitch": 59,
+                    "velocity": 0.42
+                  },
+                  {
+                    "id": "event-28",
+                    "trackId": "part-0",
+                    "startTick": 0,
+                    "durationTicks": 3840,
+                    "pitch": 64,
+                    "velocity": 0.42
+                  },
+                  {
+                    "id": "event-29",
+                    "trackId": "part-0",
+                    "startTick": 3840,
+                    "durationTicks": 3840,
+                    "pitch": 55,
+                    "velocity": 0.42
+                  },
+                  {
+                    "id": "event-30",
+                    "trackId": "part-0",
+                    "startTick": 3840,
+                    "durationTicks": 3840,
+                    "pitch": 60,
+                    "velocity": 0.42
+                  },
+                  {
+                    "id": "event-31",
+                    "trackId": "part-0",
+                    "startTick": 3840,
+                    "durationTicks": 3840,
+                    "pitch": 64,
+                    "velocity": 0.42
+                  },
+                  {
+                    "id": "event-32",
+                    "trackId": "part-0",
+                    "startTick": 7680,
+                    "durationTicks": 3840,
+                    "pitch": 53,
+                    "velocity": 0.42
+                  },
+                  {
+                    "id": "event-33",
+                    "trackId": "part-0",
+                    "startTick": 7680,
+                    "durationTicks": 3840,
+                    "pitch": 57,
+                    "velocity": 0.42
+                  },
+                  {
+                    "id": "event-34",
+                    "trackId": "part-0",
+                    "startTick": 7680,
+                    "durationTicks": 3840,
+                    "pitch": 60,
+                    "velocity": 0.42
+                  },
+                  {
+                    "id": "event-35",
+                    "trackId": "part-0",
+                    "startTick": 7680,
+                    "durationTicks": 3840,
+                    "pitch": 64,
+                    "velocity": 0.42
+                  },
+                  {
+                    "id": "event-36",
+                    "trackId": "part-0",
+                    "startTick": 11520,
+                    "durationTicks": 3840,
+                    "pitch": 53,
+                    "velocity": 0.42
+                  },
+                  {
+                    "id": "event-37",
+                    "trackId": "part-0",
+                    "startTick": 11520,
+                    "durationTicks": 3840,
+                    "pitch": 55,
+                    "velocity": 0.42
+                  },
+                  {
+                    "id": "event-38",
+                    "trackId": "part-0",
+                    "startTick": 11520,
+                    "durationTicks": 3840,
+                    "pitch": 59,
+                    "velocity": 0.42
+                  },
+                  {
+                    "id": "event-39",
+                    "trackId": "part-0",
+                    "startTick": 11520,
+                    "durationTicks": 3840,
+                    "pitch": 62,
+                    "velocity": 0.42
+                  },
+                  {
+                    "id": "event-40",
+                    "trackId": "part-1",
+                    "startTick": 0,
+                    "durationTicks": 3840,
+                    "pitch": 36,
+                    "velocity": 0.5
+                  },
+                  {
+                    "id": "event-41",
+                    "trackId": "part-1",
+                    "startTick": 3840,
+                    "durationTicks": 3840,
+                    "pitch": 45,
+                    "velocity": 0.5
+                  },
+                  {
+                    "id": "event-42",
+                    "trackId": "part-1",
+                    "startTick": 7680,
+                    "durationTicks": 3840,
+                    "pitch": 41,
+                    "velocity": 0.5
+                  },
+                  {
+                    "id": "event-43",
+                    "trackId": "part-1",
+                    "startTick": 11520,
+                    "durationTicks": 3840,
+                    "pitch": 43,
+                    "velocity": 0.5
+                  }
+                ],
+                "strokes": [],
+                "assistance": {
+                  "mode": "zero-gravity",
+                  "pitchSnap": "off",
+                  "timeSnapTicks": 0,
+                  "rootPitchClass": 0,
+                  "scaleIntervals": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                  ]
+                },
+                "extensions": {
+                  "codex.collage": {
+                    "version": 1,
+                    "projectId": "collage-mx67nx1z-1",
+                    "start": 15360,
+                    "end": 30720,
+                    "sourceIds": [
+                      "collage-reference-A",
+                      "collage-reference-A1",
+                      "collage-reference-A2",
+                      "grown-mx67oh0h-3f"
+                    ],
+                    "sourceExtensions": [
+                      {
+                        "revisionId": "revision-mx67o2nc-3",
+                        "extensions": {
+                          "codex.collageReference": {
+                            "version": 1,
+                            "notUserWork": true
+                          }
+                        }
+                      },
+                      {
+                        "revisionId": "revision-mx67o2nd-5",
+                        "extensions": {
+                          "codex.collageReference": {
+                            "version": 1,
+                            "notUserWork": true
+                          }
+                        }
+                      },
+                      {
+                        "revisionId": "revision-mx67o2nd-7",
+                        "extensions": {
+                          "codex.collageReference": {
+                            "version": 1,
+                            "notUserWork": true
+                          }
+                        }
+                      },
+                      {
+                        "revisionId": "revision-mx67oh0h-3g",
+                        "extensions": {
+                          "codex.collageReference": {
+                            "version": 1,
+                            "notUserWork": true
+                          }
+                        }
+                      }
+                    ],
+                    "warning": "具體音高音符與固定音量；不交換鼓、聲像、淡入淡出或完整編排。裁切筆觸保留於完整來源備份，輸出以音符為準。"
+                  },
+                  "codex.collageReturn": {
+                    "version": 1,
+                    "ticket": "return-mx67owrc-3w",
+                    "projectId": "collage-mx67nx1z-1",
+                    "sectionId": "section-mx67o32m-g",
+                    "sourceRevision": "7c1ba40e:20846",
+                    "lengthTicks": 15360,
+                    "tempoBpm": 100,
+                    "tool": "melody",
+                    "baselineTrackIds": [
+                      "part-0",
+                      "part-1"
+                    ],
+                    "baselineNoteIds": [
+                      "event-26",
+                      "event-27",
+                      "event-28",
+                      "event-29",
+                      "event-30",
+                      "event-31",
+                      "event-32",
+                      "event-33",
+                      "event-34",
+                      "event-35",
+                      "event-36",
+                      "event-37",
+                      "event-38",
+                      "event-39",
+                      "event-40",
+                      "event-41",
+                      "event-42",
+                      "event-43"
+                    ]
+                  }
+                }
+              },
+              "trackIds": [
+                "part-0",
+                "part-1"
+              ],
+              "regions": [
+                {
+                  "startTick": 0,
+                  "endTick": 3840,
+                  "corePitchClasses": [
+                    7,
+                    11,
+                    4,
+                    0
+                  ],
+                  "label": "音群（估計）",
+                  "confidence": "estimated",
+                  "source": "inferred",
+                  "sourceTrackIds": [
+                    "part-0",
+                    "part-1"
+                  ],
+                  "color": "#adc2b4"
+                },
+                {
+                  "startTick": 3840,
+                  "endTick": 7680,
+                  "corePitchClasses": [
+                    7,
+                    0,
+                    4,
+                    9
+                  ],
+                  "label": "音群（估計）",
+                  "confidence": "estimated",
+                  "source": "inferred",
+                  "sourceTrackIds": [
+                    "part-0",
+                    "part-1"
+                  ],
+                  "color": "#adc2b4"
+                },
+                {
+                  "startTick": 7680,
+                  "endTick": 11520,
+                  "corePitchClasses": [
+                    5,
+                    9,
+                    0,
+                    4
+                  ],
+                  "label": "音群（估計）",
+                  "confidence": "estimated",
+                  "source": "inferred",
+                  "sourceTrackIds": [
+                    "part-0",
+                    "part-1"
+                  ],
+                  "color": "#adc2b4"
+                },
+                {
+                  "startTick": 11520,
+                  "endTick": 15360,
+                  "corePitchClasses": [
+                    5,
+                    7,
+                    11,
+                    2
+                  ],
+                  "label": "音群（估計）",
+                  "confidence": "estimated",
+                  "source": "inferred",
+                  "sourceTrackIds": [
+                    "part-0",
+                    "part-1"
+                  ],
+                  "color": "#adc2b4"
+                }
+              ],
+              "enabled": true,
+              "visible": true,
+              "strength": "flow",
+              "live": false
+            }
+          }
+        }
+      ],
+      "warning": "具體音高音符與固定音量；不交換鼓、聲像、淡入淡出或完整編排。裁切筆觸保留於完整來源備份，輸出以音符為準。"
+    }
+  }
+}

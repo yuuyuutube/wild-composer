@@ -1,6 +1,6 @@
-import {blank,clone,random,presets} from './domain.mjs';
-import {library,templateProject} from '../02-chord-palette/blueprints.mjs';
-import {worlds,worldCandidate} from '../02-chord-palette/blueprint-model.mjs';
+import {blank,clone,random,allPresets as presets} from './domain.mjs';
+import {allLibrary as library,templateProject} from '../02-chord-palette/blueprints.mjs';
+import {allWorlds as worlds,worldCandidate} from '../02-chord-palette/blueprint-model.mjs';
 import {compose} from '../02-chord-palette/harmony.mjs';
 import {attachBackdrop} from './harmony-context.mjs';
 import {candidate,acceptCandidate} from './creative.mjs';
