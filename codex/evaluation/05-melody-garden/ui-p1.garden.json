@@ -1,0 +1,1807 @@
+{
+  "format": "codex-melody-garden",
+  "version": 1,
+  "id": "garden-mx6eiydr-1",
+  "title": "我的旋律花園",
+  "revisions": [
+    {
+      "id": "revision-mx6ej7z0-h",
+      "parents": [],
+      "name": "山丘",
+      "asset": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "garden-seed-01",
+        "title": "山丘",
+        "ppq": 960,
+        "tempoBpm": 96,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 3840,
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "第一層",
+            "patchId": "codex-wood",
+            "gain": 0.8
+          }
+        ],
+        "patches": [
+          {
+            "id": "codex-wood",
+            "name": "溫木",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.65
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.19
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.09
+                },
+                {
+                  "ratio": 4,
+                  "amplitude": 0.03
+                }
+              ],
+              "attackSec": 0.006,
+              "decaySec": 0.24,
+              "sustain": 0.13,
+              "releaseSec": 0.19,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "乾燥、輕巧的敲擊"
+              }
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "creative-713-0",
+            "trackId": "lead",
+            "startTick": 0,
+            "durationTicks": 480,
+            "pitch": 60,
+            "velocity": 0.6846687493426725,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          },
+          {
+            "id": "creative-713-1",
+            "trackId": "lead",
+            "startTick": 960,
+            "durationTicks": 240,
+            "pitch": 62,
+            "velocity": 0.761311507235514,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          },
+          {
+            "id": "creative-713-2",
+            "trackId": "lead",
+            "startTick": 1440,
+            "durationTicks": 480,
+            "pitch": 67,
+            "velocity": 0.5978930891887284,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          },
+          {
+            "id": "creative-713-3",
+            "trackId": "lead",
+            "startTick": 2400,
+            "durationTicks": 240,
+            "pitch": 62,
+            "velocity": 0.6055937635235022,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          },
+          {
+            "id": "creative-713-4",
+            "trackId": "lead",
+            "startTick": 2880,
+            "durationTicks": 480,
+            "pitch": 60,
+            "velocity": 0.6955408528726548,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          }
+        ],
+        "strokes": [],
+        "assistance": {
+          "mode": "greenhouse",
+          "pitchSnap": "scale",
+          "timeSnapTicks": 240,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ]
+        },
+        "extensions": {
+          "codex.paint": {
+            "version": 1
+          },
+          "codex.librarySelection": {
+            "version": 1,
+            "key": "stamp/stamp-0",
+            "materialVersion": 1,
+            "comparison": "solo",
+            "seed": 713
+          },
+          "codex.gardenSeed": {
+            "id": "garden-seed-01",
+            "source": "stamp/stamp-0",
+            "version": 1,
+            "category": "歌唱性",
+            "reused": true
+          }
+        }
+      },
+      "sourceSnapshot": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "garden-seed-01",
+        "title": "山丘",
+        "ppq": 960,
+        "tempoBpm": 96,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 3840,
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "第一層",
+            "patchId": "codex-wood",
+            "gain": 0.8
+          }
+        ],
+        "patches": [
+          {
+            "id": "codex-wood",
+            "name": "溫木",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.65
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.19
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.09
+                },
+                {
+                  "ratio": 4,
+                  "amplitude": 0.03
+                }
+              ],
+              "attackSec": 0.006,
+              "decaySec": 0.24,
+              "sustain": 0.13,
+              "releaseSec": 0.19,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "乾燥、輕巧的敲擊"
+              }
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "creative-713-0",
+            "trackId": "lead",
+            "startTick": 0,
+            "durationTicks": 480,
+            "pitch": 60,
+            "velocity": 0.6846687493426725,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          },
+          {
+            "id": "creative-713-1",
+            "trackId": "lead",
+            "startTick": 960,
+            "durationTicks": 240,
+            "pitch": 62,
+            "velocity": 0.761311507235514,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          },
+          {
+            "id": "creative-713-2",
+            "trackId": "lead",
+            "startTick": 1440,
+            "durationTicks": 480,
+            "pitch": 67,
+            "velocity": 0.5978930891887284,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          },
+          {
+            "id": "creative-713-3",
+            "trackId": "lead",
+            "startTick": 2400,
+            "durationTicks": 240,
+            "pitch": 62,
+            "velocity": 0.6055937635235022,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          },
+          {
+            "id": "creative-713-4",
+            "trackId": "lead",
+            "startTick": 2880,
+            "durationTicks": 480,
+            "pitch": 60,
+            "velocity": 0.6955408528726548,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          }
+        ],
+        "strokes": [],
+        "assistance": {
+          "mode": "greenhouse",
+          "pitchSnap": "scale",
+          "timeSnapTicks": 240,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ]
+        },
+        "extensions": {
+          "codex.paint": {
+            "version": 1
+          },
+          "codex.librarySelection": {
+            "version": 1,
+            "key": "stamp/stamp-0",
+            "materialVersion": 1,
+            "comparison": "solo",
+            "seed": 713
+          },
+          "codex.gardenSeed": {
+            "id": "garden-seed-01",
+            "source": "stamp/stamp-0",
+            "version": 1,
+            "category": "歌唱性",
+            "reused": true
+          }
+        }
+      },
+      "operation": "import",
+      "params": {},
+      "locks": {
+        "range": [
+          0,
+          127
+        ],
+        "noteIds": [],
+        "regions": []
+      },
+      "contextId": null,
+      "algorithmVersion": "garden-1.0",
+      "manual": false,
+      "createdAt": 1796232635676,
+      "tags": [],
+      "notes": "",
+      "collected": false,
+      "archived": false
+    },
+    {
+      "id": "revision-mx6ejmlv-x",
+      "parents": [],
+      "name": "山丘",
+      "asset": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "garden-seed-01",
+        "title": "山丘",
+        "ppq": 960,
+        "tempoBpm": 96,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 3840,
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "第一層",
+            "patchId": "codex-wood",
+            "gain": 0.8
+          }
+        ],
+        "patches": [
+          {
+            "id": "codex-wood",
+            "name": "溫木",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.65
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.19
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.09
+                },
+                {
+                  "ratio": 4,
+                  "amplitude": 0.03
+                }
+              ],
+              "attackSec": 0.006,
+              "decaySec": 0.24,
+              "sustain": 0.13,
+              "releaseSec": 0.19,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "乾燥、輕巧的敲擊"
+              }
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "creative-713-0",
+            "trackId": "lead",
+            "startTick": 0,
+            "durationTicks": 480,
+            "pitch": 60,
+            "velocity": 0.6846687493426725,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          },
+          {
+            "id": "creative-713-1",
+            "trackId": "lead",
+            "startTick": 960,
+            "durationTicks": 240,
+            "pitch": 62,
+            "velocity": 0.761311507235514,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          },
+          {
+            "id": "creative-713-2",
+            "trackId": "lead",
+            "startTick": 1440,
+            "durationTicks": 480,
+            "pitch": 67,
+            "velocity": 0.5978930891887284,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          },
+          {
+            "id": "creative-713-3",
+            "trackId": "lead",
+            "startTick": 2400,
+            "durationTicks": 240,
+            "pitch": 62,
+            "velocity": 0.6055937635235022,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          },
+          {
+            "id": "creative-713-4",
+            "trackId": "lead",
+            "startTick": 2880,
+            "durationTicks": 480,
+            "pitch": 60,
+            "velocity": 0.6955408528726548,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          }
+        ],
+        "strokes": [],
+        "assistance": {
+          "mode": "greenhouse",
+          "pitchSnap": "scale",
+          "timeSnapTicks": 240,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ]
+        },
+        "extensions": {
+          "codex.paint": {
+            "version": 1
+          },
+          "codex.librarySelection": {
+            "version": 1,
+            "key": "stamp/stamp-0",
+            "materialVersion": 1,
+            "comparison": "solo",
+            "seed": 713
+          },
+          "codex.gardenSeed": {
+            "id": "garden-seed-01",
+            "source": "stamp/stamp-0",
+            "version": 1,
+            "category": "歌唱性",
+            "reused": true
+          }
+        }
+      },
+      "sourceSnapshot": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "garden-seed-01",
+        "title": "山丘",
+        "ppq": 960,
+        "tempoBpm": 96,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 3840,
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "第一層",
+            "patchId": "codex-wood",
+            "gain": 0.8
+          }
+        ],
+        "patches": [
+          {
+            "id": "codex-wood",
+            "name": "溫木",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.65
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.19
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.09
+                },
+                {
+                  "ratio": 4,
+                  "amplitude": 0.03
+                }
+              ],
+              "attackSec": 0.006,
+              "decaySec": 0.24,
+              "sustain": 0.13,
+              "releaseSec": 0.19,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "乾燥、輕巧的敲擊"
+              }
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "creative-713-0",
+            "trackId": "lead",
+            "startTick": 0,
+            "durationTicks": 480,
+            "pitch": 60,
+            "velocity": 0.6846687493426725,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          },
+          {
+            "id": "creative-713-1",
+            "trackId": "lead",
+            "startTick": 960,
+            "durationTicks": 240,
+            "pitch": 62,
+            "velocity": 0.761311507235514,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          },
+          {
+            "id": "creative-713-2",
+            "trackId": "lead",
+            "startTick": 1440,
+            "durationTicks": 480,
+            "pitch": 67,
+            "velocity": 0.5978930891887284,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          },
+          {
+            "id": "creative-713-3",
+            "trackId": "lead",
+            "startTick": 2400,
+            "durationTicks": 240,
+            "pitch": 62,
+            "velocity": 0.6055937635235022,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          },
+          {
+            "id": "creative-713-4",
+            "trackId": "lead",
+            "startTick": 2880,
+            "durationTicks": 480,
+            "pitch": 60,
+            "velocity": 0.6955408528726548,
+            "extensions": {
+              "codex.inspiration": {
+                "version": "1.1.0",
+                "seed": 713,
+                "template": "stamp-0",
+                "intent": "靈感"
+              }
+            }
+          }
+        ],
+        "strokes": [],
+        "assistance": {
+          "mode": "greenhouse",
+          "pitchSnap": "scale",
+          "timeSnapTicks": 240,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ]
+        },
+        "extensions": {
+          "codex.paint": {
+            "version": 1
+          },
+          "codex.librarySelection": {
+            "version": 1,
+            "key": "stamp/stamp-0",
+            "materialVersion": 1,
+            "comparison": "solo",
+            "seed": 713
+          },
+          "codex.gardenSeed": {
+            "id": "garden-seed-01",
+            "source": "stamp/stamp-0",
+            "version": 1,
+            "category": "歌唱性",
+            "reused": true
+          }
+        }
+      },
+      "operation": "import",
+      "params": {},
+      "locks": {
+        "range": [
+          0,
+          127
+        ],
+        "noteIds": [],
+        "regions": []
+      },
+      "contextId": null,
+      "algorithmVersion": "garden-1.0",
+      "manual": false,
+      "createdAt": 1796232654643,
+      "tags": [],
+      "notes": "",
+      "collected": false,
+      "archived": false
+    },
+    {
+      "id": "revision-mx6eqlhk-2",
+      "parents": [],
+      "name": "共同旋律：漂浮的金屬",
+      "asset": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "fixture-free",
+        "title": "共同旋律：漂浮的金屬",
+        "ppq": 960,
+        "tempoBpm": 96,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 7680,
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "Lead",
+            "patchId": "ref-soft",
+            "gain": 0.8
+          },
+          {
+            "id": "reply",
+            "name": "Reply",
+            "patchId": "ref-bell",
+            "gain": 0.65
+          }
+        ],
+        "patches": [
+          {
+            "id": "ref-soft",
+            "name": "Reference Soft",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.65
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.2
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.05
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.22,
+              "sustain": 0.44,
+              "releaseSec": 0.18,
+              "gain": 0.28
+            }
+          },
+          {
+            "id": "ref-bell",
+            "name": "Reference Bell",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.56
+                },
+                {
+                  "ratio": 2.4,
+                  "amplitude": 0.18
+                },
+                {
+                  "ratio": 3.1,
+                  "amplitude": 0.08
+                }
+              ],
+              "attackSec": 0.005,
+              "decaySec": 0.45,
+              "sustain": 0.15,
+              "releaseSec": 0.3,
+              "gain": 0.24
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "f1",
+            "trackId": "lead",
+            "startTick": 137,
+            "durationTicks": 1000,
+            "pitch": 60.25,
+            "velocity": 0.74,
+            "pitchCurve": [
+              {
+                "tickOffset": 0,
+                "semitones": 0
+              },
+              {
+                "tickOffset": 400,
+                "semitones": 1.35
+              },
+              {
+                "tickOffset": 1000,
+                "semitones": -0.3
+              }
+            ]
+          },
+          {
+            "id": "f2",
+            "trackId": "reply",
+            "startTick": 480,
+            "durationTicks": 843,
+            "pitch": 66.5,
+            "velocity": 0.5
+          },
+          {
+            "id": "f3",
+            "trackId": "lead",
+            "startTick": 1751,
+            "durationTicks": 1300,
+            "pitch": 58.75,
+            "velocity": 0.82,
+            "pitchCurve": [
+              {
+                "tickOffset": 0,
+                "semitones": 0.2
+              },
+              {
+                "tickOffset": 1300,
+                "semitones": 5.1
+              }
+            ]
+          },
+          {
+            "id": "f4",
+            "trackId": "lead",
+            "startTick": 5001,
+            "durationTicks": 912,
+            "pitch": 63.125,
+            "velocity": 0.56
+          }
+        ],
+        "strokes": [],
+        "assistance": {
+          "mode": "zero-gravity",
+          "pitchSnap": "off",
+          "timeSnapTicks": 0,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ]
+        },
+        "extensions": {
+          "fixture.example": {
+            "preserve": "這個未知 extension 必須原樣保留"
+          }
+        },
+        "seed": 1729
+      },
+      "sourceSnapshot": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "fixture-free",
+        "title": "共同旋律：漂浮的金屬",
+        "ppq": 960,
+        "tempoBpm": 96,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 7680,
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "Lead",
+            "patchId": "ref-soft",
+            "gain": 0.8
+          },
+          {
+            "id": "reply",
+            "name": "Reply",
+            "patchId": "ref-bell",
+            "gain": 0.65
+          }
+        ],
+        "patches": [
+          {
+            "id": "ref-soft",
+            "name": "Reference Soft",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.65
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.2
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.05
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.22,
+              "sustain": 0.44,
+              "releaseSec": 0.18,
+              "gain": 0.28
+            }
+          },
+          {
+            "id": "ref-bell",
+            "name": "Reference Bell",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.56
+                },
+                {
+                  "ratio": 2.4,
+                  "amplitude": 0.18
+                },
+                {
+                  "ratio": 3.1,
+                  "amplitude": 0.08
+                }
+              ],
+              "attackSec": 0.005,
+              "decaySec": 0.45,
+              "sustain": 0.15,
+              "releaseSec": 0.3,
+              "gain": 0.24
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "f1",
+            "trackId": "lead",
+            "startTick": 137,
+            "durationTicks": 1000,
+            "pitch": 60.25,
+            "velocity": 0.74,
+            "pitchCurve": [
+              {
+                "tickOffset": 0,
+                "semitones": 0
+              },
+              {
+                "tickOffset": 400,
+                "semitones": 1.35
+              },
+              {
+                "tickOffset": 1000,
+                "semitones": -0.3
+              }
+            ]
+          },
+          {
+            "id": "f2",
+            "trackId": "reply",
+            "startTick": 480,
+            "durationTicks": 843,
+            "pitch": 66.5,
+            "velocity": 0.5
+          },
+          {
+            "id": "f3",
+            "trackId": "lead",
+            "startTick": 1751,
+            "durationTicks": 1300,
+            "pitch": 58.75,
+            "velocity": 0.82,
+            "pitchCurve": [
+              {
+                "tickOffset": 0,
+                "semitones": 0.2
+              },
+              {
+                "tickOffset": 1300,
+                "semitones": 5.1
+              }
+            ]
+          },
+          {
+            "id": "f4",
+            "trackId": "lead",
+            "startTick": 5001,
+            "durationTicks": 912,
+            "pitch": 63.125,
+            "velocity": 0.56
+          }
+        ],
+        "strokes": [],
+        "assistance": {
+          "mode": "zero-gravity",
+          "pitchSnap": "off",
+          "timeSnapTicks": 0,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ]
+        },
+        "extensions": {
+          "fixture.example": {
+            "preserve": "這個未知 extension 必須原樣保留"
+          }
+        },
+        "seed": 1729
+      },
+      "operation": "import",
+      "params": {},
+      "locks": {
+        "range": [
+          0,
+          127
+        ],
+        "noteIds": [],
+        "regions": []
+      },
+      "contextId": null,
+      "algorithmVersion": "garden-1.0",
+      "manual": false,
+      "createdAt": 1796232979785,
+      "tags": [],
+      "notes": "",
+      "collected": false,
+      "archived": false
+    },
+    {
+      "id": "revision-mx6evups-4",
+      "parents": [
+        "revision-mx6eqlhk-2",
+        "revision-mx6ej7z0-h"
+      ],
+      "name": "共同旋律：漂浮的金屬 × 山丘",
+      "asset": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "garden-asset-mx6evups-5",
+        "title": "共同旋律：漂浮的金屬 × 山丘",
+        "ppq": 960,
+        "tempoBpm": 96,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 7680,
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "Lead",
+            "patchId": "ref-soft",
+            "gain": 0.8
+          },
+          {
+            "id": "reply",
+            "name": "Reply",
+            "patchId": "ref-bell",
+            "gain": 0.65
+          }
+        ],
+        "patches": [
+          {
+            "id": "ref-soft",
+            "name": "Reference Soft",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.65
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.2
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.05
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.22,
+              "sustain": 0.44,
+              "releaseSec": 0.18,
+              "gain": 0.28
+            }
+          },
+          {
+            "id": "ref-bell",
+            "name": "Reference Bell",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.56
+                },
+                {
+                  "ratio": 2.4,
+                  "amplitude": 0.18
+                },
+                {
+                  "ratio": 3.1,
+                  "amplitude": 0.08
+                }
+              ],
+              "attackSec": 0.005,
+              "decaySec": 0.45,
+              "sustain": 0.15,
+              "releaseSec": 0.3,
+              "gain": 0.24
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "f1",
+            "trackId": "lead",
+            "startTick": 137,
+            "durationTicks": 1000,
+            "pitch": 60.25,
+            "velocity": 0.74,
+            "pitchCurve": [
+              {
+                "tickOffset": 0,
+                "semitones": 0
+              },
+              {
+                "tickOffset": 400,
+                "semitones": 1.35
+              },
+              {
+                "tickOffset": 1000,
+                "semitones": -0.3
+              }
+            ]
+          },
+          {
+            "id": "f2",
+            "trackId": "reply",
+            "startTick": 480,
+            "durationTicks": 843,
+            "pitch": 62,
+            "velocity": 0.5
+          },
+          {
+            "id": "f3",
+            "trackId": "lead",
+            "startTick": 1751,
+            "durationTicks": 1300,
+            "pitch": 67,
+            "velocity": 0.82,
+            "pitchCurve": [
+              {
+                "tickOffset": 0,
+                "semitones": 0.2
+              },
+              {
+                "tickOffset": 1300,
+                "semitones": 5.1
+              }
+            ]
+          },
+          {
+            "id": "f4",
+            "trackId": "lead",
+            "startTick": 5001,
+            "durationTicks": 912,
+            "pitch": 62,
+            "velocity": 0.56
+          }
+        ],
+        "strokes": [],
+        "assistance": {
+          "mode": "zero-gravity",
+          "pitchSnap": "off",
+          "timeSnapTicks": 0,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ]
+        },
+        "extensions": {
+          "fixture.example": {
+            "preserve": "這個未知 extension 必須原樣保留"
+          }
+        },
+        "seed": 1729
+      },
+      "sourceSnapshot": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "fixture-free",
+        "title": "共同旋律：漂浮的金屬 × 山丘",
+        "ppq": 960,
+        "tempoBpm": 96,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 7680,
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "Lead",
+            "patchId": "ref-soft",
+            "gain": 0.8
+          },
+          {
+            "id": "reply",
+            "name": "Reply",
+            "patchId": "ref-bell",
+            "gain": 0.65
+          }
+        ],
+        "patches": [
+          {
+            "id": "ref-soft",
+            "name": "Reference Soft",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.65
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.2
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.05
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.22,
+              "sustain": 0.44,
+              "releaseSec": 0.18,
+              "gain": 0.28
+            }
+          },
+          {
+            "id": "ref-bell",
+            "name": "Reference Bell",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.56
+                },
+                {
+                  "ratio": 2.4,
+                  "amplitude": 0.18
+                },
+                {
+                  "ratio": 3.1,
+                  "amplitude": 0.08
+                }
+              ],
+              "attackSec": 0.005,
+              "decaySec": 0.45,
+              "sustain": 0.15,
+              "releaseSec": 0.3,
+              "gain": 0.24
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "f1",
+            "trackId": "lead",
+            "startTick": 137,
+            "durationTicks": 1000,
+            "pitch": 60.25,
+            "velocity": 0.74,
+            "pitchCurve": [
+              {
+                "tickOffset": 0,
+                "semitones": 0
+              },
+              {
+                "tickOffset": 400,
+                "semitones": 1.35
+              },
+              {
+                "tickOffset": 1000,
+                "semitones": -0.3
+              }
+            ]
+          },
+          {
+            "id": "f2",
+            "trackId": "reply",
+            "startTick": 480,
+            "durationTicks": 843,
+            "pitch": 62,
+            "velocity": 0.5
+          },
+          {
+            "id": "f3",
+            "trackId": "lead",
+            "startTick": 1751,
+            "durationTicks": 1300,
+            "pitch": 67,
+            "velocity": 0.82,
+            "pitchCurve": [
+              {
+                "tickOffset": 0,
+                "semitones": 0.2
+              },
+              {
+                "tickOffset": 1300,
+                "semitones": 5.1
+              }
+            ]
+          },
+          {
+            "id": "f4",
+            "trackId": "lead",
+            "startTick": 5001,
+            "durationTicks": 912,
+            "pitch": 62,
+            "velocity": 0.56
+          }
+        ],
+        "strokes": [],
+        "assistance": {
+          "mode": "zero-gravity",
+          "pitchSnap": "off",
+          "timeSnapTicks": 0,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ]
+        },
+        "extensions": {
+          "fixture.example": {
+            "preserve": "這個未知 extension 必須原樣保留"
+          }
+        },
+        "seed": 1729
+      },
+      "operation": "cross-rhythm",
+      "params": {
+        "donorId": "revision-mx6ej7z0-h",
+        "mapping": "音數不同時循環B的序列；共同拍數跟隨A速度，未改原親代"
+      },
+      "locks": {
+        "range": [
+          0,
+          127
+        ],
+        "noteIds": [
+          "f1"
+        ],
+        "regions": []
+      },
+      "contextId": null,
+      "algorithmVersion": "garden-1.0",
+      "manual": false,
+      "createdAt": 1796233225024,
+      "tags": [],
+      "notes": "",
+      "collected": false,
+      "archived": false
+    },
+    {
+      "id": "revision-mx6ew1se-7",
+      "parents": [
+        "revision-mx6evups-4"
+      ],
+      "name": "共同旋律：漂浮的金屬 × 山丘・手改",
+      "asset": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "garden-asset-mx6ew1se-8",
+        "title": "共同旋律：漂浮的金屬 × 山丘・手改",
+        "ppq": 960,
+        "tempoBpm": 96,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 15360,
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "Lead",
+            "patchId": "ref-soft",
+            "gain": 0.8
+          },
+          {
+            "id": "reply",
+            "name": "Reply",
+            "patchId": "ref-bell",
+            "gain": 0.65
+          }
+        ],
+        "patches": [
+          {
+            "id": "ref-soft",
+            "name": "Reference Soft",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.65
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.2
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.05
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.22,
+              "sustain": 0.44,
+              "releaseSec": 0.18,
+              "gain": 0.28
+            }
+          },
+          {
+            "id": "ref-bell",
+            "name": "Reference Bell",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.56
+                },
+                {
+                  "ratio": 2.4,
+                  "amplitude": 0.18
+                },
+                {
+                  "ratio": 3.1,
+                  "amplitude": 0.08
+                }
+              ],
+              "attackSec": 0.005,
+              "decaySec": 0.45,
+              "sustain": 0.15,
+              "releaseSec": 0.3,
+              "gain": 0.24
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "f1",
+            "trackId": "lead",
+            "startTick": 137,
+            "durationTicks": 1000,
+            "pitch": 60.25,
+            "velocity": 0.74,
+            "pitchCurve": [
+              {
+                "tickOffset": 0,
+                "semitones": 0
+              },
+              {
+                "tickOffset": 400,
+                "semitones": 1.35
+              },
+              {
+                "tickOffset": 1000,
+                "semitones": -0.3
+              }
+            ]
+          },
+          {
+            "id": "f2",
+            "trackId": "reply",
+            "startTick": 480,
+            "durationTicks": 843,
+            "pitch": 62,
+            "velocity": 0.5
+          },
+          {
+            "id": "f3",
+            "trackId": "lead",
+            "startTick": 1751,
+            "durationTicks": 1300,
+            "pitch": 67,
+            "velocity": 0.82,
+            "pitchCurve": [
+              {
+                "tickOffset": 0,
+                "semitones": 0.2
+              },
+              {
+                "tickOffset": 1300,
+                "semitones": 5.1
+              }
+            ]
+          },
+          {
+            "id": "f4",
+            "trackId": "lead",
+            "startTick": 5001,
+            "durationTicks": 912,
+            "pitch": 62,
+            "velocity": 0.56
+          },
+          {
+            "id": "hand-note-mx6ew1dz-6",
+            "trackId": "lead",
+            "startTick": 7920,
+            "durationTicks": 480,
+            "pitch": 61,
+            "velocity": 0.7
+          }
+        ],
+        "strokes": [],
+        "assistance": {
+          "mode": "zero-gravity",
+          "pitchSnap": "off",
+          "timeSnapTicks": 0,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ]
+        },
+        "extensions": {
+          "fixture.example": {
+            "preserve": "這個未知 extension 必須原樣保留"
+          }
+        },
+        "seed": 1729
+      },
+      "sourceSnapshot": {
+        "format": "wild-music",
+        "version": "0.1.0",
+        "kind": "melody",
+        "id": "fixture-free",
+        "title": "共同旋律：漂浮的金屬 × 山丘",
+        "ppq": 960,
+        "tempoBpm": 96,
+        "meter": [
+          4,
+          4
+        ],
+        "lengthTicks": 7680,
+        "tracks": [
+          {
+            "id": "lead",
+            "name": "Lead",
+            "patchId": "ref-soft",
+            "gain": 0.8
+          },
+          {
+            "id": "reply",
+            "name": "Reply",
+            "patchId": "ref-bell",
+            "gain": 0.65
+          }
+        ],
+        "patches": [
+          {
+            "id": "ref-soft",
+            "name": "Reference Soft",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.65
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.2
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.05
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.22,
+              "sustain": 0.44,
+              "releaseSec": 0.18,
+              "gain": 0.28
+            }
+          },
+          {
+            "id": "ref-bell",
+            "name": "Reference Bell",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.56
+                },
+                {
+                  "ratio": 2.4,
+                  "amplitude": 0.18
+                },
+                {
+                  "ratio": 3.1,
+                  "amplitude": 0.08
+                }
+              ],
+              "attackSec": 0.005,
+              "decaySec": 0.45,
+              "sustain": 0.15,
+              "releaseSec": 0.3,
+              "gain": 0.24
+            }
+          }
+        ],
+        "notes": [
+          {
+            "id": "f1",
+            "trackId": "lead",
+            "startTick": 137,
+            "durationTicks": 1000,
+            "pitch": 60.25,
+            "velocity": 0.74,
+            "pitchCurve": [
+              {
+                "tickOffset": 0,
+                "semitones": 0
+              },
+              {
+                "tickOffset": 400,
+                "semitones": 1.35
+              },
+              {
+                "tickOffset": 1000,
+                "semitones": -0.3
+              }
+            ]
+          },
+          {
+            "id": "f2",
+            "trackId": "reply",
+            "startTick": 480,
+            "durationTicks": 843,
+            "pitch": 62,
+            "velocity": 0.5
+          },
+          {
+            "id": "f3",
+            "trackId": "lead",
+            "startTick": 1751,
+            "durationTicks": 1300,
+            "pitch": 67,
+            "velocity": 0.82,
+            "pitchCurve": [
+              {
+                "tickOffset": 0,
+                "semitones": 0.2
+              },
+              {
+                "tickOffset": 1300,
+                "semitones": 5.1
+              }
+            ]
+          },
+          {
+            "id": "f4",
+            "trackId": "lead",
+            "startTick": 5001,
+            "durationTicks": 912,
+            "pitch": 62,
+            "velocity": 0.56
+          }
+        ],
+        "strokes": [],
+        "assistance": {
+          "mode": "zero-gravity",
+          "pitchSnap": "off",
+          "timeSnapTicks": 0,
+          "rootPitchClass": 0,
+          "scaleIntervals": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ]
+        },
+        "extensions": {
+          "fixture.example": {
+            "preserve": "這個未知 extension 必須原樣保留"
+          }
+        },
+        "seed": 1729
+      },
+      "operation": "hand-gym-inner",
+      "params": {
+        "source": "revision-mx6evups-4"
+      },
+      "locks": {
+        "range": [
+          0,
+          127
+        ],
+        "noteIds": [
+          "f1"
+        ],
+        "regions": []
+      },
+      "contextId": null,
+      "algorithmVersion": "garden-1.0",
+      "manual": true,
+      "createdAt": 1796233234190,
+      "tags": [],
+      "notes": "",
+      "collected": false,
+      "archived": false
+    }
+  ],
+  "selectedId": "revision-mx6ew1se-7",
+  "environments": [],
+  "environmentId": null,
+  "journeys": [],
+  "wizard": {
+    "step": 1,
+    "path": "empty"
+  },
+  "locks": {
+    "range": [
+      0,
+      127
+    ],
+    "noteIds": [
+      "f1"
+    ],
+    "regions": []
+  },
+  "freedom": "greenhouse",
+  "guide": "flow",
+  "notes": "",
+  "createdAt": 1796232623247
+}

@@ -1,0 +1,131 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "garden-seed-reference",
+  "title": "Garden seed reference・更有舞步",
+  "ppq": 960,
+  "tempoBpm": 100,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 7680,
+  "tracks": [
+    {
+      "id": "garden-lead",
+      "name": "Lead",
+      "patchId": "garden-reference-patch",
+      "gain": 0.8
+    }
+  ],
+  "patches": [
+    {
+      "id": "garden-reference-patch",
+      "name": "Garden reference portable",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.7
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.2
+          }
+        ],
+        "attackSec": 0.02,
+        "decaySec": 0.1,
+        "sustain": 0.7,
+        "releaseSec": 0.15,
+        "gain": 0.65
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "g1",
+      "trackId": "garden-lead",
+      "startTick": 180,
+      "durationTicks": 346,
+      "pitch": 60,
+      "velocity": 0.7776000000000001
+    },
+    {
+      "id": "g2",
+      "trackId": "garden-lead",
+      "startTick": 1080,
+      "durationTicks": 518,
+      "pitch": 64,
+      "velocity": 0.615
+    },
+    {
+      "id": "g3",
+      "trackId": "garden-lead",
+      "startTick": 1920,
+      "durationTicks": 259,
+      "pitch": 67,
+      "velocity": 0.7020000000000001
+    },
+    {
+      "id": "g4",
+      "trackId": "garden-lead",
+      "startTick": 2580,
+      "durationTicks": 432,
+      "pitch": 65,
+      "velocity": 0.5549999999999999
+    },
+    {
+      "id": "g5",
+      "trackId": "garden-lead",
+      "startTick": 3780,
+      "durationTicks": 518,
+      "pitch": 64,
+      "velocity": 0.8424
+    },
+    {
+      "id": "g6",
+      "trackId": "garden-lead",
+      "startTick": 4920,
+      "durationTicks": 346,
+      "pitch": 62,
+      "velocity": 0.51
+    },
+    {
+      "id": "g7",
+      "trackId": "garden-lead",
+      "startTick": 5460,
+      "durationTicks": 691,
+      "pitch": 60,
+      "velocity": 0.8640000000000001
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "test.garden": {
+      "preserveMe": [
+        "seed",
+        7
+      ]
+    },
+    "codex.gardenOperation": {
+      "operation": "dance",
+      "amount": "unknown",
+      "seed": 714,
+      "algorithm": "garden-1.0"
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import {installGardenBridge} from './garden/bridge-ui.mjs';
 import {installRhythmBridge} from './rhythm/bridge-ui.mjs';
 import {installCurator} from './library/curator.mjs';
 import {entryAsset,stampInto} from './library/catalog.mjs';
@@ -260,3 +261,5 @@ installCurator({schema,base:'./',host:document.querySelector('.topbar nav'),noti
 await installRhythmBridge({host:document.querySelector('#groove-panel')??document.querySelector('.topbar nav'),target:'01',base:'./',get:()=>({groove:asset.extensions?.['codex.groove'],backing:clone(asset)}),set:groove=>{const a=clone(asset);(a.extensions??={})['codex.groove']=groove;commit(a);},notify:message,persist});
 
 const rhythmMelodyTicket=new URL(location.href).searchParams.get('rhythmMelody');if(rhythmMelodyTicket)try{const incoming=await receiveAsset(rhythmMelodyTicket,'rhythm-melody-01');validateAsset(incoming,schema);const box=modal('節奏長出的旋律',incoming.notes.length+' 個可編輯音符。保留原始離格起音；原作品先保存。');action(box,'另開並接著畫',async()=>{await replace(incoming);closeModal();},'dark');action(box,'取消',closeModal);window.history.replaceState(null,'',location.pathname+location.hash);}catch(e){message(e.message+'；也可匯入 WMF。');}
+
+await installGardenBridge({host:document.querySelector('.topbar nav'),get:()=>asset,set:commit,replace,persist,notify:message,schema,target:'01',base:'./',selected:()=>selected});

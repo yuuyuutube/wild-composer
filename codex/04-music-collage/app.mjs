@@ -1,3 +1,4 @@
+import {installCollageGarden} from './garden.mjs';
 import {installCollageRhythm} from './rhythm.mjs';
 import {installAdvanced} from './advanced-ui.mjs';
 import {scaleSourceSeconds,allInstancesChoice} from './advanced.mjs';
@@ -136,3 +137,5 @@ try{db=await S.openStore();const saved=await S.last(db);if(saved){M.validateProj
 render();frame();const query=new URL(location.href).searchParams;if(query.get('handoff')||query.get('return')){try{const a=await receiveAsset(query.get('return')??query.get('handoff'),'collage');validateAsset(a,schema);if(query.get('return')||returnInfo(a)){const meta=returnInfo(a);if(meta&&db&&meta.projectId!==project.id){const original=await S.run(db,'projects','readonly',s=>s.get(meta.projectId));if(original){M.validateProject(original,schema);await replace(original);}}returnDialog(a);}else previewImport(a,'01／02 快速傳遞');window.history.replaceState(null,'',location.pathname+location.hash);}catch(e){notify(e.message+'；請改用 WMF 檔案匯入。');}}
 
 await installCollageRhythm({host:document.querySelector('header nav'),get:()=>project,selected:()=>selected,commit,dialog,close:closeDialog,play,notify,save:persist,restore:async id=>{const original=await S.run(db,'projects','readonly',s=>s.get(id));if(!original)throw Error('找不到原作品，請手動選段落');await replace(original);}});
+
+await installCollageGarden({host:document.querySelector('header nav'),get:()=>project,selected:()=>selected,save:persist,commit,dialog,close:closeDialog,notify,schema,playAsset:a=>play(blockProject(M.makeBlock(a))),restore:async id=>{const original=await S.run(db,'projects','readonly',s=>s.get(id));if(!original)throw Error('找不到原作品，請手動匯入新積木');await replace(original);}});
