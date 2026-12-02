@@ -1,6 +1,8 @@
+import {newSwatches} from '../src/library/harmonies.mjs';
+import {performancePrograms,performProgram} from '../src/library/sound.mjs';
 import {validateBlueprintState} from './blueprint-validation.mjs';
 import {writeContext,CONTEXT_KEY} from '../src/harmony-bridge.mjs';
-import {blank,clone,uid,clamp,random,curveAt,presets,sliceNote} from '../src/domain.mjs';
+import {blank,clone,uid,clamp,random,curveAt,allPresets as presets,sliceNote} from '../src/domain.mjs';
 import {validateAsset} from '../src/validation.mjs';
 
 export const groups=['精選','光與空氣','溫柔與記憶','夢境與曖昧','張力與異色','安定與留白','私人收藏'];
@@ -14,6 +16,7 @@ const recipes=[
 export const swatches=recipes.map(([name,intervals,group,color,hint],i)=>({id:`swatch-${i}`,name,intervals,group:groups[group],color,hint,anchor:48}));
 export const featured=[0,5,7,8,10,12,15,20,21,23];
 export const performances=[['held','平塗','一起發聲，留下尾韻'],['flow','雨落','低處到高處依序浮現'],['ripple','漣漪','輕重交錯的重複'],['alternate','搖擺','低音與上方交替'],['space','留白','只在幾處留下顏色'],['breath','呼吸','緩慢進入、逐步離開'],['cut','切光','短促與切分的光點']];
+export const allSwatches=[...swatches,...newSwatches],allPerformances=[...performances,...performancePrograms.map(p=>[p.id,p.name,p.description])];
 export const defaults={spread:'close',density:'original',inversion:0,bassOn:true,bassPitch:36,bassGain:.25,gain:.44,velocity:.59,patchId:'codex-amber',performance:'held'};
 export function newProject(source=blank('尚未放入旋律')){
  return {format:'codex-harmony-project',version:1,id:uid('harmony'),title:'未命名的配色',source:clone(source),regions:[],selectedTick:0,mode:source.assistance?.mode==='zero-gravity'?'zero':source.assistance?.mode??'greenhouse',magnet:true,pitchSnap:source.assistance?.pitchSnap==='chromatic'?'chromatic':'off',timeSnapTicks:source.assistance?.timeSnapTicks??240,seed:137,groove:null,versions:[],privateSwatches:[]};
@@ -32,7 +35,8 @@ export function materialize({startTick=0,durationTicks=3840,pitches=[],settings=
  const add=(pitch,tick,duration,velocity,role)=>{if(tick>=durationTicks||duration<=0)return;notes.push({id:`${id}-n${serial++}`,role,startTick:startTick+tick,durationTicks:Math.max(1,Math.min(Math.round(duration),durationTicks-tick)),pitch,velocity:clamp(velocity,.01,1)});};
  const v=s.velocity/Math.sqrt(Math.max(1,upper.length)/3),bass=s.bassOn&&upper.length;
  const chord=(t,d,f=1)=>upper.forEach(p=>add(p,t,d,v*f,'upper'));
- if(s.performance==='held'||s.performance==='breath'){chord(0,durationTicks*(s.performance==='breath'?.82:.94),s.performance==='breath'?.78:1);if(bass)add(s.bassPitch,0,durationTicks*.9,v*.86,'bass');}
+ if(performProgram(s.performance,upper,s.bassPitch,bass,durationTicks,add,v)){}
+ else if(s.performance==='held'||s.performance==='breath'){chord(0,durationTicks*(s.performance==='breath'?.82:.94),s.performance==='breath'?.78:1);if(bass)add(s.bassPitch,0,durationTicks*.9,v*.86,'bass');}
  else if(s.performance==='flow'){for(let t=0;t<durationTicks;t+=480){if(upper.length)add(upper[(t/480)%upper.length],t,Math.min(1100,durationTicks-t),v*(t%960?.9:1),'upper');}if(bass)add(s.bassPitch,0,durationTicks*.85,v*.8,'bass');}
  else if(s.performance==='ripple'){for(let t=0;t<durationTicks;t+=960)chord(t,690,t%1920?.76:1);if(bass)for(let t=0;t<durationTicks;t+=1920)add(s.bassPitch,t,1536,v*.8,'bass');}
  else if(s.performance==='alternate'){for(let t=0;t<durationTicks;t+=1920){if(bass)add(s.bassPitch,t,840,v*.9,'bass');chord(t+960,720,.86);}}

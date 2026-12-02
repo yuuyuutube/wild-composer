@@ -1,5 +1,6 @@
+import {newStamps,newStrategies,newSketches,strategyPattern} from './library/melodies.mjs';
 import {guidePitch,settings as harmonySettings,contextAt} from './harmony-context.mjs';
-import {clone,clamp,snapPitch,random,eraseRange,presets} from './domain.mjs';
+import {clone,clamp,snapPitch,random,eraseRange,allPresets as presets} from './domain.mjs';
 export const VERSION='1.1.0';
 export const characters=['小跳步','嘆息','仰望','徘徊','水波','猶豫','奔跑','墜落','呼吸','未完待續'];
 const contours=[[0,1,0,2,1,3],[3,2,1,0],[0,1,3,4],[0,1,0,-1,0],[0,2,3,2,0,-1],[0,1,0,2],[0,1,2,1,3,4,3,5],[4,3,0,-2],[0,1,0],[0,2,1,3]];
@@ -12,11 +13,12 @@ const defs=[
 ];
 export const stamps=defs.map(([role,name,pitches,times],i)=>({id:`stamp-${i}`,role,name,pitches,times,lengthTicks:3840}));
 export const sketches=[['一問一答','提出一句','留白','回應','停留'],['小小旅程','出發','探索','轉折','回到動機'],['層層堆疊','單一主角','加入背景','輕放裝飾','一起呼吸'],['無限循環','動機','重複','改一點','接回開頭'],['逐漸甦醒','安靜','短音','加入律動','展開'],['暴風雨','平靜','聚集','密集','再留白'],['捉迷藏','主角','回答','主角','回答'],['留白練習','短句','留白','一個音','留白']];
+export const allStamps=[...stamps,...newStamps],allCharacters=[...characters,...newStrategies.map(s=>s.name)],allSketches=[...sketches,...newSketches.map(s=>[s.name,...s.labels])];
 export const fingerprint=a=>JSON.stringify(a);
 function degree(p,d,a){if(a.pitchSnap!=='scale')return snapPitch(p+d*2,a);const allowed=Array.from({length:128},(_,i)=>i).filter(i=>a.scaleIntervals.includes(((i-a.rootPitchClass)%12+12)%12));const base=snapPitch(p,a);return allowed[clamp(allowed.indexOf(base)+d,0,allowed.length-1)];}
 export function candidate(asset,{seed=1,character=0,stamp=null,startTick=0,lengthTicks=3840,anchor=60,trackId=asset.tracks[0].id,magnet=true,role='主角',patchId=null,velocity=1,intent='靈感',reference=[],harmony=true}={}){
  if(!Number.isFinite(lengthTicks)||lengthTicks<240||!Number.isFinite(startTick)||startTick<0||startTick+lengthTicks>asset.lengthTicks)throw Error('這裡放不下完整樂句：請縮短、往前移，或先延長畫布。');
- const rnd=random(seed),template=stamp||{id:`dice-${character}`,pitches:contours[character],times:rhythms[character],role,lengthTicks:3840};role=template.role;
+ const rnd=random(seed),template=stamp||(character>=characters.length?strategyPattern(character-characters.length,seed,reference):null)||{id:`dice-${character}`,pitches:contours[character],times:rhythms[character],role,lengthTicks:3840};role=template.role;
  let track=asset.tracks.find(t=>t.id===trackId)||asset.tracks[0],newTrack=null;
  if(role==='背景'||role==='裝飾'){const name=role==='背景'?'背景':'裝飾';track=asset.tracks.find(t=>t.name===name);if(!track){if(asset.tracks.length>=128)throw Error('聲部已滿，請改用既有圖層。');newTrack={id:`creative-${role}-${seed}`,name,patchId:patchId||(role==='背景'?'codex-mist':'codex-glass'),gain:.65};track=newTrack;}}
  const chosenPatch=patchId||track.patchId;
@@ -25,14 +27,14 @@ export function candidate(asset,{seed=1,character=0,stamp=null,startTick=0,lengt
  const factor=lengthTicks/(template.lengthTicks||3840),snap=asset.assistance.timeSnapTicks;
  let start=snap?Math.round(startTick/snap)*snap:startTick;if(start+lengthTicks>asset.lengthTicks)start=startTick;
  let notes=template.pitches.map((d,i)=>{
-  let pos=Math.round(template.times[i]*factor),dur=Math.round(Math.min(720,(template.times[i+1]??3840)-template.times[i])*.72*factor);
+  let pos=Math.round(template.times[i]*factor),dur=Math.round((template.durations?.[i]??Math.min(720,(template.times[i+1]??template.lengthTicks??3840)-template.times[i])*.72)*factor);
   if(template.name==='地平線')dur=Math.round(2880*factor);
   if(template.name==='句點'&&i===1)dur=Math.round(1440*factor);
   if(role==='裝飾')dur=Math.min(dur,Math.round(240*factor));
-  if(!stamp){if(i===template.pitches.length-1)d+=(seed%3)-1;if(i%2&&seed%2){pos+=120;if(snap)pos=Math.round(pos/snap)*snap;pos=Math.min(pos,lengthTicks-1);}}
+  if(!stamp&&character<characters.length){if(i===template.pitches.length-1)d+=(seed%3)-1;if(i%2&&seed%2){pos+=120;if(snap)pos=Math.round(pos/snap)*snap;pos=Math.min(pos,lengthTicks-1);}}
   if(snap){pos=Math.min(lengthTicks-1,Math.round(pos/snap)*snap);dur=Math.max(1,Math.round(dur/snap)*snap);}
   let p=degree(base,d,asset.assistance);if(asset.assistance.pitchSnap==='off')p+=.15+(rnd()-.5)*.3;
-  return {id:`creative-${seed}-${i}`,trackId:track.id,startTick:start+pos,durationTicks:Math.max(1,Math.min(dur,lengthTicks-pos)),pitch:clamp(p,1,126),velocity:clamp((role==='背景'?.45:role==='裝飾'?.38:.7)*(template.name==='漣漪'?(.8**i):(.85+rnd()*.25))*velocity,0,1),extensions:{'codex.inspiration':{version:VERSION,seed,template:template.id,intent}}};
+  return {id:`creative-${seed}-${i}`,trackId:track.id,startTick:start+pos,durationTicks:Math.max(1,Math.min(dur,lengthTicks-pos)),pitch:clamp(p,1,126),velocity:clamp((role==='背景'?.45:role==='裝飾'?.38:.7)*(template.velocities?.[i]??(template.name==='漣漪'?(.8**i):(.85+rnd()*.25)))*velocity,0,1),extensions:{'codex.inspiration':{version:VERSION,seed,template:template.id,intent,...(template.id.startsWith('l01-')?{materialVersion:1}:{} )}}};
  });
  if(intent!=='靈感'){
   if(!reference.length)throw Error('先選取一段旋律，才能接續、回應、裝飾或變奏。');

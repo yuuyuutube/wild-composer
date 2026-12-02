@@ -60,7 +60,7 @@ export function renderAsync(asset,options={},signal) {
  });
 }
 export class AudioEngine {
- constructor(onState=()=>{}){this.onState=onState;this.sources=new Set();this.auditions=new Set();this.playing=false;this.positionTick=0;this.token=0;this.volume=1;this.loop=false;this.metro=false;this.metroGain=.12;this.scheduled=0;this.maxSources=0;}
+ constructor(onState=()=>{},renderer=renderAsync){this.renderer=renderer;this.onState=onState;this.sources=new Set();this.auditions=new Set();this.playing=false;this.positionTick=0;this.token=0;this.volume=1;this.loop=false;this.metro=false;this.metroGain=.12;this.scheduled=0;this.maxSources=0;}
  async unlock(){
   if(!this.ctx){const AC=globalThis.AudioContext||globalThis.webkitAudioContext;if(!AC)throw Error('此瀏覽器不支援 Web Audio');this.ctx=new AC();this.master=this.ctx.createGain();this.master.gain.value=this.volume;this.master.connect(this.ctx.destination);this.ctx.onstatechange=()=>{if(this.ctx.state!=='running'&&this.playing){this.pause();this.onState('音訊已暫停，請重新按播放');}};}
   await this.ctx.resume();if(this.ctx.state!=='running')throw Error('請按「啟用聲音」後再試一次');
@@ -70,14 +70,14 @@ export class AudioEngine {
  async play(asset,{from=0,to=asset.lengthTicks,loop=false,grooveOnly=false}={}) {
   this.stop(false);const token=++this.token;await this.unlock();if(token!==this.token)return;
   this.onState('正在準備聲音…');this.renderController=new AbortController();let rendered;
-  try{rendered=await renderAsync(grooveOnly?{...asset,notes:[]}:asset,{startTick:from,endTick:to,includeGroove:true},this.renderController.signal);}catch(e){if(e.name==='AbortError')return;throw e;}if(token!==this.token)return;this.renderController=null;
+  try{rendered=await this.renderer(grooveOnly?{...asset,notes:[]}:asset,{startTick:from,endTick:to,includeGroove:true},this.renderController.signal);}catch(e){if(e.name==='AbortError')return;throw e;}if(token!==this.token)return;this.renderController=null;
   this.grooveOnly=grooveOnly;this.asset=clone(asset);this.start=from;this.end=to;this.loop=loop;this.positionTick=from;
   this.buffer=this.ctx.createBuffer(1,rendered.samples.length,rendered.rate);this.buffer.copyToChannel(rendered.samples,0);
   this.started=this.ctx.currentTime+.04;this.nextCycle=this.started;this.cycleSeconds=ticksToSeconds(to-from,asset.tempoBpm);this.nextBeat=from;
   this.playing=true;this.schedule();this.timer=setInterval(()=>this.schedule(),25);this.onState('播放中');
  }
  async update(asset){
-  if(!this.playing)return;const token=this.token,rev=this.updateRevision=(this.updateRevision||0)+1;this.updateController?.abort();this.updateController=new AbortController();let rendered;try{rendered=await renderAsync(this.grooveOnly?{...asset,notes:[]}:asset,{startTick:this.start,endTick:this.end,includeGroove:true},this.updateController.signal);}catch(e){if(e.name==='AbortError')return;throw e;}if(!this.playing||token!==this.token||rev!==this.updateRevision)return;const b=this.ctx.createBuffer(1,rendered.samples.length,rendered.rate);b.copyToChannel(rendered.samples,0);this.buffer=b;this.asset=clone(asset);
+  if(!this.playing)return;const token=this.token,rev=this.updateRevision=(this.updateRevision||0)+1;this.updateController?.abort();this.updateController=new AbortController();let rendered;try{rendered=await this.renderer(this.grooveOnly?{...asset,notes:[]}:asset,{startTick:this.start,endTick:this.end,includeGroove:true},this.updateController.signal);}catch(e){if(e.name==='AbortError')return;throw e;}if(!this.playing||token!==this.token||rev!==this.updateRevision)return;const b=this.ctx.createBuffer(1,rendered.samples.length,rendered.rate);b.copyToChannel(rendered.samples,0);this.buffer=b;this.asset=clone(asset);
  }
  schedule(){
   if(!this.playing)return;const now=this.ctx.currentTime;

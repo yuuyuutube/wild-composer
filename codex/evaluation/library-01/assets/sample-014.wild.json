@@ -1,0 +1,212 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "work-mx6awaoe-11b",
+  "title": "琥珀號角",
+  "ppq": 960,
+  "tempoBpm": 96,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "第一層",
+      "patchId": "l01-amber-horn",
+      "gain": 0.7
+    }
+  ],
+  "patches": [
+    {
+      "id": "l01-amber-horn",
+      "name": "琥珀號角",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.43
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.23
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.15
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.1
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.055
+          },
+          {
+            "ratio": 6,
+            "amplitude": 0.035
+          }
+        ],
+        "attackSec": 0.08,
+        "decaySec": 0.36,
+        "sustain": 0.64,
+        "releaseSec": 0.3,
+        "gain": 0.67
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "銅色的原創合成音色；清楚起音、泛音逐漸收回"
+        },
+        "codex.library": {
+          "version": 1,
+          "batch": 2,
+          "family": "銅色",
+          "style": "合成器樂",
+          "use": "音色",
+          "moods": [
+            "清楚"
+          ],
+          "range": [
+            48,
+            88
+          ],
+          "tempoRange": [
+            50,
+            150
+          ],
+          "expression": "linear velocity amplitude; fixed authored spectrum and ADSR; portable synthetic instrument",
+          "variantOf": null,
+          "license": "CC0-1.0",
+          "origin": "original synthesis design; no external recordings"
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "listen-0-0",
+      "trackId": "lead",
+      "startTick": 0,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.58
+    },
+    {
+      "id": "listen-0-1",
+      "trackId": "lead",
+      "startTick": 1440,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.58
+    },
+    {
+      "id": "listen-0-2",
+      "trackId": "lead",
+      "startTick": 2880,
+      "durationTicks": 600,
+      "pitch": 64,
+      "velocity": 0.58
+    },
+    {
+      "id": "listen-1-0",
+      "trackId": "lead",
+      "startTick": 3840,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.58
+    },
+    {
+      "id": "listen-1-1",
+      "trackId": "lead",
+      "startTick": 5280,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.58
+    },
+    {
+      "id": "listen-1-2",
+      "trackId": "lead",
+      "startTick": 6720,
+      "durationTicks": 600,
+      "pitch": 57,
+      "velocity": 0.58
+    },
+    {
+      "id": "listen-2-0",
+      "trackId": "lead",
+      "startTick": 7680,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.58
+    },
+    {
+      "id": "listen-2-1",
+      "trackId": "lead",
+      "startTick": 9120,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.58
+    },
+    {
+      "id": "listen-2-2",
+      "trackId": "lead",
+      "startTick": 10560,
+      "durationTicks": 600,
+      "pitch": 65,
+      "velocity": 0.58
+    },
+    {
+      "id": "listen-3-0",
+      "trackId": "lead",
+      "startTick": 11520,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.58
+    },
+    {
+      "id": "listen-3-1",
+      "trackId": "lead",
+      "startTick": 12960,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.58
+    },
+    {
+      "id": "listen-3-2",
+      "trackId": "lead",
+      "startTick": 14400,
+      "durationTicks": 600,
+      "pitch": 60,
+      "velocity": 0.58
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "codex.paint": {
+      "version": 1
+    },
+    "codex.librarySelection": {
+      "version": 1,
+      "key": "tone/l01-amber-horn",
+      "materialVersion": 1,
+      "comparison": "same",
+      "seed": 713
+    }
+  }
+}

@@ -1,0 +1,1166 @@
+{
+  "format": "wild-listening-pack",
+  "version": 1,
+  "date": "2026-12-02",
+  "rate": 44100,
+  "channels": 1,
+  "bits": 16,
+  "agentNamesHiddenOnPage": true,
+  "comparison": "Common four-bar melody/backing and 96 BPM; bounded linear RMS matching, gain and raw metrics disclosed per case; no individual limiter",
+  "cases": [
+    {
+      "id": "sample-001",
+      "type": "stamp",
+      "materialId": "stamp/l01-stamp-001",
+      "name": "窗前的第一句",
+      "style": "日系流行",
+      "use": "開場",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.11834016442298889,
+        "rms": 0.01398601474700922,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.010468567721545696,
+        "lastAmplitude": 1.513218279569628e-7
+      },
+      "matched": {
+        "peak": 0.2961462438106537,
+        "rms": 0.03500000000505282,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.02619758900254965,
+        "lastAmplitude": 3.786828415286436e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.01398601474700922,
+        "gain": 2.5024998638360816,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-001.wav",
+        "wmf": "assets/sample-001.wild.json"
+      },
+      "sha256": "7a57d62890c9aefea335f83178ce459df6a052aab01b7788f659839ace305ae5"
+    },
+    {
+      "id": "sample-002",
+      "type": "stamp",
+      "materialId": "stamp/l01-stamp-033",
+      "name": "清晨車站",
+      "style": "城市流行",
+      "use": "開場",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.11018651723861694,
+        "rms": 0.014543317327197543,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.010423431856906973,
+        "lastAmplitude": 1.513218279569628e-7
+      },
+      "matched": {
+        "peak": 0.2651752829551697,
+        "rms": 0.034999999995056826,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.025085069093620405,
+        "lastAmplitude": 3.6417165460989054e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.014543317327197543,
+        "gain": 2.4066036113058122,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-002.wav",
+        "wmf": "assets/sample-002.wild.json"
+      },
+      "sha256": "072f435bc81e4145739cd66849a0b490384ed3e3e13fdae7bd48e88f0ca789b4"
+    },
+    {
+      "id": "sample-003",
+      "type": "stamp",
+      "materialId": "stamp/l01-stamp-064",
+      "name": "把句號留白",
+      "style": "極簡",
+      "use": "結尾",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.11249667406082153,
+        "rms": 0.010726178160841246,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.009618474170565605,
+        "lastAmplitude": 1.513218279569628e-7
+      },
+      "matched": {
+        "peak": 0.3670817017555237,
+        "rms": 0.03500000000021033,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.03138551255688071,
+        "lastAmplitude": 4.937699031870579e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.010726178160841246,
+        "gain": 3.263044811970099,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-003.wav",
+        "wmf": "assets/sample-003.wild.json"
+      },
+      "sha256": "def103a542c143f4cb505ce0d7769c9720cbdf821ff4482e88d9e9b7eccc4cc8"
+    },
+    {
+      "id": "sample-004",
+      "type": "dice",
+      "materialId": "dice/l01-dice-motif-tail",
+      "name": "三個音也能說故事",
+      "style": "流行",
+      "use": "動機",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.10950400680303574,
+        "rms": 0.013904589367328484,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.008891799487173557,
+        "lastAmplitude": 1.513218279569628e-7
+      },
+      "matched": {
+        "peak": 0.27563852071762085,
+        "rms": 0.034999999999851934,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.022382033057510853,
+        "lastAmplitude": 3.8090041698524146e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.013904589367328484,
+        "gain": 2.5171545218184765,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-004.wav",
+        "wmf": "assets/sample-004.wild.json"
+      },
+      "sha256": "408162dc26e3c74384a647839954bed0860e891dc2433017c62513be5514d23d"
+    },
+    {
+      "id": "sample-005",
+      "type": "dice",
+      "materialId": "dice/l01-dice-accent",
+      "name": "換一個重點",
+      "style": "實驗",
+      "use": "動機",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.10993563383817673,
+        "rms": 0.014197393584216443,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.008716240525245667,
+        "lastAmplitude": 1.513218279569628e-7
+      },
+      "matched": {
+        "peak": 0.271017849445343,
+        "rms": 0.03499999999632319,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.021487630903720856,
+        "lastAmplitude": 3.7304479860722495e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.014197393584216443,
+        "gain": 2.465241228425919,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-005.wav",
+        "wmf": "assets/sample-005.wild.json"
+      },
+      "sha256": "12164182e7bc2fb670ba8a6db8520301f9fb945fae50bd5a93d7c75daedddc19"
+    },
+    {
+      "id": "sample-006",
+      "type": "dice",
+      "materialId": "dice/l01-dice-neighbor",
+      "name": "繞一個小彎",
+      "style": "流行",
+      "use": "動機",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.11110394448041916,
+        "rms": 0.01692240788422402,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.01131927577080205,
+        "lastAmplitude": 1.513218279569628e-7
+      },
+      "matched": {
+        "peak": 0.22979223728179932,
+        "rms": 0.034999999998040224,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.023411245085299015,
+        "lastAmplitude": 3.1297341251956823e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.01692240788422402,
+        "gain": 2.068263585150248,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-006.wav",
+        "wmf": "assets/sample-006.wild.json"
+      },
+      "sha256": "11d1a0f9d5a7ceb2d0c4c958cf6073d3001eb41461c818a1817e4ccfed3641c3"
+    },
+    {
+      "id": "sample-007",
+      "type": "sketch",
+      "materialId": "sketch/l01-sketch-01",
+      "name": "問句寄出以後",
+      "style": "敘事",
+      "use": "提問與回答",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.054639849811792374,
+        "rms": 0.0093825287949288,
+        "duration": 10.033764172335601,
+        "maxAdjacentStep": 0.006446348503232002,
+        "lastAmplitude": 3.482743693439261e-7
+      },
+      "matched": {
+        "peak": 0.20382508635520935,
+        "rms": 0.03499999999772961,
+        "duration": 10.033764172335601,
+        "maxAdjacentStep": 0.02404705621302128,
+        "lastAmplitude": 0.0000012991810081075528
+      },
+      "previewMatch": {
+        "rmsBefore": 0.0093825287949288,
+        "gain": 3.7303376056695177,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-007.wav",
+        "wmf": "assets/sample-007.wild.json"
+      },
+      "sha256": "d17673e5fafdd4862ea3ac25796cb9f9c856d27f2980a6234f7d822ef58f5961"
+    },
+    {
+      "id": "sample-008",
+      "type": "sketch",
+      "materialId": "sketch/l01-sketch-07",
+      "name": "往內縮的螺旋",
+      "style": "敘事",
+      "use": "結尾",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.06713676452636719,
+        "rms": 0.011148568196478678,
+        "duration": 10.033764172335601,
+        "maxAdjacentStep": 0.008288162760436535,
+        "lastAmplitude": 9.262382860697471e-9
+      },
+      "matched": {
+        "peak": 0.21077027916908264,
+        "rms": 0.035000000001993645,
+        "duration": 10.033764172335601,
+        "maxAdjacentStep": 0.026019995100796223,
+        "lastAmplitude": 2.9078478291921783e-8
+      },
+      "previewMatch": {
+        "rmsBefore": 0.011148568196478678,
+        "gain": 3.1394165944156756,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-008.wav",
+        "wmf": "assets/sample-008.wild.json"
+      },
+      "sha256": "a0956b4abe49bd83342c666fe1b19ee36d6869b6047ae284aac2568fa0380685"
+    },
+    {
+      "id": "sample-009",
+      "type": "sketch",
+      "materialId": "sketch/l01-sketch-12",
+      "name": "不對稱的紙頁",
+      "style": "實驗",
+      "use": "實驗",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.06006006523966789,
+        "rms": 0.010582764279756166,
+        "duration": 10,
+        "maxAdjacentStep": 0.007580988516565412,
+        "lastAmplitude": 0
+      },
+      "matched": {
+        "peak": 0.19863452017307281,
+        "rms": 0.03500000000510849,
+        "duration": 10,
+        "maxAdjacentStep": 0.025072334334254265,
+        "lastAmplitude": 0
+      },
+      "previewMatch": {
+        "rmsBefore": 0.010582764279756166,
+        "gain": 3.307264441952252,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-009.wav",
+        "wmf": "assets/sample-009.wild.json"
+      },
+      "sha256": "488bfea7a04f885c8b470e6fee1a78a2f78c2429a57304f4d40fbf5243fe2339"
+    },
+    {
+      "id": "sample-010",
+      "type": "groove",
+      "materialId": "groove/l01-groove-01",
+      "name": "夜車慢擺",
+      "style": "R&B",
+      "use": "律動",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.1581147313117981,
+        "rms": 0.019949962559352677,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.09914250671863556,
+        "lastAmplitude": 1.513218279569628e-7
+      },
+      "matched": {
+        "peak": 0.27739477157592773,
+        "rms": 0.03499999999774104,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.17393454909324646,
+        "lastAmplitude": 2.6547738229965034e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.019949962559352677,
+        "gain": 1.7543892574170155,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-010.wav",
+        "wmf": "assets/sample-010.wild.json"
+      },
+      "sha256": "581a5d8714b12a2994dca567fbc87c0d3f880b584623819beead849e189af8e8"
+    },
+    {
+      "id": "sample-011",
+      "type": "groove",
+      "materialId": "groove/l01-groove-13",
+      "name": "雲後的重拍",
+      "style": "新靈魂",
+      "use": "律動",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.15541702508926392,
+        "rms": 0.01979464805526128,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.06634843535721302,
+        "lastAmplitude": 1.513218279569628e-7
+      },
+      "matched": {
+        "peak": 0.2748013436794281,
+        "rms": 0.03500000000301967,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.11731429770588875,
+        "lastAmplitude": 2.6756040938380465e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.01979464805526128,
+        "gain": 1.7681547003154343,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-011.wav",
+        "wmf": "assets/sample-011.wild.json"
+      },
+      "sha256": "ac49358eeec4197c77d7763e1d16c587f939f41b6ac2c0449d8b8e5c0518196e"
+    },
+    {
+      "id": "sample-012",
+      "type": "groove",
+      "materialId": "groove/l01-groove-24",
+      "name": "晚一口氣",
+      "style": "R&B",
+      "use": "律動",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.15437477827072144,
+        "rms": 0.019934569312517688,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.061939154751598835,
+        "lastAmplitude": 1.513218279569628e-7
+      },
+      "matched": {
+        "peak": 0.2710425853729248,
+        "rms": 0.03500000000082986,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.10874929744750261,
+        "lastAmplitude": 2.6568238808977185e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.019934569312517688,
+        "gain": 1.7557439767721568,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-012.wav",
+        "wmf": "assets/sample-012.wild.json"
+      },
+      "sha256": "07902978d46d87462b37f66b0f36110a290896444e738309a252daa036f4458f"
+    },
+    {
+      "id": "sample-013",
+      "type": "tone",
+      "materialId": "tone/l01-felt-keys",
+      "name": "絨面琴鍵",
+      "style": "合成器樂",
+      "use": "音色",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.07103881984949112,
+        "rms": 0.024551976272852695,
+        "duration": 10.185646258503402,
+        "maxAdjacentStep": 0.007606456267239992,
+        "lastAmplitude": 8.533186246495461e-7
+      },
+      "matched": {
+        "peak": 0.1012691855430603,
+        "rms": 0.03500000000067908,
+        "duration": 10.185646258503402,
+        "maxAdjacentStep": 0.010843361698789522,
+        "lastAmplitude": 0.0000012164459803898353
+      },
+      "previewMatch": {
+        "rmsBefore": 0.024551976272852695,
+        "gain": 1.4255471580387509,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-013.wav",
+        "wmf": "assets/sample-013.wild.json"
+      },
+      "sha256": "f9720b62b951bf413ae3b7182abf0b2a73e7d82d8f063a5ac96ecc6ed55fe34c"
+    },
+    {
+      "id": "sample-014",
+      "type": "tone",
+      "materialId": "tone/l01-amber-horn",
+      "name": "琥珀號角",
+      "style": "合成器樂",
+      "use": "音色",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.05165307596325874,
+        "rms": 0.018467661929031057,
+        "duration": 10.065646258503401,
+        "maxAdjacentStep": 0.009409934282302856,
+        "lastAmplitude": 5.031547516409773e-7
+      },
+      "matched": {
+        "peak": 0.09789315611124039,
+        "rms": 0.03499999999799018,
+        "duration": 10.065646258503401,
+        "maxAdjacentStep": 0.017833751626312733,
+        "lastAmplitude": 9.535812637295749e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.018467661929031057,
+        "gain": 1.8952047170075281,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-014.wav",
+        "wmf": "assets/sample-014.wild.json"
+      },
+      "sha256": "a4e0591c60be21dd030609d3eb91773d25d98d537c8b75fc3eab81f778e44db6"
+    },
+    {
+      "id": "sample-015",
+      "type": "tone",
+      "materialId": "tone/l01-distant-orbit",
+      "name": "遠行軌道",
+      "style": "環境",
+      "use": "音色",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.09306754916906357,
+        "rms": 0.023494840906339798,
+        "duration": 10.9156462585034,
+        "maxAdjacentStep": 0.0061891269870102406,
+        "lastAmplitude": 1.1970185198606487e-7
+      },
+      "matched": {
+        "peak": 0.13864168524742126,
+        "rms": 0.03499999999925562,
+        "duration": 10.9156462585034,
+        "maxAdjacentStep": 0.009219873696565628,
+        "lastAmplitude": 1.783185012982358e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.023494840906339798,
+        "gain": 1.4896887422870644,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-015.wav",
+        "wmf": "assets/sample-015.wild.json"
+      },
+      "sha256": "58cf30bcb9da9fd224707dcf36f8e560da3c45b521e64cc5103e880e76824d3d"
+    },
+    {
+      "id": "sample-016",
+      "type": "swatch",
+      "materialId": "swatch/l01-swatch-01",
+      "name": "裸露的六度",
+      "style": "透明和聲",
+      "use": "和聲",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.10960116982460022,
+        "rms": 0.017685950703185366,
+        "duration": 10,
+        "maxAdjacentStep": 0.00853490037843585,
+        "lastAmplitude": 0
+      },
+      "matched": {
+        "peak": 0.2168976366519928,
+        "rms": 0.03499999999457411,
+        "duration": 10,
+        "maxAdjacentStep": 0.01689032930880785,
+        "lastAmplitude": 0
+      },
+      "previewMatch": {
+        "rmsBefore": 0.017685950703185366,
+        "gain": 1.9789719301714581,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-016.wav",
+        "wmf": "assets/sample-016.wild.json"
+      },
+      "sha256": "4e0662ecd36735c2233a493a213689786dcda45f09e08d9031ce3da40f4f5beb"
+    },
+    {
+      "id": "sample-017",
+      "type": "swatch",
+      "materialId": "swatch/l01-swatch-13",
+      "name": "沒有三度的信",
+      "style": "透明和聲",
+      "use": "和聲",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.1033865213394165,
+        "rms": 0.017299328042954143,
+        "duration": 10,
+        "maxAdjacentStep": 0.007800244726240635,
+        "lastAmplitude": 0
+      },
+      "matched": {
+        "peak": 0.2091716080904007,
+        "rms": 0.0350000000013405,
+        "duration": 10,
+        "maxAdjacentStep": 0.015781454741954803,
+        "lastAmplitude": 0
+      },
+      "previewMatch": {
+        "rmsBefore": 0.017299328042954143,
+        "gain": 2.0231999712991846,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-017.wav",
+        "wmf": "assets/sample-017.wild.json"
+      },
+      "sha256": "2510872d4c3e9d21597807f5301394f3d13c1d3ea52d986b47455abcc7ec38fe"
+    },
+    {
+      "id": "sample-018",
+      "type": "swatch",
+      "materialId": "swatch/l01-swatch-24",
+      "name": "懸在雨中央",
+      "style": "延伸和聲",
+      "use": "和聲",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.11256825178861618,
+        "rms": 0.017163911546806163,
+        "duration": 10,
+        "maxAdjacentStep": 0.007454194128513336,
+        "lastAmplitude": 0
+      },
+      "matched": {
+        "peak": 0.22954492270946503,
+        "rms": 0.03500000000420491,
+        "duration": 10,
+        "maxAdjacentStep": 0.015200313180685043,
+        "lastAmplitude": 0
+      },
+      "previewMatch": {
+        "rmsBefore": 0.017163911546806163,
+        "gain": 2.0391622215340974,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-018.wav",
+        "wmf": "assets/sample-018.wild.json"
+      },
+      "sha256": "c88d2449d957aa3c67132af1c123b1e69b3cc29308a36b9068044fc01b806cfc"
+    },
+    {
+      "id": "sample-019",
+      "type": "recipe",
+      "materialId": "recipe/l01-recipe-01",
+      "name": "先別急著回家",
+      "style": "流行",
+      "use": "和聲旅程",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.10659189522266388,
+        "rms": 0.01790542295347952,
+        "duration": 10.4,
+        "maxAdjacentStep": 0.009437078726477921,
+        "lastAmplitude": 1.685391879391318e-7
+      },
+      "matched": {
+        "peak": 0.20835678279399872,
+        "rms": 0.03500000000359763,
+        "duration": 10.4,
+        "maxAdjacentStep": 0.018446800531819463,
+        "lastAmplitude": 3.294460952929512e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.01790542295347952,
+        "gain": 1.954715065426507,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-019.wav",
+        "wmf": "assets/sample-019.wild.json"
+      },
+      "sha256": "6accb46b97af5b5f7623c518372ae123b4392f4afea02ec4a930ca90b605bf82"
+    },
+    {
+      "id": "sample-020",
+      "type": "recipe",
+      "materialId": "recipe/l01-recipe-17",
+      "name": "用兩小節道別",
+      "style": "流行",
+      "use": "結尾",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.10712526738643646,
+        "rms": 0.017497487358021077,
+        "duration": 10,
+        "maxAdjacentStep": 0.009449868695810437,
+        "lastAmplitude": 0
+      },
+      "matched": {
+        "peak": 0.21428130567073822,
+        "rms": 0.035000000003917175,
+        "duration": 10,
+        "maxAdjacentStep": 0.01890245173126459,
+        "lastAmplitude": 0
+      },
+      "previewMatch": {
+        "rmsBefore": 0.017497487358021077,
+        "gain": 2.000287200319396,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-020.wav",
+        "wmf": "assets/sample-020.wild.json"
+      },
+      "sha256": "a2ac3da000c72f5e8a4a4e23a740538015f1b9f4bfb6d3c0d2afb1ffda4da340"
+    },
+    {
+      "id": "sample-021",
+      "type": "recipe",
+      "materialId": "recipe/l01-recipe-32",
+      "name": "留給明天的光",
+      "style": "電影",
+      "use": "和聲旅程",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.11072315275669098,
+        "rms": 0.01882177646225463,
+        "duration": 10.4,
+        "maxAdjacentStep": 0.010334856808185577,
+        "lastAmplitude": 4.385492502478883e-8
+      },
+      "matched": {
+        "peak": 0.20589503645896912,
+        "rms": 0.035000000000304864,
+        "duration": 10.4,
+        "maxAdjacentStep": 0.019218165427446365,
+        "lastAmplitude": 8.1550346919812e-8
+      },
+      "previewMatch": {
+        "rmsBefore": 0.01882177646225463,
+        "gain": 1.859548171246712,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-021.wav",
+        "wmf": "assets/sample-021.wild.json"
+      },
+      "sha256": "f176518e7d4b0331dd4010b847bfdbf7fc79eccbb63394a447eb7ffd8c791d15"
+    },
+    {
+      "id": "sample-022",
+      "type": "performance",
+      "materialId": "performance/l01-low-high",
+      "name": "兩端的對話",
+      "style": "切分",
+      "use": "伴奏",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.0832551047205925,
+        "rms": 0.01710822427069474,
+        "duration": 10.223764172335601,
+        "maxAdjacentStep": 0.007196878083050251,
+        "lastAmplitude": 6.609220548625672e-8
+      },
+      "matched": {
+        "peak": 0.17032326757907867,
+        "rms": 0.035000000001821824,
+        "duration": 10.223764172335601,
+        "maxAdjacentStep": 0.014723371132276952,
+        "lastAmplitude": 1.3521140829197975e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.01710822427069474,
+        "gain": 2.045799695293491,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-022.wav",
+        "wmf": "assets/sample-022.wild.json"
+      },
+      "sha256": "6402a87d27ad02430dcb664760f4f1aa612c58bd888d1c1bc65c5814b5a4e17c"
+    },
+    {
+      "id": "sample-023",
+      "type": "performance",
+      "materialId": "performance/l01-long-short",
+      "name": "長句與短句",
+      "style": "流動",
+      "use": "伴奏",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.10178990662097931,
+        "rms": 0.018029946358070065,
+        "duration": 10.223764172335601,
+        "maxAdjacentStep": 0.009879434946924448,
+        "lastAmplitude": 2.415677613498701e-7
+      },
+      "matched": {
+        "peak": 0.19759607315063477,
+        "rms": 0.035000000002985185,
+        "duration": 10.223764172335601,
+        "maxAdjacentStep": 0.019178105518221855,
+        "lastAmplitude": 4.689349282216426e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.018029946358070065,
+        "gain": 1.9412148713539723,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-023.wav",
+        "wmf": "assets/sample-023.wild.json"
+      },
+      "sha256": "2b77bf422139f4e5d09d3958f1f6e553e02a349a6a75a53d00519064ceabb1b8"
+    },
+    {
+      "id": "sample-024",
+      "type": "performance",
+      "materialId": "performance/l01-last-page",
+      "name": "最後一頁",
+      "style": "流動",
+      "use": "伴奏",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.10402220487594604,
+        "rms": 0.01750204166823521,
+        "duration": 10.4,
+        "maxAdjacentStep": 0.010129909496754408,
+        "lastAmplitude": 1.2554372119666368e-7
+      },
+      "matched": {
+        "peak": 0.2080201357603073,
+        "rms": 0.03499999999785018,
+        "duration": 10.4,
+        "maxAdjacentStep": 0.02025745529681444,
+        "lastAmplitude": 2.510581396109046e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.01750204166823521,
+        "gain": 1.9997666937064933,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-024.wav",
+        "wmf": "assets/sample-024.wild.json"
+      },
+      "sha256": "8f37d213a61601dd95c35c669806a0e9915979f378ef1fa00c389a8374b2e90c"
+    },
+    {
+      "id": "sample-025",
+      "type": "world",
+      "materialId": "world/l01-world-porch",
+      "name": "木廊的午後",
+      "style": "民謠",
+      "use": "編曲",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.11751498281955719,
+        "rms": 0.01882081435373425,
+        "duration": 10.107505668934241,
+        "maxAdjacentStep": 0.05614573694765568,
+        "lastAmplitude": 0.000146508653415367
+      },
+      "matched": {
+        "peak": 0.21853594481945038,
+        "rms": 0.03499999999560027,
+        "duration": 10.107505668934241,
+        "maxAdjacentStep": 0.1044110395014286,
+        "lastAmplitude": 0.0002724538207985461
+      },
+      "previewMatch": {
+        "rmsBefore": 0.01882081435373425,
+        "gain": 1.8596432302120676,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-025.wav",
+        "wmf": "assets/sample-025.wild.json"
+      },
+      "sha256": "e876b9382be190f03fb182df5066f23a76e825c828db179b89b2396f1f26708b"
+    },
+    {
+      "id": "sample-026",
+      "type": "world",
+      "materialId": "world/l01-world-neon-room",
+      "name": "霓虹走廊",
+      "style": "城市流行",
+      "use": "編曲",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.12521915137767792,
+        "rms": 0.01958492248821133,
+        "duration": 10,
+        "maxAdjacentStep": 0.08627700060606003,
+        "lastAmplitude": 0
+      },
+      "matched": {
+        "peak": 0.22377777099609375,
+        "rms": 0.035000000003385386,
+        "duration": 10,
+        "maxAdjacentStep": 0.15418467670679092,
+        "lastAmplitude": 0
+      },
+      "previewMatch": {
+        "rmsBefore": 0.01958492248821133,
+        "gain": 1.7870890232558951,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-026.wav",
+        "wmf": "assets/sample-026.wild.json"
+      },
+      "sha256": "e417c07bd5633b39bb0508b552b532a25016487ec3303436fad4ee378194931e"
+    },
+    {
+      "id": "sample-027",
+      "type": "world",
+      "materialId": "world/l01-world-unfinished-map",
+      "name": "未完成地圖",
+      "style": "實驗",
+      "use": "編曲",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.10557100176811218,
+        "rms": 0.017851861983489137,
+        "duration": 10.98750566893424,
+        "maxAdjacentStep": 0.03820578195154667,
+        "lastAmplitude": 1.0944381756416988e-7
+      },
+      "matched": {
+        "peak": 0.2069803774356842,
+        "rms": 0.03499999999574039,
+        "duration": 10.98750566893424,
+        "maxAdjacentStep": 0.07490548677742481,
+        "lastAmplitude": 2.1457333332364215e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.017851861983489137,
+        "gain": 1.9605798001559092,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-027.wav",
+        "wmf": "assets/sample-027.wild.json"
+      },
+      "sha256": "868a263bc5b3c364d7546f51ab5fbdda450cfcbafeadcba0a7f1871009332459"
+    },
+    {
+      "id": "sample-028",
+      "type": "alchemy",
+      "materialId": "alchemy/l01-alchemy-1",
+      "name": "留出中間",
+      "style": "聲部與演奏",
+      "use": "變奏",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.10610242933034897,
+        "rms": 0.01820110172378748,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.00990577694028616,
+        "lastAmplitude": 1.5931216523767944e-7
+      },
+      "matched": {
+        "peak": 0.20403078198432922,
+        "rms": 0.034999999993279296,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.0190484169870615,
+        "lastAmplitude": 3.0635101211373694e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.01820110172378748,
+        "gain": 1.9229605180579603,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-028.wav",
+        "wmf": "assets/sample-028.wild.json"
+      },
+      "sha256": "6a2d77e24a430573cf6747b2535810bf06eeedad6e07c9b84eb9b5a309089f65"
+    },
+    {
+      "id": "sample-029",
+      "type": "alchemy",
+      "materialId": "alchemy/l01-alchemy-7",
+      "name": "慢慢集合",
+      "style": "聲部與演奏",
+      "use": "變奏",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.08019880950450897,
+        "rms": 0.017236003061829847,
+        "duration": 10.130022675736962,
+        "maxAdjacentStep": 0.007570787565782666,
+        "lastAmplitude": 1.1087132634202135e-7
+      },
+      "matched": {
+        "peak": 0.1628543585538864,
+        "rms": 0.03499999999625536,
+        "duration": 10.130022675736962,
+        "maxAdjacentStep": 0.015373492147773504,
+        "lastAmplitude": 2.2513899011755711e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.017236003061829847,
+        "gain": 2.030633196945154,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-029.wav",
+        "wmf": "assets/sample-029.wild.json"
+      },
+      "sha256": "1e84123e42716bc40745b8474aef664846571413d7109132abb3f5e9d620be27"
+    },
+    {
+      "id": "sample-030",
+      "type": "alchemy",
+      "materialId": "alchemy/l01-alchemy-12",
+      "name": "薄霧之後",
+      "style": "聲部與演奏",
+      "use": "變奏",
+      "comparison": "same",
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "raw": {
+        "peak": 0.10348045080900192,
+        "rms": 0.017609642773139894,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.009269226342439651,
+        "lastAmplitude": 1.513218279569628e-7
+      },
+      "matched": {
+        "peak": 0.20567230880260468,
+        "rms": 0.03500000000040207,
+        "duration": 10.230272108843538,
+        "maxAdjacentStep": 0.01842302829027176,
+        "lastAmplitude": 3.0075929657868983e-7
+      },
+      "previewMatch": {
+        "rmsBefore": 0.017609642773139894,
+        "gain": 1.9875474165430396,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-030.wav",
+        "wmf": "assets/sample-030.wild.json"
+      },
+      "sha256": "03dd53885d9224327fcc5eb0b02dd366f47d5eb316f049dbbcf329f3ca80e8ba"
+    },
+    {
+      "id": "sample-031",
+      "type": "composition",
+      "materialId": "composition/window",
+      "name": "窗外還有一段路",
+      "style": "城市器樂",
+      "use": "完整短曲",
+      "comparison": "authored short composition",
+      "tempoBpm": 96,
+      "lengthTicks": 123840,
+      "raw": {
+        "peak": 0.14234496653079987,
+        "rms": 0.01890332564285472,
+        "duration": 80.69251700680272,
+        "maxAdjacentStep": 0.09352214634418488,
+        "lastAmplitude": 0
+      },
+      "matched": {
+        "peak": 0.2635554075241089,
+        "rms": 0.034999999999679524,
+        "duration": 80.69251700680272,
+        "maxAdjacentStep": 0.1731586903333664,
+        "lastAmplitude": 0
+      },
+      "previewMatch": {
+        "rmsBefore": 0.01890332564285472,
+        "gain": 1.8515260574389818,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-031.wav",
+        "wmf": "assets/sample-031.wild.json",
+        "project": "assets/sample-031.collage.json"
+      },
+      "sha256": "f373988350d12bc1e4bf1c76935845272722db5a8f810bf27a41146d18d59dce"
+    },
+    {
+      "id": "sample-032",
+      "type": "composition",
+      "materialId": "composition/light",
+      "name": "把句號留在光裡",
+      "style": "室內小品",
+      "use": "結尾",
+      "comparison": "authored short composition",
+      "tempoBpm": 96,
+      "lengthTicks": 61440,
+      "raw": {
+        "peak": 0.10982628911733627,
+        "rms": 0.023144127636633482,
+        "duration": 40,
+        "maxAdjacentStep": 0.008294234052300453,
+        "lastAmplitude": 0
+      },
+      "matched": {
+        "peak": 0.16608619689941406,
+        "rms": 0.034999999997911264,
+        "duration": 40,
+        "maxAdjacentStep": 0.012543059885501862,
+        "lastAmplitude": 0
+      },
+      "previewMatch": {
+        "rmsBefore": 0.023144127636633482,
+        "gain": 1.5122626589995363,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wav": "audio/sample-032.wav",
+        "wmf": "assets/sample-032.wild.json",
+        "project": "assets/sample-032.collage.json"
+      },
+      "sha256": "edf1a945df5dd68d5b05003d4807c4116b611d671a98307ce3aed296a0c6af73"
+    }
+  ]
+}

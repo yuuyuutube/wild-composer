@@ -1,7 +1,7 @@
 import {settings as harmonySettings,melodyOnly} from './harmony-context.mjs';
-import {characters,stamps,sketches,candidate,acceptCandidate,fingerprint} from './creative.mjs';
-import {grooves} from './groove.mjs';
-import {clone,presets} from './domain.mjs';
+import {allCharacters as characters,allStamps as stamps,allSketches as sketches,candidate,acceptCandidate,fingerprint} from './creative.mjs';
+import {allGrooves as grooves} from './groove.mjs';
+import {clone,allPresets as presets} from './domain.mjs';
 export function installCreative(api){
  const {get,commit,engine,message,overlay,draw}=api;
  const panel=document.createElement('section');panel.className='creative-panel';panel.innerHTML=`<div class="creative-entry"><button id="inspire-open">給我靈感</button><button id="stamp-open">蓋個印章</button><button id="groove-open">律動夥伴</button><label>音樂底稿 <select id="sketch-choice"><option value="">不顯示</option></select></label></div>

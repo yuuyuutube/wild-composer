@@ -1,0 +1,97 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "work-mx6700cg-r",
+  "title": "未命名的配色・旋律練習",
+  "ppq": 960,
+  "tempoBpm": 96,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 19200,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "第一層",
+      "patchId": "codex-wood",
+      "gain": 0.8
+    },
+    {
+      "id": "melody-mx6700cg-s",
+      "name": "新的旋律",
+      "patchId": "codex-wood",
+      "gain": 0.8
+    }
+  ],
+  "patches": [
+    {
+      "id": "codex-wood",
+      "name": "溫木",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.65
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.19
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.09
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.03
+          }
+        ],
+        "attackSec": 0.006,
+        "decaySec": 0.24,
+        "sustain": 0.13,
+        "releaseSec": 0.19,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "乾燥、輕巧的敲擊"
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "n-mx67043r-u",
+      "trackId": "melody-mx6700cg-s",
+      "startTick": 0,
+      "durationTicks": 240,
+      "pitch": 60,
+      "velocity": 0.7
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "codex.paint": {
+      "version": 1
+    },
+    "codex.groove": {
+      "version": 1,
+      "enabled": false
+    }
+  }
+}

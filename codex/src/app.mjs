@@ -1,13 +1,17 @@
+import {installCurator} from './library/curator.mjs';
+import {entryAsset,stampInto} from './library/catalog.mjs';
+import {attachBackdrop as libraryBackdrop} from './harmony-context.mjs';
+import {installCollageLink} from './collage-link.mjs';
 import {installQuickDice} from './quick-dice-ui.mjs';
 import {installMelodyGuide} from './melody-guide-ui.mjs';
 import {receiveAsset} from './exchange.mjs';
 import {installHarmony} from './harmony-ui.mjs';
 import {settings as harmonySettings,locked,guidePitch,guidedStroke,melodyOnly,followHarmonyNotes} from './harmony-context.mjs';
 import {installChoiceControls} from './choice-controls.mjs';
-import {candidate as makeVisualCandidate,acceptCandidate as adoptVisualCandidate,stamps as visualStamps} from './creative.mjs';
-import {grooves as visualGrooves} from './groove.mjs';
+import {candidate as makeVisualCandidate,acceptCandidate as adoptVisualCandidate,allStamps as visualStamps} from './creative.mjs';
+import {allGrooves as visualGrooves} from './groove.mjs';
 import {installCreative} from './creative-ui.mjs';
-import {blank,presets,scales,uid,clone,clamp,snapPitch,compileStroke,eraseRange,History,curveAt,sliceNote,ticksToSeconds,transformNotes} from './domain.mjs';
+import {blank,allPresets as presets,scales,uid,clone,clamp,snapPitch,compileStroke,eraseRange,History,curveAt,sliceNote,ticksToSeconds,transformNotes} from './domain.mjs';
 import {importWild,exportWild,validateAsset} from './validation.mjs';
 import {AudioEngine,renderAsync,wavBytes} from './audio.mjs';
 import {midiBytes,midiLoss} from './midi.mjs';
@@ -54,7 +58,7 @@ function sync(){
  $('bars').value=String(asset.lengthTicks/3840);$('loop-end').max=asset.lengthTicks/960;$('loop-start').max=asset.lengthTicks/960;
  $('loop-end').value=clamp(+$('loop-end').value,1,asset.lengthTicks/960);
  $('sounds').replaceChildren();
- const allPatches=[...presets.filter(p=>!asset.patches.some(x=>x.id===p.id)),...asset.patches];
+ const allPatches=[...asset.patches,...presets.filter(p=>!asset.patches.some(x=>x.id===p.id))];
  allPatches.forEach((p,i)=>{const b=document.createElement('button');b.dataset.patch=p.id;b.setAttribute('aria-pressed',p.id===currentTrack().patchId);b.title=p.extensions?.['codex.paint']?.description||'可攜式加法音色';const sw=document.createElement('span');sw.className='swatch';sw.style.setProperty('--swatch',['#b8694d','#7b9c91','#c49b47','#a6adb4','#7c8e80','#565b64','#b78378','#a29478','#426b72','#86718b'][i%10]);b.append(sw,document.createTextNode(p.name));b.onclick=safe(async()=>{change(a=>{if(!a.patches.some(x=>x.id===p.id))a.patches.push(clone(p));a.tracks.find(t=>t.id===trackId).patchId=p.id;});await engine.audition(64,currentPatch());});$('sounds').append(b);});
  $('patch-description').textContent=currentPatch().extensions?.['codex.paint']?.description||'以原檔可攜音色播放';
  $('tracks').replaceChildren();asset.tracks.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t.name+(locked(asset,t.id)?' · 伴奏鎖定':'');b.style.borderLeft=`3px solid ${colors[i%colors.length]}`;b.setAttribute('aria-pressed',t.id===trackId);b.onclick=()=>{trackId=t.id;selected=[];sync();};b.ondblclick=()=>trackSettings(t);$('tracks').append(b);});$('add-track').disabled=asset.tracks.filter(t=>!locked(asset,t.id)).length>=8;
@@ -247,3 +251,7 @@ installChoiceControls({stopPreview:()=>{engine.stop();syncTransport();message('�
 }});
 
 installQuickDice({notify:message,melody:true,anchor:'#melody-guide-open',beforeOpen:()=>{const r=harmonyUI.recordState();if(r.recording||r.pending)throw Error('先留下或丟掉目前的即興 take，再開快速骰子。');},beforeAdopt:()=>melodyGuide.close(),preview:a=>engine.play(a,{loop:false}),stop:()=>engine.stop(),validate:d=>validateAsset(d.asset,schema),adopt:async d=>{await replace(d.asset);if(!await persist())throw Error('請下載 WMF 備份，本機保存不可用。');}});
+
+installCollageLink({host:document.querySelector('.topbar nav'),get:()=>clone(asset),persist,notify:message});
+
+installCurator({schema,base:'./',host:document.querySelector('.topbar nav'),notify:message,beforeOpen:()=>{const r=harmonyUI.recordState();if(r.recording||r.pending)throw Error('先留下或放下目前的即興錄音，再探索素材。');},stop:()=>{engine.stop();creativeUI?.cancel();},persist,download:(text,name)=>download(text,name,'application/json'),adoptLabel:e=>['stamp','dice'].includes(e.type)?'把完整素材加入目前圖層':e.type==='groove'?'讓這組鼓點陪目前作品':e.type==='tone'?'將此音色用在目前圖層':e.type==='sketch'?'留下這張創作底稿':'另開伴奏新作（原作先保存）',adopt:async(e,{seed})=>{if(['stamp','dice'].includes(e.type)){if(locked(asset,trackId))throw Error('伴奏已鎖定，請先選自己的旋律圖層');commit(stampInto(asset,e,{trackId,startTick:Math.floor((engine.positionTick||0)/960)*960,seed}));}else if(e.type==='groove'){const a=clone(asset);(a.extensions??={})['codex.groove']={...clone(e.material),version:1,enabled:true,volume:.28,swing:0};commit(a);}else if(e.type==='tone'){if(locked(asset,trackId))throw Error('伴奏音色已鎖定，請先選旋律圖層');const a=clone(asset),patch=clone(e.material);if(a.patches.some(p=>p.id===patch.id&&JSON.stringify(p)!==JSON.stringify(patch)))patch.id=uid('library-tone');if(!a.patches.some(p=>p.id===patch.id))a.patches.push(patch);a.tracks.find(t=>t.id===trackId).patchId=patch.id;commit(a);}else if(e.type==='sketch'){const a=clone(asset);(a.extensions??={})['codex.sketch']={id:e.new?String(8+Number(e.id.slice(-2))-1):e.id.replace('legacy-','')};a.extensions['codex.librarySketch']={version:1,id:e.id,labels:e.material.labels??e.description.split(' → '),density:e.material.density??[.6,.2,.8,.4]};commit(a);}else{const source=entryAsset(e,{seed}),ids=source.tracks.filter(t=>source.notes.some(n=>n.trackId===t.id)).map(t=>t.id),a=libraryBackdrop(asset,source,ids,{newWork:true});a.assistance={...a.assistance,mode:'greenhouse',pitchSnap:'scale',timeSnapTicks:240,scaleIntervals:[0,2,4,7,9]};await replace(a);trackId=a.tracks.at(-1).id;sync();}}});

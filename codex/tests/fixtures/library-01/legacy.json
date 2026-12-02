@@ -1,0 +1,6075 @@
+{
+  "presets": [
+    {
+      "id": "codex-wood",
+      "name": "溫木",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.65
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.19
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.09
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.03
+          }
+        ],
+        "attackSec": 0.006,
+        "decaySec": 0.24,
+        "sustain": 0.13,
+        "releaseSec": 0.19,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "乾燥、輕巧的敲擊"
+        }
+      }
+    },
+    {
+      "id": "codex-glass",
+      "name": "玻璃微光",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.56
+          },
+          {
+            "ratio": 2.01,
+            "amplitude": 0.2
+          },
+          {
+            "ratio": 3.97,
+            "amplitude": 0.11
+          },
+          {
+            "ratio": 6.1,
+            "amplitude": 0.05
+          }
+        ],
+        "attackSec": 0.004,
+        "decaySec": 0.7,
+        "sustain": 0.1,
+        "releaseSec": 0.65,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "透明、細碎的共鳴"
+        }
+      }
+    },
+    {
+      "id": "codex-amber",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.65,
+        "sustain": 0.25,
+        "releaseSec": 0.38,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "柔軟、有彈性的琴鍵"
+        }
+      }
+    },
+    {
+      "id": "codex-mist",
+      "name": "月霧",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.37
+          },
+          {
+            "ratio": 1.004,
+            "amplitude": 0.34
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.32,
+        "decaySec": 0.7,
+        "sustain": 0.72,
+        "releaseSec": 1.2,
+        "gain": 0.65
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "緩慢浮現的長音"
+        }
+      }
+    },
+    {
+      "id": "codex-whisper",
+      "name": "低語",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 0.998,
+            "amplitude": 0.29
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.13
+          }
+        ],
+        "attackSec": 0.08,
+        "decaySec": 0.3,
+        "sustain": 0.65,
+        "releaseSec": 0.4,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "貼近耳邊的細顫"
+        }
+      }
+    },
+    {
+      "id": "codex-metal",
+      "name": "黑色金屬",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 1.414,
+            "amplitude": 0.25
+          },
+          {
+            "ratio": 2.76,
+            "amplitude": 0.14
+          },
+          {
+            "ratio": 5.4,
+            "amplitude": 0.08
+          }
+        ],
+        "attackSec": 0.003,
+        "decaySec": 0.42,
+        "sustain": 0.12,
+        "releaseSec": 0.6,
+        "gain": 0.67
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "不規則泛音、冷冽尾韻"
+        }
+      }
+    },
+    {
+      "id": "codex-rubber",
+      "name": "橡皮糖",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.45
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.25
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.16
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.08
+          },
+          {
+            "ratio": 6,
+            "amplitude": 0.03
+          }
+        ],
+        "attackSec": 0.016,
+        "decaySec": 0.16,
+        "sustain": 0.22,
+        "releaseSec": 0.12,
+        "gain": 0.75
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "圓潤、帶鼻音的彈跳"
+        }
+      }
+    },
+    {
+      "id": "codex-paper",
+      "name": "紙上顆粒",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.3
+          },
+          {
+            "ratio": 1.37,
+            "amplitude": 0.23
+          },
+          {
+            "ratio": 2.19,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3.51,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 7.13,
+            "amplitude": 0.1
+          }
+        ],
+        "attackSec": 0.003,
+        "decaySec": 0.07,
+        "sustain": 0.03,
+        "releaseSec": 0.07,
+        "gain": 0.85
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "短促、沙沙的摩擦"
+        }
+      }
+    },
+    {
+      "id": "codex-ocean",
+      "name": "深海",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 0.5,
+            "amplitude": 0.27
+          },
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.14
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.07
+          }
+        ],
+        "attackSec": 0.05,
+        "decaySec": 0.4,
+        "sustain": 0.6,
+        "releaseSec": 0.55,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "厚實低頻與柔和輪廓"
+        }
+      }
+    },
+    {
+      "id": "codex-orbit",
+      "name": "軌道琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 1.501,
+            "amplitude": 0.24
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.16
+          },
+          {
+            "ratio": 4.09,
+            "amplitude": 0.07
+          }
+        ],
+        "attackSec": 0.035,
+        "decaySec": 0.9,
+        "sustain": 0.35,
+        "releaseSec": 0.9,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "交錯漂浮的金屬弦"
+        }
+      }
+    }
+  ],
+  "stamps": [
+    {
+      "id": "stamp-0",
+      "role": "主角",
+      "name": "山丘",
+      "pitches": [
+        0,
+        1,
+        3,
+        1,
+        0
+      ],
+      "times": [
+        0,
+        960,
+        1440,
+        2400,
+        2880
+      ],
+      "lengthTicks": 3840
+    },
+    {
+      "id": "stamp-1",
+      "role": "主角",
+      "name": "階梯",
+      "pitches": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "times": [
+        0,
+        960,
+        1920,
+        2880
+      ],
+      "lengthTicks": 3840
+    },
+    {
+      "id": "stamp-2",
+      "role": "主角",
+      "name": "問句",
+      "pitches": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "times": [
+        0,
+        720,
+        1920,
+        2880
+      ],
+      "lengthTicks": 3840
+    },
+    {
+      "id": "stamp-3",
+      "role": "主角",
+      "name": "答句",
+      "pitches": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "times": [
+        0,
+        960,
+        1920,
+        2880
+      ],
+      "lengthTicks": 3840
+    },
+    {
+      "id": "stamp-4",
+      "role": "背景",
+      "name": "地平線",
+      "pitches": [
+        0
+      ],
+      "times": [
+        0
+      ],
+      "lengthTicks": 3840
+    },
+    {
+      "id": "stamp-5",
+      "role": "背景",
+      "name": "心跳",
+      "pitches": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        0,
+        480,
+        1920,
+        2400
+      ],
+      "lengthTicks": 3840
+    },
+    {
+      "id": "stamp-6",
+      "role": "背景",
+      "name": "雨滴",
+      "pitches": [
+        0,
+        2,
+        1
+      ],
+      "times": [
+        480,
+        1920,
+        3120
+      ],
+      "lengthTicks": 3840
+    },
+    {
+      "id": "stamp-7",
+      "role": "背景",
+      "name": "星空",
+      "pitches": [
+        0,
+        4,
+        2
+      ],
+      "times": [
+        240,
+        1680,
+        3000
+      ],
+      "lengthTicks": 3840
+    },
+    {
+      "id": "stamp-8",
+      "role": "裝飾",
+      "name": "閃光",
+      "pitches": [
+        2,
+        3
+      ],
+      "times": [
+        1440,
+        1680
+      ],
+      "lengthTicks": 3840
+    },
+    {
+      "id": "stamp-9",
+      "role": "裝飾",
+      "name": "漣漪",
+      "pitches": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "times": [
+        0,
+        720,
+        1440,
+        2160
+      ],
+      "lengthTicks": 3840
+    },
+    {
+      "id": "stamp-10",
+      "role": "裝飾",
+      "name": "花瓣",
+      "pitches": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "times": [
+        960,
+        1200,
+        1440,
+        1920
+      ],
+      "lengthTicks": 3840
+    },
+    {
+      "id": "stamp-11",
+      "role": "裝飾",
+      "name": "拖尾",
+      "pitches": [
+        0,
+        1,
+        2
+      ],
+      "times": [
+        1920,
+        2400,
+        2880
+      ],
+      "lengthTicks": 3840
+    },
+    {
+      "id": "stamp-12",
+      "role": "結構",
+      "name": "開場",
+      "pitches": [
+        0,
+        2,
+        1
+      ],
+      "times": [
+        480,
+        1440,
+        2400
+      ],
+      "lengthTicks": 3840
+    },
+    {
+      "id": "stamp-13",
+      "role": "結構",
+      "name": "鋪陳",
+      "pitches": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        3
+      ],
+      "times": [
+        0,
+        960,
+        1920,
+        2400,
+        2880,
+        3120
+      ],
+      "lengthTicks": 3840
+    },
+    {
+      "id": "stamp-14",
+      "role": "結構",
+      "name": "轉折",
+      "pitches": [
+        0,
+        2,
+        -2,
+        1
+      ],
+      "times": [
+        0,
+        720,
+        1920,
+        2640
+      ],
+      "lengthTicks": 3840
+    },
+    {
+      "id": "stamp-15",
+      "role": "結構",
+      "name": "句點",
+      "pitches": [
+        2,
+        0
+      ],
+      "times": [
+        0,
+        960
+      ],
+      "lengthTicks": 3840
+    }
+  ],
+  "characters": [
+    "小跳步",
+    "嘆息",
+    "仰望",
+    "徘徊",
+    "水波",
+    "猶豫",
+    "奔跑",
+    "墜落",
+    "呼吸",
+    "未完待續"
+  ],
+  "sketches": [
+    [
+      "一問一答",
+      "提出一句",
+      "留白",
+      "回應",
+      "停留"
+    ],
+    [
+      "小小旅程",
+      "出發",
+      "探索",
+      "轉折",
+      "回到動機"
+    ],
+    [
+      "層層堆疊",
+      "單一主角",
+      "加入背景",
+      "輕放裝飾",
+      "一起呼吸"
+    ],
+    [
+      "無限循環",
+      "動機",
+      "重複",
+      "改一點",
+      "接回開頭"
+    ],
+    [
+      "逐漸甦醒",
+      "安靜",
+      "短音",
+      "加入律動",
+      "展開"
+    ],
+    [
+      "暴風雨",
+      "平靜",
+      "聚集",
+      "密集",
+      "再留白"
+    ],
+    [
+      "捉迷藏",
+      "主角",
+      "回答",
+      "主角",
+      "回答"
+    ],
+    [
+      "留白練習",
+      "短句",
+      "留白",
+      "一個音",
+      "留白"
+    ]
+  ],
+  "grooves": [
+    {
+      "id": "groove-0",
+      "name": "Velvet Groove",
+      "lengthTicks": 3840,
+      "hits": [
+        {
+          "offsetTick": 0,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 0,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 480,
+          "voiceId": "hat",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 960,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 1000,
+          "voiceId": "snare",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 1560,
+          "voiceId": "hat",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 1680,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 1920,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 2400,
+          "voiceId": "hat",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 2640,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 2880,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 2940,
+          "voiceId": "snare",
+          "velocity": 0.65
+        },
+        {
+          "offsetTick": 3480,
+          "voiceId": "hat",
+          "velocity": 0.32
+        }
+      ]
+    },
+    {
+      "id": "groove-1",
+      "name": "Midnight Jazz",
+      "lengthTicks": 3840,
+      "hits": [
+        {
+          "offsetTick": 0,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 0,
+          "voiceId": "ride",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 640,
+          "voiceId": "ride",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 960,
+          "voiceId": "brush",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 960,
+          "voiceId": "ride",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 1600,
+          "voiceId": "ride",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 1920,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 1920,
+          "voiceId": "ride",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 2560,
+          "voiceId": "ride",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 2880,
+          "voiceId": "brush",
+          "velocity": 0.65
+        },
+        {
+          "offsetTick": 2880,
+          "voiceId": "ride",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 3520,
+          "voiceId": "ride",
+          "velocity": 0.32
+        }
+      ]
+    },
+    {
+      "id": "groove-2",
+      "name": "Funky Steps",
+      "lengthTicks": 3840,
+      "hits": [
+        {
+          "offsetTick": 0,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 0,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 240,
+          "voiceId": "hat",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 480,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 720,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 720,
+          "voiceId": "hat",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 960,
+          "voiceId": "snare",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 960,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 1440,
+          "voiceId": "hat",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 1680,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 1680,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 1920,
+          "voiceId": "hat",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 2160,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 2400,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 2400,
+          "voiceId": "hat",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 2760,
+          "voiceId": "snare",
+          "velocity": 0.65
+        },
+        {
+          "offsetTick": 2880,
+          "voiceId": "snare",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 2880,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 3120,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 3120,
+          "voiceId": "hat",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 3360,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 3600,
+          "voiceId": "hat",
+          "velocity": 0.32
+        }
+      ]
+    },
+    {
+      "id": "groove-3",
+      "name": "Lazy Afternoon",
+      "lengthTicks": 3840,
+      "hits": [
+        {
+          "offsetTick": 0,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 40,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 520,
+          "voiceId": "hat",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 1000,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 1040,
+          "voiceId": "snare",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 1480,
+          "voiceId": "hat",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 1960,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 2040,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 2440,
+          "voiceId": "hat",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 2920,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 3000,
+          "voiceId": "snare",
+          "velocity": 0.65
+        },
+        {
+          "offsetTick": 3400,
+          "voiceId": "hat",
+          "velocity": 0.32
+        }
+      ]
+    },
+    {
+      "id": "groove-4",
+      "name": "Arcade",
+      "lengthTicks": 3840,
+      "hits": [
+        {
+          "offsetTick": 0,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 0,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 480,
+          "voiceId": "snare",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 480,
+          "voiceId": "hat",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 960,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 960,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 1440,
+          "voiceId": "hat",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 1920,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 1920,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 2400,
+          "voiceId": "snare",
+          "velocity": 0.65
+        },
+        {
+          "offsetTick": 2400,
+          "voiceId": "hat",
+          "velocity": 0.32
+        },
+        {
+          "offsetTick": 2880,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 2880,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 3360,
+          "voiceId": "hat",
+          "velocity": 0.32
+        }
+      ]
+    },
+    {
+      "id": "groove-5",
+      "name": "Minimal",
+      "lengthTicks": 3840,
+      "hits": [
+        {
+          "offsetTick": 0,
+          "voiceId": "kick",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 960,
+          "voiceId": "hat",
+          "velocity": 0.5
+        },
+        {
+          "offsetTick": 1920,
+          "voiceId": "wood",
+          "velocity": 0.8
+        },
+        {
+          "offsetTick": 2880,
+          "voiceId": "hat",
+          "velocity": 0.32
+        }
+      ]
+    }
+  ],
+  "swatches": [
+    {
+      "id": "swatch-0",
+      "name": "晨光",
+      "intervals": [
+        0,
+        4,
+        7
+      ],
+      "group": "光與空氣",
+      "color": "#edbd68",
+      "hint": "乾淨的起點",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-1",
+      "name": "開窗",
+      "intervals": [
+        0,
+        4,
+        7,
+        14
+      ],
+      "group": "光與空氣",
+      "color": "#efdba0",
+      "hint": "上方多一束光",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-2",
+      "name": "透明",
+      "intervals": [
+        0,
+        7,
+        12
+      ],
+      "group": "光與空氣",
+      "color": "#b5d2cd",
+      "hint": "稀疏而開闊",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-3",
+      "name": "水面",
+      "intervals": [
+        0,
+        2,
+        7
+      ],
+      "group": "光與空氣",
+      "color": "#82bbb7",
+      "hint": "輕微的波紋",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-4",
+      "name": "春風",
+      "intervals": [
+        0,
+        4,
+        7,
+        9
+      ],
+      "group": "光與空氣",
+      "color": "#bfd3a3",
+      "hint": "柔軟的空隙",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-5",
+      "name": "舊照片",
+      "intervals": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "group": "溫柔與記憶",
+      "color": "#d89b84",
+      "hint": "明亮裡的一點距離",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-6",
+      "name": "雨滴",
+      "intervals": [
+        0,
+        3,
+        7
+      ],
+      "group": "溫柔與記憶",
+      "color": "#aaaec8",
+      "hint": "沉靜的三個聲音",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-7",
+      "name": "未寄出的信",
+      "intervals": [
+        0,
+        3,
+        7,
+        10
+      ],
+      "group": "溫柔與記憶",
+      "color": "#c08f9f",
+      "hint": "含蓄的層次",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-8",
+      "name": "琥珀",
+      "intervals": [
+        0,
+        3,
+        7,
+        10,
+        14
+      ],
+      "group": "溫柔與記憶",
+      "color": "#c69460",
+      "hint": "細膩地重疊",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-9",
+      "name": "午後",
+      "intervals": [
+        0,
+        4,
+        7,
+        9,
+        14
+      ],
+      "group": "溫柔與記憶",
+      "color": "#d4bd86",
+      "hint": "舒展而溫潤",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-10",
+      "name": "漂浮",
+      "intervals": [
+        0,
+        4,
+        7,
+        11,
+        14
+      ],
+      "group": "夢境與曖昧",
+      "color": "#a9bdcf",
+      "hint": "不急著落地",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-11",
+      "name": "霧玻璃",
+      "intervals": [
+        0,
+        3,
+        7,
+        10,
+        17
+      ],
+      "group": "夢境與曖昧",
+      "color": "#b2b6b4",
+      "hint": "遠處仍有聲音",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-12",
+      "name": "星體",
+      "intervals": [
+        0,
+        5,
+        10
+      ],
+      "group": "夢境與曖昧",
+      "color": "#9497b9",
+      "hint": "彼此保持距離",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-13",
+      "name": "月光邊緣",
+      "intervals": [
+        0,
+        4,
+        7,
+        11,
+        18
+      ],
+      "group": "夢境與曖昧",
+      "color": "#a4b4d8",
+      "hint": "光亮裡的異質感",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-14",
+      "name": "薄冰",
+      "intervals": [
+        0,
+        5,
+        7
+      ],
+      "group": "夢境與曖昧",
+      "color": "#c4d9dc",
+      "hint": "暫時懸在這裡",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-15",
+      "name": "問號",
+      "intervals": [
+        0,
+        4,
+        7,
+        10
+      ],
+      "group": "張力與異色",
+      "color": "#d8a15f",
+      "hint": "聽聽下一格會怎樣",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-16",
+      "name": "未說完",
+      "intervals": [
+        0,
+        5,
+        7,
+        10
+      ],
+      "group": "張力與異色",
+      "color": "#bda4c6",
+      "hint": "把句點留給你",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-17",
+      "name": "暗門",
+      "intervals": [
+        0,
+        3,
+        6,
+        10
+      ],
+      "group": "張力與異色",
+      "color": "#9c9cab",
+      "hint": "收攏的陰影",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-18",
+      "name": "異世界",
+      "intervals": [
+        0,
+        4,
+        8
+      ],
+      "group": "張力與異色",
+      "color": "#bca6b8",
+      "hint": "模糊了方向",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-19",
+      "name": "裂縫",
+      "intervals": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "group": "張力與異色",
+      "color": "#c88f79",
+      "hint": "聚集的張力",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-20",
+      "name": "玻璃碎片",
+      "intervals": [
+        0,
+        1,
+        7
+      ],
+      "group": "張力與異色",
+      "color": "#d291a4",
+      "hint": "刻意保留摩擦",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-21",
+      "name": "回家",
+      "intervals": [
+        0,
+        4,
+        7,
+        9
+      ],
+      "group": "安定與留白",
+      "color": "#a7bea0",
+      "hint": "依旋律尋找落點",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-22",
+      "name": "地平線",
+      "intervals": [
+        0,
+        12
+      ],
+      "group": "安定與留白",
+      "color": "#b8ab89",
+      "hint": "只留一條遠方",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-23",
+      "name": "呼吸",
+      "intervals": [],
+      "group": "安定與留白",
+      "color": "#e5e0d8",
+      "hint": "真正的安靜",
+      "anchor": 48
+    },
+    {
+      "id": "swatch-24",
+      "name": "潮汐的縫",
+      "intervals": [
+        0,
+        7,
+        14,
+        20
+      ],
+      "group": "夢境與曖昧",
+      "color": "#90b9bf",
+      "hint": "兩層開放的距離",
+      "anchor": 48
+    }
+  ],
+  "performances": [
+    [
+      "held",
+      "平塗",
+      "一起發聲，留下尾韻"
+    ],
+    [
+      "flow",
+      "雨落",
+      "低處到高處依序浮現"
+    ],
+    [
+      "ripple",
+      "漣漪",
+      "輕重交錯的重複"
+    ],
+    [
+      "alternate",
+      "搖擺",
+      "低音與上方交替"
+    ],
+    [
+      "space",
+      "留白",
+      "只在幾處留下顏色"
+    ],
+    [
+      "breath",
+      "呼吸",
+      "緩慢進入、逐步離開"
+    ],
+    [
+      "cut",
+      "切光",
+      "短促與切分的光點"
+    ]
+  ],
+  "library": [
+    {
+      "id": "P01",
+      "version": 1,
+      "name": "開窗",
+      "style": "Pop",
+      "center": "C",
+      "tags": [
+        "明亮",
+        "循環",
+        "出發"
+      ],
+      "color": "#c9b590",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "C",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G",
+          "root": 7,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 7,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Am",
+          "root": 9,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 9,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "F",
+          "root": 5,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 5,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P02",
+      "version": 1,
+      "name": "舊照片",
+      "style": "Pop",
+      "center": "C",
+      "tags": [
+        "懷念",
+        "溫柔",
+        "夏天"
+      ],
+      "color": "#a7bdb0",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "C",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Am",
+          "root": 9,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 9,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "F",
+          "root": 5,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 5,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G",
+          "root": 7,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 7,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P03",
+      "version": 1,
+      "name": "獨行",
+      "style": "Pop",
+      "center": "A minor",
+      "tags": [
+        "孤獨",
+        "明亮",
+        "循環"
+      ],
+      "color": "#b4adc5",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Am",
+          "root": 9,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 9,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "F",
+          "root": 5,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 5,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "C",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 0,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G",
+          "root": 7,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 7,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P04",
+      "version": 1,
+      "name": "歸途",
+      "style": "Pop",
+      "center": "C",
+      "tags": [
+        "安定",
+        "回家",
+        "收束"
+      ],
+      "color": "#cea08a",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": false,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "C",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "F",
+          "root": 5,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 5,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G",
+          "root": 7,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 7,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "C",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 0,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P05",
+      "version": 1,
+      "name": "小小旅程",
+      "style": "Pop",
+      "center": "C",
+      "tags": [
+        "旅程",
+        "低音階梯"
+      ],
+      "color": "#a7b8c9",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 30720,
+      "chords": [
+        {
+          "symbol": "C",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G/B",
+          "root": 7,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 11,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Am",
+          "root": 9,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 9,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Em/G",
+          "root": 4,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 7,
+          "startTick": 11520,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "F",
+          "root": 5,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 5,
+          "startTick": 15360,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "C/E",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 4,
+          "startTick": 19200,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Dm",
+          "root": 2,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 2,
+          "startTick": 23040,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G",
+          "root": 7,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 7,
+          "startTick": 26880,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P06",
+      "version": 1,
+      "name": "無聲的告白",
+      "style": "Pop",
+      "center": "C",
+      "tags": [
+        "透明",
+        "懷念",
+        "溫柔"
+      ],
+      "color": "#c9b590",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Cadd9",
+          "root": 0,
+          "quality": "add9",
+          "intervals": [
+            0,
+            4,
+            7,
+            14
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G/B",
+          "root": 7,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 11,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Am7",
+          "root": 9,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 9,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Fmaj7",
+          "root": 5,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 5,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P07",
+      "version": 1,
+      "name": "相反的季節",
+      "style": "Pop",
+      "center": "C",
+      "tags": [
+        "明亮",
+        "異色",
+        "孤獨"
+      ],
+      "color": "#a7bdb0",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "C",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Em",
+          "root": 4,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 4,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "F",
+          "root": 5,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 5,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Fm",
+          "root": 5,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 5,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P08",
+      "version": 1,
+      "name": "青春的陰影",
+      "style": "J-Pop",
+      "center": "C",
+      "tags": [
+        "青春",
+        "明亮",
+        "孤獨"
+      ],
+      "color": "#b4adc5",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "F",
+          "root": 5,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 5,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G",
+          "root": 7,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 7,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Em",
+          "root": 4,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 4,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Am",
+          "root": 9,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 9,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P09",
+      "version": 1,
+      "name": "燃燒的天空",
+      "style": "J-Pop",
+      "center": "C",
+      "tags": [
+        "綻放",
+        "旅程",
+        "收束"
+      ],
+      "color": "#cea08a",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": false,
+      "lengthTicks": 30720,
+      "chords": [
+        {
+          "symbol": "Fmaj7",
+          "root": 5,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 5,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G7",
+          "root": 7,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 7,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Em7",
+          "root": 4,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 4,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Am7",
+          "root": 9,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 9,
+          "startTick": 11520,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Dm7",
+          "root": 2,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 2,
+          "startTick": 15360,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G7",
+          "root": 7,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 7,
+          "startTick": 19200,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Cmaj7",
+          "root": 0,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 0,
+          "startTick": 23040,
+          "durationTicks": 7680
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P10",
+      "version": 1,
+      "name": "未寄出的信",
+      "style": "J-Pop",
+      "center": "A minor",
+      "tags": [
+        "懷念",
+        "快要哭出來"
+      ],
+      "color": "#a7b8c9",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Am",
+          "root": 9,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 9,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "F",
+          "root": 5,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 5,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G",
+          "root": 7,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 7,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "C",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 0,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P11",
+      "version": 1,
+      "name": "深夜散步",
+      "style": "City Pop",
+      "center": "C / A minor",
+      "tags": [
+        "深夜城市",
+        "曖昧"
+      ],
+      "color": "#c9b590",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Fmaj7",
+          "root": 5,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 5,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "E7",
+          "root": 4,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 4,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Am7",
+          "root": 9,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 9,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "C7",
+          "root": 0,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 0,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P12",
+      "version": 1,
+      "name": "都會迴廊",
+      "style": "City Pop",
+      "center": "C / A minor",
+      "tags": [
+        "深夜城市",
+        "迴廊"
+      ],
+      "color": "#a7bdb0",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 19200,
+      "chords": [
+        {
+          "symbol": "Fmaj7",
+          "root": 5,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 5,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "E7",
+          "root": 4,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 4,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Am7",
+          "root": 9,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 9,
+          "startTick": 7680,
+          "durationTicks": 7680
+        },
+        {
+          "symbol": "Gm7",
+          "root": 7,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 7,
+          "startTick": 15360,
+          "durationTicks": 1920
+        },
+        {
+          "symbol": "C7",
+          "root": 0,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 0,
+          "startTick": 17280,
+          "durationTicks": 1920
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P13",
+      "version": 1,
+      "name": "星光未眠",
+      "style": "J-Pop",
+      "center": "C",
+      "tags": [
+        "青春",
+        "張力",
+        "深夜"
+      ],
+      "color": "#b4adc5",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Fmaj7",
+          "root": 5,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 5,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G7",
+          "root": 7,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 7,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "E7",
+          "root": 4,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 4,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Am7",
+          "root": 9,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 9,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P14",
+      "version": 1,
+      "name": "路燈之下",
+      "style": "R&B",
+      "center": "C",
+      "tags": [
+        "深夜城市",
+        "柔軟"
+      ],
+      "color": "#cea08a",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Dm9",
+          "root": 2,
+          "quality": "m9",
+          "intervals": [
+            0,
+            3,
+            7,
+            10,
+            14
+          ],
+          "bass": 2,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G13",
+          "root": 7,
+          "quality": "13",
+          "intervals": [
+            0,
+            4,
+            7,
+            10,
+            14,
+            21
+          ],
+          "bass": 7,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Cmaj9",
+          "root": 0,
+          "quality": "maj9",
+          "intervals": [
+            0,
+            4,
+            7,
+            11,
+            14
+          ],
+          "bass": 0,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Am9",
+          "root": 9,
+          "quality": "m9",
+          "intervals": [
+            0,
+            3,
+            7,
+            10,
+            14
+          ],
+          "bass": 9,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P15",
+      "version": 1,
+      "name": "絲絨",
+      "style": "Neo Soul",
+      "center": "A minor",
+      "tags": [
+        "柔軟",
+        "優雅又危險"
+      ],
+      "color": "#a7b8c9",
+      "tempo": 84,
+      "performance": "cut",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Am9",
+          "root": 9,
+          "quality": "m9",
+          "intervals": [
+            0,
+            3,
+            7,
+            10,
+            14
+          ],
+          "bass": 9,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Dm9",
+          "root": 2,
+          "quality": "m9",
+          "intervals": [
+            0,
+            3,
+            7,
+            10,
+            14
+          ],
+          "bass": 2,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Fmaj7",
+          "root": 5,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 5,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "E7(b9)",
+          "root": 4,
+          "quality": "7(b9)",
+          "intervals": [
+            0,
+            4,
+            7,
+            10,
+            13
+          ],
+          "bass": 4,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P16",
+      "version": 1,
+      "name": "慢舞",
+      "style": "Neo Soul",
+      "center": "C",
+      "tags": [
+        "柔軟",
+        "明亮卻孤獨"
+      ],
+      "color": "#c9b590",
+      "tempo": 84,
+      "performance": "cut",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Cmaj9",
+          "root": 0,
+          "quality": "maj9",
+          "intervals": [
+            0,
+            4,
+            7,
+            11,
+            14
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Em7",
+          "root": 4,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 4,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Fmaj9",
+          "root": 5,
+          "quality": "maj9",
+          "intervals": [
+            0,
+            4,
+            7,
+            11,
+            14
+          ],
+          "bass": 5,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Fm9",
+          "root": 5,
+          "quality": "m9",
+          "intervals": [
+            0,
+            3,
+            7,
+            10,
+            14
+          ],
+          "bass": 5,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P17",
+      "version": 1,
+      "name": "微醺",
+      "style": "Neo Soul",
+      "center": "D minor",
+      "tags": [
+        "曖昧",
+        "漂浮"
+      ],
+      "color": "#a7bdb0",
+      "tempo": 84,
+      "performance": "cut",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Dm9",
+          "root": 2,
+          "quality": "m9",
+          "intervals": [
+            0,
+            3,
+            7,
+            10,
+            14
+          ],
+          "bass": 2,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G13",
+          "root": 7,
+          "quality": "13",
+          "intervals": [
+            0,
+            4,
+            7,
+            10,
+            14,
+            21
+          ],
+          "bass": 7,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Cm9",
+          "root": 0,
+          "quality": "m9",
+          "intervals": [
+            0,
+            3,
+            7,
+            10,
+            14
+          ],
+          "bass": 0,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "F13",
+          "root": 5,
+          "quality": "13",
+          "intervals": [
+            0,
+            4,
+            7,
+            10,
+            14,
+            21
+          ],
+          "bass": 5,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P18",
+      "version": 1,
+      "name": "柔軟的稜角",
+      "style": "R&B",
+      "center": "C",
+      "tags": [
+        "柔軟",
+        "轉彎"
+      ],
+      "color": "#b4adc5",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Cmaj7",
+          "root": 0,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "A7",
+          "root": 9,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 9,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Dm7",
+          "root": 2,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 2,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G7",
+          "root": 7,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 7,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P19",
+      "version": 1,
+      "name": "溫柔的歸途",
+      "style": "Jazz",
+      "center": "C",
+      "tags": [
+        "回家",
+        "安定",
+        "收束"
+      ],
+      "color": "#cea08a",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": false,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Dm7",
+          "root": 2,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 2,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G7",
+          "root": 7,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 7,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Cmaj7",
+          "root": 0,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 0,
+          "startTick": 7680,
+          "durationTicks": 7680
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P20",
+      "version": 1,
+      "name": "雨夜回家",
+      "style": "Jazz",
+      "center": "A minor",
+      "tags": [
+        "雨夜",
+        "收束"
+      ],
+      "color": "#a7b8c9",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": false,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Bm7b5",
+          "root": 11,
+          "quality": "m7b5",
+          "intervals": [
+            0,
+            3,
+            6,
+            10
+          ],
+          "bass": 11,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "E7(b9)",
+          "root": 4,
+          "quality": "7(b9)",
+          "intervals": [
+            0,
+            4,
+            7,
+            10,
+            13
+          ],
+          "bass": 4,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Am6",
+          "root": 9,
+          "quality": "m6",
+          "intervals": [
+            0,
+            3,
+            7,
+            9
+          ],
+          "bass": 9,
+          "startTick": 7680,
+          "durationTicks": 7680
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P21",
+      "version": 1,
+      "name": "轉個彎",
+      "style": "Jazz",
+      "center": "C",
+      "tags": [
+        "轉彎",
+        "循環"
+      ],
+      "color": "#c9b590",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Cmaj7",
+          "root": 0,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Am7",
+          "root": 9,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 9,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Dm7",
+          "root": 2,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 2,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G7",
+          "root": 7,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 7,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P22",
+      "version": 1,
+      "name": "穿過巷口",
+      "style": "Jazz",
+      "center": "C",
+      "tags": [
+        "轉彎",
+        "城市"
+      ],
+      "color": "#a7bdb0",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Em7",
+          "root": 4,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 4,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "A7",
+          "root": 9,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 9,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Dm7",
+          "root": 2,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 2,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G7",
+          "root": 7,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 7,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P23",
+      "version": 1,
+      "name": "玻璃門",
+      "style": "Jazz",
+      "center": "C",
+      "tags": [
+        "優雅又危險",
+        "收束"
+      ],
+      "color": "#b4adc5",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": false,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Dm7",
+          "root": 2,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 2,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Db7",
+          "root": 1,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 1,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Cmaj7",
+          "root": 0,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 0,
+          "startTick": 7680,
+          "durationTicks": 7680
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P24",
+      "version": 1,
+      "name": "週末散步",
+      "style": "Jazz Blues",
+      "center": "C",
+      "tags": [
+        "散步",
+        "藍調",
+        "循環"
+      ],
+      "color": "#cea08a",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 46080,
+      "chords": [
+        {
+          "symbol": "C7",
+          "root": 0,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "F7",
+          "root": 5,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 5,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "C7",
+          "root": 0,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 0,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "C7",
+          "root": 0,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 0,
+          "startTick": 11520,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "F7",
+          "root": 5,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 5,
+          "startTick": 15360,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "F7",
+          "root": 5,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 5,
+          "startTick": 19200,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "C7",
+          "root": 0,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 0,
+          "startTick": 23040,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "A7",
+          "root": 9,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 9,
+          "startTick": 26880,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Dm7",
+          "root": 2,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 2,
+          "startTick": 30720,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G7",
+          "root": 7,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 7,
+          "startTick": 34560,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "C7",
+          "root": 0,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 0,
+          "startTick": 38400,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Dm7",
+          "root": 2,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 2,
+          "startTick": 42240,
+          "durationTicks": 1920
+        },
+        {
+          "symbol": "G7",
+          "root": 7,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 7,
+          "startTick": 44160,
+          "durationTicks": 1920
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P25",
+      "version": 1,
+      "name": "海岸公路",
+      "style": "City Pop",
+      "center": "C",
+      "tags": [
+        "夏天",
+        "公路",
+        "旅程"
+      ],
+      "color": "#a7b8c9",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 30720,
+      "chords": [
+        {
+          "symbol": "Cmaj7",
+          "root": 0,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Bm7b5",
+          "root": 11,
+          "quality": "m7b5",
+          "intervals": [
+            0,
+            3,
+            6,
+            10
+          ],
+          "bass": 11,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "E7",
+          "root": 4,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 4,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Am7",
+          "root": 9,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 9,
+          "startTick": 11520,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Dm7",
+          "root": 2,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 2,
+          "startTick": 15360,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G7",
+          "root": 7,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 7,
+          "startTick": 19200,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Cmaj7",
+          "root": 0,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 0,
+          "startTick": 23040,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G7",
+          "root": 7,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 7,
+          "startTick": 26880,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P26",
+      "version": 1,
+      "name": "霓虹雨",
+      "style": "City Pop",
+      "center": "A minor",
+      "tags": [
+        "深夜城市",
+        "旅程"
+      ],
+      "color": "#c9b590",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 30720,
+      "chords": [
+        {
+          "symbol": "Am7",
+          "root": 9,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 9,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "D7",
+          "root": 2,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 2,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Gmaj7",
+          "root": 7,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 7,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Cmaj7",
+          "root": 0,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 0,
+          "startTick": 11520,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Fmaj7",
+          "root": 5,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 5,
+          "startTick": 15360,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Bm7b5",
+          "root": 11,
+          "quality": "m7b5",
+          "intervals": [
+            0,
+            3,
+            6,
+            10
+          ],
+          "bass": 11,
+          "startTick": 19200,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "E7",
+          "root": 4,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 4,
+          "startTick": 23040,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Am7",
+          "root": 9,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 9,
+          "startTick": 26880,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P27",
+      "version": 1,
+      "name": "跳躍的影子",
+      "style": "Funk",
+      "center": "D Dorian",
+      "tags": [
+        "跳躍",
+        "律動"
+      ],
+      "color": "#a7bdb0",
+      "tempo": 106,
+      "performance": "cut",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Dm7",
+          "root": 2,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 2,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G7",
+          "root": 7,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 7,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Dm7",
+          "root": 2,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 2,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G7",
+          "root": 7,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 7,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P28",
+      "version": 1,
+      "name": "同一條街",
+      "style": "Funk",
+      "center": "C dominant",
+      "tags": [
+        "律動",
+        "循環"
+      ],
+      "color": "#b4adc5",
+      "tempo": 106,
+      "performance": "cut",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "C9",
+          "root": 0,
+          "quality": "9",
+          "intervals": [
+            0,
+            4,
+            7,
+            10,
+            14
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "C9",
+          "root": 0,
+          "quality": "9",
+          "intervals": [
+            0,
+            4,
+            7,
+            10,
+            14
+          ],
+          "bass": 0,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "F9",
+          "root": 5,
+          "quality": "9",
+          "intervals": [
+            0,
+            4,
+            7,
+            10,
+            14
+          ],
+          "bass": 5,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "C9",
+          "root": 0,
+          "quality": "9",
+          "intervals": [
+            0,
+            4,
+            7,
+            10,
+            14
+          ],
+          "bass": 0,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P29",
+      "version": 1,
+      "name": "慢慢降落",
+      "style": "Classical-inspired",
+      "center": "C",
+      "tags": [
+        "低音階梯",
+        "安定"
+      ],
+      "color": "#cea08a",
+      "tempo": 84,
+      "performance": "flow",
+      "loop": true,
+      "lengthTicks": 30720,
+      "chords": [
+        {
+          "symbol": "C",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G/B",
+          "root": 7,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 11,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Am",
+          "root": 9,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 9,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "C/G",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 7,
+          "startTick": 11520,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "F",
+          "root": 5,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 5,
+          "startTick": 15360,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "C/E",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 4,
+          "startTick": 19200,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Dm",
+          "root": 2,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 2,
+          "startTick": 23040,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G",
+          "root": 7,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 7,
+          "startTick": 26880,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P30",
+      "version": 1,
+      "name": "古老的房間",
+      "style": "Classical-inspired",
+      "center": "A minor",
+      "tags": [
+        "張力",
+        "古老",
+        "循環"
+      ],
+      "color": "#a7b8c9",
+      "tempo": 84,
+      "performance": "flow",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Am",
+          "root": 9,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 9,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G",
+          "root": 7,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 7,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "F",
+          "root": 5,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 5,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "E",
+          "root": 4,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 4,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P31",
+      "version": 1,
+      "name": "再見之前",
+      "style": "Classical-inspired",
+      "center": "C",
+      "tags": [
+        "收束",
+        "回家"
+      ],
+      "color": "#c9b590",
+      "tempo": 84,
+      "performance": "flow",
+      "loop": false,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "C",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Dm/F",
+          "root": 2,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 5,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "G7",
+          "root": 7,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 7,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "C",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 0,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P32",
+      "version": 1,
+      "name": "第一束光",
+      "style": "Cinematic",
+      "center": "C",
+      "tags": [
+        "開闊",
+        "異色"
+      ],
+      "color": "#a7bdb0",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "C",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Ab",
+          "root": 8,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 8,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Eb",
+          "root": 3,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 3,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Bb",
+          "root": 10,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 10,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P33",
+      "version": 1,
+      "name": "巨大的海",
+      "style": "Cinematic",
+      "center": "A minor",
+      "tags": [
+        "開闊",
+        "張力"
+      ],
+      "color": "#b4adc5",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Am",
+          "root": 9,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 9,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "F",
+          "root": 5,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 5,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Dm",
+          "root": 2,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 2,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "E7",
+          "root": 4,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 4,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P34",
+      "version": 1,
+      "name": "空中花園",
+      "style": "Cinematic",
+      "center": "C",
+      "tags": [
+        "漂浮",
+        "懸念"
+      ],
+      "color": "#cea08a",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Cadd9",
+          "root": 0,
+          "quality": "add9",
+          "intervals": [
+            0,
+            4,
+            7,
+            14
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Em/B",
+          "root": 4,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 11,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Fmaj7/A",
+          "root": 5,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 9,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Gsus4",
+          "root": 7,
+          "quality": "sus4",
+          "intervals": [
+            0,
+            5,
+            7
+          ],
+          "bass": 7,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P35",
+      "version": 1,
+      "name": "長長的呼吸",
+      "style": "Ambient",
+      "center": "C",
+      "tags": [
+        "漂浮",
+        "緩慢",
+        "留白"
+      ],
+      "color": "#a7b8c9",
+      "tempo": 68,
+      "performance": "breath",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Cmaj9",
+          "root": 0,
+          "quality": "maj9",
+          "intervals": [
+            0,
+            4,
+            7,
+            11,
+            14
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 7680
+        },
+        {
+          "symbol": "Fmaj7(#11)",
+          "root": 5,
+          "quality": "maj7(#11)",
+          "intervals": [
+            0,
+            4,
+            7,
+            11,
+            18
+          ],
+          "bass": 5,
+          "startTick": 7680,
+          "durationTicks": 7680
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P36",
+      "version": 1,
+      "name": "無重力",
+      "style": "Ambient",
+      "center": "D Dorian",
+      "tags": [
+        "漂浮",
+        "無法預測的夢"
+      ],
+      "color": "#c9b590",
+      "tempo": 68,
+      "performance": "breath",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Dm11",
+          "root": 2,
+          "quality": "m11",
+          "intervals": [
+            0,
+            3,
+            7,
+            10,
+            14,
+            17
+          ],
+          "bass": 2,
+          "startTick": 0,
+          "durationTicks": 7680
+        },
+        {
+          "symbol": "Em7/D",
+          "root": 4,
+          "quality": "m7",
+          "intervals": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "bass": 2,
+          "startTick": 7680,
+          "durationTicks": 7680
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P37",
+      "version": 1,
+      "name": "門沒有打開",
+      "style": "Art Pop",
+      "center": "C",
+      "tags": [
+        "異色",
+        "懸念"
+      ],
+      "color": "#a7bdb0",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Cmaj7",
+          "root": 0,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Fm6",
+          "root": 5,
+          "quality": "m6",
+          "intervals": [
+            0,
+            3,
+            7,
+            9
+          ],
+          "bass": 5,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "C/E",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 4,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Abmaj7",
+          "root": 8,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 8,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P38",
+      "version": 1,
+      "name": "奇怪的舞會",
+      "style": "Art Pop",
+      "center": "C / A minor",
+      "tags": [
+        "意外",
+        "張力",
+        "夢"
+      ],
+      "color": "#b4adc5",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Am",
+          "root": 9,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 9,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Bbmaj7",
+          "root": 10,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 10,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "E7",
+          "root": 4,
+          "quality": "7",
+          "intervals": [
+            0,
+            4,
+            7,
+            10
+          ],
+          "bass": 4,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Fmaj7",
+          "root": 5,
+          "quality": "maj7",
+          "intervals": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "bass": 5,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P39",
+      "version": 1,
+      "name": "迷宮",
+      "style": "Experimental",
+      "center": "E Phrygian",
+      "tags": [
+        "摩擦",
+        "無法預測的夢"
+      ],
+      "color": "#cea08a",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Em",
+          "root": 4,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 4,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "F/E",
+          "root": 5,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 4,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Dm/E",
+          "root": 2,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 4,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Em",
+          "root": 4,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 4,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    },
+    {
+      "id": "P40",
+      "version": 1,
+      "name": "平行的玻璃",
+      "style": "Experimental",
+      "center": "C anchor",
+      "tags": [
+        "音群",
+        "異色",
+        "平行"
+      ],
+      "color": "#a7b8c9",
+      "tempo": 84,
+      "performance": "ripple",
+      "loop": true,
+      "lengthTicks": 15360,
+      "chords": [
+        {
+          "symbol": "Cquartal",
+          "root": 0,
+          "quality": "quartal",
+          "intervals": [
+            0,
+            5,
+            10
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Dquartal",
+          "root": 2,
+          "quality": "quartal",
+          "intervals": [
+            0,
+            5,
+            10
+          ],
+          "bass": 2,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Ebquartal",
+          "root": 3,
+          "quality": "quartal",
+          "intervals": [
+            0,
+            5,
+            10
+          ],
+          "bass": 3,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        {
+          "symbol": "Cquartal",
+          "root": 0,
+          "quality": "quartal",
+          "intervals": [
+            0,
+            5,
+            10
+          ],
+          "bass": 0,
+          "startTick": 11520,
+          "durationTicks": 3840
+        }
+      ],
+      "origin": "abstract harmonic vocabulary; original voicing/performance"
+    }
+  ],
+  "worlds": [
+    {
+      "id": "bar",
+      "name": "深夜酒吧",
+      "patch": "codex-amber",
+      "performance": "ripple",
+      "groove": 1,
+      "swing": 0.16
+    },
+    {
+      "id": "velvet",
+      "name": "絲絨律動",
+      "patch": "codex-amber",
+      "performance": "cut",
+      "groove": 0,
+      "swing": 0.08
+    },
+    {
+      "id": "dream",
+      "name": "夢境深處",
+      "patch": "codex-mist",
+      "performance": "breath",
+      "groove": -1,
+      "swing": 0
+    },
+    {
+      "id": "dance",
+      "name": "奇怪的舞會",
+      "patch": "codex-glass",
+      "performance": "space",
+      "groove": 2,
+      "swing": 0
+    }
+  ],
+  "alchemyTools": [
+    "濃淡",
+    "透明化",
+    "柔化",
+    "異色",
+    "重心移動",
+    "迂迴",
+    "懸念",
+    "反轉",
+    "釋放",
+    "野生變異"
+  ],
+  "oldDice": {
+    "base": null,
+    "seed": 177,
+    "notes": [
+      {
+        "id": "creative-177-0",
+        "trackId": "lead",
+        "startTick": 0,
+        "durationTicks": 480,
+        "pitch": 60,
+        "velocity": 0.6483163316780701,
+        "extensions": {
+          "codex.inspiration": {
+            "version": "1.1.0",
+            "seed": 177,
+            "template": "dice-4",
+            "intent": "靈感"
+          }
+        }
+      },
+      {
+        "id": "creative-177-1",
+        "trackId": "lead",
+        "startTick": 960,
+        "durationTicks": 480,
+        "pitch": 64,
+        "velocity": 0.6532983349275309,
+        "extensions": {
+          "codex.inspiration": {
+            "version": "1.1.0",
+            "seed": 177,
+            "template": "dice-4",
+            "intent": "靈感"
+          }
+        }
+      },
+      {
+        "id": "creative-177-2",
+        "trackId": "lead",
+        "startTick": 1440,
+        "durationTicks": 480,
+        "pitch": 67,
+        "velocity": 0.5972571437177248,
+        "extensions": {
+          "codex.inspiration": {
+            "version": "1.1.0",
+            "seed": 177,
+            "template": "dice-4",
+            "intent": "靈感"
+          }
+        }
+      },
+      {
+        "id": "creative-177-3",
+        "trackId": "lead",
+        "startTick": 2400,
+        "durationTicks": 480,
+        "pitch": 64,
+        "velocity": 0.6334586411702912,
+        "extensions": {
+          "codex.inspiration": {
+            "version": "1.1.0",
+            "seed": 177,
+            "template": "dice-4",
+            "intent": "靈感"
+          }
+        }
+      },
+      {
+        "id": "creative-177-4",
+        "trackId": "lead",
+        "startTick": 2880,
+        "durationTicks": 240,
+        "pitch": 60,
+        "velocity": 0.6560058742575346,
+        "extensions": {
+          "codex.inspiration": {
+            "version": "1.1.0",
+            "seed": 177,
+            "template": "dice-4",
+            "intent": "靈感"
+          }
+        }
+      },
+      {
+        "id": "creative-177-5",
+        "trackId": "lead",
+        "startTick": 3600,
+        "durationTicks": 240,
+        "pitch": 55,
+        "velocity": 0.7641604182648007,
+        "extensions": {
+          "codex.inspiration": {
+            "version": "1.1.0",
+            "seed": 177,
+            "template": "dice-4",
+            "intent": "靈感"
+          }
+        }
+      }
+    ],
+    "newTrack": null,
+    "patch": {
+      "id": "codex-wood",
+      "name": "溫木",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.65
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.19
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.09
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.03
+          }
+        ],
+        "attackSec": 0.006,
+        "decaySec": 0.24,
+        "sustain": 0.13,
+        "releaseSec": 0.19,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "乾燥、輕巧的敲擊"
+        }
+      }
+    },
+    "trackId": "lead",
+    "startTick": 0,
+    "endTick": 3840,
+    "role": "主角",
+    "name": "水波",
+    "version": "1.1.0"
+  },
+  "oldHarmony": {
+    "id": null,
+    "startTick": 0,
+    "durationTicks": 3840,
+    "name": "琥珀",
+    "color": "#c69460",
+    "swatchId": "swatch-8",
+    "seed": 1,
+    "pitches": [
+      48,
+      51,
+      55,
+      58,
+      62
+    ],
+    "settings": {
+      "spread": "close",
+      "density": "original",
+      "inversion": 0,
+      "bassOn": true,
+      "bassPitch": 36,
+      "bassGain": 0.25,
+      "gain": 0.44,
+      "velocity": 0.59,
+      "patchId": "codex-amber",
+      "performance": "flow"
+    },
+    "notes": [
+      {
+        "id": null,
+        "role": "upper",
+        "startTick": 0,
+        "durationTicks": 1100,
+        "pitch": 48,
+        "velocity": 0.45701203485247516
+      },
+      {
+        "id": null,
+        "role": "upper",
+        "startTick": 480,
+        "durationTicks": 1100,
+        "pitch": 51,
+        "velocity": 0.4113108313672276
+      },
+      {
+        "id": null,
+        "role": "upper",
+        "startTick": 960,
+        "durationTicks": 1100,
+        "pitch": 55,
+        "velocity": 0.45701203485247516
+      },
+      {
+        "id": null,
+        "role": "upper",
+        "startTick": 1440,
+        "durationTicks": 1100,
+        "pitch": 58,
+        "velocity": 0.4113108313672276
+      },
+      {
+        "id": null,
+        "role": "upper",
+        "startTick": 1920,
+        "durationTicks": 1100,
+        "pitch": 62,
+        "velocity": 0.45701203485247516
+      },
+      {
+        "id": null,
+        "role": "upper",
+        "startTick": 2400,
+        "durationTicks": 1100,
+        "pitch": 48,
+        "velocity": 0.4113108313672276
+      },
+      {
+        "id": null,
+        "role": "upper",
+        "startTick": 2880,
+        "durationTicks": 960,
+        "pitch": 51,
+        "velocity": 0.45701203485247516
+      },
+      {
+        "id": null,
+        "role": "upper",
+        "startTick": 3360,
+        "durationTicks": 480,
+        "pitch": 55,
+        "velocity": 0.4113108313672276
+      },
+      {
+        "id": null,
+        "role": "bass",
+        "startTick": 0,
+        "durationTicks": 3264,
+        "pitch": 36,
+        "velocity": 0.36560962788198015
+      }
+    ]
+  },
+  "oldBlueprint": {
+    "format": "codex-harmony-project",
+    "version": 1,
+    "id": "harmony-mx69smpi-5",
+    "title": "開窗",
+    "source": {
+      "format": "wild-music",
+      "version": "0.1.0",
+      "kind": "melody",
+      "id": "work-mx69smpi-4",
+      "title": "尚未放入旋律",
+      "ppq": 960,
+      "tempoBpm": 84,
+      "meter": [
+        4,
+        4
+      ],
+      "lengthTicks": 15360,
+      "tracks": [
+        {
+          "id": "lead",
+          "name": "第一層",
+          "patchId": "codex-wood",
+          "gain": 0.8
+        }
+      ],
+      "patches": [
+        {
+          "id": "codex-wood",
+          "name": "溫木",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.65
+              },
+              {
+                "ratio": 2,
+                "amplitude": 0.19
+              },
+              {
+                "ratio": 3,
+                "amplitude": 0.09
+              },
+              {
+                "ratio": 4,
+                "amplitude": 0.03
+              }
+            ],
+            "attackSec": 0.006,
+            "decaySec": 0.24,
+            "sustain": 0.13,
+            "releaseSec": 0.19,
+            "gain": 0.72
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "乾燥、輕巧的敲擊"
+            }
+          }
+        },
+        {
+          "id": "codex-glass",
+          "name": "玻璃微光",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.56
+              },
+              {
+                "ratio": 2.01,
+                "amplitude": 0.2
+              },
+              {
+                "ratio": 3.97,
+                "amplitude": 0.11
+              },
+              {
+                "ratio": 6.1,
+                "amplitude": 0.05
+              }
+            ],
+            "attackSec": 0.004,
+            "decaySec": 0.7,
+            "sustain": 0.1,
+            "releaseSec": 0.65,
+            "gain": 0.7
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "透明、細碎的共鳴"
+            }
+          }
+        },
+        {
+          "id": "codex-amber",
+          "name": "琥珀琴",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.6
+              },
+              {
+                "ratio": 2,
+                "amplitude": 0.17
+              },
+              {
+                "ratio": 3,
+                "amplitude": 0.13
+              },
+              {
+                "ratio": 5,
+                "amplitude": 0.06
+              }
+            ],
+            "attackSec": 0.012,
+            "decaySec": 0.65,
+            "sustain": 0.25,
+            "releaseSec": 0.38,
+            "gain": 0.72
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "柔軟、有彈性的琴鍵"
+            }
+          }
+        },
+        {
+          "id": "codex-mist",
+          "name": "月霧",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.37
+              },
+              {
+                "ratio": 1.004,
+                "amplitude": 0.34
+              },
+              {
+                "ratio": 2,
+                "amplitude": 0.17
+              },
+              {
+                "ratio": 3,
+                "amplitude": 0.06
+              }
+            ],
+            "attackSec": 0.32,
+            "decaySec": 0.7,
+            "sustain": 0.72,
+            "releaseSec": 1.2,
+            "gain": 0.65
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "緩慢浮現的長音"
+            }
+          }
+        },
+        {
+          "id": "codex-whisper",
+          "name": "低語",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.48
+              },
+              {
+                "ratio": 0.998,
+                "amplitude": 0.29
+              },
+              {
+                "ratio": 2.003,
+                "amplitude": 0.13
+              }
+            ],
+            "attackSec": 0.08,
+            "decaySec": 0.3,
+            "sustain": 0.65,
+            "releaseSec": 0.4,
+            "gain": 0.7
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "貼近耳邊的細顫"
+            }
+          }
+        },
+        {
+          "id": "codex-metal",
+          "name": "黑色金屬",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.48
+              },
+              {
+                "ratio": 1.414,
+                "amplitude": 0.25
+              },
+              {
+                "ratio": 2.76,
+                "amplitude": 0.14
+              },
+              {
+                "ratio": 5.4,
+                "amplitude": 0.08
+              }
+            ],
+            "attackSec": 0.003,
+            "decaySec": 0.42,
+            "sustain": 0.12,
+            "releaseSec": 0.6,
+            "gain": 0.67
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "不規則泛音、冷冽尾韻"
+            }
+          }
+        },
+        {
+          "id": "codex-rubber",
+          "name": "橡皮糖",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.45
+              },
+              {
+                "ratio": 2,
+                "amplitude": 0.25
+              },
+              {
+                "ratio": 3,
+                "amplitude": 0.16
+              },
+              {
+                "ratio": 4,
+                "amplitude": 0.08
+              },
+              {
+                "ratio": 6,
+                "amplitude": 0.03
+              }
+            ],
+            "attackSec": 0.016,
+            "decaySec": 0.16,
+            "sustain": 0.22,
+            "releaseSec": 0.12,
+            "gain": 0.75
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "圓潤、帶鼻音的彈跳"
+            }
+          }
+        },
+        {
+          "id": "codex-paper",
+          "name": "紙上顆粒",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.3
+              },
+              {
+                "ratio": 1.37,
+                "amplitude": 0.23
+              },
+              {
+                "ratio": 2.19,
+                "amplitude": 0.17
+              },
+              {
+                "ratio": 3.51,
+                "amplitude": 0.13
+              },
+              {
+                "ratio": 7.13,
+                "amplitude": 0.1
+              }
+            ],
+            "attackSec": 0.003,
+            "decaySec": 0.07,
+            "sustain": 0.03,
+            "releaseSec": 0.07,
+            "gain": 0.85
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "短促、沙沙的摩擦"
+            }
+          }
+        },
+        {
+          "id": "codex-ocean",
+          "name": "深海",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 0.5,
+                "amplitude": 0.27
+              },
+              {
+                "ratio": 1,
+                "amplitude": 0.48
+              },
+              {
+                "ratio": 2,
+                "amplitude": 0.14
+              },
+              {
+                "ratio": 3,
+                "amplitude": 0.07
+              }
+            ],
+            "attackSec": 0.05,
+            "decaySec": 0.4,
+            "sustain": 0.6,
+            "releaseSec": 0.55,
+            "gain": 0.7
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "厚實低頻與柔和輪廓"
+            }
+          }
+        },
+        {
+          "id": "codex-orbit",
+          "name": "軌道琴",
+          "portable": {
+            "partials": [
+              {
+                "ratio": 1,
+                "amplitude": 0.48
+              },
+              {
+                "ratio": 1.501,
+                "amplitude": 0.24
+              },
+              {
+                "ratio": 2.003,
+                "amplitude": 0.16
+              },
+              {
+                "ratio": 4.09,
+                "amplitude": 0.07
+              }
+            ],
+            "attackSec": 0.035,
+            "decaySec": 0.9,
+            "sustain": 0.35,
+            "releaseSec": 0.9,
+            "gain": 0.7
+          },
+          "extensions": {
+            "codex.paint": {
+              "description": "交錯漂浮的金屬弦"
+            }
+          }
+        }
+      ],
+      "notes": [],
+      "strokes": [],
+      "assistance": {
+        "mode": "greenhouse",
+        "pitchSnap": "scale",
+        "timeSnapTicks": 240,
+        "rootPitchClass": 0,
+        "scaleIntervals": [
+          0,
+          2,
+          4,
+          7,
+          9
+        ]
+      },
+      "extensions": {
+        "codex.paint": {
+          "version": 1
+        }
+      }
+    },
+    "regions": [
+      {
+        "id": "blueprint-mx69smpg-3-0",
+        "name": "開窗 · 1",
+        "color": "#c9b590",
+        "startTick": 0,
+        "durationTicks": 3840,
+        "pitches": [
+          60,
+          64,
+          67
+        ],
+        "settings": {
+          "spread": "close",
+          "density": "original",
+          "inversion": 0,
+          "bassOn": true,
+          "bassPitch": 48,
+          "bassGain": 0.17,
+          "gain": 0.24,
+          "velocity": 0.52,
+          "patchId": "codex-amber",
+          "performance": "held"
+        },
+        "seed": 713,
+        "theory": {
+          "symbol": "C",
+          "root": 0,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 0,
+          "startTick": 0,
+          "durationTicks": 3840
+        },
+        "template": {
+          "id": "P01",
+          "version": 1
+        },
+        "locks": {
+          "whole": false,
+          "bass": false
+        },
+        "swatchId": null,
+        "notes": [
+          {
+            "id": "blueprint-mx69smpg-3-0-n0",
+            "role": "upper",
+            "startTick": 0,
+            "durationTicks": 3610,
+            "pitch": 60,
+            "velocity": 0.4888
+          },
+          {
+            "id": "blueprint-mx69smpg-3-0-n1",
+            "role": "upper",
+            "startTick": 0,
+            "durationTicks": 3610,
+            "pitch": 64,
+            "velocity": 0.49816
+          },
+          {
+            "id": "blueprint-mx69smpg-3-0-n2",
+            "role": "upper",
+            "startTick": 0,
+            "durationTicks": 3610,
+            "pitch": 67,
+            "velocity": 0.50752
+          },
+          {
+            "id": "blueprint-mx69smpg-3-0-n3",
+            "role": "bass",
+            "startTick": 0,
+            "durationTicks": 3456,
+            "pitch": 48,
+            "velocity": 0.4445168
+          }
+        ],
+        "patchSnapshot": {
+          "upper": {
+            "id": "codex-amber",
+            "name": "琥珀琴",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.6
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.17
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.13
+                },
+                {
+                  "ratio": 5,
+                  "amplitude": 0.06
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.65,
+              "sustain": 0.25,
+              "releaseSec": 0.38,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "柔軟、有彈性的琴鍵"
+              }
+            }
+          },
+          "bass": {
+            "id": "codex-whisper",
+            "name": "低語",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.48
+                },
+                {
+                  "ratio": 0.998,
+                  "amplitude": 0.29
+                },
+                {
+                  "ratio": 2.003,
+                  "amplitude": 0.13
+                }
+              ],
+              "attackSec": 0.08,
+              "decaySec": 0.3,
+              "sustain": 0.65,
+              "releaseSec": 0.4,
+              "gain": 0.7
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "貼近耳邊的細顫"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "blueprint-mx69smpg-3-1",
+        "name": "開窗 · 2",
+        "color": "#c9b590",
+        "startTick": 3840,
+        "durationTicks": 3840,
+        "pitches": [
+          59,
+          62,
+          67
+        ],
+        "settings": {
+          "spread": "close",
+          "density": "original",
+          "inversion": 0,
+          "bassOn": true,
+          "bassPitch": 43,
+          "bassGain": 0.17,
+          "gain": 0.24,
+          "velocity": 0.538,
+          "patchId": "codex-amber",
+          "performance": "held"
+        },
+        "seed": 713,
+        "theory": {
+          "symbol": "G",
+          "root": 7,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 7,
+          "startTick": 3840,
+          "durationTicks": 3840
+        },
+        "template": {
+          "id": "P01",
+          "version": 1
+        },
+        "locks": {
+          "whole": false,
+          "bass": false
+        },
+        "swatchId": null,
+        "notes": [
+          {
+            "id": "blueprint-mx69smpg-3-1-n0",
+            "role": "upper",
+            "startTick": 3840,
+            "durationTicks": 3610,
+            "pitch": 59,
+            "velocity": 0.5057200000000001
+          },
+          {
+            "id": "blueprint-mx69smpg-3-1-n1",
+            "role": "upper",
+            "startTick": 3840,
+            "durationTicks": 3610,
+            "pitch": 62,
+            "velocity": 0.515404
+          },
+          {
+            "id": "blueprint-mx69smpg-3-1-n2",
+            "role": "upper",
+            "startTick": 3840,
+            "durationTicks": 3610,
+            "pitch": 67,
+            "velocity": 0.525088
+          },
+          {
+            "id": "blueprint-mx69smpg-3-1-n3",
+            "role": "bass",
+            "startTick": 3840,
+            "durationTicks": 3456,
+            "pitch": 43,
+            "velocity": 0.45990392
+          }
+        ],
+        "patchSnapshot": {
+          "upper": {
+            "id": "codex-amber",
+            "name": "琥珀琴",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.6
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.17
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.13
+                },
+                {
+                  "ratio": 5,
+                  "amplitude": 0.06
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.65,
+              "sustain": 0.25,
+              "releaseSec": 0.38,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "柔軟、有彈性的琴鍵"
+              }
+            }
+          },
+          "bass": {
+            "id": "codex-whisper",
+            "name": "低語",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.48
+                },
+                {
+                  "ratio": 0.998,
+                  "amplitude": 0.29
+                },
+                {
+                  "ratio": 2.003,
+                  "amplitude": 0.13
+                }
+              ],
+              "attackSec": 0.08,
+              "decaySec": 0.3,
+              "sustain": 0.65,
+              "releaseSec": 0.4,
+              "gain": 0.7
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "貼近耳邊的細顫"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "blueprint-mx69smpg-3-2",
+        "name": "開窗 · 3",
+        "color": "#c9b590",
+        "startTick": 7680,
+        "durationTicks": 3840,
+        "pitches": [
+          60,
+          64,
+          69
+        ],
+        "settings": {
+          "spread": "close",
+          "density": "original",
+          "inversion": 0,
+          "bassOn": true,
+          "bassPitch": 45,
+          "bassGain": 0.17,
+          "gain": 0.24,
+          "velocity": 0.556,
+          "patchId": "codex-amber",
+          "performance": "held"
+        },
+        "seed": 713,
+        "theory": {
+          "symbol": "Am",
+          "root": 9,
+          "quality": "minor",
+          "intervals": [
+            0,
+            3,
+            7
+          ],
+          "bass": 9,
+          "startTick": 7680,
+          "durationTicks": 3840
+        },
+        "template": {
+          "id": "P01",
+          "version": 1
+        },
+        "locks": {
+          "whole": false,
+          "bass": false
+        },
+        "swatchId": null,
+        "notes": [
+          {
+            "id": "blueprint-mx69smpg-3-2-n0",
+            "role": "upper",
+            "startTick": 7680,
+            "durationTicks": 3610,
+            "pitch": 60,
+            "velocity": 0.52264
+          },
+          {
+            "id": "blueprint-mx69smpg-3-2-n1",
+            "role": "upper",
+            "startTick": 7680,
+            "durationTicks": 3610,
+            "pitch": 64,
+            "velocity": 0.532648
+          },
+          {
+            "id": "blueprint-mx69smpg-3-2-n2",
+            "role": "upper",
+            "startTick": 7680,
+            "durationTicks": 3610,
+            "pitch": 69,
+            "velocity": 0.542656
+          },
+          {
+            "id": "blueprint-mx69smpg-3-2-n3",
+            "role": "bass",
+            "startTick": 7680,
+            "durationTicks": 3456,
+            "pitch": 45,
+            "velocity": 0.47529104000000005
+          }
+        ],
+        "patchSnapshot": {
+          "upper": {
+            "id": "codex-amber",
+            "name": "琥珀琴",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.6
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.17
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.13
+                },
+                {
+                  "ratio": 5,
+                  "amplitude": 0.06
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.65,
+              "sustain": 0.25,
+              "releaseSec": 0.38,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "柔軟、有彈性的琴鍵"
+              }
+            }
+          },
+          "bass": {
+            "id": "codex-whisper",
+            "name": "低語",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.48
+                },
+                {
+                  "ratio": 0.998,
+                  "amplitude": 0.29
+                },
+                {
+                  "ratio": 2.003,
+                  "amplitude": 0.13
+                }
+              ],
+              "attackSec": 0.08,
+              "decaySec": 0.3,
+              "sustain": 0.65,
+              "releaseSec": 0.4,
+              "gain": 0.7
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "貼近耳邊的細顫"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "blueprint-mx69smpg-3-3",
+        "name": "開窗 · 4",
+        "color": "#c9b590",
+        "startTick": 11520,
+        "durationTicks": 3840,
+        "pitches": [
+          60,
+          65,
+          69
+        ],
+        "settings": {
+          "spread": "close",
+          "density": "original",
+          "inversion": 0,
+          "bassOn": true,
+          "bassPitch": 41,
+          "bassGain": 0.17,
+          "gain": 0.24,
+          "velocity": 0.52,
+          "patchId": "codex-amber",
+          "performance": "held"
+        },
+        "seed": 713,
+        "theory": {
+          "symbol": "F",
+          "root": 5,
+          "quality": "major",
+          "intervals": [
+            0,
+            4,
+            7
+          ],
+          "bass": 5,
+          "startTick": 11520,
+          "durationTicks": 3840
+        },
+        "template": {
+          "id": "P01",
+          "version": 1
+        },
+        "locks": {
+          "whole": false,
+          "bass": false
+        },
+        "swatchId": null,
+        "notes": [
+          {
+            "id": "blueprint-mx69smpg-3-3-n0",
+            "role": "upper",
+            "startTick": 11520,
+            "durationTicks": 3610,
+            "pitch": 60,
+            "velocity": 0.4888
+          },
+          {
+            "id": "blueprint-mx69smpg-3-3-n1",
+            "role": "upper",
+            "startTick": 11520,
+            "durationTicks": 3610,
+            "pitch": 65,
+            "velocity": 0.49816
+          },
+          {
+            "id": "blueprint-mx69smpg-3-3-n2",
+            "role": "upper",
+            "startTick": 11520,
+            "durationTicks": 3610,
+            "pitch": 69,
+            "velocity": 0.50752
+          },
+          {
+            "id": "blueprint-mx69smpg-3-3-n3",
+            "role": "bass",
+            "startTick": 11520,
+            "durationTicks": 3456,
+            "pitch": 41,
+            "velocity": 0.4445168
+          }
+        ],
+        "patchSnapshot": {
+          "upper": {
+            "id": "codex-amber",
+            "name": "琥珀琴",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.6
+                },
+                {
+                  "ratio": 2,
+                  "amplitude": 0.17
+                },
+                {
+                  "ratio": 3,
+                  "amplitude": 0.13
+                },
+                {
+                  "ratio": 5,
+                  "amplitude": 0.06
+                }
+              ],
+              "attackSec": 0.012,
+              "decaySec": 0.65,
+              "sustain": 0.25,
+              "releaseSec": 0.38,
+              "gain": 0.72
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "柔軟、有彈性的琴鍵"
+              }
+            }
+          },
+          "bass": {
+            "id": "codex-whisper",
+            "name": "低語",
+            "portable": {
+              "partials": [
+                {
+                  "ratio": 1,
+                  "amplitude": 0.48
+                },
+                {
+                  "ratio": 0.998,
+                  "amplitude": 0.29
+                },
+                {
+                  "ratio": 2.003,
+                  "amplitude": 0.13
+                }
+              ],
+              "attackSec": 0.08,
+              "decaySec": 0.3,
+              "sustain": 0.65,
+              "releaseSec": 0.4,
+              "gain": 0.7
+            },
+            "extensions": {
+              "codex.paint": {
+                "description": "貼近耳邊的細顫"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "selectedTick": 0,
+    "mode": "greenhouse",
+    "magnet": true,
+    "pitchSnap": "off",
+    "timeSnapTicks": 240,
+    "seed": 137,
+    "groove": null,
+    "versions": [],
+    "privateSwatches": [],
+    "blueprint": {
+      "version": 1,
+      "template": {
+        "id": "P01",
+        "version": 1
+      },
+      "center": "C",
+      "loop": true
+    }
+  },
+  "oldPieceHash": "245b6830ec2a0da9b5dbb4eaca1d0f1bba3e18b3de629b6391a78c1b670c2a1a"
+}
