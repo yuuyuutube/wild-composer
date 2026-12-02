@@ -1,0 +1,884 @@
+{
+  "format": "codex-rhythm-project",
+  "version": 1,
+  "id": "drummer-mx6c6elu-2",
+  "pattern": {
+    "format": "wild-rhythm",
+    "version": "0.1.0",
+    "kind": "rhythm",
+    "id": "rhythm-mx6c6elu-1",
+    "title": "我的第一段律動",
+    "ppq": 960,
+    "meter": [
+      4,
+      4
+    ],
+    "tempoBpm": 100,
+    "lengthTicks": 7680,
+    "voices": [
+      {
+        "id": "pad-0",
+        "name": "低鼓",
+        "role": "kick",
+        "gain": 0.8
+      },
+      {
+        "id": "pad-1",
+        "name": "軍鼓",
+        "role": "snare",
+        "gain": 0.8
+      },
+      {
+        "id": "pad-2",
+        "name": "短鈸",
+        "role": "closed-hat",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-3",
+        "name": "開鈸",
+        "role": "open-hat",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-4",
+        "name": "手掌",
+        "role": "clap",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-5",
+        "name": "鼓框",
+        "role": "rim",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-6",
+        "name": "低通鼓",
+        "role": "low-tom",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-7",
+        "name": "高通鼓",
+        "role": "high-tom",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-8",
+        "name": "碎鈸",
+        "role": "crash",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-9",
+        "name": "叮叮鈸",
+        "role": "ride",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-10",
+        "name": "沙鈴",
+        "role": "shaker",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-11",
+        "name": "鈴鼓",
+        "role": "tambourine",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-12",
+        "name": "牛鈴",
+        "role": "cowbell",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-13",
+        "name": "木塊",
+        "role": "woodblock",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-14",
+        "name": "手鼓",
+        "role": "hand-drum",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-15",
+        "name": "星塵",
+        "role": "fx",
+        "gain": 0.6
+      }
+    ],
+    "hits": [
+      {
+        "id": "played-mx6c6jov-4",
+        "voiceId": "pad-0",
+        "tick": 311,
+        "velocity": 0.72
+      },
+      {
+        "id": "played-mx6c6jwi-6",
+        "voiceId": "pad-1",
+        "tick": 755,
+        "velocity": 0.72
+      },
+      {
+        "id": "played-mx6c6k3w-8",
+        "voiceId": "pad-2",
+        "tick": 1182,
+        "velocity": 0.72
+      },
+      {
+        "id": "played-mx6c6ouh-c",
+        "voiceId": "pad-13",
+        "tick": 3324,
+        "velocity": 0.72
+      },
+      {
+        "id": "played-mx6c6p1y-e",
+        "voiceId": "pad-4",
+        "tick": 3750,
+        "velocity": 0.72
+      }
+    ],
+    "extensions": {}
+  },
+  "original": {
+    "format": "wild-rhythm",
+    "version": "0.1.0",
+    "kind": "rhythm",
+    "id": "rhythm-mx6c6elu-1",
+    "title": "我的第一段律動",
+    "ppq": 960,
+    "meter": [
+      4,
+      4
+    ],
+    "tempoBpm": 100,
+    "lengthTicks": 7680,
+    "voices": [
+      {
+        "id": "pad-0",
+        "name": "低鼓",
+        "role": "kick",
+        "gain": 0.8
+      },
+      {
+        "id": "pad-1",
+        "name": "軍鼓",
+        "role": "snare",
+        "gain": 0.8
+      },
+      {
+        "id": "pad-2",
+        "name": "短鈸",
+        "role": "closed-hat",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-3",
+        "name": "開鈸",
+        "role": "open-hat",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-4",
+        "name": "手掌",
+        "role": "clap",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-5",
+        "name": "鼓框",
+        "role": "rim",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-6",
+        "name": "低通鼓",
+        "role": "low-tom",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-7",
+        "name": "高通鼓",
+        "role": "high-tom",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-8",
+        "name": "碎鈸",
+        "role": "crash",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-9",
+        "name": "叮叮鈸",
+        "role": "ride",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-10",
+        "name": "沙鈴",
+        "role": "shaker",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-11",
+        "name": "鈴鼓",
+        "role": "tambourine",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-12",
+        "name": "牛鈴",
+        "role": "cowbell",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-13",
+        "name": "木塊",
+        "role": "woodblock",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-14",
+        "name": "手鼓",
+        "role": "hand-drum",
+        "gain": 0.6
+      },
+      {
+        "id": "pad-15",
+        "name": "星塵",
+        "role": "fx",
+        "gain": 0.6
+      }
+    ],
+    "hits": [],
+    "extensions": {}
+  },
+  "takes": [
+    {
+      "id": "take-mx6c6n94-a",
+      "cycle": 0,
+      "raw": [
+        {
+          "audioTime": 0.23466666666666666,
+          "absoluteTick": 311.46666666666664,
+          "velocity": 0.72,
+          "voiceId": "pad-0",
+          "id": "played-mx6c6jov-4",
+          "rawTick": 311,
+          "compensatedTick": 311,
+          "cycle": 0
+        },
+        {
+          "audioTime": 0.512,
+          "absoluteTick": 755.2,
+          "velocity": 0.72,
+          "voiceId": "pad-1",
+          "id": "played-mx6c6jwi-6",
+          "rawTick": 755,
+          "compensatedTick": 755,
+          "cycle": 0
+        },
+        {
+          "audioTime": 0.7786666666666666,
+          "absoluteTick": 1181.8666666666663,
+          "velocity": 0.72,
+          "voiceId": "pad-2",
+          "id": "played-mx6c6k3w-8",
+          "rawTick": 1182,
+          "compensatedTick": 1182,
+          "cycle": 0
+        }
+      ],
+      "before": {
+        "format": "wild-rhythm",
+        "version": "0.1.0",
+        "kind": "rhythm",
+        "id": "rhythm-mx6c6elu-1",
+        "title": "我的第一段律動",
+        "ppq": 960,
+        "meter": [
+          4,
+          4
+        ],
+        "tempoBpm": 100,
+        "lengthTicks": 7680,
+        "voices": [
+          {
+            "id": "pad-0",
+            "name": "低鼓",
+            "role": "kick",
+            "gain": 0.8
+          },
+          {
+            "id": "pad-1",
+            "name": "軍鼓",
+            "role": "snare",
+            "gain": 0.8
+          },
+          {
+            "id": "pad-2",
+            "name": "短鈸",
+            "role": "closed-hat",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-3",
+            "name": "開鈸",
+            "role": "open-hat",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-4",
+            "name": "手掌",
+            "role": "clap",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-5",
+            "name": "鼓框",
+            "role": "rim",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-6",
+            "name": "低通鼓",
+            "role": "low-tom",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-7",
+            "name": "高通鼓",
+            "role": "high-tom",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-8",
+            "name": "碎鈸",
+            "role": "crash",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-9",
+            "name": "叮叮鈸",
+            "role": "ride",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-10",
+            "name": "沙鈴",
+            "role": "shaker",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-11",
+            "name": "鈴鼓",
+            "role": "tambourine",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-12",
+            "name": "牛鈴",
+            "role": "cowbell",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-13",
+            "name": "木塊",
+            "role": "woodblock",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-14",
+            "name": "手鼓",
+            "role": "hand-drum",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-15",
+            "name": "星塵",
+            "role": "fx",
+            "gain": 0.6
+          }
+        ],
+        "hits": [],
+        "extensions": {}
+      },
+      "after": {
+        "format": "wild-rhythm",
+        "version": "0.1.0",
+        "kind": "rhythm",
+        "id": "rhythm-mx6c6elu-1",
+        "title": "我的第一段律動",
+        "ppq": 960,
+        "meter": [
+          4,
+          4
+        ],
+        "tempoBpm": 100,
+        "lengthTicks": 7680,
+        "voices": [
+          {
+            "id": "pad-0",
+            "name": "低鼓",
+            "role": "kick",
+            "gain": 0.8
+          },
+          {
+            "id": "pad-1",
+            "name": "軍鼓",
+            "role": "snare",
+            "gain": 0.8
+          },
+          {
+            "id": "pad-2",
+            "name": "短鈸",
+            "role": "closed-hat",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-3",
+            "name": "開鈸",
+            "role": "open-hat",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-4",
+            "name": "手掌",
+            "role": "clap",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-5",
+            "name": "鼓框",
+            "role": "rim",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-6",
+            "name": "低通鼓",
+            "role": "low-tom",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-7",
+            "name": "高通鼓",
+            "role": "high-tom",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-8",
+            "name": "碎鈸",
+            "role": "crash",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-9",
+            "name": "叮叮鈸",
+            "role": "ride",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-10",
+            "name": "沙鈴",
+            "role": "shaker",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-11",
+            "name": "鈴鼓",
+            "role": "tambourine",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-12",
+            "name": "牛鈴",
+            "role": "cowbell",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-13",
+            "name": "木塊",
+            "role": "woodblock",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-14",
+            "name": "手鼓",
+            "role": "hand-drum",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-15",
+            "name": "星塵",
+            "role": "fx",
+            "gain": 0.6
+          }
+        ],
+        "hits": [
+          {
+            "id": "played-mx6c6jov-4",
+            "voiceId": "pad-0",
+            "tick": 311,
+            "velocity": 0.72
+          },
+          {
+            "id": "played-mx6c6jwi-6",
+            "voiceId": "pad-1",
+            "tick": 755,
+            "velocity": 0.72
+          },
+          {
+            "id": "played-mx6c6k3w-8",
+            "voiceId": "pad-2",
+            "tick": 1182,
+            "velocity": 0.72
+          }
+        ],
+        "extensions": {}
+      },
+      "latencyMs": 0,
+      "created": 1796228689720
+    },
+    {
+      "id": "take-mx6c6p9d-g",
+      "cycle": 1,
+      "raw": [
+        {
+          "audioTime": 6.917333333333334,
+          "absoluteTick": 11003.733333333334,
+          "velocity": 0.72,
+          "voiceId": "pad-13",
+          "id": "played-mx6c6ouh-c",
+          "rawTick": 3324,
+          "compensatedTick": 3324,
+          "cycle": 1
+        },
+        {
+          "audioTime": 7.184,
+          "absoluteTick": 11430.4,
+          "velocity": 0.72,
+          "voiceId": "pad-4",
+          "id": "played-mx6c6p1y-e",
+          "rawTick": 3750,
+          "compensatedTick": 3750,
+          "cycle": 1
+        }
+      ],
+      "before": {
+        "format": "wild-rhythm",
+        "version": "0.1.0",
+        "kind": "rhythm",
+        "id": "rhythm-mx6c6elu-1",
+        "title": "我的第一段律動",
+        "ppq": 960,
+        "meter": [
+          4,
+          4
+        ],
+        "tempoBpm": 100,
+        "lengthTicks": 7680,
+        "voices": [
+          {
+            "id": "pad-0",
+            "name": "低鼓",
+            "role": "kick",
+            "gain": 0.8
+          },
+          {
+            "id": "pad-1",
+            "name": "軍鼓",
+            "role": "snare",
+            "gain": 0.8
+          },
+          {
+            "id": "pad-2",
+            "name": "短鈸",
+            "role": "closed-hat",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-3",
+            "name": "開鈸",
+            "role": "open-hat",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-4",
+            "name": "手掌",
+            "role": "clap",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-5",
+            "name": "鼓框",
+            "role": "rim",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-6",
+            "name": "低通鼓",
+            "role": "low-tom",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-7",
+            "name": "高通鼓",
+            "role": "high-tom",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-8",
+            "name": "碎鈸",
+            "role": "crash",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-9",
+            "name": "叮叮鈸",
+            "role": "ride",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-10",
+            "name": "沙鈴",
+            "role": "shaker",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-11",
+            "name": "鈴鼓",
+            "role": "tambourine",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-12",
+            "name": "牛鈴",
+            "role": "cowbell",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-13",
+            "name": "木塊",
+            "role": "woodblock",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-14",
+            "name": "手鼓",
+            "role": "hand-drum",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-15",
+            "name": "星塵",
+            "role": "fx",
+            "gain": 0.6
+          }
+        ],
+        "hits": [
+          {
+            "id": "played-mx6c6jov-4",
+            "voiceId": "pad-0",
+            "tick": 311,
+            "velocity": 0.72
+          },
+          {
+            "id": "played-mx6c6jwi-6",
+            "voiceId": "pad-1",
+            "tick": 755,
+            "velocity": 0.72
+          },
+          {
+            "id": "played-mx6c6k3w-8",
+            "voiceId": "pad-2",
+            "tick": 1182,
+            "velocity": 0.72
+          }
+        ],
+        "extensions": {}
+      },
+      "after": {
+        "format": "wild-rhythm",
+        "version": "0.1.0",
+        "kind": "rhythm",
+        "id": "rhythm-mx6c6elu-1",
+        "title": "我的第一段律動",
+        "ppq": 960,
+        "meter": [
+          4,
+          4
+        ],
+        "tempoBpm": 100,
+        "lengthTicks": 7680,
+        "voices": [
+          {
+            "id": "pad-0",
+            "name": "低鼓",
+            "role": "kick",
+            "gain": 0.8
+          },
+          {
+            "id": "pad-1",
+            "name": "軍鼓",
+            "role": "snare",
+            "gain": 0.8
+          },
+          {
+            "id": "pad-2",
+            "name": "短鈸",
+            "role": "closed-hat",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-3",
+            "name": "開鈸",
+            "role": "open-hat",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-4",
+            "name": "手掌",
+            "role": "clap",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-5",
+            "name": "鼓框",
+            "role": "rim",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-6",
+            "name": "低通鼓",
+            "role": "low-tom",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-7",
+            "name": "高通鼓",
+            "role": "high-tom",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-8",
+            "name": "碎鈸",
+            "role": "crash",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-9",
+            "name": "叮叮鈸",
+            "role": "ride",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-10",
+            "name": "沙鈴",
+            "role": "shaker",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-11",
+            "name": "鈴鼓",
+            "role": "tambourine",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-12",
+            "name": "牛鈴",
+            "role": "cowbell",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-13",
+            "name": "木塊",
+            "role": "woodblock",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-14",
+            "name": "手鼓",
+            "role": "hand-drum",
+            "gain": 0.6
+          },
+          {
+            "id": "pad-15",
+            "name": "星塵",
+            "role": "fx",
+            "gain": 0.6
+          }
+        ],
+        "hits": [
+          {
+            "id": "played-mx6c6jov-4",
+            "voiceId": "pad-0",
+            "tick": 311,
+            "velocity": 0.72
+          },
+          {
+            "id": "played-mx6c6jwi-6",
+            "voiceId": "pad-1",
+            "tick": 755,
+            "velocity": 0.72
+          },
+          {
+            "id": "played-mx6c6k3w-8",
+            "voiceId": "pad-2",
+            "tick": 1182,
+            "velocity": 0.72
+          },
+          {
+            "id": "played-mx6c6ouh-c",
+            "voiceId": "pad-13",
+            "tick": 3324,
+            "velocity": 0.72
+          },
+          {
+            "id": "played-mx6c6p1y-e",
+            "voiceId": "pad-4",
+            "tick": 3750,
+            "velocity": 0.72
+          }
+        ],
+        "extensions": {}
+      },
+      "latencyMs": 0,
+      "created": 1796228692321
+    }
+  ],
+  "family": [],
+  "privateStamps": [],
+  "backing": null,
+  "kit": "paper",
+  "wizard": {
+    "step": 2
+  },
+  "settings": {
+    "keys": true,
+    "countIn": false,
+    "metro": false,
+    "velocity": 0.72,
+    "latencyMs": 0,
+    "retrospective": false
+  },
+  "voiceMix": {},
+  "lockedHits": [],
+  "lockedVoices": [],
+  "selectedVoices": [
+    "pad-0",
+    "pad-1",
+    "pad-2",
+    "pad-3",
+    "pad-4"
+  ],
+  "chain": [],
+  "returnTo": null
+}

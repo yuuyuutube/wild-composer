@@ -1,7 +1,7 @@
 import {clone,uid,sliceNote,presets} from '../src/domain.mjs';
 import {allGrooves as grooves} from '../src/groove.mjs';
 import {newProject as harmonyProject,compose as composeHarmony,candidates as harmonyCandidates} from '../02-chord-palette/harmony.mjs';
-import {BAR,sections,length,makeBlock,addSection,addBlock,sculpt,candidate,resizeSection,blockSlice,roles,renderPlan,flatten} from './model.mjs';
+import {BAR,sections,length,makeBlock,addSection,addBlock,sculpt,candidate,resizeSection,blockSlice,roles,renderPlan,flatten,fitExpression} from './model.mjs';
 
 export const layouts=[
  {id:'journey',name:'小小旅程',order:[0,1,2,0],hint:'走過兩次變化，再回到最初。'},
@@ -13,18 +13,22 @@ export const layouts=[
  {id:'wave',name:'海浪',order:[0,1,2,1,0,2,1,0],hint:'兩次靠近、退後，最後回到岸邊。'},
  {id:'film',name:'電影旅程',order:[0,1,0,2,2,1,0,0],hint:'主題、轉折、綻放與安靜的歸途。'},
  {id:'dream',name:'未完成的夢',order:[0,2,1,2],hint:'不用急著回答，讓結尾停在想像裡。'},
- {id:'disappear',name:'逐漸消失',order:[2,1,0,0],hint:'從繁盛出發，一位一位告別。'}
+ {id:'disappear',name:'逐漸消失',order:[2,1,0,0],hint:'從繁盛出發，一位一位告別。'},
+ {id:'pop-form',name:'主歌與副歌',order:[0,0,1,2,0,1,2,0],titles:['前奏','主歌','預備','副歌','再出發','轉折','最後副歌','尾聲']},
+ {id:'theme-improv',name:'主題・即興・回歸',order:[0,1,2,1,0],titles:['主題','第一次出走','遠行','回答','回歸']},
+ {id:'unfinished',name:'未完成的故事',order:[0,1,2,1],titles:['起點','疑問','遠方','門仍開著']}
 ];
 export function layoutProject(p,ids,layoutId='journey'){
  if(!ids.length)throw Error('先留下至少一塊喜歡的音樂');const layout=layouts.find(l=>l.id===layoutId);if(!layout)throw Error('找不到這個構圖');
  const next=clone(p);if(p.sections.length){if(p.arrangements.length>=12)throw Error('已留十二個編排版本，請先下載備份並整理版本表');const snapshot=clone(p);snapshot.arrangements=[];next.arrangements=[...p.arrangements,{id:uid('version'),name:'構圖前・'+p.title,snapshot}];}next.sections=[];next.clips=[];next.transitions=[];
- let out=next;for(let i=0;i<layout.order.length;i++){const a=out.assets.find(a=>a.id===ids[layout.order[i]%ids.length]);if(!a)throw Error('素材已不在作品內');out=addSection(out,{title:i===0?'開場':i===layout.order.length-1?'歸途':i===layout.order.length-2?'綻放':'發展',lengthTicks:a.sourceSnapshot.lengthTicks,color:a.color});out=addBlock(out,a.id,out.sections.at(-1).id);}
+ let out=next;for(let i=0;i<layout.order.length;i++){const a=out.assets.find(a=>a.id===ids[layout.order[i]%ids.length]);if(!a)throw Error('素材已不在作品內');out=addSection(out,{title:layout.titles?.[i]??(i===0?'開場':i===layout.order.length-1?'歸途':i===layout.order.length-2?'綻放':'發展'),lengthTicks:a.sourceSnapshot.lengthTicks,color:a.color});out=addBlock(out,a.id,out.sections.at(-1).id);}
  if(['awakening','monologue','disappear','film'].includes(layoutId))out=subtractive(out,'awakening');
  if(layoutId==='spiral')out.sections.forEach((s,i)=>{s.gain=[.68,.88,.78,1][i%4];for(const c of out.clips.filter(c=>c.sectionId===s.id))if(i%2===0&&out.tracks.find(t=>t.id===c.trackId).role==='melody')c.gates.push({start:Math.round(c.lengthTicks*.65),end:c.lengthTicks});});
  if(layoutId==='memory')out.sections.at(-1).gain=.72;
  if(layoutId==='disappear')out.sections.forEach((s,i)=>s.gain=Math.max(.25,1-i*.22));
  if(layoutId==='dream')out.sections.at(-1).gain=.68;
- out.provenance.push({kind:'layout',layout:layoutId,revisionIds:clone(ids),createdAt:Date.now()});return out;
+ if(layoutId==='pop-form')out.sections.forEach((s,i)=>{s.gain=[.6,.75,.85,1,.72,.88,1,.55][i];});if(layoutId==='theme-improv')for(const [i,s]of out.sections.entries())for(const c of out.clips.filter(c=>c.sectionId===s.id))if(i>0&&i<4&&out.tracks.find(t=>t.id===c.trackId).role==='melody'){c.gain=i===2?.6:.85;c.gates.push({start:Math.round(c.lengthTicks*(i===2?.35:.7)),end:c.lengthTicks});}if(layoutId==='unfinished')out.sections.at(-1).gain=.65;
+ out.provenance.push({kind:'layout',layout:layoutId,revisionIds:clone(ids),createdAt:Date.now()});return fitExpression(out);
 }
 export function layoutChoices(p,ids,offset=0){
  if(p.tracks.some(t=>t.locked)&&p.sections.length)return [candidate(p,p,'保留目前編排（先解鎖再重排）','layout')];

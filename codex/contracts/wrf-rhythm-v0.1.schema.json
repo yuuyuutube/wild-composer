@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Wild Rhythm Format v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "kind",
+    "id",
+    "title",
+    "ppq",
+    "meter",
+    "tempoBpm",
+    "lengthTicks",
+    "voices",
+    "hits"
+  ],
+  "properties": {
+    "format": {
+      "const": "wild-rhythm"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "kind": {
+      "const": "rhythm"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "ppq": {
+      "const": 960
+    },
+    "meter": {
+      "const": [
+        4,
+        4
+      ]
+    },
+    "tempoBpm": {
+      "type": "number",
+      "minimum": 20,
+      "maximum": 400
+    },
+    "lengthTicks": {
+      "type": "integer",
+      "minimum": 3840,
+      "maximum": 245760,
+      "multipleOf": 3840
+    },
+    "extensions": {
+      "type": "object"
+    },
+    "voices": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "role",
+          "gain"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "kick",
+              "snare",
+              "closed-hat",
+              "open-hat",
+              "clap",
+              "rim",
+              "low-tom",
+              "high-tom",
+              "crash",
+              "ride",
+              "shaker",
+              "tambourine",
+              "cowbell",
+              "woodblock",
+              "hand-drum",
+              "fx"
+            ]
+          },
+          "gain": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "extensions": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "hits": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "voiceId",
+          "tick",
+          "velocity"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "voiceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tick": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "velocity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "extensions": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

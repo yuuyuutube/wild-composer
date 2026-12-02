@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "rate": 44100,
+  "masterGain": 0.28,
+  "normalization": "none; same source and gain",
+  "humanListening": "NOT TESTED; objective signal checks and browser interactions only",
+  "cases": [
+    {
+      "id": "clean",
+      "description": "unchanged common A/A1/A2 arrangement",
+      "channels": 1,
+      "bars": 16,
+      "seconds": 38.75,
+      "peak": 0.25491148233413696,
+      "rms": 0.03976710806784248,
+      "limited": 0,
+      "files": {
+        "wav": "clean.wav",
+        "project": "clean.collage.json",
+        "wmf": "clean.wild.json"
+      }
+    },
+    {
+      "id": "drawn-expression",
+      "description": "same source; continuous energy, sparse accompaniment and changing articulation",
+      "channels": 1,
+      "bars": 16,
+      "seconds": 38.4,
+      "peak": 0.19744408130645752,
+      "rms": 0.026710573885616252,
+      "limited": 0,
+      "files": {
+        "wav": "drawn-expression.wav",
+        "project": "drawn-expression.collage.json",
+        "wmf": "drawn-expression.wild.json"
+      }
+    },
+    {
+      "id": "shared-room",
+      "description": "real two-channel equal-power pan and shared short reflections",
+      "channels": 2,
+      "bars": 16,
+      "seconds": 39.2,
+      "peak": 0.2644267678260803,
+      "rms": 0.04094550969067846,
+      "limited": 0,
+      "files": {
+        "wav": "shared-room.wav",
+        "project": "shared-room.collage.json",
+        "wmf": "shared-room.wild.json"
+      }
+    },
+    {
+      "id": "pop-form",
+      "description": "own source music with new abstract form pop-form",
+      "channels": 1,
+      "bars": 32,
+      "seconds": 77.15,
+      "peak": 0.2316371649503708,
+      "rms": 0.03213248014178447,
+      "limited": 0,
+      "files": {
+        "wav": "pop-form.wav",
+        "project": "pop-form.collage.json",
+        "wmf": "pop-form.wild.json"
+      }
+    },
+    {
+      "id": "theme-improv",
+      "description": "own source music with new abstract form theme-improv",
+      "channels": 1,
+      "bars": 20,
+      "seconds": 48.35,
+      "peak": 0.25491148233413696,
+      "rms": 0.03552313024709177,
+      "limited": 0,
+      "files": {
+        "wav": "theme-improv.wav",
+        "project": "theme-improv.collage.json",
+        "wmf": "theme-improv.wild.json"
+      }
+    },
+    {
+      "id": "unfinished",
+      "description": "own source music with new abstract form unfinished",
+      "channels": 1,
+      "bars": 16,
+      "seconds": 38.75,
+      "peak": 0.25491148233413696,
+      "rms": 0.03667445438215075,
+      "limited": 0,
+      "files": {
+        "wav": "unfinished.wav",
+        "project": "unfinished.collage.json",
+        "wmf": "unfinished.wild.json"
+      }
+    },
+    {
+      "id": "phrase-original",
+      "description": "reference melody truncated to leave room for a real continuation",
+      "channels": 1,
+      "bars": 16,
+      "seconds": 38.75,
+      "peak": 0.25491148233413696,
+      "rms": 0.03425907864865024,
+      "limited": 0,
+      "files": {
+        "wav": "phrase-original.wav",
+        "project": "phrase-original.collage.json",
+        "wmf": "phrase-original.wild.json"
+      }
+    },
+    {
+      "id": "phrase-continue",
+      "description": "selected instance only; raw original source retained",
+      "channels": 1,
+      "bars": 16,
+      "seconds": 38.75,
+      "peak": 0.25491148233413696,
+      "rms": 0.034469670729082684,
+      "limited": 0,
+      "files": {
+        "wav": "phrase-continue.wav",
+        "project": "phrase-continue.collage.json",
+        "wmf": "phrase-continue.wild.json"
+      }
+    },
+    {
+      "id": "phrase-embellish",
+      "description": "selected instance only; raw original source retained",
+      "channels": 1,
+      "bars": 16,
+      "seconds": 38.75,
+      "peak": 0.25491148233413696,
+      "rms": 0.03444431582023188,
+      "limited": 0,
+      "files": {
+        "wav": "phrase-embellish.wav",
+        "project": "phrase-embellish.collage.json",
+        "wmf": "phrase-embellish.wild.json"
+      }
+    },
+    {
+      "id": "phrase-familiar",
+      "description": "selected instance only; raw original source retained",
+      "channels": 1,
+      "bars": 16,
+      "seconds": 38.75,
+      "peak": 0.25491148233413696,
+      "rms": 0.034249378898284215,
+      "limited": 0,
+      "files": {
+        "wav": "phrase-familiar.wav",
+        "project": "phrase-familiar.collage.json",
+        "wmf": "phrase-familiar.wild.json"
+      }
+    },
+    {
+      "id": "own-blueprint",
+      "description": "abstract observation reused with own theme; previous arrangement preserved",
+      "channels": 1,
+      "bars": 16,
+      "seconds": 38.75,
+      "peak": 0.25491148233413696,
+      "rms": 0.040125314638901836,
+      "limited": 0,
+      "files": {
+        "wav": "own-blueprint.wav",
+        "project": "own-blueprint.collage.json",
+        "wmf": "own-blueprint.wild.json"
+      }
+    }
+  ]
+}
