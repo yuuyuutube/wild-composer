@@ -44,11 +44,13 @@ export function renderAsset(asset,{rate=SAMPLE_RATE,master=MASTER,startTick=0,en
  const result={samples,rate,peak,duration:samples.length/rate,musicDuration:seconds};
  return includeGroove?mixGroove(result,asset.extensions?.['codex.groove'],asset.tempoBpm,startTick,endTick):result;
 }
-export function wavBytes({samples,rate=SAMPLE_RATE}) {
- const b=new ArrayBuffer(44+samples.length*2),v=new DataView(b),txt=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
- txt(0,'RIFF');v.setUint32(4,b.byteLength-8,true);txt(8,'WAVE');txt(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);txt(36,'data');v.setUint32(40,samples.length*2,true);
- samples.forEach((s,i)=>v.setInt16(44+2*i,Math.round(clamp(s,-1,1)*(s<0?32768:32767)),true));return new Uint8Array(b);
+export function wavBytes({samples,channelData=null,rate=SAMPLE_RATE}) {
+ const channels=channelData??[samples],count=channels.length,frames=channels[0].length;if(![1,2].includes(count)||channels.some(c=>c.length!==frames))throw Error('WAV 聲道長度不符');
+ const b=new ArrayBuffer(44+frames*count*2),v=new DataView(b),txt=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ txt(0,'RIFF');v.setUint32(4,b.byteLength-8,true);txt(8,'WAVE');txt(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,count,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2*count,true);v.setUint16(32,2*count,true);v.setUint16(34,16,true);txt(36,'data');v.setUint32(40,frames*count*2,true);
+ for(let i=0;i<frames;i++)for(let c=0;c<count;c++){const s=channels[c][i];v.setInt16(44+(i*count+c)*2,Math.round(clamp(s,-1,1)*(s<0?32768:32767)),true);}return new Uint8Array(b);
 }
+function renderedBuffer(ctx,out){const channels=out.channelData??[out.samples],b=ctx.createBuffer(channels.length,out.samples.length,out.rate);channels.forEach((c,i)=>b.copyToChannel(c,i));return b;}
 export function renderAsync(asset,options={},signal) {
  return new Promise((resolve,reject)=>{
   const worker=new Worker(new URL('./render-worker.mjs',import.meta.url),{type:'module'});
@@ -72,12 +74,12 @@ export class AudioEngine {
   this.onState('正在準備聲音…');this.renderController=new AbortController();let rendered;
   try{rendered=await this.renderer(grooveOnly?{...asset,notes:[]}:asset,{startTick:from,endTick:to,includeGroove:true},this.renderController.signal);}catch(e){if(e.name==='AbortError')return;throw e;}if(token!==this.token)return;this.renderController=null;
   this.grooveOnly=grooveOnly;this.asset=clone(asset);this.start=from;this.end=to;this.loop=loop;this.positionTick=from;
-  this.buffer=this.ctx.createBuffer(1,rendered.samples.length,rendered.rate);this.buffer.copyToChannel(rendered.samples,0);
+  this.buffer=renderedBuffer(this.ctx,rendered);
   this.started=this.ctx.currentTime+.04;this.nextCycle=this.started;this.cycleSeconds=ticksToSeconds(to-from,asset.tempoBpm);this.nextBeat=from;
   this.playing=true;this.schedule();this.timer=setInterval(()=>this.schedule(),25);this.onState('播放中');
  }
  async update(asset){
-  if(!this.playing)return;const token=this.token,rev=this.updateRevision=(this.updateRevision||0)+1;this.updateController?.abort();this.updateController=new AbortController();let rendered;try{rendered=await this.renderer(this.grooveOnly?{...asset,notes:[]}:asset,{startTick:this.start,endTick:this.end,includeGroove:true},this.updateController.signal);}catch(e){if(e.name==='AbortError')return;throw e;}if(!this.playing||token!==this.token||rev!==this.updateRevision)return;const b=this.ctx.createBuffer(1,rendered.samples.length,rendered.rate);b.copyToChannel(rendered.samples,0);this.buffer=b;this.asset=clone(asset);
+  if(!this.playing)return;const token=this.token,rev=this.updateRevision=(this.updateRevision||0)+1;this.updateController?.abort();this.updateController=new AbortController();let rendered;try{rendered=await this.renderer(this.grooveOnly?{...asset,notes:[]}:asset,{startTick:this.start,endTick:this.end,includeGroove:true},this.updateController.signal);}catch(e){if(e.name==='AbortError')return;throw e;}if(!this.playing||token!==this.token||rev!==this.updateRevision)return;const b=renderedBuffer(this.ctx,rendered);this.buffer=b;this.asset=clone(asset);
  }
  schedule(){
   if(!this.playing)return;const now=this.ctx.currentTime;
