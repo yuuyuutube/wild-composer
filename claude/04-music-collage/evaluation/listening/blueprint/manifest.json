@@ -1,0 +1,149 @@
+{
+  "set": "blueprint",
+  "entries": [
+    {
+      "name": "tapped",
+      "info": {
+        "title": "構圖觀察：聽到的樣子",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 20,
+        "seconds": 48,
+        "sections": [
+          "開頭（4 小節）",
+          "第 2 段（4 小節）",
+          "安靜下來（4 小節）",
+          "高潮（4 小節）",
+          "主題回來（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass",
+          "drums"
+        ],
+        "drums": true,
+        "transitions": [
+          "hush/2 拍"
+        ],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 149,
+        "drumHits": 244
+      },
+      "operations": [
+        "構圖觀察簿：在 48 秒裡按了 11 個記號（100 BPM）",
+        "開頭 4 小節 A 鼓:off 主旋律:on 能量:2 接縫:direct",
+        "第 2 段 4 小節 A′ 鼓:on 主旋律:on 能量:2 接縫:direct",
+        "安靜下來 4 小節 A′ 鼓:on 主旋律:on 能量:1 接縫:hush",
+        "高潮 4 小節 A″ 鼓:on 主旋律:on 能量:4 接縫:direct",
+        "主題回來 4 小節 A 鼓:early 主旋律:on 能量:2 接縫:direct",
+        "排到共同素材 A / A′ / A″ 時的說明：素材沒有鼓：鼓手用共用鼓點「Velvet Groove」。素材裡沒有回應：那幾段就少了他們（不會自動補）"
+      ],
+      "files": {
+        "wmf": [
+          "blueprint/tapped.wild.json"
+        ],
+        "blueprint": "blueprint/tapped.blueprint.json",
+        "wav": "blueprint/tapped.wav"
+      },
+      "renderMs": 2425,
+      "wmfNotes": [
+        "鼓點不在 WMF v0.1 的交換範圍內，沒有帶進去（WAV 與 MIDI 有）",
+        "段落音量與淡入淡出用 29 個音符的力度近似（每個音只取開始時的音量）",
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 1.75,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 49.25,
+        "peak": 0.5946,
+        "rms": 0.08174,
+        "peakDb": -4.52,
+        "rmsDb": -21.75,
+        "longestSilenceS": 0.65
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 49.25,
+        "peak": 0.7274,
+        "rms": 0.10001,
+        "peakDb": -2.76,
+        "rmsDb": -20,
+        "longestSilenceS": 0.65
+      },
+      "loudnessMatched": true
+    },
+    {
+      "name": "collected",
+      "info": {
+        "title": "構圖收藏：再用一次",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 16,
+        "seconds": 38.4,
+        "sections": [
+          "出發（4 小節）",
+          "走遠（4 小節）",
+          "轉彎（4 小節）",
+          "回家（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [
+          "fadeout/2 拍"
+        ],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 114,
+        "drumHits": 0
+      },
+      "operations": [
+        "「小小旅程」構圖 → 收藏這首的構圖 → 新作品裡用它排同樣三段素材",
+        "出發 4 小節 A",
+        "走遠 4 小節 A′",
+        "轉彎 4 小節 A″",
+        "回家 4 小節 A",
+        "音符數：原本 114，再用一次 114（這個構圖的擦除都落在半段邊界上，所以完全重現）"
+      ],
+      "files": {
+        "wmf": [
+          "blueprint/collected.wild.json"
+        ],
+        "blueprint": "blueprint/collected.blueprint.json",
+        "wav": "blueprint/collected.wav"
+      },
+      "renderMs": 959,
+      "wmfNotes": [
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 2.82,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 39.05,
+        "peak": 0.3141,
+        "rms": 0.07226,
+        "peakDb": -10.06,
+        "rmsDb": -22.82,
+        "longestSilenceS": 0.05
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 39.05,
+        "peak": 0.4347,
+        "rms": 0.09999,
+        "peakDb": -7.24,
+        "rmsDb": -20,
+        "longestSilenceS": 0.05
+      },
+      "loudnessMatched": true
+    }
+  ],
+  "note": "構圖觀察簿（P2）。只保存抽象結構（段落長度、用哪段素材、誰在演奏、活躍程度、接縫），沒有任何外部歌曲的音訊、旋律或歌詞。第一首是手按記號做出的構圖；第二首是把一個構圖收藏後再用一次。"
+}

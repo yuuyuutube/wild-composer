@@ -1,0 +1,146 @@
+{
+  "format": "claude.wild-composer.collage-blueprint",
+  "version": 1,
+  "id": "bp-dgyjp550u8",
+  "name": "聽到的樣子",
+  "note": "",
+  "origin": "observed",
+  "createdAt": 1796310920622,
+  "updatedAt": 1796310920622,
+  "tempoBpm": 100,
+  "sections": [
+    {
+      "id": "bps-dgyjp550ua",
+      "name": "開頭",
+      "bars": 4,
+      "letter": 0,
+      "energy": 2,
+      "seam": "direct",
+      "who": {
+        "melody": "on",
+        "harmony": "on",
+        "bass": "on",
+        "drums": "off",
+        "response": "off"
+      }
+    },
+    {
+      "id": "bps-dgyjp550ub",
+      "name": "第 2 段",
+      "bars": 4,
+      "letter": 1,
+      "energy": 2,
+      "seam": "direct",
+      "who": {
+        "melody": "on",
+        "harmony": "on",
+        "bass": "on",
+        "drums": "on",
+        "response": "off"
+      }
+    },
+    {
+      "id": "bps-dgyjp550uc",
+      "name": "安靜下來",
+      "bars": 4,
+      "letter": 1,
+      "energy": 1,
+      "seam": "hush",
+      "who": {
+        "melody": "on",
+        "harmony": "on",
+        "bass": "on",
+        "drums": "on",
+        "response": "on"
+      }
+    },
+    {
+      "id": "bps-dgyjp550ud",
+      "name": "高潮",
+      "bars": 4,
+      "letter": 2,
+      "energy": 4,
+      "seam": "direct",
+      "who": {
+        "melody": "on",
+        "harmony": "on",
+        "bass": "on",
+        "drums": "on",
+        "response": "off"
+      }
+    },
+    {
+      "id": "bps-dgyjp550ue",
+      "name": "主題回來",
+      "bars": 4,
+      "letter": 0,
+      "energy": 2,
+      "seam": "direct",
+      "who": {
+        "melody": "on",
+        "harmony": "on",
+        "bass": "on",
+        "drums": "early",
+        "response": "off"
+      }
+    }
+  ],
+  "marks": [
+    {
+      "id": "m0.4melody-in",
+      "at": 0.4,
+      "kind": "melody-in"
+    },
+    {
+      "id": "m9.7section",
+      "at": 9.7,
+      "kind": "section"
+    },
+    {
+      "id": "m10drums-in",
+      "at": 10,
+      "kind": "drums-in"
+    },
+    {
+      "id": "m19.3section",
+      "at": 19.3,
+      "kind": "section"
+    },
+    {
+      "id": "m19.6response",
+      "at": 19.6,
+      "kind": "response"
+    },
+    {
+      "id": "m28.4quiet",
+      "at": 28.4,
+      "kind": "quiet"
+    },
+    {
+      "id": "m29section",
+      "at": 29,
+      "kind": "section"
+    },
+    {
+      "id": "m29.4climax",
+      "at": 29.4,
+      "kind": "climax"
+    },
+    {
+      "id": "m38.5section",
+      "at": 38.5,
+      "kind": "section"
+    },
+    {
+      "id": "m38.8theme",
+      "at": 38.8,
+      "kind": "theme"
+    },
+    {
+      "id": "m42.5drums-out",
+      "at": 42.5,
+      "kind": "drums-out"
+    }
+  ],
+  "seconds": 48.2
+}
