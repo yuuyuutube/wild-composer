@@ -1,5 +1,5 @@
-import {drum} from '../groove.mjs?v=1.0.2-9abfe83b5210';
-import {random} from '../domain.mjs?v=1.0.2-9abfe83b5210';
+import {drum} from '../groove.mjs?v=1.0.3-80efc6f1f7f1';
+import {random} from '../domain.mjs?v=1.0.3-80efc6f1f7f1';
 export const kits=[{id:'paper',name:'紙與木',description:'溫暖、乾淨，讓手指靠近'},{id:'velvet',name:'絨布夜色',description:'低沉、柔軟，留出呼吸'},{id:'glass',name:'玻璃花園',description:'清亮、金屬，共振短尾'}];
 export function rhythmDrum(role,rate=44100,velocity=1,kit='paper'){
  if(!kits.some(k=>k.id===kit))kit='paper';

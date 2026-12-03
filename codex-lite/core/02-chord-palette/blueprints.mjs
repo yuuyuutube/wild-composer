@@ -1,6 +1,6 @@
-import {progressionRows} from '../src/library/harmonies.mjs?v=1.0.2-9abfe83b5210';
-import {clone,uid,allPresets as presets} from '../src/domain.mjs?v=1.0.2-9abfe83b5210';
-import {materialize,newProject} from './harmony.mjs?v=1.0.2-9abfe83b5210';
+import {progressionRows} from '../src/library/harmonies.mjs?v=1.0.3-80efc6f1f7f1';
+import {clone,uid,allPresets as presets} from '../src/domain.mjs?v=1.0.3-80efc6f1f7f1';
+import {materialize,newProject} from './harmony.mjs?v=1.0.3-80efc6f1f7f1';
 export const GENERATOR='blueprint-1';
 export const qualities={major:[0,4,7],minor:[0,3,7],dim:[0,3,6],maj7:[0,4,7,11],m7:[0,3,7,10],'7':[0,4,7,10],m7b5:[0,3,6,10],add9:[0,4,7,14],maj9:[0,4,7,11,14],m9:[0,3,7,10,14],'9':[0,4,7,10,14],m11:[0,3,7,10,14,17],'13':[0,4,7,10,14,21],sus4:[0,5,7],m6:[0,3,7,9],'7(b9)':[0,4,7,10,13],'maj7(#11)':[0,4,7,11,18],quartal:[0,5,10]};
 const roots={C:0,D:2,E:4,F:5,G:7,A:9,B:11};

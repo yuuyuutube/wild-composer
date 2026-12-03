@@ -1,6 +1,6 @@
 // Lite's friendly default: concert-pitch melody, chord-aware landings and one clear voice.
 // The original 01–05 engines and stored revisions remain expressive and untouched.
-import {clone,sliceNote} from './core/src/domain.mjs?v=1.0.2-9abfe83b5210';
+import {clone,sliceNote} from './core/src/domain.mjs?v=1.0.3-80efc6f1f7f1';
 export const FIT_VERSION=2;
 const pc=x=>((Math.round(x)%12)+12)%12;
 const signature=ns=>JSON.stringify([...ns].sort((a,b)=>a.id.localeCompare(b.id)).map(n=>[n.id,n.trackId,n.startTick,n.durationTicks,n.pitch,n.velocity,n.pitchCurve]));

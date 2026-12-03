@@ -1,6 +1,6 @@
-import {grooveHits} from '../src/groove.mjs?v=1.0.2-9abfe83b5210';
-import {clone,uid,sliceNote} from '../src/domain.mjs?v=1.0.2-9abfe83b5210';
-import {BAR,sections,length,candidate,makeBlock,addBlock,resizeSection,blockSlice,cutNote,renderPlan,fitExpression} from './model.mjs?v=1.0.2-9abfe83b5210';
+import {grooveHits} from '../src/groove.mjs?v=1.0.3-80efc6f1f7f1';
+import {clone,uid,sliceNote} from '../src/domain.mjs?v=1.0.3-80efc6f1f7f1';
+import {BAR,sections,length,candidate,makeBlock,addBlock,resizeSection,blockSlice,cutNote,renderPlan,fitExpression} from './model.mjs?v=1.0.3-80efc6f1f7f1';
 export function curveValue(points,tick,fallback=.5){if(!points?.length)return fallback;if(tick<=points[0].tick)return points[0].value;for(let i=1;i<points.length;i++)if(tick<=points[i].tick){const a=points[i-1],b=points[i];return a.value+(b.value-a.value)*(tick-a.tick)/(b.tick-a.tick);}return points.at(-1).value;}
 export function expressionChoice(p,curves,trackIds=p.tracks.filter(t=>!t.locked).map(t=>t.id)){const next=clone(p),ids=trackIds.filter(id=>p.tracks.some(t=>t.id===id&&!t.locked));next.expression={version:1,trackIds:ids,curves:clone(curves)};return candidate(p,next,'留下這條音樂起伏','expression');}
 export function relatedBlocks(p,id){const a=p.assets.find(a=>a.id===id);if(!a)return[];const roles=new Set(Object.values(a.roles));return p.assets.filter(b=>b.id!==id&&!b.archived).map(b=>({block:b,explicit:b.parentRevisionIds.includes(a.id)||a.parentRevisionIds.includes(b.id)||b.parentRevisionIds.some(id=>a.parentRevisionIds.includes(id)),score:(b.parentRevisionIds.includes(a.id)?5:0)+Object.values(b.roles).filter(r=>roles.has(r)).length-Math.abs(Math.log2(b.sourceSnapshot.lengthTicks/a.sourceSnapshot.lengthTicks))})).sort((a,b)=>Number(b.explicit)-Number(a.explicit)||b.score-a.score).slice(0,6);}

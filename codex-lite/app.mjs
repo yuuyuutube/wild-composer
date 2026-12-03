@@ -1,10 +1,10 @@
-import {waveFrame} from './water.mjs?v=1.0.2-9abfe83b5210';
-import {playbackTime} from './playback-time.mjs?v=1.0.2-9abfe83b5210';
-import * as State from './state.mjs?v=1.0.2-9abfe83b5210';
-import {STEPS,preview,song,selection,C} from './composer.mjs?v=1.0.2-9abfe83b5210';
-import {player,playable,render as renderAudio,wavBytes} from './sound.mjs?v=1.0.2-9abfe83b5210';
-import {scene,icons,poster} from './art.mjs?v=1.0.2-9abfe83b5210';
-import * as Store from './storage.mjs?v=1.0.2-9abfe83b5210';
+import {waveFrame} from './water.mjs?v=1.0.3-80efc6f1f7f1';
+import {playbackTime} from './playback-time.mjs?v=1.0.3-80efc6f1f7f1';
+import * as State from './state.mjs?v=1.0.3-80efc6f1f7f1';
+import {STEPS,preview,song,selection,C} from './composer.mjs?v=1.0.3-80efc6f1f7f1';
+import {player,playable,render as renderAudio,wavBytes} from './sound.mjs?v=1.0.3-80efc6f1f7f1';
+import {scene,icons,poster} from './art.mjs?v=1.0.3-80efc6f1f7f1';
+import * as Store from './storage.mjs?v=1.0.3-80efc6f1f7f1';
 
 const app=document.querySelector('#app'), saved=document.querySelector('#saved');
 const dialog=document.querySelector('#dialog'), body=document.querySelector('#dialog-body');
@@ -59,7 +59,11 @@ function updatePlaybackTime(){
   const display=document.querySelector('#playback-time');if(!display)return;
   const tick=audio.playing&&playingId==='full'?audio.position():finishedTick;
   const time=playbackTime(tick,+display.dataset.ticks,+display.dataset.tempo);
-  if(display.textContent!==time.label)display.textContent=time.label;
+  const elapsed=display.querySelector('.time-elapsed'),total=display.querySelector('.time-total');
+  if(elapsed.textContent!==time.elapsedLabel)elapsed.textContent=time.elapsedLabel;
+  if(total.textContent!==time.totalLabel)total.textContent=time.totalLabel;
+  const label=`已播放 ${time.elapsedLabel}，總長 ${time.totalLabel}`;if(display.getAttribute('aria-label')!==label)display.setAttribute('aria-label',label);
+  display.querySelector('.time-track i').style.width=(Math.min(1,Math.max(0,tick/+display.dataset.ticks))*100)+'%';
   const compact=document.querySelector('.deck-time');if(compact&&compact.textContent!==time.label)compact.textContent=time.label;
 }
 async function listen(c){
@@ -79,11 +83,11 @@ function stepper(){
   STEPS.forEach((s,i)=>{if(i)nav.append(el('span','','step-line'));const b=button('',()=>navigate(i),'step'+(i<count?' done':''));b.append(el('i'),el('span',s.name));b.setAttribute('aria-label','第'+(i+1)+'步：'+s.name);b.disabled=i>count;if(i===p.step)b.setAttribute('aria-current','step');nav.append(b);});return nav;
 }
 function welcome(){
-  const main=el('section','','welcome'),copy=el('div','','welcome-copy');copy.append(el('p','LISTEN. PICK. MAKE IT YOURS.','eyebrow'));
+  const main=el('section','','welcome'),copy=el('div','','welcome-copy');
   const h=el('h1');h.append(document.createTextNode('一點喜歡，'),el('br'));const em=el('em','就能成為一首。');h.append(em);copy.append(h,el('p','不用懂作曲。聽一聽，選喜歡的，讓音樂一步一步長出來。','intro'));
-  const actions=el('div','','welcome-actions');actions.append(button('開始我的第一首',()=>start(),'primary'),withIcon(button('先幫我做一首',()=>start(true),'secondary'),'dice'));copy.append(actions,el('p','七個小步驟，一首完整音樂。\n每個選擇都可以回頭，每一點喜歡都值得留下。','welcome-small'));
-  if(p)copy.append(button(p.step===6?'繼續聽我的作品':'接著上次的旅程',()=>{hash(stepRoute());focused=p.choices[p.step]?.id??null;draw();},'text-button continue'));
-  const links=el('div','','home-links');links.append(button('匯入 Lite 作品備份',importBackup,'text-button'));copy.append(links);const art=el('div');art.innerHTML=scene({hero:true,seed:429});main.append(art.firstChild,copy);app.append(main);
+  const actions=el('div','','welcome-actions');actions.append(button('開始我的第一首',()=>start(),'primary'),withIcon(button('先幫我做一首',()=>start(true),'secondary'),'dice'));copy.append(actions);
+  const links=el('div','','home-links');if(p)links.append(button(p.step===6?'繼續聽我的作品':'接著上次的旅程',()=>{hash(stepRoute());focused=p.choices[p.step]?.id??null;draw();},'text-button continue'));
+  links.append(button('匯入 Lite 作品備份',importBackup,'text-button'));copy.append(links);const art=el('div');art.innerHTML=scene({hero:true,panorama:true,seed:429});main.append(copy,art.firstChild);app.append(main);
 }
 function drawCard(c){
   const card=el('article','','choice');card.dataset.id=c.id;
@@ -116,6 +120,7 @@ function finish(){
   const copy=el('div','','finish-copy');copy.append(el('p','七個選擇，長成完整的風景。'));const total=playbackTime(0,C.length(project),project.tempoBpm).total;const meta=el('p',`${Math.floor(total/60)} 分 ${total%60} 秒 · ${project.sections.length} 個段落`,'finish-duration');copy.append(meta);
   const play=withIcon(button('從頭聽完整首',()=>listenFull(),'primary coral'),'play');play.id='full-play';const listenActions=el('div','','finish-listen');listenActions.append(play,button('讓旋律更合拍',repairMusic,'secondary'));copy.append(listenActions);
   const clock=el('output','','playback-time');clock.id='playback-time';clock.dataset.ticks=C.length(project);clock.dataset.tempo=project.tempoBpm;clock.setAttribute('role','timer');clock.setAttribute('aria-live','off');copy.append(clock);
+  const track=el('span','','time-track');track.setAttribute('aria-hidden','true');track.append(el('i'));clock.append(el('span','00:00','time-elapsed'),track,el('span','','time-total'));
   const timeline=el('div','','storyline');timeline.setAttribute('aria-label','點段落可從這裡試聽');for(const s of C.sections(project)){const b=button(s.title,()=>listenFull(s.startTick,s.endTick));b.title='聽：'+s.title;b.dataset.start=s.startTick;b.dataset.end=s.endTick;timeline.append(b);}copy.append(timeline);
   const name=el('label','替它取個名字','name-label'),input=el('input');input.value=p.title;input.maxLength=80;input.placeholder='例如：今天的浪，剛剛好';input.oninput=()=>{p.title=input.value||'還沒命名的海';document.querySelector('#record-title').textContent=p.title;run(persist);};name.append(input);copy.append(name);
   const downloads=el('div','','download-actions');downloads.append(button('下載這首音樂',exportWav,'primary'),button('下載作品備份',()=>download(JSON.stringify(p,null,2),'.lite.json','application/json'),'secondary'));copy.append(downloads);
