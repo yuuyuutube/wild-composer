@@ -1,5 +1,5 @@
-import {clone,uid,curveAt,sliceNote} from '../domain.mjs';
-import {checkMusic,constraints,protectedNote,stripLink,difference} from './music.mjs';
+import {clone,uid,curveAt,sliceNote} from '../domain.mjs?v=1.0.1-efec247ab133';
+import {checkMusic,constraints,protectedNote,stripLink,difference} from './music.mjs?v=1.0.1-efec247ab133';
 
 const key=a=>JSON.stringify(a.notes.map(n=>[n.trackId,n.startTick,n.durationTicks,n.pitch,n.velocity,n.pitchCurve]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))));
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);

@@ -1,4 +1,4 @@
-import {AudioEngine,renderAsset} from '../audio.mjs';import {ticksToSeconds,clone} from '../domain.mjs';import {effectivePattern,backingAsset,drumPlan} from './render.mjs';import {rhythmDrum} from './sound.mjs';
+import {AudioEngine,renderAsset} from '../audio.mjs?v=1.0.1-efec247ab133';import {ticksToSeconds,clone} from '../domain.mjs?v=1.0.1-efec247ab133';import {effectivePattern,backingAsset,drumPlan} from './render.mjs?v=1.0.1-efec247ab133';import {rhythmDrum} from './sound.mjs?v=1.0.1-efec247ab133';
 export class RhythmEngine extends AudioEngine{
  constructor(onState=()=>{}){super(onState);this.nodes=new Set();this.pending=null;this.cyclePlans=new Map();this.onCycle=()=>{};this.cycleObserved=-1;this.maxNodes=0;this.scheduledHits=0;this.mode='ensemble';}
  bufferOf(data,rate=44100){const b=this.ctx.createBuffer(1,Math.max(1,data.length),rate);b.copyToChannel(data,0);return b;}
