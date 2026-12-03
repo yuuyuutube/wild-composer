@@ -16,15 +16,29 @@ try{
  if(exists)git(['clone','--quiet','--depth','1','--branch','gh-pages',remote,checkout]);
  else{git(['init','--quiet','-b','gh-pages'],checkout);git(['remote','add','origin',remote],checkout);}
  git(['config','user.name',author],checkout);git(['config','user.email',email],checkout);
- await rm(join(checkout,'codex'),{recursive:true,force:true});
- await cp(join(project,'_site/codex'),join(checkout,'codex'),{recursive:true});
- // Preserve other tracks; add the authorized Codex entrances to the current shared homepage.
- try{await readFile(join(checkout,'index.html'));}catch(e){if(e.code!=='ENOENT')throw e;await cp(join(project,'_site/index.html'),join(checkout,'index.html'));}
- const homepage=join(checkout,'index.html');let home=await readFile(homepage,'utf8');
- home=groupHomepage(home);
- await writeFile(homepage,home);
- await writeFile(join(checkout,'.nojekyll'),'');
- git(['add','--','codex','index.html','.nojekyll'],checkout);
- if(git(['status','--porcelain'],checkout)){const source=git(['rev-parse','--short','HEAD']);git(['commit','--quiet','-m',`deploy: publish Codex Melody Paint (${source})`],checkout);git(['push','origin','HEAD:gh-pages'],checkout);}
+ const source=git(['rev-parse','--short','HEAD']);
+ // Another track may publish while this shallow clone is downloading.
+ // Retry from its newest tree, replacing only this track and regrouping that homepage.
+ for(let attempt=0;attempt<3;attempt++){
+  const base=exists||attempt?git(['rev-parse','HEAD'],checkout):null;
+  await rm(join(checkout,'codex'),{recursive:true,force:true});
+  await cp(join(project,'_site/codex'),join(checkout,'codex'),{recursive:true});
+  try{await readFile(join(checkout,'index.html'));}catch(e){if(e.code!=='ENOENT')throw e;await cp(join(project,'_site/index.html'),join(checkout,'index.html'));}
+  const homepage=join(checkout,'index.html');
+  await writeFile(homepage,groupHomepage(await readFile(homepage,'utf8')));
+  await writeFile(join(checkout,'.nojekyll'),'');
+  git(['add','--','codex','index.html','.nojekyll'],checkout);
+  if(!git(['status','--porcelain'],checkout))break;
+  git(['commit','--quiet','-m','deploy: publish Codex Melody Paint ('+source+')'],checkout);
+  try{git(['push','origin','HEAD:gh-pages'],checkout);break;}
+  catch(error){
+   if(attempt===2)throw error;
+   git(['fetch','--quiet','--depth','1','origin','gh-pages'],checkout);
+   if(git(['rev-parse','FETCH_HEAD'],checkout)===base)throw error;
+   // This checkout was created solely by this deployment; no user work is here.
+   git(['reset','--hard','FETCH_HEAD'],checkout);
+   console.log('Another track published; preserving its latest files and retrying.');
+  }
+ }
  console.log('Published static files: https://yuuyuutube.github.io/wild-composer/codex/');
 }finally{await rm(checkout,{recursive:true,force:true});}
