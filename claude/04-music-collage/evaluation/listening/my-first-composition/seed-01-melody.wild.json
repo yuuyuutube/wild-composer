@@ -1,0 +1,246 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "melody-4gr3xfvct3",
+  "title": "紙飛機",
+  "ppq": 960,
+  "tempoBpm": 92,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "主旋律",
+      "patchId": "cw-amber",
+      "gain": 0.8
+    }
+  ],
+  "patches": [
+    {
+      "id": "cw-amber",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.22
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.08
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.04
+          }
+        ],
+        "attackSec": 0.005,
+        "decaySec": 1.2,
+        "sustain": 0.32,
+        "releaseSec": 0.4,
+        "gain": 0.36
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "amber",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 4,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.7
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.16
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.04
+                  }
+                ],
+                "gain": 0.55
+              },
+              {
+                "kind": "fm",
+                "ratio": 1,
+                "index": 2.4,
+                "indexSustain": 0.3,
+                "indexDecay": 0.8,
+                "gain": 0.38
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 7.02,
+                    "amplitude": 1,
+                    "decay": 0.09
+                  }
+                ],
+                "gain": 0.05
+              }
+            ],
+            "env": {
+              "a": 0.004,
+              "d": 1.6,
+              "s": 0.34,
+              "r": 0.45
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 7,
+              "q": 0.6,
+              "env": 2.2,
+              "envDecay": 0.45,
+              "keytrack": 1
+            },
+            "velToBright": 0.6,
+            "space": 0.18,
+            "gain": 0.57
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "pf0",
+      "trackId": "lead",
+      "startTick": 0,
+      "durationTicks": 883,
+      "pitch": 64,
+      "velocity": 0.66
+    },
+    {
+      "id": "pf1",
+      "trackId": "lead",
+      "startTick": 960,
+      "durationTicks": 883,
+      "pitch": 67,
+      "velocity": 0.66
+    },
+    {
+      "id": "pf2",
+      "trackId": "lead",
+      "startTick": 1920,
+      "durationTicks": 1766,
+      "pitch": 69,
+      "velocity": 0.66
+    },
+    {
+      "id": "pf3",
+      "trackId": "lead",
+      "startTick": 3840,
+      "durationTicks": 1325,
+      "pitch": 72,
+      "velocity": 0.66
+    },
+    {
+      "id": "pf4",
+      "trackId": "lead",
+      "startTick": 5280,
+      "durationTicks": 442,
+      "pitch": 71,
+      "velocity": 0.66
+    },
+    {
+      "id": "pf5",
+      "trackId": "lead",
+      "startTick": 5760,
+      "durationTicks": 883,
+      "pitch": 69,
+      "velocity": 0.66
+    },
+    {
+      "id": "pf6",
+      "trackId": "lead",
+      "startTick": 6720,
+      "durationTicks": 883,
+      "pitch": 67,
+      "velocity": 0.66
+    },
+    {
+      "id": "pf7",
+      "trackId": "lead",
+      "startTick": 7680,
+      "durationTicks": 883,
+      "pitch": 65,
+      "velocity": 0.66
+    },
+    {
+      "id": "pf8",
+      "trackId": "lead",
+      "startTick": 8640,
+      "durationTicks": 883,
+      "pitch": 64,
+      "velocity": 0.66
+    },
+    {
+      "id": "pf9",
+      "trackId": "lead",
+      "startTick": 9600,
+      "durationTicks": 883,
+      "pitch": 62,
+      "velocity": 0.66
+    },
+    {
+      "id": "pf10",
+      "trackId": "lead",
+      "startTick": 10560,
+      "durationTicks": 883,
+      "pitch": 64,
+      "velocity": 0.66
+    },
+    {
+      "id": "pf11",
+      "trackId": "lead",
+      "startTick": 11520,
+      "durationTicks": 1325,
+      "pitch": 67,
+      "velocity": 0.66
+    },
+    {
+      "id": "pf12",
+      "trackId": "lead",
+      "startTick": 12960,
+      "durationTicks": 442,
+      "pitch": 65,
+      "velocity": 0.66
+    },
+    {
+      "id": "pf13",
+      "trackId": "lead",
+      "startTick": 13440,
+      "durationTicks": 1766,
+      "pitch": 62,
+      "velocity": 0.66
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  }
+}

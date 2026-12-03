@@ -1,0 +1,182 @@
+{
+  "set": "grow",
+  "entries": [
+    {
+      "name": "grow-original",
+      "info": {
+        "title": "grow",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 4,
+        "seconds": 9.6,
+        "sections": [
+          "開場（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 30,
+        "drumHits": 0
+      },
+      "operations": [
+        "共同素材 A 原樣（旋律＋和聲＋低音）"
+      ],
+      "files": {
+        "wmf": [
+          "grow/grow-original.wild.json"
+        ],
+        "wav": "grow/grow-original.wav"
+      },
+      "renderMs": 265,
+      "wmfNotes": [
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 2.66,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 10.25,
+        "peak": 0.3121,
+        "rms": 0.07365,
+        "peakDb": -10.11,
+        "rmsDb": -22.66,
+        "longestSilenceS": 0.05
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 10.25,
+        "peak": 0.4237,
+        "rms": 0.1,
+        "peakDb": -7.46,
+        "rmsDb": -20,
+        "longestSilenceS": 0.05
+      },
+      "loudnessMatched": true
+    },
+    {
+      "name": "grow-ending",
+      "info": {
+        "title": "grow",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 4,
+        "seconds": 9.6,
+        "sections": [
+          "開場（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 30,
+        "drumHits": 0
+      },
+      "operations": [
+        "只對主旋律做「換個結尾」→ 第一個候選「回到家」→ 採用",
+        "和聲、低音不變；衍生片段保留原片段為來源"
+      ],
+      "files": {
+        "wmf": [
+          "grow/grow-ending.wild.json"
+        ],
+        "wav": "grow/grow-ending.wav"
+      },
+      "renderMs": 267,
+      "wmfNotes": [
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 2.67,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 10.25,
+        "peak": 0.3121,
+        "rms": 0.0735,
+        "peakDb": -10.11,
+        "rmsDb": -22.67,
+        "longestSilenceS": 0.05
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 10.25,
+        "peak": 0.4246,
+        "rms": 0.1,
+        "peakDb": -7.44,
+        "rmsDb": -20,
+        "longestSilenceS": 0.05
+      },
+      "loudnessMatched": true
+    },
+    {
+      "name": "grow-rhythm",
+      "info": {
+        "title": "grow",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 4,
+        "seconds": 9.6,
+        "sections": [
+          "開場（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 30,
+        "drumHits": 0
+      },
+      "operations": [
+        "只對主旋律做「換個節奏」→ 第一個候選「平均地說」→ 採用",
+        "和聲、低音不變；衍生片段保留原片段為來源"
+      ],
+      "files": {
+        "wmf": [
+          "grow/grow-rhythm.wild.json"
+        ],
+        "wav": "grow/grow-rhythm.wav"
+      },
+      "renderMs": 269,
+      "wmfNotes": [
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 3.06,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 10.25,
+        "peak": 0.2792,
+        "rms": 0.07033,
+        "peakDb": -11.08,
+        "rmsDb": -23.06,
+        "longestSilenceS": 0.05
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 10.25,
+        "peak": 0.397,
+        "rms": 0.10001,
+        "peakDb": -8.02,
+        "rmsDb": -20,
+        "longestSilenceS": 0.05
+      },
+      "loudnessMatched": true
+    }
+  ],
+  "note": "同一句旋律：原樣／換結尾／換節奏。伴奏不變。"
+}

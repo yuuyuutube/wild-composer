@@ -1,0 +1,190 @@
+{
+  "set": "transition",
+  "entries": [
+    {
+      "name": "transition-direct",
+      "info": {
+        "title": "transition",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 8,
+        "seconds": 19.2,
+        "sections": [
+          "開場（4 小節）",
+          "出發（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 60,
+        "drumHits": 0
+      },
+      "operations": [
+        "共同素材 A → A′ 兩段",
+        "第 1、2 段的接縫：直接接上"
+      ],
+      "files": {
+        "wmf": [
+          "transition/transition-direct.wild.json"
+        ],
+        "wav": "transition/transition-direct.wav"
+      },
+      "renderMs": 509,
+      "wmfNotes": [
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 2.52,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 19.85,
+        "peak": 0.3121,
+        "rms": 0.07481,
+        "peakDb": -10.11,
+        "rmsDb": -22.52,
+        "longestSilenceS": 0.05
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 19.85,
+        "peak": 0.4171,
+        "rms": 0.1,
+        "peakDb": -7.59,
+        "rmsDb": -20,
+        "longestSilenceS": 0.05
+      },
+      "loudnessMatched": true
+    },
+    {
+      "name": "transition-breath",
+      "info": {
+        "title": "transition",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 8.5,
+        "seconds": 20.4,
+        "sections": [
+          "開場（4 小節）",
+          "出發（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [
+          "breath/2 拍"
+        ],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 60,
+        "drumHits": 0
+      },
+      "operations": [
+        "共同素材 A → A′ 兩段",
+        "第 1、2 段的接縫：留一口氣（2 拍休止）"
+      ],
+      "files": {
+        "wmf": [
+          "transition/transition-breath.wild.json"
+        ],
+        "wav": "transition/transition-breath.wav"
+      },
+      "renderMs": 524,
+      "wmfNotes": [
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 2.77,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 21.05,
+        "peak": 0.3121,
+        "rms": 0.07267,
+        "peakDb": -10.11,
+        "rmsDb": -22.77,
+        "longestSilenceS": 0.6
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 21.05,
+        "peak": 0.4294,
+        "rms": 0.1,
+        "peakDb": -7.34,
+        "rmsDb": -20,
+        "longestSilenceS": 0.6
+      },
+      "loudnessMatched": true
+    },
+    {
+      "name": "transition-fade",
+      "info": {
+        "title": "transition",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 8,
+        "seconds": 19.2,
+        "sections": [
+          "開場（4 小節）",
+          "出發（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [
+          "fadeout/2 拍"
+        ],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 60,
+        "drumHits": 0
+      },
+      "operations": [
+        "共同素材 A → A′ 兩段",
+        "第 1、2 段的接縫：前段淡出（2 拍）"
+      ],
+      "files": {
+        "wmf": [
+          "transition/transition-fade.wild.json"
+        ],
+        "wav": "transition/transition-fade.wav"
+      },
+      "renderMs": 513,
+      "wmfNotes": [
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 2.62,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 19.85,
+        "peak": 0.3121,
+        "rms": 0.07395,
+        "peakDb": -10.11,
+        "rmsDb": -22.62,
+        "longestSilenceS": 0.05
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 19.85,
+        "peak": 0.422,
+        "rms": 0.1,
+        "peakDb": -7.49,
+        "rmsDb": -20,
+        "longestSilenceS": 0.05
+      },
+      "loudnessMatched": true
+    }
+  ],
+  "note": "同一個接縫的三種接法（整段 8 小節對比，接縫在 0:09.6）。"
+}

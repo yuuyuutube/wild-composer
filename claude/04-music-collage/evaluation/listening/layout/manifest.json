@@ -1,0 +1,197 @@
+{
+  "set": "layout",
+  "entries": [
+    {
+      "name": "layout-journey",
+      "info": {
+        "title": "layout-journey",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 16,
+        "seconds": 38.4,
+        "sections": [
+          "出發（4 小節）",
+          "走遠（4 小節）",
+          "轉彎（4 小節）",
+          "回家（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [
+          "fadeout/2 拍"
+        ],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 114,
+        "drumHits": 0
+      },
+      "operations": [
+        "三段共同素材 A／A′／A″ → 構圖「journey」候選 → 採用",
+        "未手動修改"
+      ],
+      "files": {
+        "wmf": [
+          "layout/layout-journey.wild.json"
+        ],
+        "wav": "layout/layout-journey.wav"
+      },
+      "renderMs": 949,
+      "wmfNotes": [
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 2.82,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 39.05,
+        "peak": 0.3141,
+        "rms": 0.07226,
+        "peakDb": -10.06,
+        "rmsDb": -22.82,
+        "longestSilenceS": 0.05
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 39.05,
+        "peak": 0.4347,
+        "rms": 0.09999,
+        "peakDb": -7.24,
+        "rmsDb": -20,
+        "longestSilenceS": 0.05
+      },
+      "loudnessMatched": true
+    },
+    {
+      "name": "layout-awakening",
+      "info": {
+        "title": "layout-awakening",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 16,
+        "seconds": 38.4,
+        "sections": [
+          "還在睡（4 小節）",
+          "睜開眼（4 小節）",
+          "起身（4 小節）",
+          "醒了（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [
+          "fadein/4 拍"
+        ],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 102,
+        "drumHits": 0
+      },
+      "operations": [
+        "三段共同素材 A／A′／A″ → 構圖「awakening」候選 → 採用",
+        "未手動修改"
+      ],
+      "files": {
+        "wmf": [
+          "layout/layout-awakening.wild.json"
+        ],
+        "wav": "layout/layout-awakening.wav"
+      },
+      "renderMs": 905,
+      "wmfNotes": [
+        "段落音量與淡入淡出用 6 個音符的力度近似（每個音只取開始時的音量）",
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 3.92,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 39.05,
+        "peak": 0.3141,
+        "rms": 0.06371,
+        "peakDb": -10.06,
+        "rmsDb": -23.92,
+        "longestSilenceS": 0.05
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 39.05,
+        "peak": 0.493,
+        "rms": 0.1,
+        "peakDb": -6.14,
+        "rmsDb": -20,
+        "longestSilenceS": 0.05
+      },
+      "loudnessMatched": true
+    },
+    {
+      "name": "layout-dialogue",
+      "info": {
+        "title": "layout-dialogue",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 16,
+        "seconds": 38.4,
+        "sections": [
+          "問（4 小節）",
+          "答（4 小節）",
+          "再問（4 小節）",
+          "另一個答案（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 112,
+        "drumHits": 0
+      },
+      "operations": [
+        "三段共同素材 A／A′／A″ → 構圖「dialogue」候選 → 採用",
+        "未手動修改"
+      ],
+      "files": {
+        "wmf": [
+          "layout/layout-dialogue.wild.json"
+        ],
+        "wav": "layout/layout-dialogue.wav"
+      },
+      "renderMs": 951,
+      "wmfNotes": [
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 2.87,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 39.05,
+        "peak": 0.3141,
+        "rms": 0.07188,
+        "peakDb": -10.06,
+        "rmsDb": -22.87,
+        "longestSilenceS": 0.05
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 39.05,
+        "peak": 0.437,
+        "rms": 0.10001,
+        "peakDb": -7.19,
+        "rmsDb": -20,
+        "longestSilenceS": 0.05
+      },
+      "loudnessMatched": true
+    }
+  ],
+  "note": "同三素材、同速度與音色，只差構圖（段落順序、誰出場、接縫）。每首 16 小節音樂（接縫若有「留一口氣」會多出休止）。"
+}

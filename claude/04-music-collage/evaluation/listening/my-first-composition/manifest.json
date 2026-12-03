@@ -1,0 +1,274 @@
+{
+  "set": "my-first-composition",
+  "entries": [
+    {
+      "name": "my-first-composition",
+      "info": {
+        "title": "紙飛機的午後",
+        "bpm": 92,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 16.5,
+        "seconds": 43.04,
+        "sections": [
+          "出發（4 小節）",
+          "走遠（4 小節）",
+          "轉彎（4 小節）",
+          "回家（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass",
+          "drums"
+        ],
+        "drums": true,
+        "transitions": [
+          "breath/2 拍"
+        ],
+        "tail": "natural",
+        "timbre": "rich（本軌音色）",
+        "pitchedNotes": 111,
+        "drumHits": 162
+      },
+      "operations": [
+        "01 畫旋律：自己寫 4 小節「紙飛機」，92 BPM",
+        "02 配和聲：配方「歸途」（C 大調流行）",
+        "1 哪段最讓你心動：只用一段：紙飛機（01 旋律＋02 和聲）",
+        "2 想讓它怎麼長大：構圖「出發・走遠・轉彎・回家」(journey)",
+        "3 哪裡想再聽一次：第 3 段旋律「換個結尾」→「回到家」",
+        "4 哪些樂手要出場：第 1 段「低音晚點來」",
+        "4b 鼓手：請鼓手「Velvet Groove」加入，但第 1 段鼓手休息",
+        "5 自己的旋律：跳過",
+        "6 接縫：第 3→4 段「留一口氣」",
+        "7 結尾：最後一段「逐漸退場」＋讓聲音自然消失",
+        "8 名字：紙飛機的午後"
+      ],
+      "files": {
+        "wmf": [
+          "my-first-composition/my-first-composition.wild.json"
+        ],
+        "midi": "my-first-composition/my-first-composition.mid",
+        "backup": "my-first-composition/my-first-composition.collage.json",
+        "wav": "my-first-composition/my-first-composition.wav"
+      },
+      "renderMs": 2602,
+      "wmfNotes": [
+        "鼓點不在 WMF v0.1 的交換範圍內，沒有帶進去（WAV 與 MIDI 有）",
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "midiNotes": [
+        "音色不會帶進 MIDI，其他軟體會用自己的樂器",
+        "鼓點放在第 10 軌（GM 鼓組），每種鼓對應最接近的 GM 樂器"
+      ],
+      "gainDb": 0,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 45.914,
+        "peak": 0.7079,
+        "rms": 0.10602,
+        "peakDb": -3,
+        "rmsDb": -19.49,
+        "longestSilenceS": 1.8
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 45.914,
+        "peak": 0.7079,
+        "rms": 0.10602,
+        "peakDb": -3,
+        "rmsDb": -19.49,
+        "longestSilenceS": 1.8
+      },
+      "loudnessMatched": false
+    },
+    {
+      "name": "my-first-composition-portable",
+      "info": {
+        "title": "紙飛機的午後",
+        "bpm": 92,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 16.5,
+        "seconds": 43.04,
+        "sections": [
+          "出發（4 小節）",
+          "走遠（4 小節）",
+          "轉彎（4 小節）",
+          "回家（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass",
+          "drums"
+        ],
+        "drums": true,
+        "transitions": [
+          "breath/2 拍"
+        ],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 111,
+        "drumHits": 162
+      },
+      "operations": [
+        "同一首，可攜音色（跨軌比較用）"
+      ],
+      "files": {
+        "wav": "my-first-composition/my-first-composition-portable.wav"
+      },
+      "renderMs": 1821,
+      "gainDb": 0,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 44.293,
+        "peak": 0.6649,
+        "rms": 0.07622,
+        "peakDb": -3.55,
+        "rmsDb": -22.36,
+        "longestSilenceS": 0.9
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 44.293,
+        "peak": 0.6649,
+        "rms": 0.07622,
+        "peakDb": -3.55,
+        "rmsDb": -22.36,
+        "longestSilenceS": 0.9
+      },
+      "loudnessMatched": false
+    }
+  ],
+  "decisions": [
+    {
+      "step": "01 畫旋律",
+      "choice": "自己寫 4 小節「紙飛機」，92 BPM",
+      "why": "前兩小節往上問、後兩小節一步步走回來但停在 D（不回主音），留一個問號，讓 04 有理由接下一段。",
+      "state": {
+        "notes": 14,
+        "bars": 4
+      }
+    },
+    {
+      "step": "02 配和聲",
+      "choice": "配方「歸途」（C 大調流行）",
+      "why": "旋律都在 C 大調音裡；「歸途」的描述是溫暖、往家走，跟「問號」的旋律對比剛好。依描述挑選，沒有實際聽。",
+      "state": {
+        "notes": 30,
+        "tracks": 3
+      }
+    },
+    {
+      "step": "1 哪段最讓你心動",
+      "choice": "只用一段：紙飛機（01 旋律＋02 和聲）",
+      "why": "只有一段種子，看 Wizard 能不能從一段長成一首（C03）。",
+      "state": {}
+    },
+    {
+      "step": "2 想讓它怎麼長大",
+      "choice": "構圖「出發・走遠・轉彎・回家」(journey)",
+      "why": "三個候選 journey／awakening／lingering；選有「回家」的，因為種子停在問號，最後一段需要一個回答。",
+      "state": {
+        "title": "紙飛機",
+        "bpm": 92,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 16,
+        "seconds": 41.74,
+        "sections": [
+          "出發（4 小節）",
+          "走遠（4 小節）",
+          "轉彎（4 小節）",
+          "回家（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [
+          "fadeout/2 拍"
+        ],
+        "tail": "natural",
+        "timbre": "rich（本軌音色）",
+        "pitchedNotes": 114,
+        "drumHits": 0
+      }
+    },
+    {
+      "step": "3 哪裡想再聽一次",
+      "choice": "第 3 段旋律「換個結尾」→「回到家」",
+      "why": "候選 ending-home:回到家、ending-open:留個問號、ending-hold:拉長收尾、ending-turn:繞一下再落地。第 3 段原本也停在問號；讓它落回主音，第 4 段再回到原樣的問號，結尾就有「答了又再問一次」的感覺。前半句不變。",
+      "state": {}
+    },
+    {
+      "step": "4 哪些樂手要出場",
+      "choice": "第 1 段「低音晚點來」",
+      "why": "開頭先輕一點，前兩小節沒有低音，第 3 小節低音進來時像門被打開。",
+      "state": {}
+    },
+    {
+      "step": "4b 鼓手",
+      "choice": "請鼓手「Velvet Groove」加入，但第 1 段鼓手休息",
+      "why": "第一段保持安靜，鼓從第 2 段「走遠」才開始，讓第二段真的有往前走的感覺。",
+      "state": {
+        "lanesBefore": 3
+      }
+    },
+    {
+      "step": "5 自己的旋律",
+      "choice": "跳過",
+      "why": "旋律已經是自己在 01 寫的；04 → 01 的往返另外在 roundtrip-01-04 實測。",
+      "state": {}
+    },
+    {
+      "step": "6 接縫",
+      "choice": "第 3→4 段「留一口氣」",
+      "why": "第 3 段剛落回家，停兩拍再讓開頭的問號回來，第 4 段才聽得出是「再一次」。其他接縫維持構圖原樣。",
+      "state": {}
+    },
+    {
+      "step": "7 結尾",
+      "choice": "最後一段「逐漸退場」＋讓聲音自然消失",
+      "why": "鼓先走、低音再走、最後剩旋律停在問號上，結束但沒有關門。",
+      "state": {
+        "title": "紙飛機",
+        "bpm": 92,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 16.5,
+        "seconds": 43.04,
+        "sections": [
+          "出發（4 小節）",
+          "走遠（4 小節）",
+          "轉彎（4 小節）",
+          "回家（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass",
+          "drums"
+        ],
+        "drums": true,
+        "transitions": [
+          "breath/2 拍"
+        ],
+        "tail": "natural",
+        "timbre": "rich（本軌音色）",
+        "pitchedNotes": 111,
+        "drumHits": 162
+      }
+    },
+    {
+      "step": "8 名字",
+      "choice": "紙飛機的午後",
+      "why": "",
+      "state": {}
+    }
+  ],
+  "durationOk": true
+}
