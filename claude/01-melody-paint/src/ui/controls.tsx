@@ -110,6 +110,9 @@ export function Slider(props: {
   const track = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
   const last = useRef(value);
+  // keys can arrive faster than re-renders: step from the last value we sent, re-synced when the prop really changes
+  const seen = useRef(value);
+  if (value !== seen.current) { seen.current = value; last.current = value; }
   const quant = (v: number) => {
     let x = Math.max(min, Math.min(max, v));
     if (step) x = Math.round((x - min) / step) * step + min;
@@ -140,11 +143,12 @@ export function Slider(props: {
   };
   const onKey = (e: KeyboardEvent) => {
     const s = step ?? (max - min) / 50;
-    let v = value;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') v = value + s;
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') v = value - s;
-    else if (e.key === 'PageUp') v = value + s * 5;
-    else if (e.key === 'PageDown') v = value - s * 5;
+    const cur = last.current;
+    let v = cur;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') v = cur + s;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') v = cur - s;
+    else if (e.key === 'PageUp') v = cur + s * 5;
+    else if (e.key === 'PageDown') v = cur - s * 5;
     else if (e.key === 'Home') v = min;
     else if (e.key === 'End') v = max;
     else return;

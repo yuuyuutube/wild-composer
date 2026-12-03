@@ -18,7 +18,7 @@ import { backingOf } from '@core/harmony/backings';
 import { harmonyOf } from '@core/harmony/model';
 import { putHandoff, toolUrl, takeHandoff, handoffFromHash, clearHandoffHash } from '@core/storage/handoff';
 import { returnInfoOf, withReturnInfo, type CollageReturn } from '@core/storage/collageReturn';
-import { BAR, BEAT, GROOVE_PART, type Block, type Clip, type Role, type Song, type TransitionKind } from '../model/types';
+import { BAR, BEAT, GROOVE_PART, MAX_TO_01, type Block, type Clip, type Role, type Song, type TransitionKind } from '../model/types';
 import {
   addLane, addSection, blockOf, clipById, copyClipsTo, deleteClips, deleteSection, duplicateSection, layout, moveClips, moveSection,
   newSong, placeBlock, removeLane, renameSection, repeatClips, resizeSection, secondsScale, setClipGain, setClipScale, clampScale, setErased, setLane, setSectionGain, setTempo,
@@ -1414,7 +1414,7 @@ export class Collage {
   async sendTo(tool: '01' | '02', sectionId: string, laneIds: string[], range: { a: number; b: number }) {
     const sec = this.song.sections.find((x) => x.id === sectionId);
     if (!sec || !laneIds.length) return;
-    if (tool === '01' && range.b - range.a > 8 * BAR) { this.say('01 一次最多 8 小節，請選一段 8 小節以內的範圍', 'warn'); return; }
+    if (tool === '01' && range.b - range.a > MAX_TO_01) { this.say('01 一次最多 16 小節，請選一段 16 小節以內的範圍', 'warn'); return; }
     await this.saveNow();
     const r = exportWmf(this.song, { range, laneIds: new Set(laneIds) });
     const part = r.parts[0];

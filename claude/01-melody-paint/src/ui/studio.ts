@@ -7,15 +7,16 @@ import { useEffect, useState } from 'preact/hooks';
 import { engine, type EngineStatus, type ListenMode } from '../audio/engine';
 import { DEFAULT_GROOVE, grooveById, type GrooveSettings, type MetronomeSound } from '../domain/grooves';
 import { bufferChannels, renderProject, safetyScale } from '../audio/render';
-import { recipeOf, timbreById, timbreIdOf } from '../audio/patches';
-import { defaultParams, type BrushId, BRUSHES } from '../domain/brushes';
+import { patchFromTimbre, recipeOf, timbreById, timbreIdOf } from '../audio/patches';
+import { defaultParams, isAdvanced, type BrushId, ALL_BRUSHES } from '../domain/brushes';
 import { History } from '../domain/history';
 import { newId } from '../domain/ids';
 import { noteEnd } from '../domain/music';
 import * as ops from '../domain/ops';
 import { addTrack, duplicateProject, ensureTimbrePatch, newProject, prunePatches, removeTrack, setTrackExt, trackExt, updateTrack } from '../domain/project';
 import { MODE_DEFAULTS } from '../domain/scales';
-import { EXT, TICKS_PER_BAR, type Mode, type Note, type Project } from '../domain/types';
+import { EXT, TICKS_PER_BAR, type Mode, type Note, type Patch, type Project, type ToneTweak } from '../domain/types';
+import { partnerOf, withPartner, PARTNER_TRACK, type PartnerCfg } from '../domain/partner';
 import * as db from '../storage/db';
 import { exportMidi } from '../storage/midi';
 import { encodeWav, audioStats } from '../storage/wav';
@@ -58,6 +59,29 @@ export interface GrooveCfg extends GrooveSettings {
 }
 export const DEFAULT_GROOVE_CFG: GrooveCfg = { ...DEFAULT_GROOVE, on: false, volume: 0.55, version: 1 };
 
+const partnerPatches = new Map<string, Patch>();
+/** One stable patch object per companion timbre. */
+function partnerPatch(timbre: string, id: string): Patch {
+  const k = `${timbre}:${id}`;
+  let x = partnerPatches.get(k);
+  if (!x) { x = patchFromTimbre(timbreById(timbre)!, id); partnerPatches.set(k, x); }
+  return x;
+}
+
+/** Set (or remove, with null) a voice's tone tweak without leaving an empty key behind. */
+function withTone(p: Project, trackId: string, tone: ToneTweak | null): Project {
+  if (tone) return setTrackExt(p, trackId, { tone });
+  return {
+    ...p,
+    tracks: p.tracks.map((t) => {
+      if (t.id !== trackId) return t;
+      const { tone: _drop, ...rest } = trackExt(t);
+      void _drop;
+      return { ...t, extensions: { ...(t.extensions ?? {}), [EXT]: rest } };
+    }),
+  };
+}
+
 export function projectExt(p: Project): Record<string, unknown> {
   return (p.extensions?.[EXT] as Record<string, unknown> | undefined) ?? {};
 }
@@ -99,7 +123,7 @@ export interface View {
 
 type Listener = () => void;
 
-const CLIP_BAR_OPTIONS = [1, 2, 4, 8];
+const CLIP_BAR_OPTIONS = [1, 2, 4, 8, 16];
 
 class Studio {
   project: Project = newProject();
@@ -108,7 +132,7 @@ class Studio {
   sel = new Set<string>();
   tool: Tool = 'draw';
   brush: BrushId = 'pencil';
-  brushParams: Record<string, Record<string, number>> = Object.fromEntries(BRUSHES.map((b) => [b.id, defaultParams(b.id)]));
+  brushParams: Record<string, Record<string, number>> = Object.fromEntries(ALL_BRUSHES.map((b) => [b.id, defaultParams(b.id)]));
   activeTrackId = 'lead';
   layer = false;
   pending: Pending | null = null;
@@ -135,15 +159,23 @@ class Studio {
   private listeners = new Set<Listener>();
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
   private version = 0;
+  /** Called after the transport really stopped (end of clip, pause, stop). */
+  onStopped = new Set<() => void>();
+  /** Counts transport starts, so a timer can tell whether the playback it belongs to is still the current one. */
+  private playRun = 0;
 
   constructor() {
     engine.onStatus = (s) => { this.audio = s; this.emit(); };
     // follow the engine both ways: a restart (seek, loop change) reports stop→play
     engine.onTransport = ({ playing }) => {
+      if (playing) this.playRun++;
       if (playing !== this.playing) { this.playing = playing; this.emit(); }
+      // a restart reports stop→play at once; only a stop that lasts is a stop
+      if (!playing) setTimeout(() => { if (!engine.playing) for (const f of this.onStopped) f(); }, 0);
     };
     const s = this.settings;
-    if (s.brush && BRUSHES.some((b) => b.id === s.brush)) this.brush = s.brush as BrushId;
+    if (s.brush && ALL_BRUSHES.some((b) => b.id === s.brush)) this.brush = s.brush as BrushId;
+    if (isAdvanced(this.brush)) this.advBrush = this.brush;
     if (s.brushParams) for (const k of Object.keys(s.brushParams)) this.brushParams[k] = { ...this.brushParams[k], ...s.brushParams[k] };
     this.layer = !!s.layer;
     engine.portable = !!s.portable;
@@ -166,7 +198,28 @@ class Studio {
       this.shownCache = { p: this.project, b: c.built, o: c.spec.overlap, out };
       return out;
     }
+    if (this.pending && this.pendingView === 'before') return this.project;
     return this.pending?.project ?? this.project;
+  }
+
+  // ── P2: 伴奏夥伴 (derived for listening; never written into the work) ──
+  private heardMemo: { p: Project; key: string; out: Project } | null = null;
+  /** What playback hears: what is shown, plus the companion when it is on. */
+  get heard(): Project {
+    const p = this.shown;
+    const cfg = partnerOf(this.project);
+    if (!cfg.on) return p;
+    const key = JSON.stringify(cfg);
+    const m = this.heardMemo;
+    if (m && m.p === p && m.key === key) return m.out;
+    const out = withPartner(p, partnerPatch, cfg);
+    this.heardMemo = { p, key, out };
+    return out;
+  }
+  get partnerCfg(): PartnerCfg { return partnerOf(this.project); }
+  setPartner(patch: Partial<PartnerCfg>) {
+    const next = { ...partnerOf(this.project), ...patch };
+    this.amend(withProjectExt(this.project, { partner: next }));
   }
 
   // ── Phase 1.2: harmony backing & guide ──
@@ -464,7 +517,7 @@ class Studio {
       const a = Math.floor(c.built.start / 3840) * 3840;
       const b = Math.min(this.project.lengthTicks, Math.ceil(c.built.end / 3840) * 3840);
       this.setLoopRegion({ start: a, end: Math.max(a + 960, b) });
-      if (!this.playing) { engine.play(a, () => this.shown, this.loop); this.playing = true; }
+      if (!this.playing) { engine.play(a, () => this.heard, this.loop); this.playing = true; }
       this.emit();
       return;
     }
@@ -476,7 +529,7 @@ class Studio {
       const tr = shown.tracks.find((t) => t.id === n.trackId);
       const patch = tr && shown.patches.find((x) => x.id === tr.patchId);
       if (!tr || !patch) continue;
-      engine.playNote(patch, n, tr.gain, shown.tempoBpm, ((n.startTick - t0) / 960) * (60 / shown.tempoBpm));
+      engine.playNote(patch, n, tr.gain, shown.tempoBpm, ((n.startTick - t0) / 960) * (60 / shown.tempoBpm), trackExt(tr).tone);
     }
   }
 
@@ -561,7 +614,7 @@ class Studio {
   extendClipForCandidate() {
     const bars = this.project.lengthTicks / TICKS_PER_BAR;
     const next = CLIP_BAR_OPTIONS.find((b) => b > bars);
-    if (!next) { this.say('片段已經是最長的 8 小節。', 'warn'); return; }
+    if (!next) { this.say('片段已經是最長的 16 小節。', 'warn'); return; }
     this.commit(ops.setLength(this.project, next * TICKS_PER_BAR), '延長片段');
     if (this.candidate) this.setCandidate({ ...this.candidate.spec }, true);
   }
@@ -624,7 +677,7 @@ class Studio {
   private applyGrooveFromProject() {
     const c = this.grooveCfg;
     // never starts sound by itself: only sets what the next Play will use
-    engine.setGroove(c.on, { preset: c.preset, variant: c.variant, swing: c.swing, density: c.density, dynamics: c.dynamics });
+    engine.setGroove(c.on, { preset: c.preset, variant: c.variant, swing: c.swing, density: c.density, dynamics: c.dynamics, adaptive: c.adaptive });
     engine.setGrooveVolume(c.volume);
   }
 
@@ -634,7 +687,7 @@ class Studio {
   setGroove(patch: Partial<GrooveCfg>): number | null {
     const next = { ...this.grooveCfg, ...patch };
     this.amend(withProjectExt(this.project, { groove: next }));
-    const at = engine.setGroove(next.on, { preset: next.preset, variant: next.variant, swing: next.swing, density: next.density, dynamics: next.dynamics });
+    const at = engine.setGroove(next.on, { preset: next.preset, variant: next.variant, swing: next.swing, density: next.density, dynamics: next.dynamics, adaptive: next.adaptive });
     engine.setGrooveVolume(next.volume);
     this.emit();
     return at;
@@ -736,8 +789,9 @@ class Studio {
     if (p) { this.project = p; this.pruneSel(); this.ensureActiveTrack(); this.scheduleSave(); this.emit(); }
   }
 
-  private pruneSel() {
-    const ids = new Set(this.project.notes.map((n) => n.id));
+  private pruneSel() { this.pruneSelIn(this.project); }
+  private pruneSelIn(p: Project) {
+    const ids = new Set(p.notes.map((n) => n.id));
     for (const id of [...this.sel]) if (!ids.has(id)) this.sel.delete(id);
   }
 
@@ -746,7 +800,15 @@ class Studio {
   }
 
   setTool(t: Tool) { this.tool = t; if (t !== 'select') { /* keep selection visible */ } this.emit(); }
-  setBrush(b: BrushId) { this.brush = b; this.tool = 'draw'; this.updateSettings({ brush: b }); this.emit(); }
+  /** The advanced brush the rail's 進階筆 button stands for (last one used). */
+  advBrush: BrushId = 'kaleido';
+  setBrush(b: BrushId) {
+    this.brush = b;
+    this.tool = 'draw';
+    if (isAdvanced(b)) this.advBrush = b;
+    this.updateSettings({ brush: b });
+    this.emit();
+  }
   setBrushParam(key: string, v: number) {
     this.brushParams[this.brush] = { ...this.brushParams[this.brush], [key]: v };
     this.updateSettings({ brushParams: this.brushParams });
@@ -767,6 +829,28 @@ class Studio {
     const next = { ...this.project, tempoBpm: Math.round(bpm) };
     if (commit) this.commit(next, '速度');
     else { this.project = next; this.emit(); }
+  }
+
+  // ── P2: reversible tone tweak per voice ──
+  toneOf(trackId: string): ToneTweak {
+    const t = this.project.tracks.find((x) => x.id === trackId);
+    return { bright: 0, attack: 0, release: 0, ...((t && trackExt(t).tone) ?? {}) };
+  }
+  /** Live while dragging (no undo step); `commitToneFrom(base)` makes the drag one step. */
+  setTone(trackId: string, patch: Partial<ToneTweak>) {
+    const tone = { ...this.toneOf(trackId), ...patch };
+    const flat = Math.abs(tone.bright) < 1e-3 && Math.abs(tone.attack) < 1e-3 && Math.abs(tone.release) < 1e-3;
+    this.project = withTone(this.project, trackId, flat ? null : tone);
+    this.emit();
+  }
+  commitToneFrom(base: Project) {
+    if (base === this.project) return;
+    this.history.push(base, '音色微調');
+    this.scheduleSave();
+    this.emit();
+  }
+  resetTone(trackId: string) {
+    this.commit(withTone(this.project, trackId, null), '音色回到原本');
   }
 
   /** Commit a tempo drag as one undo step (base = value before the drag). */
@@ -915,10 +999,19 @@ class Studio {
   }
 
   /** Start a previewed transform; nothing changes until apply(). */
-  preview(kind: string, label: string, make: (base: Project, seed: number) => Project, rerollable = false) {
+  /** While a preview is pending: hear / see the work as it was ('before') or with the preview ('after'). */
+  pendingView: 'after' | 'before' = 'after';
+  comparePending(view?: 'after' | 'before') {
+    if (!this.pending) return;
+    this.pendingView = view ?? (this.pendingView === 'after' ? 'before' : 'after');
+    this.emit();
+  }
+
+  preview(kind: string, label: string, make: (base: Project, seed: number) => Project, rerollable = false, seed0?: number) {
     const base = this.project;
     const ids = new Set(this.sel);
-    let seed = Math.floor(Math.random() * 4294967295);
+    this.pendingView = 'after';
+    let seed = seed0 ?? Math.floor(Math.random() * 4294967295);
     const p = make(base, seed);
     this.pending = {
       project: p, label, kind,
@@ -934,17 +1027,22 @@ class Studio {
     if (!this.pending?.reroll) return;
     const p = this.pending.reroll();
     this.pending = { ...this.pending, project: p };
+    this.pendingView = 'after';
+    for (const n of p.notes) if (!this.project.notes.some((b) => b.id === n.id)) this.sel.add(n.id);
+    this.pruneSelIn(p);
     this.emit();
   }
   applyPending() {
     if (!this.pending) return;
     const { project, label } = this.pending;
     this.pending = null;
+    this.pendingView = 'after';
     this.commit(project, label);
   }
   cancelPending() {
     if (!this.pending) return;
     this.pending = null;
+    this.pendingView = 'after';
     this.pruneSel();
     this.emit();
   }
@@ -968,7 +1066,7 @@ class Studio {
     if (!(await this.ensureAudio())) return;
     let from = this.cursorTick;
     if (!this.loopOn && from >= this.shown.lengthTicks - 1) from = 0;
-    engine.play(from, () => this.shown, this.loop);
+    engine.play(from, () => this.heard, this.loop);
     this.playing = true;
     this.emit();
   }
@@ -977,11 +1075,12 @@ class Studio {
   async playSpan(start: number, end: number) {
     if (this.playing) return;
     if (!engine.running) return;
-    engine.play(start, () => this.shown, { start, end: Math.min(this.shown.lengthTicks, end) });
+    engine.play(start, () => this.heard, { start, end: Math.min(this.shown.lengthTicks, end) });
     this.playing = true;
     const ms = ((end - start) / 960) * (60 / this.shown.tempoBpm) * 1000;
-    const myGen = this.version;
-    setTimeout(() => { if (this.playing && engine.playing) { engine.stop(); this.playing = false; this.emit(); } void myGen; }, ms + 30);
+    // stop only this audition: any later start (play, seek, record) makes the timer stale
+    const run = this.playRun;
+    setTimeout(() => { if (this.playRun === run && this.playing && engine.playing) { engine.stop(); this.playing = false; this.emit(); } }, ms + 30);
     this.emit();
   }
 
@@ -1003,7 +1102,7 @@ class Studio {
   seek(tick: number) {
     const t = Math.max(0, Math.min(this.shown.lengthTicks - 1, Math.round(tick)));
     this.cursorTick = t;
-    if (this.playing) engine.play(t, () => this.shown, this.loop);
+    if (this.playing) engine.play(t, () => this.heard, this.loop);
     this.emit();
   }
 
@@ -1141,9 +1240,10 @@ class Studio {
     return { name: safeFileName(scope === 'melody' && b ? `${this.project.title}-旋律` : this.project.title, '.wild.json'), blob: new Blob([exportWild(p)], { type: 'application/json' }) };
   }
 
-  exportMidiFile(trackIds?: string[]): { name: string; blob: Blob } {
+  exportMidiFile(trackIds?: string[], pitchBend = false): { name: string; blob: Blob } {
     const bytes = exportMidi(this.project, {
       trackIds,
+      pitchBend,
       programOf: (pid) => {
         const p = this.project.patches.find((x) => x.id === pid);
         return p ? recipeOf(p)?.gm : undefined;
@@ -1152,10 +1252,12 @@ class Studio {
     return { name: safeFileName(this.project.title, '.mid'), blob: new Blob([bytes.slice().buffer as ArrayBuffer], { type: 'audio/midi' }) };
   }
 
-  async exportWavFile(trackIds: Set<string> | undefined, onProgress: (f: number) => void, withGroove = false): Promise<{ name: string; blob: Blob; peak: number; seconds: number; scaled: number }> {
+  async exportWavFile(trackIds: Set<string> | undefined, onProgress: (f: number) => void, withGroove = false, withCompanion = false): Promise<{ name: string; blob: Blob; peak: number; seconds: number; scaled: number }> {
     const g = this.grooveCfg;
-    const groove = withGroove ? { settings: { preset: g.preset, variant: g.variant, swing: g.swing, density: g.density, dynamics: g.dynamics }, volume: g.volume } : null;
-    const buf = await renderProject(this.project, { portable: engine.portable, trackIds, onProgress, groove });
+    const groove = withGroove ? { settings: { preset: g.preset, variant: g.variant, swing: g.swing, density: g.density, dynamics: g.dynamics, adaptive: g.adaptive }, volume: g.volume } : null;
+    const src = withCompanion ? withPartner(this.project, partnerPatch, { ...partnerOf(this.project), on: true }) : this.project;
+    const ids = trackIds && withCompanion ? new Set([...trackIds, PARTNER_TRACK]) : trackIds;
+    const buf = await renderProject(src, { portable: engine.portable, trackIds: ids, onProgress, groove });
     const chs = bufferChannels(buf);
     const scaled = safetyScale(chs);
     const st = audioStats(chs, buf.sampleRate);

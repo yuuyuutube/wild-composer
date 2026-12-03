@@ -160,6 +160,8 @@ export interface GrooveSettings {
   density: number;
   /** 0..1, 0.5 = as written; lower flattens, higher exaggerates accents. */
   dynamics: number;
+  /** P2 可選自適應節奏: give the melody room (see domain/adaptive.ts). */
+  adaptive?: boolean;
 }
 
 export interface Hit { tick: number; voice: DrumVoice; vel: number }

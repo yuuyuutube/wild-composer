@@ -367,6 +367,7 @@ export function MusicCanvas() {
     }
     // playhead
     const ph = studio.playheadTick();
+    if (studio.playing) drawSounding(g, ph);
     const x = Math.round(tickToX(ph)) + 0.5;
     g.strokeStyle = studio.playing ? 'rgba(30,28,26,0.85)' : 'rgba(30,28,26,0.35)';
     g.lineWidth = studio.playing ? 1.5 : 1;
@@ -377,6 +378,45 @@ export function MusicCanvas() {
       const el = wrapRef.current;
       if (x < el.scrollLeft + 20 || x > el.scrollLeft + el.clientWidth - 40) el.scrollLeft = Math.max(0, x - 40);
     }
+  };
+
+  /**
+   * P2 per-voice motion: every sounding note lights up at the playhead in its voice's
+   * colour, and each voice has its own pulse shape (ring, diamond, square, …) whose
+   * size follows how hard the note was played. Reduced motion: the light only.
+   */
+  const drawSounding = (g: CanvasRenderingContext2D, ph: number) => {
+    const proj = studio.shown;
+    const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const x = tickToX(ph);
+    proj.tracks.forEach((t, ti) => {
+      if (!isAudibleTrack(proj, t.id)) return;
+      const color = pigment(trackExt(t).color ?? ti);
+      const shape = ti % 4;
+      for (const n of proj.notes) {
+        if (n.trackId !== t.id || n.startTick > ph || noteEnd(n) <= ph || n.velocity <= 0) continue;
+        const y = pitchToY(notePitchAt(n, ph));
+        const v = n.velocity;
+        g.fillStyle = color;
+        g.globalAlpha = 0.95;
+        g.beginPath(); g.arc(x, y, noteH * (0.35 + 0.3 * v), 0, Math.PI * 2); g.fill();
+        if (reduce) continue;
+        const age = (ph - n.startTick) / 960; // beats since the attack
+        const a = Math.max(0, 0.55 * (1 - age)) * (0.4 + 0.6 * v);
+        if (a < 0.02) continue;
+        const r = noteH * (0.7 + age * (1.6 + 1.6 * v));
+        g.globalAlpha = a;
+        g.strokeStyle = color;
+        g.lineWidth = 1.5;
+        g.beginPath();
+        if (shape === 0) g.arc(x, y, r, 0, Math.PI * 2);
+        else if (shape === 1) { g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); }
+        else if (shape === 2) g.rect(x - r * 0.8, y - r * 0.8, r * 1.6, r * 1.6);
+        else { g.moveTo(x - r, y); g.lineTo(x + r, y); g.moveTo(x, y - r); g.lineTo(x, y + r); }
+        g.stroke();
+      }
+    });
+    g.globalAlpha = 1;
   };
 
   const drawGhost = (g: CanvasRenderingContext2D, n: Note, color: string) => {
@@ -546,6 +586,8 @@ export function MusicCanvas() {
     secondTrackId: secondTrackId(),
     // Phase 1.2: the harmony at the tick where each note lands (undefined without a backing)
     guide: studio.guidePicker(),
+    // P2 vine brush grows from the active voice's notes
+    context: studio.brush === 'vine' ? studio.project.notes.filter((n) => n.trackId === studio.activeTrackId) : undefined,
   });
 
   const secondTrackId = () => studio.project.tracks.find((t) => t.id !== studio.activeTrackId && !studio.lockedTracks.has(t.id))?.id ?? '__twin__';
@@ -584,6 +626,7 @@ export function MusicCanvas() {
     if (!ge.pts.length) return;
     let proj = studio.project;
     const brush = brushById(studio.brush);
+    if (brush.advanced) { previewAdvanced(ge, brush); return; }
     let second = secondTrackId();
     if (brush.id === 'twin' && second === '__twin__') {
       const r = addTrack(proj, 'glass');
@@ -601,6 +644,41 @@ export function MusicCanvas() {
       const a = Math.min(...res.notes.map((n) => n.startTick));
       const b = Math.max(...res.notes.map(noteEnd));
       studio.playSpan(a, b);
+    }
+  };
+
+  /** P2 advanced brushes: the stroke becomes a preview — listen before / after, reroll, then 套用. */
+  const previewAdvanced = (ge: Extract<Gesture, { kind: 'draw' }>, brush: ReturnType<typeof brushById>) => {
+    const strokeId = newId('s');
+    const params = { ...studio.brushParams[brush.id] };
+    const make = (base: typeof studio.project, seed: number) => {
+      let proj = base;
+      let second = secondTrackId();
+      if (brush.id === 'vine' && second === '__twin__') {
+        const r = addTrack(proj, 'glass');
+        proj = r.project;
+        second = r.trackId;
+      }
+      const stroke = buildStroke(ge.pts, strokeId);
+      const res = compileStroke(stroke, {
+        ...compileSettings(seed),
+        params,
+        lengthTicks: proj.lengthTicks,
+        secondTrackId: second,
+        idPrefix: strokeId,
+        context: brush.id === 'vine' ? base.notes.filter((n) => n.trackId === stroke.trackId) : undefined,
+      });
+      if (!res.notes.length) return base;
+      stroke.extensions = { [EXT]: { brushVersion: 1, params, ...(brush.random ? { seed } : {}), ...(res.anchors ? { anchors: res.anchors } : {}) } };
+      return ops.addStroke(proj, stroke, res.notes, res.regions, studio.layer);
+    };
+    const first = make(studio.project, ge.seed);
+    if (first === studio.project) return;
+    studio.preview('brush', `畫一筆（${brush.name}）`, make, brush.random, ge.seed);
+    // listen right away (only when sound is already on: never starts audio by itself)
+    if (engine.running) {
+      const added = studio.shown.notes.filter((n) => n.sourceStrokeId === strokeId);
+      if (added.length) studio.playSpan(Math.min(...added.map((n) => n.startTick)), Math.max(...added.map(noteEnd)));
     }
   };
 
@@ -624,7 +702,11 @@ export function MusicCanvas() {
     kb.current.visible = false;
     const { x, y } = local(e);
     const tool = studio.tool;
-    if (studio.pending) studio.cancelPending();
+    if (studio.pending?.kind === 'brush' && tool === 'draw') {
+      // keep going: the previewed stroke stays (one undo step), rather than silently vanishing
+      studio.applyPending();
+      studio.say('上一筆已留下（可以復原）。');
+    } else if (studio.pending) studio.cancelPending();
 
     if (studio.candidate) {
       gesture.current = { kind: 'marquee', id: e.pointerId, x0: x, y0: y, x1: x, y1: y, add: false };

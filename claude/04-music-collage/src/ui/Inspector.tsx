@@ -6,7 +6,7 @@ import { appendSong, collage, useCollage, type Candidate } from '../app/store';
 import { applySculpt } from '../model/sculpt';
 import { canGrow, GROW_LOCKS, GROWS } from '../model/grow';
 import { blockOf, setTempo, spanOf, transitionAfter } from '../model/song';
-import { BAR, type Block } from '../model/types';
+import { MAX_TO_01, type Block } from '../model/types';
 import { IBtn, Icon } from './icons';
 import { barsText, blockColor, BlockThumb, RoleDot } from './util';
 import { seamName } from './Storyboard';
@@ -414,7 +414,7 @@ function SectionBox({ onSend }: { onSend: (tool: '01' | '02') => void }) {
         <button type="button" class="btn btn-sm" onClick={() => onSend('01')} data-act="send01"><Icon name="send" size={16} /><span>帶去 01 畫旋律</span></button>
         <button type="button" class="btn btn-sm" onClick={() => onSend('02')} data-act="send02"><Icon name="chords" size={16} /><span>帶去 02 換和聲</span></button>
       </div>
-      {sec.lengthTicks > 8 * BAR && <p class="tool-note">01 一次最多 8 小節：送過去時會請你選其中一段。</p>}
+      {sec.lengthTicks > MAX_TO_01 && <p class="tool-note">01 一次最多 16 小節：送過去時會請你選其中一段。</p>}
     </div>
   );
 }

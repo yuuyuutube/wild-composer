@@ -1,7 +1,8 @@
 import { ticksToSec } from '../domain/music';
-import { EXT, type Note, type Patch, type Project, type Track } from '../domain/types';
+import { EXT, type Note, type Patch, type Project, type Track, type TrackExt } from '../domain/types';
 import { expandGroove, grooveById, hitsInRange, type GrooveSettings } from '../domain/grooves';
 import { newDrumState, playDrum } from './drums';
+import { adaptHit, melodyBusyness } from '../domain/adaptive';
 import { recipeOf } from './patches';
 import { curveCents, isAudible } from './schedule';
 import { buildVoice, createGraph, type Graph, type Voice } from './voice';
@@ -30,7 +31,9 @@ export function scheduleNote(
   sendDest?: AudioNode,
 ): Voice {
   const soft = (n.extensions?.[EXT] as { soft?: number } | undefined)?.soft;
+  const tone = (track.extensions?.[EXT] as TrackExt | undefined)?.tone;
   return buildVoice(g, patch, {
+    tone,
     pitch: n.pitch,
     curve: curveCents(n, p.tempoBpm),
     on: when,
@@ -65,7 +68,8 @@ export function renderSeconds(p: Project, opts: RenderOptions = {}): number {
     if (!t || !includeTrack(p, t, opts)) continue;
     const patch = patches.get(t.patchId);
     if (!patch) continue;
-    last = Math.max(last, ticksToSec(n.startTick + n.durationTicks, p.tempoBpm) + releaseOf(patch, !!opts.portable));
+    const rel = (t.extensions?.[EXT] as TrackExt | undefined)?.tone?.release ?? 0;
+    last = Math.max(last, ticksToSec(n.startTick + n.durationTicks, p.tempoBpm) + releaseOf(patch, !!opts.portable) * 2 ** (Math.max(0, rel) * 1.6));
   }
   if (opts.groove) last = Math.max(last, clip + 1.2); // drum tails past the last bar
   return Math.min(Math.max(clip, last) + 0.05, clip + (opts.maxTailSec ?? 8));
@@ -89,8 +93,11 @@ export async function renderProject(p: Project, opts: RenderOptions = {}): Promi
       bus.gain.value = opts.groove.volume;
       bus.connect(g.input);
       const st = newDrumState();
+      const busy = opts.groove.settings.adaptive ? melodyBusyness(p) : null;
       for (const h of hitsInRange(expandGroove(preset, opts.groove.settings), 0, p.lengthTicks)) {
-        playDrum(g, h.voice, ticksToSec(h.at, p.tempoBpm), h.vel, bus, st);
+        const vel = busy ? adaptHit(h, h.at, busy) : h.vel;
+        if (vel === null) continue;
+        playDrum(g, h.voice, ticksToSec(h.at, p.tempoBpm), vel, bus, st);
       }
     }
   }

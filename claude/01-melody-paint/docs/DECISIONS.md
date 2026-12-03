@@ -60,6 +60,7 @@ Phone portrait: canvas first (58 vh), tools as a horizontally scrolling row, pan
 
 - P2: pressure-to-velocity is implemented for pens, but there's no per-note velocity curve (WMF has no field for it). Not done: kaleidoscope / vine / wild brushes, reversible timbre tweaking, MIDI pitch-bend export, optional background drone (P1), hardware.
 - 「萬花筒筆」 was dropped in favour of the selection transforms (上下翻／倒轉), which cover the same musical idea and are editable.
+- **Update 2026-12-04:** the P2 items above (萬花筒／藤蔓／野生, reversible tone tweak, pitch-bend MIDI, drone, hardware keyboard) were built later. See `DECISIONS-P2.md`.
 
 ## Interfaces for CHORD PALETTE (02)
 

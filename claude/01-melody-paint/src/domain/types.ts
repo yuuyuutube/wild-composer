@@ -108,6 +108,10 @@ export interface TrackExt {
   mute?: boolean;
   solo?: boolean;
   color?: number;
+  /** P2 reversible tone tweak on top of the timbre (each −1..1, 0 = as designed). Not portable. */
+  tone?: ToneTweak;
 }
+
+export interface ToneTweak { bright: number; attack: number; release: number }
 
 export const TICKS_PER_BAR = PPQ * 4;

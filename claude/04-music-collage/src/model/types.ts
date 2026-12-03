@@ -20,6 +20,8 @@ import type { GrooveSettings } from '@core/domain/grooves';
 export const SONG_FORMAT = 'claude.wild-composer.collage';
 export const SONG_SCHEMA = 1;
 export const BAR = 3840;
+/** 01 MELODY PAINT takes clips of up to 16 bars (01 P2). */
+export const MAX_TO_01 = 16 * BAR;
 export const BEAT = 960;
 
 export type Role = 'melody' | 'harmony' | 'bass' | 'drums' | 'response' | 'other' | 'unknown';

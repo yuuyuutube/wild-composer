@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-03T17:51:58.521Z",
+  "passed": 20,
+  "total": 20,
+  "results": [
+    {
+      "id": "Q01",
+      "name": "rail: the 7 brushes + one 進階筆 button (key 8); its panel offers 萬花筒／藤蔓／野生",
+      "ok": true,
+      "detail": "8 radios, {\"brush\":\"kaleido\",\"tool\":\"draw\"}, 進階筆：萬花筒, [萬花筒,藤蔓,野生]"
+    },
+    {
+      "id": "Q02",
+      "name": "萬花筒 stroke → preview with mirrored copies past the drawn span; the work and history unchanged; heard right away",
+      "ok": true,
+      "detail": "{\"kind\":\"brush\",\"label\":\"畫一筆（萬花筒）\",\"project\":0,\"shown\":16,\"past\":12,\"undo\":false,\"playing\":true}"
+    },
+    {
+      "id": "Q03",
+      "name": "聽原本 shows / plays the work as it was, 聽新的 brings the preview back",
+      "ok": true,
+      "detail": "{\"view\":\"before\",\"shown\":0,\"project\":0,\"label\":\"聽新的\"} → {\"view\":\"after\",\"shown\":16}"
+    },
+    {
+      "id": "Q04",
+      "name": "套用 writes it as one step 「畫一筆（萬花筒）」; undo removes it; redo restores the identical notes",
+      "ok": true,
+      "detail": "label 畫一筆（萬花筒）, undo→0, redo same true"
+    },
+    {
+      "id": "Q05",
+      "name": "野生: 7 rerolls → different takes; the kept take has its seed and reopens identically",
+      "ok": true,
+      "detail": "7/7 distinct, seed 446754954, reopen same true"
+    },
+    {
+      "id": "Q06",
+      "name": "藤蔓: branches go to a new voice above the drawn main line; the main line stays exactly as it was",
+      "ok": true,
+      "detail": "{\"lead\":\"lead\",\"mainSame\":true,\"branches\":9,\"tracks\":2,\"anchors\":3,\"above\":true}"
+    },
+    {
+      "id": "Q07",
+      "name": "a new stroke during a brush preview keeps the previous preview (one undo step) and says so",
+      "ok": true,
+      "detail": "{\"n1\":15,\"project\":15,\"pending\":true,\"toast\":\"上一筆已留下（可以復原）。\"}"
+    },
+    {
+      "id": "Q08",
+      "name": "音色微調: 亮度 up / 尾音 down are saved on the voice; 回到原本 removes them; undo brings them back",
+      "ok": true,
+      "detail": "{\"tone\":{\"bright\":0.3,\"attack\":0,\"release\":-0.2},\"label\":\"音色微調\"} / reset {\"claude.wild-composer\":{}} / undo {\"bright\":0.3,\"attack\":0,\"release\":-0.2}"
+    },
+    {
+      "id": "Q09",
+      "name": "伴奏夥伴: on → plays the root (+ fifth) of the colour under an empty canvas; nothing is written into the work; 簡單低音 changes the pattern",
+      "ok": true,
+      "detail": "{\"on\":true,\"playing\":true,\"heard\":4,\"saved\":0,\"savedTracks\":1,\"pcs\":[0,7],\"root\":0}, peak 0.159, bass 8"
+    },
+    {
+      "id": "Q10",
+      "name": "跟著旋律: saved with the groove, sent to the engine, and the exported drums really change under a busy melody",
+      "ok": true,
+      "detail": "{\"cfg\":true,\"engine\":true}, wav hash 2977756558 vs 1382091690"
+    },
+    {
+      "id": "Q11",
+      "name": "WAV leaves the companion out by default; 包含伴奏夥伴 mixes it in",
+      "ok": true,
+      "detail": "peak 0.0000 → 0.219 {\"notes\":0,\"groove\":false,\"partner\":true,\"sw\":[\"包含目前鼓點預設=false\",\"包含伴奏夥伴預設=true\"]}"
+    },
+    {
+      "id": "Q12",
+      "name": "MIDI: 保留滑音 (on by default when there are glides) writes a smooth bend up and back; off writes none and warns as before",
+      "ok": true,
+      "detail": "52 bends (max 16383), off 0"
+    },
+    {
+      "id": "Q13",
+      "name": "鍵盤即興: A plays (lit pad, live voice), release stops; E / D do not switch tools or roll dice; X moves up an octave",
+      "ok": true,
+      "detail": "23 pads, {\"held\":[\"k:KeyA\"],\"pitch\":48,\"voice\":true,\"pressed\":1}, {\"held\":0,\"tool\":\"draw\",\"cand\":false}, X → 60"
+    },
+    {
+      "id": "Q14",
+      "name": "on-screen pads play while pressed and stop on release",
+      "ok": true,
+      "detail": "p:KeyS → 0"
+    },
+    {
+      "id": "Q15",
+      "name": "錄音: 4 key presses during playback → a 4-note take, in order, as a preview; 套用 keeps it in the active voice (one step)",
+      "ok": true,
+      "detail": "{\"kind\":\"livekeys\",\"label\":\"即興錄音（4 個音）\",\"take\":4,\"saved\":0,\"playing\":false,\"ordered\":true} → {\"n\":4,\"label\":\"即興錄音（4 個音）\",\"track\":[\"lead\"]}"
+    },
+    {
+      "id": "Q16",
+      "name": "MIDI keyboard: 連接 finds the device; note-on plays with its velocity; note-on 0 releases",
+      "ok": true,
+      "detail": "MIDI 鍵盤 1, {\"held\":[\"m64\"],\"vel\":0.7874015748031497}, off → 0"
+    },
+    {
+      "id": "Q17",
+      "name": "per-voice motion: a sounding note lights up at the playhead (more lit pixels than when paused)",
+      "ok": true,
+      "detail": "738 → 2510 lit pixels"
+    },
+    {
+      "id": "Q18",
+      "name": "片段長度 offers 16 小節 (61440 ticks)",
+      "ok": true,
+      "detail": "61440"
+    },
+    {
+      "id": "Q19",
+      "name": "no console errors on desktop",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "Q20",
+      "name": "phone 390: 進階筆 reachable on the rail; keys bar: 8 + 8 keys that fit without scrolling, ≥ 40 px, start overlay out of the way; no sideways scroll, no errors",
+      "ok": true,
+      "detail": "{\"pads\":16,\"minW\":41.125,\"minH\":48,\"rowsFit\":true,\"barRight\":378,\"vw\":390,\"scroll\":false,\"entryHidden\":true} "
+    }
+  ]
+}

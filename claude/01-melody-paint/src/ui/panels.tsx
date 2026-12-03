@@ -1,14 +1,14 @@
 import { backingOf } from '../harmony/backings';
 import { harmonyOf } from '../harmony/model';
 import { suggestRoles } from '../harmony/importBacking';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { engine } from '../audio/engine';
 import { timbreById, timbreIdOf, TIMBRES } from '../audio/patches';
 import { TIMBRE_META } from '../library/timbres-lib01';
 import { TIMBRE_FAMILIES } from '../library/meta';
 import { prefs } from '../library/prefs';
 import { FamilyChips, familiesOf } from './FamilyChips';
-import { brushById, BRUSHES } from '../domain/brushes';
+import { ADVANCED_BRUSHES, brushById, BRUSHES } from '../domain/brushes';
 import { DEMOS } from '../domain/demos';
 import { ticksToSec } from '../domain/music';
 import { trackExt } from '../domain/project';
@@ -139,8 +139,43 @@ export function TimbrePanel({ open, onClose }: { open: boolean; onClose: () => v
           </div>
         ))}
       </div>
+      <ToneSection />
       <Switch checked={engine.portable} label="可攜音色" hint="只用檔案內的簡易版本發聲，方便和其他實作比較。" onChange={(v) => { engine.portable = v; s.updateSettings({ portable: v }); s.emit(); }} />
     </Panel>
+  );
+}
+
+/** P2: reversible tone tweak for the active voice (on top of the timbre; 回到原本 removes it). */
+function ToneSection() {
+  const s = useStudio();
+  const track = s.activeTrack;
+  const tone = s.toneOf(track.id);
+  const base = useRef<typeof s.project | null>(null);
+  const changed = Math.abs(tone.bright) > 1e-3 || Math.abs(tone.attack) > 1e-3 || Math.abs(tone.release) > 1e-3;
+  const live = (k: 'bright' | 'attack' | 'release') => (v: number) => {
+    if (!base.current) base.current = s.project;
+    s.setTone(track.id, { [k]: v });
+  };
+  const done = () => { if (base.current) s.commitToneFrom(base.current); base.current = null; };
+  const hear = () => {
+    s.ensureAudio().then((ok) => {
+      if (!ok) return;
+      const patch = s.project.patches.find((x) => x.id === track.patchId);
+      if (!patch) return;
+      for (const [pitch, at, dur] of [[64, 0, 0.3], [67, 0.32, 0.3], [71, 0.64, 0.9]] as const) engine.playNote(patch, { pitch, durationTicks: Math.round(dur * 1600), velocity: 0.72 }, track.gain, 100, at, s.toneOf(track.id));
+    });
+  };
+  return (
+    <section class="tone-section" data-tone>
+      <h3>微調這個聲部</h3>
+      <Slider label="亮度" value={tone.bright} min={-1} max={1} step={0.05} left="暗" right="亮" onInput={live('bright')} onCommit={() => { done(); hear(); }} />
+      <Slider label="起音" value={tone.attack} min={-1} max={1} step={0.05} left="快" right="慢" onInput={live('attack')} onCommit={() => { done(); hear(); }} />
+      <Slider label="尾音" value={tone.release} min={-1} max={1} step={0.05} left="短" right="長" onInput={live('release')} onCommit={() => { done(); hear(); }} />
+      <div class="row-2">
+        <button type="button" class="pill" onClick={hear}><Icon name="play" size={14} /> 試聽</button>
+        {changed && <button type="button" class="pill" data-tone-reset onClick={() => s.resetTone(track.id)}><Icon name="undo" size={14} /> 回到原本</button>}
+      </div>
+    </section>
   );
 }
 
@@ -185,8 +220,12 @@ export function BrushPanel({ open, onClose }: { open: boolean; onClose: () => vo
   const b = brushById(s.brush);
   const params = s.brushParams[b.id];
   return (
-    <Panel open={open} onClose={onClose} title={b.name} class="panel-brush" anchor="rail">
+    <Panel open={open} onClose={onClose} title={b.advanced ? '進階筆' : b.name} class="panel-brush" anchor="rail">
+      {b.advanced && (
+        <Segmented label="進階筆" class="seg-art" value={b.id} onChange={(v) => s.setBrush(v)} options={ADVANCED_BRUSHES.map((x) => ({ value: x.id, label: x.name, art: <Icon name={x.id} size={22} /> }))} />
+      )}
       <p class="panel-note">{b.hint}</p>
+      {b.advanced && <p class="panel-note">畫完會先預覽：可以先聽原本的比一比{b.random ? '、換一個' : ''}，按「套用」才會寫進作品。</p>}
       {b.params.map((spec) => (
         <Slider
           label={spec.label}
@@ -214,7 +253,7 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
     <Panel open={open} onClose={onClose} title="更多設定" class="panel-settings">
       <section>
         <h3>片段</h3>
-        <Segmented label="片段長度" class="seg-art seg-stack" value={Number.isInteger(bars) ? bars : 0} options={s.clipBarOptions.map((b) => ({ value: b, label: `${b} 小節`, art: <BarsGlyph bars={b} max={8} /> }))} onChange={(v) => s.setClipBars(v)} />
+        <Segmented label="片段長度" class="seg-art seg-stack" value={Number.isInteger(bars) ? bars : 0} options={s.clipBarOptions.map((b) => ({ value: b, label: `${b} 小節`, art: <BarsGlyph bars={b} max={16} /> }))} onChange={(v) => s.setClipBars(v)} />
         <div class="row-2">
           <span class="row-label">音域</span>
           <IconButton icon="down" label="音域往下" size="sm" onClick={() => s.shiftRegister(-5)} />
@@ -297,6 +336,8 @@ export function ExportDialog({ open, onClose }: { open: boolean; onClose: () => 
   const [result, setResult] = useState('');
   const [onlyAudible, setOnlyAudible] = useState(true);
   const [withGroove, setWithGroove] = useState(false);
+  const [withPartner, setWithPartner] = useState(false);
+  const [bendOn, setBendOn] = useState(true);
   const [scope, setScope] = useState<'all' | 'melody'>('all');
   const p = s.project;
   const backingIds = new Set(backingOf(p)?.trackIds ?? []);
@@ -307,14 +348,16 @@ export function ExportDialog({ open, onClose }: { open: boolean; onClose: () => 
   const audible = inScope(audibleAll);
   const scoped = hasBacking && scope === 'melody';
   const midiIds = hasMute && onlyAudible ? audible : scoped ? inScope(p.tracks.map((t) => t.id)) : undefined;
-  const losses = midiLosses(p, midiIds);
+  const midiUse = new Set(midiIds ?? p.tracks.map((t) => t.id));
+  const hasBends = p.notes.some((n) => midiUse.has(n.trackId) && (Math.abs(n.pitch - Math.round(n.pitch)) > 1e-6 || !!n.pitchCurve?.some((c) => Math.abs(c.semitones) > 1e-6)));
+  const losses = midiLosses(p, midiIds, { pitchBend: hasBends && bendOn });
   useEffect(() => { if (open) { setResult(''); setBusy(null); } }, [open]);
   const sec = ticksToSec(p.lengthTicks, p.tempoBpm);
   const wav = async () => {
     setBusy('wav'); setProgress(0); setResult('');
     try {
       const ids = hasMute && !onlyAudible ? inScope(p.tracks.map((t) => t.id)) : scoped ? audible : undefined;
-      const r = await s.exportWavFile(ids ? new Set(ids) : undefined, setProgress, withGroove);
+      const r = await s.exportWavFile(ids ? new Set(ids) : undefined, setProgress, withGroove, withPartner && s.partnerCfg.on);
       download(r.name, r.blob);
       setResult(`已匯出 ${r.name}（${r.seconds.toFixed(1)} 秒，峰值 ${r.peak.toFixed(2)}${r.scaled < 1 ? '，已自動降低音量避免破音' : ''}）`);
     } catch (e) {
@@ -336,14 +379,16 @@ export function ExportDialog({ open, onClose }: { open: boolean; onClose: () => 
           <h3>WAV 聲音檔</h3>
           <p>直接能聽、能分享。44.1 kHz、16-bit、立體聲，約 {sec.toFixed(1)} 秒加上自然的尾音。不含節拍器。</p>
           <Switch checked={withGroove} label="包含目前鼓點" hint={`預設只有你的音樂。打開會把「${grooveById(s.grooveCfg.preset)?.name}」照目前的音量、鬆緊一起混進去。`} onChange={setWithGroove} />
+          {s.partnerCfg.on && <Switch checked={withPartner} label="包含伴奏夥伴" hint="預設不含。打開會把現在的伴奏夥伴照目前的音量一起混進去。" onChange={setWithPartner} />}
           <button type="button" class="btn btn-ink" disabled={!!busy} onClick={wav}><Icon name="download" size={18} /><span>{busy === 'wav' ? `渲染中 ${Math.round(progress * 100)}%` : '下載 WAV'}</span></button>
         </div>
         <div class="export-card">
           <ExportGlyph kind="midi" />
           <h3>MIDI</h3>
           <p>給其他作曲軟體繼續編曲。</p>
+          {hasBends && <Switch checked={bendOn} label="保留滑音" hint="把滑音和兩個半音之間的音寫成彎音（Pitch Bend）。關掉就只留每個音起頭的半音。" onChange={setBendOn} />}
           <ul class="loss">{losses.map((l) => <li>{l}</li>)}</ul>
-          <button type="button" class="btn" disabled={!!busy} onClick={() => { const f = s.exportMidiFile(midiIds); download(f.name, f.blob); setResult(`已匯出 ${f.name}`); }}><Icon name="download" size={18} /><span>下載 MIDI</span></button>
+          <button type="button" class="btn" disabled={!!busy} onClick={() => { const f = s.exportMidiFile(midiIds, hasBends && bendOn); download(f.name, f.blob); setResult(`已匯出 ${f.name}`); }}><Icon name="download" size={18} /><span>下載 MIDI</span></button>
         </div>
         <div class="export-card">
           <ExportGlyph kind="wild" />

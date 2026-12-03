@@ -98,9 +98,9 @@ The fixture clip is exactly 5.000 s (7680 ticks at 96 BPM); the WAV adds a 0.05 
 | P1 | Local loop region, audition of single notes | done (ruler drag; tap note) |
 | P1 | Examples | 3 originals |
 | P1 | Timbre comparison samples | `evaluation/timbres/` |
-| P1 | Optional background reference drone | **not done** |
-| P1 | Per-timbre tone controls (bright/soft/tail…) | **not done** |
+| P1 | Optional background reference drone | done in P2 (伴奏夥伴 持續根音, see `DECISIONS-P2.md`) |
+| P1 | Per-timbre tone controls (bright/soft/tail…) | done in P2 (音色微調: 亮度／起音／尾音 per voice) |
 | P2 | Pen pressure → velocity | done (pen only) |
 | P2 | Pro scale (bar numbers, note names), BPM display | done |
-| P2 | Kaleidoscope / vine / wild brushes, pitch-bend MIDI, hardware | not done |
+| P2 | Kaleidoscope / vine / wild brushes, pitch-bend MIDI, hardware | done 2026-12-04 (`TEST-REPORT-P2.md`); free-curve tool deferred |
 4. Listen to `evaluation/timbres/*.wav` at the same volume and note which ones you'd keep (AB-EVALUATION §3).

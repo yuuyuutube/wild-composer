@@ -108,6 +108,18 @@ export interface VoiceSpec {
   soft?: number;
   /** Force a sustaining envelope (drag preview). */
   sustainFloor?: number;
+  /** P2 per-voice tone tweak (−1..1 each; 0 = the timbre as designed). */
+  tone?: { bright: number; attack: number; release: number };
+}
+
+const toneActive = (t: VoiceSpec['tone']): t is NonNullable<VoiceSpec['tone']> => !!t && (Math.abs(t.bright) > 1e-3 || Math.abs(t.attack) > 1e-3 || Math.abs(t.release) > 1e-3);
+
+/** Envelope with the tone tweak applied: attack ×(1/6..6), release ×(1/3..3). */
+export function toneEnv<E extends { a: number; r: number }>(e: E, t: VoiceSpec['tone']): E {
+  if (!toneActive(t)) return e;
+  const at = Math.max(-1, Math.min(1, t.attack));
+  const rl = Math.max(-1, Math.min(1, t.release));
+  return { ...e, a: e.a * 2 ** (at * 2.6) + Math.max(0, at) * 0.04, r: e.r * 2 ** (rl * 1.6) };
 }
 
 export interface Voice {
@@ -176,6 +188,16 @@ export function buildVoice(g: Graph, patch: Patch, spec: VoiceSpec, dest: AudioN
 
   const sum = track(ctx.createGain());
   const env = track(ctx.createGain());
+  // P2 tone tweak: a gentle high-shelf tilt before the envelope (±9 dB at 2.2 kHz)
+  let tilt: BiquadFilterNode | null = null;
+  if (toneActive(spec.tone) && Math.abs(spec.tone.bright) > 1e-3) {
+    tilt = track(ctx.createBiquadFilter());
+    tilt.type = 'highshelf';
+    tilt.frequency.value = 2200;
+    tilt.gain.value = Math.max(-1, Math.min(1, spec.tone.bright)) * 9;
+    tilt.connect(env);
+  }
+  const intoEnv = tilt ?? env;
   const out = track(ctx.createGain());
   const killer = track(ctx.createGain());
   killer.gain.value = 1;
@@ -199,7 +221,7 @@ export function buildVoice(g: Graph, patch: Patch, spec: VoiceSpec, dest: AudioN
     }
     envShape = portableEnv(pp);
     outGain = spec.velocity * spec.gain * pp.gain;
-    sum.connect(env);
+    sum.connect(intoEnv);
   } else {
     const r = recipe;
     let pe: ConstantSourceNode | null = null;
@@ -295,7 +317,7 @@ export function buildVoice(g: Graph, patch: Patch, spec: VoiceSpec, dest: AudioN
       chain.connect(ws);
       chain = ws;
     }
-    chain.connect(env);
+    chain.connect(intoEnv);
     const soft = spec.soft ?? 0;
     envShape = { a: r.env.a * (1 + soft * 5) + soft * 0.03, d: r.env.d * dScale, s: r.env.s, r: r.env.r * (1 + soft * 1.5) };
     outGain = r.gain * v * spec.gain * highAtten(effMax);
@@ -305,6 +327,7 @@ export function buildVoice(g: Graph, patch: Patch, spec: VoiceSpec, dest: AudioN
       killer.connect(send).connect(sendDest);
     }
   }
+  envShape = toneEnv(envShape, spec.tone);
   if (spec.sustainFloor !== undefined) {
     envShape = { ...envShape, s: Math.max(envShape.s, spec.sustainFloor), d: Math.max(envShape.d, 0.4) };
   }

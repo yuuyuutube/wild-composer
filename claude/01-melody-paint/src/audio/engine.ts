@@ -9,7 +9,8 @@
 import { expandGroove, grooveById, hitsInRange, type GrooveSettings, type Hit, type MetronomeSound, DEFAULT_GROOVE } from '../domain/grooves';
 import { ticksToSec, secToTicks } from '../domain/music';
 import { newDrumState, playClick, playDrum, type DrumState } from './drums';
-import type { Note, Patch, Project, Track } from '../domain/types';
+import { adaptHit, melodyBusyness } from '../domain/adaptive';
+import { EXT, type Note, type Patch, type Project, type Track, type TrackExt } from '../domain/types';
 import { scheduleNote } from './render';
 import { isAudible } from './schedule';
 import { buildVoice, createGraph, type Graph, type Voice } from './voice';
@@ -333,8 +334,16 @@ export class AudioEngine {
     }
   }
 
+  private busyMemo: { p: Project; busy: Uint8Array } | null = null;
+  private busyness(): Uint8Array {
+    const p = this.getProject();
+    if (this.busyMemo?.p !== p) this.busyMemo = { p, busy: melodyBusyness(p) };
+    return this.busyMemo.busy;
+  }
+
   private scheduleDrums(s: Session, piece: { a: number; b: number; eOff: number }) {
     const ctx = this.ctx!;
+    const busy = this.groove.adaptive ? this.busyness() : null;
     // each groove segment covers elapsed [from, nextFrom)
     for (let i = 0; i < s.grooves.length; i++) {
       const seg = s.grooves[i];
@@ -345,7 +354,9 @@ export class AudioEngine {
         if (e < seg.from || e >= segEnd) continue;
         const when = s.t0 + ticksToSec(e, s.bpm);
         if (when < ctx.currentTime - 0.005) continue;
-        playDrum(this.graph!, h.voice, when, h.vel, s.drums, s.drumState);
+        const vel = busy ? adaptHit(h, h.at, busy) : h.vel;
+        if (vel === null) continue;
+        playDrum(this.graph!, h.voice, when, vel, s.drums, s.drumState);
       }
     }
   }
@@ -436,11 +447,12 @@ export class AudioEngine {
     if (!this.ctx || !this.graph || !this.previewBus || !this.running) return null;
     this.previewBus.gain.setTargetAtTime(this.previewLevel(), this.ctx.currentTime, 0.02);
     this.wetOn();
-    return buildVoice(this.graph, patch, { pitch, curve: [], on: this.ctx.currentTime + 0.005, hold: null, velocity, gain: track.gain, sustainFloor: 0.55 }, this.previewBus, this.portable);
+    const tone = (track.extensions?.[EXT] as TrackExt | undefined)?.tone;
+    return buildVoice(this.graph, patch, { pitch, curve: [], on: this.ctx.currentTime + 0.005, hold: null, velocity, gain: track.gain, sustainFloor: 0.55, tone }, this.previewBus, this.portable);
   }
 
   /** Play a single note now (tap, timbre try). */
-  playNote(patch: Patch, note: Pick<Note, 'pitch' | 'durationTicks' | 'velocity' | 'pitchCurve'>, gain: number, bpm: number, delaySec = 0): Voice | null {
+  playNote(patch: Patch, note: Pick<Note, 'pitch' | 'durationTicks' | 'velocity' | 'pitchCurve'>, gain: number, bpm: number, delaySec = 0, tone?: TrackExt['tone']): Voice | null {
     if (!this.ctx || !this.graph || !this.previewBus || !this.running) return null;
     this.previewBus.gain.setTargetAtTime(this.previewLevel(), this.ctx.currentTime, 0.02);
     this.wetOn();
@@ -453,6 +465,7 @@ export class AudioEngine {
       hold: ticksToSec(note.durationTicks, bpm),
       velocity: note.velocity,
       gain,
+      tone,
     }, this.previewBus, this.portable);
     this.oneShots.push(v);
     return v;

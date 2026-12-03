@@ -78,12 +78,12 @@ From the panel's 「從 02 帶進來」, or 匯入 → 「當伴奏，在上面�
 
 ## Deliberately not done (P1 / P2)
 
-- **Improvisation recording in the free editor** (Y = pitch, count-in, overdub onto new voices). A first version exists only inside the wizard's 即興 step (see below).
+- **Improvisation recording in the free editor** (Y = pitch, count-in, overdub onto new voices). A first version exists inside the wizard's 即興 step (see below). **Update 2026-12-04:** the free editor got 鍵盤即興 in P2 (computer keys, on-screen keys, Web MIDI; takes layer into the active voice; no count-in, no Y = pitch).
 - **Local 「試試其他走法」** for a selected passage (lock some notes, several candidates).
 - **Hand-editing region boundaries.** Regions come from the strips or estimation only.
 - **Saved "scenes"** (backing + groove + guide + timbre).
 - **Time-stretching / transposing an imported backing.**
-- **Adaptive accompaniment** (P2).
+- **Adaptive accompaniment** (P2). Still not done: the spec row says 「另有規格才開發」. The P2 companion and adaptive drums (`DECISIONS-P2.md`) are the simple, honest versions.
 
 ## Wizard 2.0 (STEP 4, 2026-12-01)
 

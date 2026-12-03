@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { BRUSHES, type BrushId } from '../domain/brushes';
+import { ADVANCED_BRUSHES, brushById, BRUSHES, isAdvanced, type BrushId } from '../domain/brushes';
 import * as ops from '../domain/ops';
 import { trackExt } from '../domain/project';
 import { paletteFor } from '../domain/scales';
@@ -24,10 +24,13 @@ import { studio, useStudio } from './studio';
 import { pigment } from './theme';
 import { Tour, TourInvite, useTour } from './tour';
 import { tour01Steps } from './tour01';
+import { LiveKeysBar, useLiveKeysKeyboard } from './liveKeysBar';
+import { liveKeys } from './livekeys';
 
 type PanelId = 'palette' | 'timbre' | 'tracks' | 'settings' | 'works' | 'brush' | 'groove' | 'dice' | 'stamps' | 'sketch' | 'backing' | null;
 
-const BRUSH_ICON: Record<BrushId, string> = { pencil: 'pencil', ink: 'ink', spray: 'spray', wash: 'wash', stardust: 'stardust', echo: 'echo', twin: 'twin' };
+const BRUSH_ICON: Record<BrushId, string> = { pencil: 'pencil', ink: 'ink', spray: 'spray', wash: 'wash', stardust: 'stardust', echo: 'echo', twin: 'twin', kaleido: 'kaleido', vine: 'vine', wild: 'wild' };
+export { BRUSH_ICON };
 
 const MIN_BPM = 40;
 const MAX_BPM = 200;
@@ -49,6 +52,7 @@ export function App() {
   const tempoBase = useRef<typeof s.project | null>(null);
   const toggle = (id: PanelId) => setPanel((p) => (p === id ? null : id));
   const tour = useTour('01');
+  useLiveKeysKeyboard();
 
   // ./#guide (the homepage's 「引導創作」 link) opens the wizard's 「從哪裡開始？」 page
   useEffect(() => {
@@ -103,6 +107,7 @@ export function App() {
       else if (k === 'v') studio.setTool('select');
       else if (k === 'e') studio.setTool('erase');
       else if (/^[1-7]$/.test(e.key)) studio.setBrush(BRUSHES[Number(e.key) - 1].id);
+      else if (e.key === '8') studio.setBrush(isAdvanced(studio.brush) ? studio.brush : studio.advBrush);
       else if (k === 'd') studio.rollDice();
     };
     window.addEventListener('keydown', onKey);
@@ -225,6 +230,27 @@ export function App() {
                 </button>
               );
             })}
+            {(() => {
+              const adv = isAdvanced(s.brush) ? s.brush : s.advBrush;
+              const b = brushById(adv);
+              const on = isAdvanced(s.brush);
+              return (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  aria-label={`進階筆：${b.name}`}
+                  data-panel-toggle
+                  data-advanced-brush
+                  class={`rail-btn brush-btn is-advanced${on && s.tool === 'draw' ? ' is-active' : on ? ' is-chosen' : ''}`}
+                  title={`進階筆（8）：${ADVANCED_BRUSHES.map((x) => x.name).join('、')}。畫完先預覽，按套用才寫進作品。`}
+                  onClick={() => { if (on && s.tool === 'draw') toggle('brush'); else { s.setBrush(adv); setPanel('brush'); } }}
+                >
+                  <Icon name={BRUSH_ICON[adv]} />
+                  <span>{b.name}</span>
+                </button>
+              );
+            })()}
           </div>
           <button type="button" class="rail-btn rail-tune" data-panel-toggle aria-expanded={panel === 'brush'} onClick={() => toggle('brush')} title="調整筆刷">
             <Icon name="sliders" />
@@ -232,9 +258,9 @@ export function App() {
           </button>
         </nav>
 
-        <main class={`stage${s.wizard ? ' has-wizard' : ''}`} data-tour="canvas">
+        <main class={`stage${s.wizard ? ' has-wizard' : ''}${liveKeys.open ? ' has-livekeys' : ''}`} data-tour="canvas">
           <MusicCanvas />
-          {s.shown.notes.length === 0 && !s.candidate && !s.wizard && s.ready && (
+          {s.shown.notes.length === 0 && !s.candidate && !s.wizard && !liveKeys.open && s.ready && (
             <div class="entry" role="group" aria-label="開始">
               <p>由左往右畫，聽聽你的線條。</p>
               <button type="button" class="btn btn-ink entry-wizard" onClick={() => startWizard(s)}><Icon name="sparkle" size={18} /><span>帶我一步步做</span></button>
@@ -248,11 +274,13 @@ export function App() {
           )}
           {s.wizard && <WizardPanel onExport={() => setExportOpen(true)} />}
           {s.candidate && !s.wizard && <CandidateBar onAdjust={() => setPanel(s.candidate?.spec.kind === 'stamp' ? 'stamps' : 'dice')} />}
+          {!s.wizard && <LiveKeysBar />}
           {!s.candidate && !s.wizard && (selCount > 0 || s.pending) && (
             <div class="selbar" role="toolbar" aria-label="選取的音符">
               {s.pending ? (
                 <>
-                  <span class="selbar-label">{s.pending.label}・預覽中</span>
+                  <span class="selbar-label">{s.pending.label}・{s.pendingView === 'before' ? '原本的樣子' : '預覽中'}</span>
+                  <button type="button" class={`chip${s.pendingView === 'before' ? ' is-on' : ''}`} aria-pressed={s.pendingView === 'before'} data-compare title="比一比：切換成原本的樣子聽聽看，再切回來" onClick={() => s.comparePending()}><Icon name="ear" size={18} /><span>{s.pendingView === 'before' ? '聽新的' : '聽原本'}</span></button>
                   {s.pending.reroll && <button type="button" class="chip" onClick={() => s.rerollPending()}><Icon name="dice" size={18} /><span>換一個</span></button>}
                   <button type="button" class="chip" onClick={() => s.cancelPending()}><Icon name="close" size={18} /><span>取消</span></button>
                   <button type="button" class="chip chip-ink" onClick={() => s.applyPending()}><Icon name="check" size={18} /><span>套用</span></button>
@@ -305,6 +333,7 @@ export function App() {
           <IconButton icon="stop" label="停止並回到開頭" onClick={() => s.stop()} />
           <IconButton icon="loop" label={s.loopOn ? '循環：開' : '循環：關'} pressed={s.loopOn} active={s.loopOn} onClick={() => s.setLoopOn(!s.loopOn)} />
           <IconButton icon="drum" label={s.grooveCfg.on ? '鼓點：開' : '鼓點：關'} pressed={s.grooveCfg.on} active={s.grooveCfg.on} onClick={() => s.setGroove({ on: !s.grooveCfg.on })} />
+          <IconButton icon="piano" label={liveKeys.open ? '鍵盤即興：開' : '鍵盤即興'} pressed={liveKeys.open} active={liveKeys.open} onClick={() => liveKeys.toggle()} />
           {s.playing && (s.shown.notes.length === 0 || s.listen === 'groove') && s.grooveCfg.on && <span class="transport-state">只有律動</span>}
           {s.playing && s.listen === 'melody' && <span class="transport-state">只聽旋律</span>}
         </div>

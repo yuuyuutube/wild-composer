@@ -4,7 +4,7 @@ import { Dialog } from '@core/ui/controls';
 import { collage, download, useCollage, type PlayScope } from '../app/store';
 import type { VersionRecord } from '../app/db';
 import { spanOf } from '../model/song';
-import { BAR } from '../model/types';
+import { BAR, MAX_TO_01 } from '../model/types';
 import { Icon } from './icons';
 import { RoleDot } from './util';
 
@@ -130,7 +130,7 @@ export function SendDialog({ tool, onClose }: { tool: '01' | '02' | null; onClos
   if (!tool || !secId || !sp) return null;
   const sec = s.song.sections.find((x) => x.id === secId)!;
   const len = sp.end - sp.start;
-  const maxLen = tool === '01' ? 8 * BAR : len;
+  const maxLen = tool === '01' ? MAX_TO_01 : len;
   const windows = Math.max(1, Math.ceil(len / maxLen));
   const a = sp.start + win * maxLen;
   const b = Math.min(sp.end, a + maxLen);
@@ -158,7 +158,7 @@ export function SendDialog({ tool, onClose }: { tool: '01' | '02' | null; onClos
       </div>
       {windows > 1 && (
         <>
-          <h3 class="tool-h">01 一次最多 8 小節：選一段</h3>
+          <h3 class="tool-h">01 一次最多 16 小節：選一段</h3>
           <div class="seg" role="radiogroup" aria-label="範圍">
             {Array.from({ length: windows }, (_, i) => (
               <button type="button" role="radio" aria-checked={win === i} class={`seg-btn${win === i ? ' is-active' : ''}`} onClick={() => setWin(i)}>第 {i * 8 + 1}–{Math.min(len / BAR, i * 8 + 8)} 小節</button>

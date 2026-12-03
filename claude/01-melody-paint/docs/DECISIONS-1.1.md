@@ -72,7 +72,7 @@ Accepted notes carry `extensions['claude.wild-composer'].insp = { src, use?, t (
 
 ## Deliberately not done
 
-- P2 accompaniment partner (drone / bass), adaptive rhythm and hardware, as the brief asks: P0/P1 first.
+- P2 accompaniment partner (drone / bass), adaptive rhythm and hardware, as the brief asks: P0/P1 first. **Built 2026-12-04**: see `DECISIONS-P2.md`.
 - Velocity curves inside one note (WMF has no field for it).
 - Percussion MIDI export.
 
