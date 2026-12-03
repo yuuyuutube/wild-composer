@@ -254,11 +254,22 @@ export function Dialog(props: { open: boolean; title: string; children: Componen
 
 export function TextField(props: { value: string; onCommit: (v: string) => void; label: string; maxLength?: number; autoFocus?: boolean; class?: string }) {
   const [v, setV] = useState(props.value);
-  useEffect(() => setV(props.value), [props.value]);
+  // the latest typed text: a paste / autofill / IME commit followed at once by Enter or blur can
+  // arrive before the state update has re-rendered, and must not be thrown away
+  const latest = useRef(props.value);
+  // follow outside changes only: the first run of this effect comes after paint, and must not wipe
+  // what was typed in the meantime
+  const shown = useRef(props.value);
+  useEffect(() => {
+    if (shown.current === props.value) return;
+    shown.current = props.value;
+    latest.current = props.value;
+    setV(props.value);
+  }, [props.value]);
   const commit = () => {
-    const t = v.trim();
+    const t = latest.current.trim();
     if (t && t !== props.value) props.onCommit(t.slice(0, props.maxLength ?? 200));
-    else setV(props.value);
+    else { latest.current = props.value; setV(props.value); }
   };
   return (
     <input
@@ -267,11 +278,11 @@ export function TextField(props: { value: string; onCommit: (v: string) => void;
       aria-label={props.label}
       maxLength={props.maxLength ?? 200}
       data-autofocus={props.autoFocus ? '' : undefined}
-      onInput={(e) => setV((e.currentTarget as HTMLInputElement).value)}
+      onInput={(e) => { latest.current = (e.currentTarget as HTMLInputElement).value; setV(latest.current); }}
       onBlur={commit}
       onKeyDown={(e) => {
         if (e.key === 'Enter') { (e.currentTarget as HTMLInputElement).blur(); }
-        if (e.key === 'Escape') { setV(props.value); (e.currentTarget as HTMLInputElement).blur(); }
+        if (e.key === 'Escape') { latest.current = props.value; setV(props.value); (e.currentTarget as HTMLInputElement).blur(); }
       }}
     />
   );

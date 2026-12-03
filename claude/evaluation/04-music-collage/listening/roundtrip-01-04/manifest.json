@@ -1,0 +1,73 @@
+{
+  "set": "roundtrip-01-04",
+  "entries": [
+    {
+      "name": "roundtrip-01-04",
+      "operations": [
+        "04「layout-journey」第 2 段，只帶伴奏（harmony、bass）去 01（一鍵）",
+        "01 收到鎖住的伴奏＋一個空白聲部，在上面畫 8 個音的回應旋律",
+        "01「帶回 04」→ 04 問放法 → 選「新增成一位樂手」"
+      ],
+      "files": {
+        "sent": "roundtrip-01-04/sent-by-04.wild.json",
+        "returned": "roundtrip-01-04/returned-from-01.wild.json",
+        "before": [
+          "roundtrip-01-04/song-before.json",
+          "roundtrip-01-04/section-before.wav"
+        ],
+        "after": [
+          "roundtrip-01-04/song-after.json",
+          "roundtrip-01-04/section-after.wav"
+        ],
+        "diff": "roundtrip-01-04/semantic-diff.json"
+      },
+      "diff": {
+        "tool": "01",
+        "section": "2. 走遠",
+        "sentVoices": [
+          "harmony",
+          "bass"
+        ],
+        "returnChoice": "newlane",
+        "clipsBefore": 12,
+        "clipsAfter": 13,
+        "unchanged": 12,
+        "changed": [],
+        "added": [
+          {
+            "id": "clip-97ybxftjr6",
+            "role": "melody",
+            "section": 2,
+            "notes": 8
+          }
+        ],
+        "originalBlocksUnchanged": true,
+        "otherSectionsUnchanged": true,
+        "melodyUnchanged": true,
+        "sameSongId": true,
+        "tempo": [
+          100,
+          100
+        ]
+      },
+      "before": {
+        "sampleRate": 44100,
+        "seconds": 10.25,
+        "peak": 0.3121,
+        "rms": 0.07312,
+        "peakDb": -10.11,
+        "rmsDb": -22.72,
+        "longestSilenceS": 0.05
+      },
+      "after": {
+        "sampleRate": 44100,
+        "seconds": 10.25,
+        "peak": 0.383,
+        "rms": 0.08998,
+        "peakDb": -8.34,
+        "rmsDb": -20.92,
+        "longestSilenceS": 0.05
+      }
+    }
+  ]
+}

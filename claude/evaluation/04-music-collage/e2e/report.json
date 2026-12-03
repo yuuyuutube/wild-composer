@@ -1,0 +1,252 @@
+{
+  "when": "2026-12-03T02:34:58.124Z",
+  "pass": 35,
+  "total": 35,
+  "results": [
+    {
+      "id": "E01",
+      "covers": "C02,C04",
+      "name": "three 4-bar works from 02 come into the library as blocks; notes, voices, curves kept exactly; harmony/bass roles found",
+      "ok": true,
+      "detail": "{\"siblingsOnSite\":3,\"lib\":[{\"name\":\"深夜散步\",\"parts\":\"harmony,bass\",\"notes\":40,\"srcNotes\":40,\"same\":true},{\"name\":\"都會迴廊\",\"parts\":\"harmony,bass\",\"notes\":50,\"srcNotes\":50,\"same\":true},{\"name\":\"星光未眠\",\"parts\":\"harmony,bass\",\"notes\":54,\"srcNotes\":54,\"same\":true}]}"
+    },
+    {
+      "id": "E02",
+      "covers": "C02,C35",
+      "name": "each block can be auditioned; starting another stops the first (one transport)",
+      "ok": true,
+      "detail": "{\"aud1\":\"blk-2s2uxyv7j5\",\"aud2\":{\"a\":\"blk-2s2uxyv7g4\",\"playing\":true}}"
+    },
+    {
+      "id": "E03",
+      "covers": "C04",
+      "name": "a voice's role can be assigned by hand (and back)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "E04",
+      "covers": "C06",
+      "name": "six layouts from three 4-bar seeds (shared reference A/A′/A″ and three 02 works): each 16 bars of music (+ any breath the seams add), all different, all sounding",
+      "ok": true,
+      "detail": "{\"ref\":[\"journey:16+0.0b/114n\",\"awakening:16+0.0b/102n\",\"lingering:16+0.5b/106n\",\"dialogue:16+0.0b/112n\",\"spiral:16+0.0b/116n\",\"monologue:16+0.0b/85n\"],\"from02\":[\"journey:17+0.0b\",\"awakening:17+0.0b\",\"lingering:18+0.5b\",\"dialogue:17+0.0b\",\"spiral:17+0.0b\",\"monologue:16+0.0b\"]}"
+    },
+    {
+      "id": "E05",
+      "covers": "C08,C13",
+      "name": "duplicating a section gives unique clip ids; erasing in the copy changes neither the original nor the block",
+      "ok": true,
+      "detail": "{\"unique\":true,\"originalSame\":true,\"copyErased\":true,\"blocksSame\":true}"
+    },
+    {
+      "id": "E06",
+      "covers": "C10",
+      "name": "a different BPM opens an explicit choice; 取消 leaves tempo and notes unchanged",
+      "ok": true,
+      "detail": "{\"tempo0\":{\"bpm\":100,\"n\":15},\"tempo1\":{\"bpm\":100,\"n\":15}}"
+    },
+    {
+      "id": "E07",
+      "covers": "C11,C12",
+      "name": "drag a card to reorder, or the arrow button; deleting a section (往前補上) keeps the later sections' music; Undo restores",
+      "ok": true,
+      "detail": "{\"moved\":3,\"byButton\":1,\"del2\":{\"same\":true,\"n\":4,\"back\":5}}"
+    },
+    {
+      "id": "E08",
+      "covers": "C13,C14",
+      "name": "a brush click erases one bar of one player (fewer notes play), clicking again restores every note; 「只留下和聲」 never touches a locked player",
+      "ok": true,
+      "detail": "{\"n0\":30,\"n1\":27,\"n2\":30,\"cell\":\"lane-2s2uxyvoz3z:8\",\"lockedSame\":true}"
+    },
+    {
+      "id": "E09",
+      "covers": "C16,C17,C24",
+      "name": "six P0 variations give real candidates; nothing changes until 採用; accepting makes a derived block (same family) and changes only that clip; the first half of the phrase is kept",
+      "ok": true,
+      "detail": "{\"counts\":{\"again\":1,\"ending\":4,\"fewer\":2,\"slower\":2,\"octave\":3,\"rhythm\":3},\"rejected\":true,\"derived\":true,\"othersSame\":true,\"inLibrary\":true,\"firstHalfKept\":true}"
+    },
+    {
+      "id": "E10",
+      "covers": "C18",
+      "name": "five P0 transitions each change the music differently; 留一口氣 lengthens the song by exactly 2 beats; the others keep the length",
+      "ok": true,
+      "detail": "[\"direct:0\",\"breath:1920\",\"fadein:0\",\"fadeout:0\",\"hush:0\",\"fill:0\",\"preview:0\",\"falseend:1920\",\"reunion:0\"]"
+    },
+    {
+      "id": "E11",
+      "covers": "C19",
+      "name": "no duplicate note-ons, nothing sounding past the song end, nothing starting inside a hush",
+      "ok": true,
+      "detail": "{\"notes\":136,\"dupKeys\":0,\"over\":0,\"inHush\":0}"
+    },
+    {
+      "id": "E12",
+      "covers": "C15",
+      "name": "a groove joins every section on the song clock (hits inside the song, no drift); the same song plays without drums too",
+      "ok": true,
+      "detail": "{\"noDrums\":0,\"drums\":360,\"lastHit\":76343,\"len\":76800,\"offGrid\":0}"
+    },
+    {
+      "id": "E13",
+      "covers": "C21",
+      "name": "muting the melody, soloing it and turning a section down all change the rendered level",
+      "ok": true,
+      "detail": "{\"all\":0.1001,\"muted\":0.0552,\"solo\":0.0771,\"quiet\":0.0251}"
+    },
+    {
+      "id": "E14",
+      "covers": "C20,C35,C09",
+      "name": "the whole song played without loop stops by itself at the end and the next Play starts from the top; a section loop wraps; Stop leaves no voices",
+      "ok": true,
+      "detail": "{\"stopped\":true,\"endedAt\":76800,\"total\":76800,\"wrapped\":true,\"leftover\":0,\"cursorAfterEnd\":0}"
+    },
+    {
+      "id": "E15",
+      "covers": "C24",
+      "name": "a candidate becomes stale when the song changes; it cannot be accepted until 重新產生",
+      "ok": true,
+      "detail": "{\"st\":true,\"blocked\":true,\"fresh\":true}"
+    },
+    {
+      "id": "E16",
+      "covers": "C28",
+      "name": "a full backup restores blocks (with family links), arrangement, drums, transitions and saved versions as a new song",
+      "ok": true,
+      "detail": "{\"same\":true,\"newKey\":true,\"versions\":[\"e2e 版本\"],\"size\":73190}"
+    },
+    {
+      "id": "E17",
+      "covers": "C29,C30,C31",
+      "name": "after slice / repeat / variation the WMF export passes the v0.1 parser and semantic checks and carries every sounding pitched note",
+      "ok": true,
+      "detail": "{\"files\":1,\"wmfNotes\":143,\"pitched\":143,\"notes\":[\"鼓點不在 WMF v0.1 的交換範圍內，沒有帶進去（WAV 與 MIDI 有）\",\"段落音量與淡入淡出用 3 個音符的力度近似（每個音只取開始時的音量）\",\"房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡\"]}"
+    },
+    {
+      "id": "E18",
+      "covers": "C32",
+      "name": "MIDI parses independently: tempo, 960 PPQ, pitched notes and drums on channel 10",
+      "ok": true,
+      "detail": "{\"tracks\":5,\"midNotes\":143,\"ch10\":360,\"drums\":360,\"tempo\":600000}"
+    },
+    {
+      "id": "E19",
+      "covers": "C33",
+      "name": "WAV export: length = song + natural tail (≤ 6 s), audible, no clipping",
+      "ok": true,
+      "detail": "{\"secs\":51.48,\"expect\":48,\"peak\":0.689,\"rms\":0.1156}"
+    },
+    {
+      "id": "E20",
+      "covers": "C34",
+      "name": "broken JSON, an unknown kind, an unknown backup version and an out-of-range note all fail with an error and the song is untouched",
+      "ok": true,
+      "detail": "{\"res\":[\"error\",\"error\",\"error\",\"error\"],\"same\":true}"
+    },
+    {
+      "id": "E21",
+      "covers": "C11,C36",
+      "name": "keyboard alone: → moves the focused clip one beat, Delete removes it, ⌘Z brings it back",
+      "ok": true,
+      "detail": "{\"at0\":0,\"at1\":960,\"deleted\":true,\"restored\":true}"
+    },
+    {
+      "id": "E22",
+      "covers": "C25",
+      "name": "04 → 01: the section arrives as a locked backing with a free voice; 「帶回 04」 offers 新增／取代／疊加; accepting adds ONLY the new melody (8 notes, 1 voice) in that section, every earlier clip unchanged",
+      "ok": true,
+      "detail": "{\"in01\":{\"tracks\":2,\"backing\":1,\"active\":\"voice-2\",\"activeLocked\":false,\"ret\":true,\"bar\":true},\"ret1\":[\"newlane\",\"replace\",\"layer\"],\"after1\":{\"sameSong\":true,\"still\":true,\"added\":1,\"laneRole\":\"melody\",\"newLanes\":1,\"sec\":true,\"blkNotes\":8,\"blkTracks\":1}}"
+    },
+    {
+      "id": "E23",
+      "covers": "C27",
+      "name": "the work returned as a .wild.json file (no one-click storage) leads to the same placement choice",
+      "ok": true,
+      "detail": "newlane,replace,layer"
+    },
+    {
+      "id": "E24",
+      "covers": "C26",
+      "name": "04 → 02 → 04: 「只換掉這一段的和聲」 places the new harmony + bass in that section; melody, other sections and every original block stay exactly the same; the old harmony there is erased (restorable)",
+      "ok": true,
+      "detail": "{\"in02\":{\"melNotes\":9,\"after\":49,\"ret\":true,\"bar\":true},\"ret2\":[\"harmony\",\"newlane\"],\"after2\":{\"melodySame\":true,\"othersSame\":true,\"newRoles\":\"bass,harmony\",\"oldBlocksSame\":true,\"oldHarmErased\":true,\"oldHarm\":2}}"
+    },
+    {
+      "id": "E25",
+      "covers": "C22,C23,C03",
+      "name": "wizard from ONE block: real layout candidates (heard, re-drawn), back keeps Studio edits, save-and-leave then resume at the same step, seams, ending, name, WAV — no music-theory words",
+      "ok": true,
+      "detail": "{\"wzPlaying\":true,\"rerolled\":\"dialogue,spiral,monologue\",\"wzSections\":4,\"kept\":5,\"beforeLeave\":{\"step\":3,\"sections\":5},\"resumed\":{\"view\":\"wizard\",\"step\":3,\"title\":\"wiz\",\"sections\":5},\"wsong\":{\"title\":\"第一首\",\"sections\":5,\"secs\":53.333333333333336,\"transitions\":[\"fadein\"],\"drums\":306},\"jargon\":false}"
+    },
+    {
+      "id": "E28",
+      "covers": "C29",
+      "name": "the shared fixtures (melody-reference, free-pitch) imported untouched export back semantically identical, unknown extensions at file / voice / note level kept; placed in a song, the sounding notes and pitch curves are the same",
+      "ok": true,
+      "detail": "[{\"title\":\"共同旋律：雨後的窗\",\"added\":1,\"ok\":true,\"same\":true,\"extKept\":true,\"songNotesSame\":true,\"curves\":0},{\"title\":\"共同旋律：漂浮的金屬\",\"added\":1,\"ok\":true,\"same\":true,\"extKept\":true,\"songNotesSame\":true,\"curves\":0}]"
+    },
+    {
+      "id": "E29",
+      "covers": "C37",
+      "name": "rendering past the limit (12 min; forced to 3 s here) stops with a readable message and leaves the song as it was",
+      "ok": true,
+      "detail": "{\"msg\":\"作品太長（5 秒），一次最多輸出 3 秒\",\"same\":true,\"limitMin\":12}"
+    },
+    {
+      "id": "P1-1",
+      "covers": "P1",
+      "name": "thirteen layouts (six P0 + seven P1) all sound; P1 ones included",
+      "ok": true,
+      "detail": "[\"journey:16b\",\"awakening:16b\",\"lingering:16.5b\",\"dialogue:16b\",\"spiral:16b\",\"monologue:16b\",\"pop:32.5b\",\"theme-wander:20.25b\",\"waves:20b\",\"film:20b\",\"dream:16.5b\",\"unfinished:12b\",\"vanishing:16b\"]"
+    },
+    {
+      "id": "P1-2",
+      "covers": "P1",
+      "name": "回應一句 / 熟悉的陌生人 / 倒影: candidates; 回應 adds a phrase without touching the original; the others make a derived block whose parent stays intact; each undoes exactly",
+      "ok": true,
+      "detail": "{\"response\":2,\"responseOk\":true,\"responseUndo\":true,\"stranger\":2,\"strangerOk\":true,\"strangerUndo\":true,\"mirror\":1,\"mirrorOk\":true,\"mirrorUndo\":true}"
+    },
+    {
+      "id": "P1-3",
+      "covers": "P1",
+      "name": "parallel arrangements: four versions of the same length, all different; 只採用這一段 changes only the selected section",
+      "ok": true,
+      "detail": "{\"arr\":[\"room\",\"awake\",\"band\",\"space\"],\"changedSecs\":[2]}"
+    },
+    {
+      "id": "P1-4",
+      "covers": "P1",
+      "name": "emotional map: a quiet level really thins that section; the busiest level keeps everyone",
+      "ok": true,
+      "detail": "{\"opts\":2,\"notesBefore\":26,\"notesAfter\":12,\"loudestKept\":true}"
+    },
+    {
+      "id": "P1-5",
+      "covers": "P1",
+      "name": "advanced seams (drum fill, preview, false ending, reunion) change the song and Undo restores it exactly",
+      "ok": true,
+      "detail": "{\"fill\":true,\"preview\":true,\"falseend\":true,\"reunion\":true}"
+    },
+    {
+      "id": "P1-6",
+      "covers": "P1",
+      "name": "WAV stems: one file per sounding player, identical length, none silent",
+      "ok": true,
+      "detail": "{\"stems\":[{\"lane\":\"主旋律\",\"peak\":0.324},{\"lane\":\"和聲\",\"peak\":0.214},{\"lane\":\"低音\",\"peak\":0.136}],\"lengths\":[2306476]}"
+    },
+    {
+      "id": "E26",
+      "covers": "C36",
+      "name": "phone (touch): 素材／作品／工具 tabs switch the view; no horizontal page scroll",
+      "ok": true,
+      "detail": "{\"v1\":[true,false,false],\"v2\":[false,false,true],\"v3\":[false,true,false],\"overflow\":false}"
+    },
+    {
+      "id": "E27",
+      "covers": "C39",
+      "name": "no page errors during the run",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "song-uv69xfmvn11-30720-46080",
+  "title": "layout-journey・轉彎",
+  "ppq": 960,
+  "tempoBpm": 100,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "t1",
+      "name": "主旋律",
+      "patchId": "p1",
+      "gain": 0.8,
+      "extensions": {
+        "claude.wild-composer.collage": {
+          "lane": "lane-uv69xfmvo14",
+          "role": "melody"
+        }
+      }
+    }
+  ],
+  "patches": [
+    {
+      "id": "p1",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.22
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.08
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.04
+          }
+        ],
+        "attackSec": 0.005,
+        "decaySec": 1.2,
+        "sustain": 0.32,
+        "releaseSec": 0.4,
+        "gain": 0.36
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "amber",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 4,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.7
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.16
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.04
+                  }
+                ],
+                "gain": 0.55
+              },
+              {
+                "kind": "fm",
+                "ratio": 1,
+                "index": 2.4,
+                "indexSustain": 0.3,
+                "indexDecay": 0.8,
+                "gain": 0.38
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 7.02,
+                    "amplitude": 1,
+                    "decay": 0.09
+                  }
+                ],
+                "gain": 0.05
+              }
+            ],
+            "env": {
+              "a": 0.004,
+              "d": 1.6,
+              "s": 0.34,
+              "r": 0.45
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 7,
+              "q": 0.6,
+              "env": 2.2,
+              "envDecay": 0.45,
+              "keytrack": 1
+            },
+            "velToBright": 0.6,
+            "space": 0.18,
+            "gain": 0.57
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "trackId": "t1",
+      "startTick": 0,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n2",
+      "trackId": "t1",
+      "startTick": 960,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n3",
+      "trackId": "t1",
+      "startTick": 1920,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n4",
+      "trackId": "t1",
+      "startTick": 3840,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n5",
+      "trackId": "t1",
+      "startTick": 4800,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n6",
+      "trackId": "t1",
+      "startTick": 5760,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n7",
+      "trackId": "t1",
+      "startTick": 7680,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n8",
+      "trackId": "t1",
+      "startTick": 8640,
+      "durationTicks": 960,
+      "pitch": 56,
+      "velocity": 0.65
+    },
+    {
+      "id": "n9",
+      "trackId": "t1",
+      "startTick": 9600,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n10",
+      "trackId": "t1",
+      "startTick": 11520,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n11",
+      "trackId": "t1",
+      "startTick": 12480,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "n12",
+      "trackId": "t1",
+      "startTick": 13440,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    }
+  ],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11
+    ]
+  },
+  "extensions": {
+    "claude.wild-composer.collage": {
+      "from": "claude 04 MUSIC COLLAGE",
+      "songId": "song-uv69xfmvn11",
+      "songTitle": "layout-journey",
+      "range": {
+        "a": 30720,
+        "b": 46080
+      },
+      "sections": [
+        "出發",
+        "走遠",
+        "轉彎",
+        "回家"
+      ]
+    },
+    "claude.wild-composer.collage-return": {
+      "v": 1,
+      "songKey": "song-uv69xfmvn10",
+      "songTitle": "layout-journey",
+      "sectionId": "sec-uv69xfmvo1g",
+      "sectionTitle": "轉彎",
+      "start": 30720,
+      "length": 15360,
+      "tempoBpm": 100,
+      "sentLaneIds": [
+        "lane-uv69xfmvo14"
+      ],
+      "target": "02",
+      "revision": 1796264389719,
+      "sentAt": 1796264390775
+    }
+  }
+}

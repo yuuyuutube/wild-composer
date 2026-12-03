@@ -8,6 +8,8 @@ import { harmonyOf } from '../harmony/model';
 import { suggestRoles } from '../harmony/importBacking';
 import { download, type Studio } from './studio';
 import { beginFrom02 } from './wizard';
+import { openIn04, returnInfoOf } from '../storage/collageReturn';
+import { isLockedTrack } from '../harmony/backings';
 
 const DEV = (import.meta as unknown as { env?: { DEV?: boolean } }).env?.DEV ?? false;
 
@@ -38,8 +40,25 @@ export async function receiveHandoff(s: Studio): Promise<boolean> {
   const r = s.readImport(h.wmf);
   if (!r.ok || !r.project) { s.say(`不能開啟：${r.errors.slice(0, 2).join('；')}`, 'error', 6000); return true; }
   const p = r.project;
+  if (h.from === '04') {
+    // everything 04 sent is the backing to draw over; the drawn melody is what goes back
+    await s.importBacking(p, { backing: p.tracks.map((t) => t.id), melody: [] }, 'new');
+    // a voice to draw on (everything that came is locked)
+    if (s.project.tracks.every((t) => isLockedTrack(s.project, t.id))) { s.addVoice('amber'); await s.saveNow(); }
+    s.say(returnInfoOf(p) ? '從 04 帶來了：伴奏鎖住了。畫好旋律後按上方「帶回 04」' : '從 04 帶來了：伴奏鎖住了，直接在上面畫旋律', 'info', 7000);
+    return true;
+  }
   if (harmonyOf(p)) await s.importBacking(p, suggestRoles(p), 'new');
   else await s.loadAsNew(p);
   s.say(harmonyOf(p) ? '從 02 帶來了：和聲鎖成伴奏，直接在上面畫旋律' : `已開啟「${p.title}」`, 'info', 6000);
   return true;
+}
+
+/** 「帶回 04」: the whole work goes back; 04 takes only the voices drawn here (not the backing it sent). */
+export async function sendBackTo04(s: Studio) {
+  await s.saveNow();
+  const f = s.exportWildFile('all');
+  if (openIn04('01', s.project.title, await f.blob.text(), DEV)) return;
+  download(f.name, f.blob);
+  s.say('已存成 .wild.json：在 04 按「匯入」打開它，會問你要放回哪裡', 'info', 7000);
 }

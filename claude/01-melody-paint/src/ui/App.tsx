@@ -15,7 +15,8 @@ import { CandidateBar, DicePanel, SketchPanel, StampPanel } from './inspirePanel
 import { BackingPanel } from './backingPanel';
 import { followHarmony } from '../harmony/guide';
 import { startWizard, WizardPanel } from './wizard';
-import { receiveHandoff } from './handoff';
+import { receiveHandoff, sendBackTo04 } from './handoff';
+import { ReturnTo04Bar } from './returnTo04';
 import { Curator } from './curator/Curator';
 import { curatorShelves01 } from './curator/shelves01';
 import { grooveById } from '../domain/grooves';
@@ -157,12 +158,15 @@ export function App() {
         </div>
       </header>
 
-      {needsAudio && (
-        <div class="banner" role="alert">
-          <span>{s.audio === 'error' ? '這個瀏覽器無法啟動聲音。' : '聲音暫停了。'}</span>
-          <button type="button" class="btn btn-ink" onClick={() => s.ensureAudio()}><Icon name="power" size={18} /><span>啟用聲音</span></button>
-        </div>
-      )}
+      <div class="top-notes">
+        {needsAudio && (
+          <div class="banner" role="alert">
+            <span>{s.audio === 'error' ? '這個瀏覽器無法啟動聲音。' : '聲音暫停了。'}</span>
+            <button type="button" class="btn btn-ink" onClick={() => s.ensureAudio()}><Icon name="power" size={18} /><span>啟用聲音</span></button>
+          </div>
+        )}
+        <ReturnTo04Bar project={p} what="帶回 04" onSend={() => void sendBackTo04(studio)} />
+      </div>
 
       <div class="workspace">
         <nav class="rail" aria-label="工具與筆刷">

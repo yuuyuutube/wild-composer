@@ -1,0 +1,3786 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "song-ohwixg0pf5e",
+  "title": "long-form-64",
+  "ppq": 960,
+  "tempoBpm": 100,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 245760,
+  "tracks": [
+    {
+      "id": "t1",
+      "name": "主旋律",
+      "patchId": "p1",
+      "gain": 0.8,
+      "extensions": {
+        "claude.wild-composer.collage": {
+          "lane": "lane-ohwixg0pg5h",
+          "role": "melody"
+        }
+      }
+    },
+    {
+      "id": "t2",
+      "name": "和聲",
+      "patchId": "p2",
+      "gain": 0.42,
+      "extensions": {
+        "claude.wild-composer.collage": {
+          "lane": "lane-ohwixg0pg5i",
+          "role": "harmony"
+        }
+      }
+    },
+    {
+      "id": "t3",
+      "name": "低音",
+      "patchId": "p3",
+      "gain": 0.45,
+      "extensions": {
+        "claude.wild-composer.collage": {
+          "lane": "lane-ohwixg0pg5j",
+          "role": "bass"
+        }
+      }
+    }
+  ],
+  "patches": [
+    {
+      "id": "p1",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.22
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.08
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.04
+          }
+        ],
+        "attackSec": 0.005,
+        "decaySec": 1.2,
+        "sustain": 0.32,
+        "releaseSec": 0.4,
+        "gain": 0.36
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "amber",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 4,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.7
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.16
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.04
+                  }
+                ],
+                "gain": 0.55
+              },
+              {
+                "kind": "fm",
+                "ratio": 1,
+                "index": 2.4,
+                "indexSustain": 0.3,
+                "indexDecay": 0.8,
+                "gain": 0.38
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 7.02,
+                    "amplitude": 1,
+                    "decay": 0.09
+                  }
+                ],
+                "gain": 0.05
+              }
+            ],
+            "env": {
+              "a": 0.004,
+              "d": 1.6,
+              "s": 0.34,
+              "r": 0.45
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 7,
+              "q": 0.6,
+              "env": 2.2,
+              "envDecay": 0.45,
+              "keytrack": 1
+            },
+            "velToBright": 0.6,
+            "space": 0.18,
+            "gain": 0.57
+          }
+        }
+      }
+    },
+    {
+      "id": "p2",
+      "name": "氈毯琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.62
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.24
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.08
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.04
+          }
+        ],
+        "attackSec": 0.006,
+        "decaySec": 2,
+        "sustain": 0.2,
+        "releaseSec": 0.6,
+        "gain": 0.34
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "felt",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 0,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.72
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.22,
+                    "decay": 1.4
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.07,
+                    "decay": 0.7
+                  },
+                  {
+                    "ratio": 4.01,
+                    "amplitude": 0.03,
+                    "decay": 0.35
+                  }
+                ],
+                "gain": 0.78
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 1
+                  }
+                ],
+                "gain": 0.16,
+                "detune": 4
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 2,
+                "q": 1.5,
+                "gain": 0.05,
+                "decay": 0.03
+              }
+            ],
+            "env": {
+              "a": 0.006,
+              "d": 2.6,
+              "s": 0.16,
+              "r": 0.65
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 4,
+              "q": 0.5,
+              "env": 2,
+              "envDecay": 0.5,
+              "keytrack": 1
+            },
+            "velToBright": 0.5,
+            "space": 0.26,
+            "gain": 0.5
+          }
+        }
+      }
+    },
+    {
+      "id": "p3",
+      "name": "圓木低音",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.78
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.16
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.05
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.9,
+        "sustain": 0.55,
+        "releaseSec": 0.3,
+        "gain": 0.42
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "roundbass",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 33,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.85
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.2,
+                    "decay": 0.5
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.06,
+                    "decay": 0.2
+                  }
+                ],
+                "gain": 0.85
+              },
+              {
+                "kind": "wave",
+                "wave": "triangle",
+                "gain": 0.18
+              },
+              {
+                "kind": "noise",
+                "filter": "lowpass",
+                "freqRatio": 4,
+                "q": 0.7,
+                "gain": 0.04,
+                "decay": 0.02
+              }
+            ],
+            "env": {
+              "a": 0.01,
+              "d": 1,
+              "s": 0.58,
+              "r": 0.32
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 2.6,
+              "q": 0.8,
+              "env": 1.6,
+              "envDecay": 0.25,
+              "keytrack": 0.3
+            },
+            "drive": 0.08,
+            "space": 0.1,
+            "gain": 0.48
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "trackId": "t1",
+      "startTick": 0,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n2",
+      "trackId": "t2",
+      "startTick": 0,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n3",
+      "trackId": "t2",
+      "startTick": 0,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n4",
+      "trackId": "t2",
+      "startTick": 0,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n5",
+      "trackId": "t1",
+      "startTick": 960,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n6",
+      "trackId": "t1",
+      "startTick": 1920,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n7",
+      "trackId": "t1",
+      "startTick": 3840,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n8",
+      "trackId": "t2",
+      "startTick": 3840,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n9",
+      "trackId": "t2",
+      "startTick": 3840,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n10",
+      "trackId": "t2",
+      "startTick": 3840,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n11",
+      "trackId": "t1",
+      "startTick": 4800,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n12",
+      "trackId": "t1",
+      "startTick": 5760,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n13",
+      "trackId": "t1",
+      "startTick": 7680,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n14",
+      "trackId": "t2",
+      "startTick": 7680,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n15",
+      "trackId": "t2",
+      "startTick": 7680,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "n16",
+      "trackId": "t2",
+      "startTick": 7680,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n17",
+      "trackId": "t2",
+      "startTick": 7680,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n18",
+      "trackId": "t1",
+      "startTick": 8640,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n19",
+      "trackId": "t1",
+      "startTick": 9600,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n20",
+      "trackId": "t1",
+      "startTick": 11520,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n21",
+      "trackId": "t2",
+      "startTick": 11520,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n22",
+      "trackId": "t2",
+      "startTick": 11520,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n23",
+      "trackId": "t2",
+      "startTick": 11520,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n24",
+      "trackId": "t2",
+      "startTick": 11520,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n25",
+      "trackId": "t1",
+      "startTick": 12480,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "n26",
+      "trackId": "t1",
+      "startTick": 13440,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    },
+    {
+      "id": "n27",
+      "trackId": "t1",
+      "startTick": 15360,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n28",
+      "trackId": "t2",
+      "startTick": 15360,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n29",
+      "trackId": "t2",
+      "startTick": 15360,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n30",
+      "trackId": "t2",
+      "startTick": 15360,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n31",
+      "trackId": "t1",
+      "startTick": 16320,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n32",
+      "trackId": "t1",
+      "startTick": 17280,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n33",
+      "trackId": "t1",
+      "startTick": 19200,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n34",
+      "trackId": "t2",
+      "startTick": 19200,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n35",
+      "trackId": "t2",
+      "startTick": 19200,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n36",
+      "trackId": "t2",
+      "startTick": 19200,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n37",
+      "trackId": "t1",
+      "startTick": 20160,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n38",
+      "trackId": "t1",
+      "startTick": 21120,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n39",
+      "trackId": "t1",
+      "startTick": 23040,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n40",
+      "trackId": "t2",
+      "startTick": 23040,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n41",
+      "trackId": "t2",
+      "startTick": 23040,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "n42",
+      "trackId": "t2",
+      "startTick": 23040,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n43",
+      "trackId": "t2",
+      "startTick": 23040,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n44",
+      "trackId": "t1",
+      "startTick": 24000,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n45",
+      "trackId": "t1",
+      "startTick": 24960,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n46",
+      "trackId": "t1",
+      "startTick": 26880,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n47",
+      "trackId": "t2",
+      "startTick": 26880,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n48",
+      "trackId": "t2",
+      "startTick": 26880,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n49",
+      "trackId": "t2",
+      "startTick": 26880,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n50",
+      "trackId": "t2",
+      "startTick": 26880,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n51",
+      "trackId": "t1",
+      "startTick": 27840,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "n52",
+      "trackId": "t1",
+      "startTick": 28800,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    },
+    {
+      "id": "n53",
+      "trackId": "t1",
+      "startTick": 30720,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n54",
+      "trackId": "t2",
+      "startTick": 30720,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n55",
+      "trackId": "t2",
+      "startTick": 30720,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n56",
+      "trackId": "t2",
+      "startTick": 30720,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n57",
+      "trackId": "t1",
+      "startTick": 31680,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n58",
+      "trackId": "t1",
+      "startTick": 32640,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n59",
+      "trackId": "t1",
+      "startTick": 34560,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n60",
+      "trackId": "t2",
+      "startTick": 34560,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n61",
+      "trackId": "t2",
+      "startTick": 34560,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n62",
+      "trackId": "t2",
+      "startTick": 34560,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n63",
+      "trackId": "t1",
+      "startTick": 35520,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n64",
+      "trackId": "t1",
+      "startTick": 36480,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n65",
+      "trackId": "t1",
+      "startTick": 38400,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n66",
+      "trackId": "t2",
+      "startTick": 38400,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n67",
+      "trackId": "t2",
+      "startTick": 38400,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "n68",
+      "trackId": "t2",
+      "startTick": 38400,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n69",
+      "trackId": "t2",
+      "startTick": 38400,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n70",
+      "trackId": "t1",
+      "startTick": 39360,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n71",
+      "trackId": "t1",
+      "startTick": 40320,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n72",
+      "trackId": "t1",
+      "startTick": 42240,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n73",
+      "trackId": "t2",
+      "startTick": 42240,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n74",
+      "trackId": "t2",
+      "startTick": 42240,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n75",
+      "trackId": "t2",
+      "startTick": 42240,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n76",
+      "trackId": "t2",
+      "startTick": 42240,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n77",
+      "trackId": "t1",
+      "startTick": 43200,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "n78",
+      "trackId": "t1",
+      "startTick": 44160,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    },
+    {
+      "id": "n79",
+      "trackId": "t1",
+      "startTick": 46080,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n80",
+      "trackId": "t2",
+      "startTick": 46080,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n81",
+      "trackId": "t2",
+      "startTick": 46080,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n82",
+      "trackId": "t2",
+      "startTick": 46080,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n83",
+      "trackId": "t1",
+      "startTick": 47040,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n84",
+      "trackId": "t1",
+      "startTick": 48000,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n85",
+      "trackId": "t1",
+      "startTick": 49920,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n86",
+      "trackId": "t2",
+      "startTick": 49920,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n87",
+      "trackId": "t2",
+      "startTick": 49920,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n88",
+      "trackId": "t2",
+      "startTick": 49920,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n89",
+      "trackId": "t1",
+      "startTick": 50880,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n90",
+      "trackId": "t1",
+      "startTick": 51840,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n91",
+      "trackId": "t1",
+      "startTick": 53760,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n92",
+      "trackId": "t2",
+      "startTick": 53760,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n93",
+      "trackId": "t2",
+      "startTick": 53760,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "n94",
+      "trackId": "t2",
+      "startTick": 53760,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n95",
+      "trackId": "t2",
+      "startTick": 53760,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n96",
+      "trackId": "t1",
+      "startTick": 54720,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n97",
+      "trackId": "t1",
+      "startTick": 55680,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n98",
+      "trackId": "t1",
+      "startTick": 57600,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n99",
+      "trackId": "t2",
+      "startTick": 57600,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n100",
+      "trackId": "t2",
+      "startTick": 57600,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n101",
+      "trackId": "t2",
+      "startTick": 57600,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n102",
+      "trackId": "t2",
+      "startTick": 57600,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n103",
+      "trackId": "t1",
+      "startTick": 58560,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "n104",
+      "trackId": "t1",
+      "startTick": 59520,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    },
+    {
+      "id": "n105",
+      "trackId": "t1",
+      "startTick": 61440,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n106",
+      "trackId": "t2",
+      "startTick": 61440,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n107",
+      "trackId": "t2",
+      "startTick": 61440,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n108",
+      "trackId": "t2",
+      "startTick": 61440,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n109",
+      "trackId": "t1",
+      "startTick": 62400,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n110",
+      "trackId": "t1",
+      "startTick": 63360,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n111",
+      "trackId": "t1",
+      "startTick": 65280,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n112",
+      "trackId": "t2",
+      "startTick": 65280,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n113",
+      "trackId": "t2",
+      "startTick": 65280,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n114",
+      "trackId": "t2",
+      "startTick": 65280,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n115",
+      "trackId": "t1",
+      "startTick": 66240,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n116",
+      "trackId": "t1",
+      "startTick": 67200,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n117",
+      "trackId": "t1",
+      "startTick": 69120,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n118",
+      "trackId": "t2",
+      "startTick": 69120,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n119",
+      "trackId": "t2",
+      "startTick": 69120,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "n120",
+      "trackId": "t2",
+      "startTick": 69120,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n121",
+      "trackId": "t2",
+      "startTick": 69120,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n122",
+      "trackId": "t1",
+      "startTick": 70080,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n123",
+      "trackId": "t1",
+      "startTick": 71040,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n124",
+      "trackId": "t1",
+      "startTick": 72960,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n125",
+      "trackId": "t2",
+      "startTick": 72960,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n126",
+      "trackId": "t2",
+      "startTick": 72960,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n127",
+      "trackId": "t2",
+      "startTick": 72960,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n128",
+      "trackId": "t2",
+      "startTick": 72960,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n129",
+      "trackId": "t1",
+      "startTick": 73920,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "n130",
+      "trackId": "t1",
+      "startTick": 74880,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    },
+    {
+      "id": "n131",
+      "trackId": "t1",
+      "startTick": 76800,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n132",
+      "trackId": "t2",
+      "startTick": 76800,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n133",
+      "trackId": "t2",
+      "startTick": 76800,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n134",
+      "trackId": "t2",
+      "startTick": 76800,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n135",
+      "trackId": "t1",
+      "startTick": 77760,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n136",
+      "trackId": "t1",
+      "startTick": 78720,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n137",
+      "trackId": "t1",
+      "startTick": 80640,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n138",
+      "trackId": "t2",
+      "startTick": 80640,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n139",
+      "trackId": "t2",
+      "startTick": 80640,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n140",
+      "trackId": "t2",
+      "startTick": 80640,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n141",
+      "trackId": "t1",
+      "startTick": 81600,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n142",
+      "trackId": "t1",
+      "startTick": 82560,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n143",
+      "trackId": "t1",
+      "startTick": 84480,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n144",
+      "trackId": "t2",
+      "startTick": 84480,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n145",
+      "trackId": "t2",
+      "startTick": 84480,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "n146",
+      "trackId": "t2",
+      "startTick": 84480,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n147",
+      "trackId": "t2",
+      "startTick": 84480,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n148",
+      "trackId": "t1",
+      "startTick": 85440,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n149",
+      "trackId": "t1",
+      "startTick": 86400,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n150",
+      "trackId": "t1",
+      "startTick": 88320,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n151",
+      "trackId": "t2",
+      "startTick": 88320,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n152",
+      "trackId": "t2",
+      "startTick": 88320,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n153",
+      "trackId": "t2",
+      "startTick": 88320,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n154",
+      "trackId": "t2",
+      "startTick": 88320,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n155",
+      "trackId": "t1",
+      "startTick": 89280,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "n156",
+      "trackId": "t1",
+      "startTick": 90240,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    },
+    {
+      "id": "n157",
+      "trackId": "t1",
+      "startTick": 92160,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n158",
+      "trackId": "t2",
+      "startTick": 92160,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n159",
+      "trackId": "t2",
+      "startTick": 92160,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n160",
+      "trackId": "t2",
+      "startTick": 92160,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n161",
+      "trackId": "t1",
+      "startTick": 93120,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n162",
+      "trackId": "t1",
+      "startTick": 94080,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n163",
+      "trackId": "t1",
+      "startTick": 96000,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n164",
+      "trackId": "t2",
+      "startTick": 96000,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n165",
+      "trackId": "t2",
+      "startTick": 96000,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n166",
+      "trackId": "t2",
+      "startTick": 96000,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n167",
+      "trackId": "t1",
+      "startTick": 96960,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n168",
+      "trackId": "t1",
+      "startTick": 97920,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n169",
+      "trackId": "t1",
+      "startTick": 99840,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n170",
+      "trackId": "t2",
+      "startTick": 99840,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n171",
+      "trackId": "t2",
+      "startTick": 99840,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "n172",
+      "trackId": "t2",
+      "startTick": 99840,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n173",
+      "trackId": "t2",
+      "startTick": 99840,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n174",
+      "trackId": "t1",
+      "startTick": 100800,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n175",
+      "trackId": "t1",
+      "startTick": 101760,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n176",
+      "trackId": "t1",
+      "startTick": 103680,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n177",
+      "trackId": "t2",
+      "startTick": 103680,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n178",
+      "trackId": "t2",
+      "startTick": 103680,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n179",
+      "trackId": "t2",
+      "startTick": 103680,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n180",
+      "trackId": "t2",
+      "startTick": 103680,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n181",
+      "trackId": "t1",
+      "startTick": 104640,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "n182",
+      "trackId": "t1",
+      "startTick": 105600,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    },
+    {
+      "id": "n183",
+      "trackId": "t1",
+      "startTick": 107520,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n184",
+      "trackId": "t2",
+      "startTick": 107520,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n185",
+      "trackId": "t2",
+      "startTick": 107520,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n186",
+      "trackId": "t2",
+      "startTick": 107520,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n187",
+      "trackId": "t1",
+      "startTick": 108480,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n188",
+      "trackId": "t1",
+      "startTick": 109440,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n189",
+      "trackId": "t1",
+      "startTick": 111360,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n190",
+      "trackId": "t2",
+      "startTick": 111360,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n191",
+      "trackId": "t2",
+      "startTick": 111360,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n192",
+      "trackId": "t2",
+      "startTick": 111360,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n193",
+      "trackId": "t1",
+      "startTick": 112320,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n194",
+      "trackId": "t1",
+      "startTick": 113280,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n195",
+      "trackId": "t1",
+      "startTick": 115200,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n196",
+      "trackId": "t2",
+      "startTick": 115200,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n197",
+      "trackId": "t2",
+      "startTick": 115200,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "n198",
+      "trackId": "t2",
+      "startTick": 115200,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n199",
+      "trackId": "t2",
+      "startTick": 115200,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n200",
+      "trackId": "t1",
+      "startTick": 116160,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n201",
+      "trackId": "t1",
+      "startTick": 117120,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n202",
+      "trackId": "t1",
+      "startTick": 119040,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n203",
+      "trackId": "t2",
+      "startTick": 119040,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n204",
+      "trackId": "t2",
+      "startTick": 119040,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n205",
+      "trackId": "t2",
+      "startTick": 119040,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n206",
+      "trackId": "t2",
+      "startTick": 119040,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n207",
+      "trackId": "t1",
+      "startTick": 120000,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "n208",
+      "trackId": "t1",
+      "startTick": 120960,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    },
+    {
+      "id": "n209",
+      "trackId": "t1",
+      "startTick": 122880,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n210",
+      "trackId": "t2",
+      "startTick": 122880,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n211",
+      "trackId": "t2",
+      "startTick": 122880,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n212",
+      "trackId": "t2",
+      "startTick": 122880,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n213",
+      "trackId": "t1",
+      "startTick": 123840,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n214",
+      "trackId": "t1",
+      "startTick": 124800,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n215",
+      "trackId": "t1",
+      "startTick": 126720,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n216",
+      "trackId": "t2",
+      "startTick": 126720,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n217",
+      "trackId": "t2",
+      "startTick": 126720,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n218",
+      "trackId": "t2",
+      "startTick": 126720,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n219",
+      "trackId": "t1",
+      "startTick": 127680,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n220",
+      "trackId": "t1",
+      "startTick": 128640,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n221",
+      "trackId": "t1",
+      "startTick": 130560,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n222",
+      "trackId": "t2",
+      "startTick": 130560,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n223",
+      "trackId": "t2",
+      "startTick": 130560,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "n224",
+      "trackId": "t2",
+      "startTick": 130560,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n225",
+      "trackId": "t2",
+      "startTick": 130560,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n226",
+      "trackId": "t1",
+      "startTick": 131520,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n227",
+      "trackId": "t1",
+      "startTick": 132480,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n228",
+      "trackId": "t1",
+      "startTick": 134400,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n229",
+      "trackId": "t2",
+      "startTick": 134400,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n230",
+      "trackId": "t2",
+      "startTick": 134400,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n231",
+      "trackId": "t2",
+      "startTick": 134400,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n232",
+      "trackId": "t2",
+      "startTick": 134400,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n233",
+      "trackId": "t1",
+      "startTick": 135360,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "n234",
+      "trackId": "t1",
+      "startTick": 136320,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    },
+    {
+      "id": "n235",
+      "trackId": "t1",
+      "startTick": 138240,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n236",
+      "trackId": "t2",
+      "startTick": 138240,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n237",
+      "trackId": "t2",
+      "startTick": 138240,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n238",
+      "trackId": "t2",
+      "startTick": 138240,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n239",
+      "trackId": "t1",
+      "startTick": 139200,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n240",
+      "trackId": "t1",
+      "startTick": 140160,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n241",
+      "trackId": "t1",
+      "startTick": 142080,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n242",
+      "trackId": "t2",
+      "startTick": 142080,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n243",
+      "trackId": "t2",
+      "startTick": 142080,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n244",
+      "trackId": "t2",
+      "startTick": 142080,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n245",
+      "trackId": "t1",
+      "startTick": 143040,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n246",
+      "trackId": "t1",
+      "startTick": 144000,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n247",
+      "trackId": "t1",
+      "startTick": 145920,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n248",
+      "trackId": "t2",
+      "startTick": 145920,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n249",
+      "trackId": "t2",
+      "startTick": 145920,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "n250",
+      "trackId": "t2",
+      "startTick": 145920,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n251",
+      "trackId": "t2",
+      "startTick": 145920,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n252",
+      "trackId": "t1",
+      "startTick": 146880,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n253",
+      "trackId": "t1",
+      "startTick": 147840,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n254",
+      "trackId": "t1",
+      "startTick": 149760,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n255",
+      "trackId": "t2",
+      "startTick": 149760,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n256",
+      "trackId": "t2",
+      "startTick": 149760,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n257",
+      "trackId": "t2",
+      "startTick": 149760,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n258",
+      "trackId": "t2",
+      "startTick": 149760,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n259",
+      "trackId": "t1",
+      "startTick": 150720,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "n260",
+      "trackId": "t1",
+      "startTick": 151680,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    },
+    {
+      "id": "n261",
+      "trackId": "t1",
+      "startTick": 153600,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n262",
+      "trackId": "t2",
+      "startTick": 153600,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n263",
+      "trackId": "t2",
+      "startTick": 153600,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n264",
+      "trackId": "t2",
+      "startTick": 153600,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n265",
+      "trackId": "t1",
+      "startTick": 154560,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n266",
+      "trackId": "t1",
+      "startTick": 155520,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n267",
+      "trackId": "t1",
+      "startTick": 157440,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n268",
+      "trackId": "t2",
+      "startTick": 157440,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n269",
+      "trackId": "t2",
+      "startTick": 157440,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n270",
+      "trackId": "t2",
+      "startTick": 157440,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n271",
+      "trackId": "t1",
+      "startTick": 158400,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n272",
+      "trackId": "t1",
+      "startTick": 159360,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n273",
+      "trackId": "t1",
+      "startTick": 161280,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n274",
+      "trackId": "t2",
+      "startTick": 161280,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n275",
+      "trackId": "t2",
+      "startTick": 161280,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "n276",
+      "trackId": "t2",
+      "startTick": 161280,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n277",
+      "trackId": "t2",
+      "startTick": 161280,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n278",
+      "trackId": "t1",
+      "startTick": 162240,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n279",
+      "trackId": "t1",
+      "startTick": 163200,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n280",
+      "trackId": "t1",
+      "startTick": 165120,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n281",
+      "trackId": "t2",
+      "startTick": 165120,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n282",
+      "trackId": "t2",
+      "startTick": 165120,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n283",
+      "trackId": "t2",
+      "startTick": 165120,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n284",
+      "trackId": "t2",
+      "startTick": 165120,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n285",
+      "trackId": "t1",
+      "startTick": 166080,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "n286",
+      "trackId": "t1",
+      "startTick": 167040,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    },
+    {
+      "id": "n287",
+      "trackId": "t1",
+      "startTick": 168960,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n288",
+      "trackId": "t2",
+      "startTick": 168960,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n289",
+      "trackId": "t2",
+      "startTick": 168960,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n290",
+      "trackId": "t2",
+      "startTick": 168960,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n291",
+      "trackId": "t1",
+      "startTick": 169920,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n292",
+      "trackId": "t1",
+      "startTick": 170880,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n293",
+      "trackId": "t1",
+      "startTick": 172800,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n294",
+      "trackId": "t2",
+      "startTick": 172800,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n295",
+      "trackId": "t2",
+      "startTick": 172800,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n296",
+      "trackId": "t2",
+      "startTick": 172800,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n297",
+      "trackId": "t1",
+      "startTick": 173760,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n298",
+      "trackId": "t1",
+      "startTick": 174720,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n299",
+      "trackId": "t1",
+      "startTick": 176640,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n300",
+      "trackId": "t2",
+      "startTick": 176640,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n301",
+      "trackId": "t2",
+      "startTick": 176640,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "n302",
+      "trackId": "t2",
+      "startTick": 176640,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n303",
+      "trackId": "t2",
+      "startTick": 176640,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n304",
+      "trackId": "t1",
+      "startTick": 177600,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n305",
+      "trackId": "t1",
+      "startTick": 178560,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n306",
+      "trackId": "t1",
+      "startTick": 180480,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n307",
+      "trackId": "t2",
+      "startTick": 180480,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n308",
+      "trackId": "t2",
+      "startTick": 180480,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n309",
+      "trackId": "t2",
+      "startTick": 180480,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n310",
+      "trackId": "t2",
+      "startTick": 180480,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n311",
+      "trackId": "t1",
+      "startTick": 181440,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "n312",
+      "trackId": "t1",
+      "startTick": 182400,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    },
+    {
+      "id": "n313",
+      "trackId": "t1",
+      "startTick": 184320,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n314",
+      "trackId": "t2",
+      "startTick": 184320,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n315",
+      "trackId": "t2",
+      "startTick": 184320,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n316",
+      "trackId": "t2",
+      "startTick": 184320,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n317",
+      "trackId": "t1",
+      "startTick": 185280,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n318",
+      "trackId": "t1",
+      "startTick": 186240,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n319",
+      "trackId": "t1",
+      "startTick": 188160,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n320",
+      "trackId": "t2",
+      "startTick": 188160,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n321",
+      "trackId": "t2",
+      "startTick": 188160,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n322",
+      "trackId": "t2",
+      "startTick": 188160,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n323",
+      "trackId": "t1",
+      "startTick": 189120,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n324",
+      "trackId": "t1",
+      "startTick": 190080,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n325",
+      "trackId": "t1",
+      "startTick": 192000,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n326",
+      "trackId": "t2",
+      "startTick": 192000,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n327",
+      "trackId": "t2",
+      "startTick": 192000,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "n328",
+      "trackId": "t2",
+      "startTick": 192000,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n329",
+      "trackId": "t2",
+      "startTick": 192000,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n330",
+      "trackId": "t1",
+      "startTick": 192960,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n331",
+      "trackId": "t1",
+      "startTick": 193920,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n332",
+      "trackId": "t1",
+      "startTick": 195840,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n333",
+      "trackId": "t2",
+      "startTick": 195840,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n334",
+      "trackId": "t2",
+      "startTick": 195840,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n335",
+      "trackId": "t2",
+      "startTick": 195840,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n336",
+      "trackId": "t2",
+      "startTick": 195840,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n337",
+      "trackId": "t1",
+      "startTick": 196800,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "n338",
+      "trackId": "t1",
+      "startTick": 197760,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    },
+    {
+      "id": "n339",
+      "trackId": "t1",
+      "startTick": 199680,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n340",
+      "trackId": "t2",
+      "startTick": 199680,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n341",
+      "trackId": "t2",
+      "startTick": 199680,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n342",
+      "trackId": "t2",
+      "startTick": 199680,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n343",
+      "trackId": "t3",
+      "startTick": 199680,
+      "durationTicks": 3840,
+      "pitch": 36,
+      "velocity": 0.5
+    },
+    {
+      "id": "n344",
+      "trackId": "t1",
+      "startTick": 200640,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n345",
+      "trackId": "t1",
+      "startTick": 201600,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n346",
+      "trackId": "t1",
+      "startTick": 203520,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n347",
+      "trackId": "t2",
+      "startTick": 203520,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n348",
+      "trackId": "t2",
+      "startTick": 203520,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n349",
+      "trackId": "t2",
+      "startTick": 203520,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n350",
+      "trackId": "t3",
+      "startTick": 203520,
+      "durationTicks": 3840,
+      "pitch": 45,
+      "velocity": 0.5
+    },
+    {
+      "id": "n351",
+      "trackId": "t1",
+      "startTick": 204480,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n352",
+      "trackId": "t1",
+      "startTick": 205440,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n353",
+      "trackId": "t1",
+      "startTick": 207360,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n354",
+      "trackId": "t2",
+      "startTick": 207360,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n355",
+      "trackId": "t2",
+      "startTick": 207360,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "n356",
+      "trackId": "t2",
+      "startTick": 207360,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n357",
+      "trackId": "t2",
+      "startTick": 207360,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n358",
+      "trackId": "t3",
+      "startTick": 207360,
+      "durationTicks": 3840,
+      "pitch": 41,
+      "velocity": 0.5
+    },
+    {
+      "id": "n359",
+      "trackId": "t1",
+      "startTick": 208320,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n360",
+      "trackId": "t1",
+      "startTick": 209280,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n361",
+      "trackId": "t1",
+      "startTick": 211200,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n362",
+      "trackId": "t2",
+      "startTick": 211200,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n363",
+      "trackId": "t2",
+      "startTick": 211200,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n364",
+      "trackId": "t2",
+      "startTick": 211200,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n365",
+      "trackId": "t2",
+      "startTick": 211200,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n366",
+      "trackId": "t3",
+      "startTick": 211200,
+      "durationTicks": 3840,
+      "pitch": 43,
+      "velocity": 0.5
+    },
+    {
+      "id": "n367",
+      "trackId": "t1",
+      "startTick": 212160,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n368",
+      "trackId": "t1",
+      "startTick": 213120,
+      "durationTicks": 1920,
+      "pitch": 71,
+      "velocity": 0.65
+    },
+    {
+      "id": "n369",
+      "trackId": "t1",
+      "startTick": 215040,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n370",
+      "trackId": "t2",
+      "startTick": 215040,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n371",
+      "trackId": "t2",
+      "startTick": 215040,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n372",
+      "trackId": "t2",
+      "startTick": 215040,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n373",
+      "trackId": "t3",
+      "startTick": 215040,
+      "durationTicks": 3840,
+      "pitch": 36,
+      "velocity": 0.5
+    },
+    {
+      "id": "n374",
+      "trackId": "t1",
+      "startTick": 216000,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n375",
+      "trackId": "t1",
+      "startTick": 216960,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n376",
+      "trackId": "t1",
+      "startTick": 218880,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n377",
+      "trackId": "t2",
+      "startTick": 218880,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n378",
+      "trackId": "t2",
+      "startTick": 218880,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n379",
+      "trackId": "t2",
+      "startTick": 218880,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n380",
+      "trackId": "t3",
+      "startTick": 218880,
+      "durationTicks": 3840,
+      "pitch": 45,
+      "velocity": 0.5
+    },
+    {
+      "id": "n381",
+      "trackId": "t1",
+      "startTick": 219840,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n382",
+      "trackId": "t1",
+      "startTick": 220800,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n383",
+      "trackId": "t1",
+      "startTick": 222720,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n384",
+      "trackId": "t2",
+      "startTick": 222720,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n385",
+      "trackId": "t2",
+      "startTick": 222720,
+      "durationTicks": 3840,
+      "pitch": 56,
+      "velocity": 0.42
+    },
+    {
+      "id": "n386",
+      "trackId": "t2",
+      "startTick": 222720,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n387",
+      "trackId": "t2",
+      "startTick": 222720,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n388",
+      "trackId": "t3",
+      "startTick": 222720,
+      "durationTicks": 3840,
+      "pitch": 41,
+      "velocity": 0.5
+    },
+    {
+      "id": "n389",
+      "trackId": "t1",
+      "startTick": 223680,
+      "durationTicks": 960,
+      "pitch": 56,
+      "velocity": 0.65
+    },
+    {
+      "id": "n390",
+      "trackId": "t1",
+      "startTick": 224640,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n391",
+      "trackId": "t1",
+      "startTick": 226560,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n392",
+      "trackId": "t2",
+      "startTick": 226560,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n393",
+      "trackId": "t2",
+      "startTick": 226560,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n394",
+      "trackId": "t2",
+      "startTick": 226560,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n395",
+      "trackId": "t2",
+      "startTick": 226560,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n396",
+      "trackId": "t3",
+      "startTick": 226560,
+      "durationTicks": 3840,
+      "pitch": 43,
+      "velocity": 0.5
+    },
+    {
+      "id": "n397",
+      "trackId": "t1",
+      "startTick": 227520,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "n398",
+      "trackId": "t1",
+      "startTick": 228480,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    },
+    {
+      "id": "n399",
+      "trackId": "t1",
+      "startTick": 230400,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n400",
+      "trackId": "t2",
+      "startTick": 230400,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n401",
+      "trackId": "t2",
+      "startTick": 230400,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n402",
+      "trackId": "t2",
+      "startTick": 230400,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n403",
+      "trackId": "t3",
+      "startTick": 230400,
+      "durationTicks": 3840,
+      "pitch": 36,
+      "velocity": 0.5
+    },
+    {
+      "id": "n404",
+      "trackId": "t1",
+      "startTick": 231360,
+      "durationTicks": 960,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "n405",
+      "trackId": "t1",
+      "startTick": 232320,
+      "durationTicks": 1920,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n406",
+      "trackId": "t1",
+      "startTick": 234240,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.65
+    },
+    {
+      "id": "n407",
+      "trackId": "t2",
+      "startTick": 234240,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n408",
+      "trackId": "t2",
+      "startTick": 234240,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n409",
+      "trackId": "t2",
+      "startTick": 234240,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n410",
+      "trackId": "t3",
+      "startTick": 234240,
+      "durationTicks": 3840,
+      "pitch": 45,
+      "velocity": 0.5
+    },
+    {
+      "id": "n411",
+      "trackId": "t1",
+      "startTick": 235200,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n412",
+      "trackId": "t1",
+      "startTick": 236160,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n413",
+      "trackId": "t1",
+      "startTick": 238080,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.65
+    },
+    {
+      "id": "n414",
+      "trackId": "t2",
+      "startTick": 238080,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n415",
+      "trackId": "t2",
+      "startTick": 238080,
+      "durationTicks": 3840,
+      "pitch": 57,
+      "velocity": 0.42
+    },
+    {
+      "id": "n416",
+      "trackId": "t2",
+      "startTick": 238080,
+      "durationTicks": 3840,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "n417",
+      "trackId": "t2",
+      "startTick": 238080,
+      "durationTicks": 3840,
+      "pitch": 64,
+      "velocity": 0.42
+    },
+    {
+      "id": "n418",
+      "trackId": "t1",
+      "startTick": 239040,
+      "durationTicks": 960,
+      "pitch": 57,
+      "velocity": 0.65
+    },
+    {
+      "id": "n419",
+      "trackId": "t1",
+      "startTick": 240000,
+      "durationTicks": 1920,
+      "pitch": 65,
+      "velocity": 0.65
+    },
+    {
+      "id": "n420",
+      "trackId": "t1",
+      "startTick": 241920,
+      "durationTicks": 960,
+      "pitch": 62,
+      "velocity": 0.65
+    },
+    {
+      "id": "n421",
+      "trackId": "t2",
+      "startTick": 241920,
+      "durationTicks": 3840,
+      "pitch": 53,
+      "velocity": 0.42
+    },
+    {
+      "id": "n422",
+      "trackId": "t2",
+      "startTick": 241920,
+      "durationTicks": 3840,
+      "pitch": 55,
+      "velocity": 0.42
+    },
+    {
+      "id": "n423",
+      "trackId": "t2",
+      "startTick": 241920,
+      "durationTicks": 3840,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "n424",
+      "trackId": "t2",
+      "startTick": 241920,
+      "durationTicks": 3840,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "n425",
+      "trackId": "t1",
+      "startTick": 242880,
+      "durationTicks": 960,
+      "pitch": 59,
+      "velocity": 0.65
+    },
+    {
+      "id": "n426",
+      "trackId": "t1",
+      "startTick": 243840,
+      "durationTicks": 1920,
+      "pitch": 55,
+      "velocity": 0.65
+    }
+  ],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11
+    ]
+  },
+  "extensions": {
+    "claude.wild-composer.collage": {
+      "from": "claude 04 MUSIC COLLAGE",
+      "songId": "song-ohwixg0pf5e",
+      "songTitle": "long-form-64",
+      "range": null,
+      "sections": [
+        "出發",
+        "出發（再一次）",
+        "出發（再一次）（再一次）",
+        "出發（再一次）（再一次）（再一次）",
+        "出發（再一次）（再一次）（再一次）（再一次）",
+        "出發（再一次）",
+        "出發（再一次）（再一次）",
+        "出發（再一次）（再一次）（再一次）",
+        "出發（再一次）（再一次）（再一次）（再一次）",
+        "出發（再一次）",
+        "出發（再一次）（再一次）",
+        "出發（再一次）（再一次）（再一次）",
+        "出發（再一次）（再一次）（再一次）（再一次）",
+        "走遠",
+        "轉彎",
+        "回家"
+      ]
+    }
+  }
+}

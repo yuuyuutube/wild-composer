@@ -17,7 +17,7 @@ export type HandoffIntent = 'free' | 'guide';
 
 export interface Handoff {
   id: string;
-  from: '01' | '02';
+  from: '01' | '02' | '04';
   at: number;
   title: string;
   /** The work as WMF text. */
@@ -42,6 +42,30 @@ export function siblingUrl(to: '01' | '02', href: string = typeof location !== '
   // a dev server or bare preview at the site root has no 02 inside it
   if (path === '/' || /\/02-chord-palette\/$/.test(path) || !path.endsWith('/')) return null;
   u.pathname = `${path}02-chord-palette/`;
+  return u.toString();
+}
+
+export type Tool = '01' | '02' | '04';
+const SUB: Record<Exclude<Tool, '01'>, string> = { '02': '02-chord-palette/', '04': '04-music-collage/' };
+
+/**
+ * Where another tool lives on the deployed site (01 at …/claude/, the others in sub-folders of it),
+ * or null when it cannot be reached with the same storage (dev servers, a bare preview).
+ * `siblingUrl` above is kept as it was for 01 ↔ 02.
+ */
+export function toolUrl(to: Tool, href: string = typeof location !== 'undefined' ? location.href : ''): string | null {
+  if (!href) return null;
+  const u = new URL(href);
+  u.hash = '';
+  u.search = '';
+  const path = u.pathname.replace(/index\.html$/, '');
+  if (!path.endsWith('/') || path === '/') return null;
+  // the 01 folder: strip a known sub-folder, otherwise this page IS 01
+  const m = /^(.*\/)(02-chord-palette|04-music-collage)\/$/.exec(path);
+  const base = m ? m[1] : path;
+  if (base === '/' && !m) return null;
+  u.pathname = to === '01' ? base : `${base}${SUB[to]}`;
+  if (u.pathname === path) return null;
   return u.toString();
 }
 

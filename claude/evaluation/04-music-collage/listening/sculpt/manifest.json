@@ -1,0 +1,131 @@
+{
+  "set": "sculpt",
+  "entries": [
+    {
+      "name": "sculpt-before",
+      "info": {
+        "title": "sculpt",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 16,
+        "seconds": 38.4,
+        "sections": [
+          "出發（4 小節）",
+          "走遠（4 小節）",
+          "轉彎（4 小節）",
+          "回家（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 120,
+        "drumHits": 0
+      },
+      "operations": [
+        "構圖 journey",
+        "拿掉接縫效果、擦掉的地方全部補回：所有樂手全程出聲"
+      ],
+      "files": {
+        "wmf": [
+          "sculpt/sculpt-before.wild.json"
+        ],
+        "wav": "sculpt/sculpt-before.wav"
+      },
+      "renderMs": 993,
+      "wmfNotes": [
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 2.47,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 39.05,
+        "peak": 0.3141,
+        "rms": 0.07527,
+        "peakDb": -10.06,
+        "rmsDb": -22.47,
+        "longestSilenceS": 0.05
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 39.05,
+        "peak": 0.4173,
+        "rms": 0.10001,
+        "peakDb": -7.59,
+        "rmsDb": -20,
+        "longestSilenceS": 0.05
+      },
+      "loudnessMatched": true
+    },
+    {
+      "name": "sculpt-after",
+      "info": {
+        "title": "sculpt",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 16,
+        "seconds": 38.4,
+        "sections": [
+          "出發（4 小節）",
+          "走遠（4 小節）",
+          "轉彎（4 小節）",
+          "回家（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 98,
+        "drumHits": 0
+      },
+      "operations": [
+        "同一份排列",
+        "平行編曲「逐漸甦醒」：第一段只剩和聲、中段所有人、最後一段逐漸退場",
+        "音符、段落、速度都不變，只差誰出聲"
+      ],
+      "files": {
+        "wmf": [
+          "sculpt/sculpt-after.wild.json"
+        ],
+        "wav": "sculpt/sculpt-after.wav"
+      },
+      "renderMs": 882,
+      "wmfNotes": [
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 3.78,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 38.85,
+        "peak": 0.3141,
+        "rms": 0.06472,
+        "peakDb": -10.06,
+        "rmsDb": -23.78,
+        "longestSilenceS": 0.05
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 38.85,
+        "peak": 0.4853,
+        "rms": 0.09999,
+        "peakDb": -6.28,
+        "rmsDb": -20,
+        "longestSilenceS": 0.05
+      },
+      "loudnessMatched": true
+    }
+  ],
+  "note": "唯一主要差異：聲部出場與密度（減法編曲）。"
+}

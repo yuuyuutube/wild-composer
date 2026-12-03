@@ -1,0 +1,195 @@
+{
+  "set": "long-form",
+  "entries": [
+    {
+      "name": "long-form-64",
+      "info": {
+        "title": "long-form-64",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 64,
+        "seconds": 153.6,
+        "sections": [
+          "出發（4 小節）",
+          "出發（再一次）（4 小節）",
+          "出發（再一次）（再一次）（4 小節）",
+          "出發（再一次）（再一次）（再一次）（4 小節）",
+          "出發（再一次）（再一次）（再一次）（再一次）（4 小節）",
+          "出發（再一次）（4 小節）",
+          "出發（再一次）（再一次）（4 小節）",
+          "出發（再一次）（再一次）（再一次）（4 小節）",
+          "出發（再一次）（再一次）（再一次）（再一次）（4 小節）",
+          "出發（再一次）（4 小節）",
+          "出發（再一次）（再一次）（4 小節）",
+          "出發（再一次）（再一次）（再一次）（4 小節）",
+          "出發（再一次）（再一次）（再一次）（再一次）（4 小節）",
+          "走遠（4 小節）",
+          "轉彎（4 小節）",
+          "回家（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass",
+          "drums"
+        ],
+        "drums": true,
+        "transitions": [],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 426,
+        "drumHits": 1152
+      },
+      "operations": [
+        "journey 構圖反覆複製段落到 64 小節",
+        "整首鋪上鼓點 velvet",
+        "播放壓力：從倒數 4 小節播、播放中跳到第 10 小節、最後一段循環過界、停止"
+      ],
+      "files": {
+        "wmf": [
+          "long-form/long-form-64.wild.json"
+        ],
+        "midi": "long-form/long-form-64.mid",
+        "wav": "long-form/long-form-64.wav"
+      },
+      "renderMs": 8658,
+      "wmfNotes": [
+        "鼓點不在 WMF v0.1 的交換範圍內，沒有帶進去（WAV 與 MIDI 有）",
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "midiNotes": [
+        "音色不會帶進 MIDI，其他軟體會用自己的樂器",
+        "鼓點放在第 10 軌（GM 鼓組），每種鼓對應最接近的 GM 樂器"
+      ],
+      "built": {
+        "bars": 64,
+        "total": 64
+      },
+      "playback": {
+        "lateBar": 60.48,
+        "afterSeekBar": 10.23,
+        "loopWrapped": true,
+        "voicesAfterStop": 0
+      },
+      "expectSeconds": 153.6,
+      "gainDb": 0,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 154.85,
+        "peak": 0.5355,
+        "rms": 0.08018,
+        "peakDb": -5.42,
+        "rmsDb": -21.92,
+        "longestSilenceS": 0.65
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 154.85,
+        "peak": 0.5355,
+        "rms": 0.08018,
+        "peakDb": -5.42,
+        "rmsDb": -21.92,
+        "longestSilenceS": 0.65
+      },
+      "loudnessMatched": false
+    },
+    {
+      "name": "long-form-75",
+      "info": {
+        "title": "long-form-75",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 75,
+        "seconds": 180,
+        "sections": [
+          "出發（4 小節）",
+          "出發（再一次）（4 小節）",
+          "出發（再一次）（再一次）（4 小節）",
+          "出發（再一次）（4 小節）",
+          "出發（再一次）（再一次）（4 小節）",
+          "出發（再一次）（再一次）（再一次）（4 小節）",
+          "留白（3 小節）",
+          "出發（再一次）（再一次）（再一次）（再一次）（4 小節）",
+          "出發（再一次）（4 小節）",
+          "出發（再一次）（再一次）（4 小節）",
+          "出發（再一次）（再一次）（再一次）（4 小節）",
+          "出發（再一次）（再一次）（再一次）（再一次）（4 小節）",
+          "出發（再一次）（4 小節）",
+          "出發（再一次）（再一次）（4 小節）",
+          "出發（再一次）（再一次）（再一次）（4 小節）",
+          "出發（再一次）（再一次）（再一次）（再一次）（4 小節）",
+          "走遠（4 小節）",
+          "轉彎（4 小節）",
+          "回家（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass",
+          "drums"
+        ],
+        "drums": true,
+        "transitions": [],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 478,
+        "drumHits": 1350
+      },
+      "operations": [
+        "journey 構圖反覆複製段落到 75 小節（含 3 小節留白，故意非 4 的倍數）",
+        "整首鋪上鼓點 velvet",
+        "播放壓力：從倒數 4 小節播、播放中跳到第 10 小節、最後一段循環過界、停止"
+      ],
+      "files": {
+        "wmf": [
+          "long-form/long-form-75.wild.json"
+        ],
+        "midi": "long-form/long-form-75.mid",
+        "wav": "long-form/long-form-75.wav"
+      },
+      "renderMs": 10029,
+      "wmfNotes": [
+        "鼓點不在 WMF v0.1 的交換範圍內，沒有帶進去（WAV 與 MIDI 有）",
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "midiNotes": [
+        "音色不會帶進 MIDI，其他軟體會用自己的樂器",
+        "鼓點放在第 10 軌（GM 鼓組），每種鼓對應最接近的 GM 樂器"
+      ],
+      "built": {
+        "bars": 75,
+        "total": 75
+      },
+      "playback": {
+        "lateBar": 71.47,
+        "afterSeekBar": 10.23,
+        "loopWrapped": true,
+        "voicesAfterStop": 0
+      },
+      "expectSeconds": 180,
+      "gainDb": 0,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 181.25,
+        "peak": 0.5256,
+        "rms": 0.07888,
+        "peakDb": -5.59,
+        "rmsDb": -22.06,
+        "longestSilenceS": 0.65
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 181.25,
+        "peak": 0.5256,
+        "rms": 0.07888,
+        "peakDb": -5.59,
+        "rmsDb": -22.06,
+        "longestSilenceS": 0.65
+      },
+      "loudnessMatched": false
+    }
+  ],
+  "note": "客觀壓力測試，不是藝術成品。檢查：WAV 時長＝全曲＋自然尾音、無削波、無異常長靜音（留白除外）、輸出時間、播放 seek/loop/stop 無殘留聲音。"
+}

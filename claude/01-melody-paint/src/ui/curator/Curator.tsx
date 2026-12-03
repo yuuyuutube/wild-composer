@@ -5,7 +5,7 @@
  * family / style / mood / use / character; "only new". Keyboard: Space play,
  * ← → previous / next, 1–5 marks, H hide, A pin as A, B switch A ↔ B.
  */
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Icon } from '../icons';
 import {
   CHARACTER_NAMES, FAMILIES, KIND_NAMES, LIB_VOLUME, MOOD_NAMES, STYLE_NAMES, USE_NAMES,
@@ -110,9 +110,10 @@ export function Curator({ open, onClose, shelves, host, start }: { open: boolean
     return () => clearTimeout(t);
   }, [auto, curatorPlayer.key]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
+  // the handler is rebuilt on every render and read through a ref, so a key pressed right after
+  // another (→ then H) acts on the item now shown, not on the one before
+  const keyRef = useRef<(e: KeyboardEvent) => void>(() => undefined);
+  keyRef.current = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest('input, textarea')) return;
       const k = e.key.toLowerCase();
       if (k === ' ') { e.preventDefault(); toggle(); }
@@ -123,10 +124,13 @@ export function Curator({ open, onClose, shelves, host, start }: { open: boolean
       else if (k === 'a' && cur) setPinA(cur.key);
       else if (k === 'b') ab();
       else if (k === 'escape') onClose();
-    };
+  };
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => keyRef.current(e);
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
-  });
+  }, [open]);
 
   if (!open) return null;
   const fam = kind ? FAMILIES[kind] : {};

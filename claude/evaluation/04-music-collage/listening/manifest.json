@@ -1,0 +1,191 @@
+{
+  "track": "claude",
+  "tool": "04 MUSIC COLLAGE LITE",
+  "made": "2026-12-03T02:20:24.159Z",
+  "how": "scripts/listening-pack.mjs on the built 01 / 02 / 04 (one origin, as deployed)",
+  "listened": false,
+  "note": "Objective render and data checks only. Comparison sets are loudness-matched (equal RMS, −1 dBFS peak ceiling); the gain for each file is recorded.",
+  "errors": [],
+  "sets": [
+    {
+      "set": "reference",
+      "files": [
+        {
+          "wmf": [
+            "reference/reference-A.wild.json"
+          ],
+          "wav": "reference/reference-A.wav"
+        },
+        {
+          "wmf": [
+            "reference/reference-A1.wild.json"
+          ],
+          "wav": "reference/reference-A1.wav"
+        },
+        {
+          "wmf": [
+            "reference/reference-A2.wild.json"
+          ],
+          "wav": "reference/reference-A2.wav"
+        }
+      ]
+    },
+    {
+      "set": "layout",
+      "files": [
+        {
+          "wmf": [
+            "layout/layout-journey.wild.json"
+          ],
+          "wav": "layout/layout-journey.wav"
+        },
+        {
+          "wmf": [
+            "layout/layout-awakening.wild.json"
+          ],
+          "wav": "layout/layout-awakening.wav"
+        },
+        {
+          "wmf": [
+            "layout/layout-dialogue.wild.json"
+          ],
+          "wav": "layout/layout-dialogue.wav"
+        }
+      ]
+    },
+    {
+      "set": "sculpt",
+      "files": [
+        {
+          "wmf": [
+            "sculpt/sculpt-before.wild.json"
+          ],
+          "wav": "sculpt/sculpt-before.wav"
+        },
+        {
+          "wmf": [
+            "sculpt/sculpt-after.wild.json"
+          ],
+          "wav": "sculpt/sculpt-after.wav"
+        }
+      ]
+    },
+    {
+      "set": "grow",
+      "files": [
+        {
+          "wmf": [
+            "grow/grow-original.wild.json"
+          ],
+          "wav": "grow/grow-original.wav"
+        },
+        {
+          "wmf": [
+            "grow/grow-ending.wild.json"
+          ],
+          "wav": "grow/grow-ending.wav"
+        },
+        {
+          "wmf": [
+            "grow/grow-rhythm.wild.json"
+          ],
+          "wav": "grow/grow-rhythm.wav"
+        }
+      ]
+    },
+    {
+      "set": "transition",
+      "files": [
+        {
+          "wmf": [
+            "transition/transition-direct.wild.json"
+          ],
+          "wav": "transition/transition-direct.wav"
+        },
+        {
+          "wmf": [
+            "transition/transition-breath.wild.json"
+          ],
+          "wav": "transition/transition-breath.wav"
+        },
+        {
+          "wmf": [
+            "transition/transition-fade.wild.json"
+          ],
+          "wav": "transition/transition-fade.wav"
+        }
+      ]
+    },
+    {
+      "set": "roundtrip-01-04",
+      "files": [
+        {
+          "sent": "roundtrip-01-04/sent-by-04.wild.json",
+          "returned": "roundtrip-01-04/returned-from-01.wild.json",
+          "before": [
+            "roundtrip-01-04/song-before.json",
+            "roundtrip-01-04/section-before.wav"
+          ],
+          "after": [
+            "roundtrip-01-04/song-after.json",
+            "roundtrip-01-04/section-after.wav"
+          ],
+          "diff": "roundtrip-01-04/semantic-diff.json"
+        }
+      ]
+    },
+    {
+      "set": "roundtrip-02-04",
+      "files": [
+        {
+          "sent": "roundtrip-02-04/sent-by-04.wild.json",
+          "returned": "roundtrip-02-04/returned-from-02.wild.json",
+          "before": [
+            "roundtrip-02-04/song-before.json",
+            "roundtrip-02-04/section-before.wav"
+          ],
+          "after": [
+            "roundtrip-02-04/song-after.json",
+            "roundtrip-02-04/section-after.wav"
+          ],
+          "diff": "roundtrip-02-04/semantic-diff.json"
+        }
+      ]
+    },
+    {
+      "set": "my-first-composition",
+      "files": [
+        {
+          "wmf": [
+            "my-first-composition/my-first-composition.wild.json"
+          ],
+          "midi": "my-first-composition/my-first-composition.mid",
+          "backup": "my-first-composition/my-first-composition.collage.json",
+          "wav": "my-first-composition/my-first-composition.wav"
+        },
+        {
+          "wav": "my-first-composition/my-first-composition-portable.wav"
+        }
+      ]
+    },
+    {
+      "set": "long-form",
+      "files": [
+        {
+          "wmf": [
+            "long-form/long-form-64.wild.json"
+          ],
+          "midi": "long-form/long-form-64.mid",
+          "wav": "long-form/long-form-64.wav"
+        },
+        {
+          "wmf": [
+            "long-form/long-form-75.wild.json"
+          ],
+          "midi": "long-form/long-form-75.mid",
+          "wav": "long-form/long-form-75.wav"
+        }
+      ]
+    }
+  ]
+}

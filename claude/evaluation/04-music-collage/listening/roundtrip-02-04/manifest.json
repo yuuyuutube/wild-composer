@@ -1,0 +1,91 @@
+{
+  "set": "roundtrip-02-04",
+  "entries": [
+    {
+      "name": "roundtrip-02-04",
+      "operations": [
+        "04「layout-journey」第 3 段，帶主旋律去 02（一鍵）",
+        "02 用配方「轉個彎」配上和聲並採用",
+        "02「帶回 04（只換和聲）」→ 04 選「只換掉這一段的和聲」"
+      ],
+      "files": {
+        "sent": "roundtrip-02-04/sent-by-04.wild.json",
+        "returned": "roundtrip-02-04/returned-from-02.wild.json",
+        "before": [
+          "roundtrip-02-04/song-before.json",
+          "roundtrip-02-04/section-before.wav"
+        ],
+        "after": [
+          "roundtrip-02-04/song-after.json",
+          "roundtrip-02-04/section-after.wav"
+        ],
+        "diff": "roundtrip-02-04/semantic-diff.json"
+      },
+      "diff": {
+        "tool": "02",
+        "section": "3. 轉彎",
+        "sentVoices": [
+          "melody"
+        ],
+        "returnChoice": "harmony",
+        "clipsBefore": 13,
+        "clipsAfter": 15,
+        "unchanged": 11,
+        "changed": [
+          {
+            "id": "clip-uv69xfmvo1j",
+            "role": "harmony",
+            "section": 3,
+            "change": "erased [] → [[0,15360]]"
+          },
+          {
+            "id": "clip-uv69xfmvo1k",
+            "role": "bass",
+            "section": 3,
+            "change": "erased [] → [[0,15360]]"
+          }
+        ],
+        "added": [
+          {
+            "id": "clip-9zhuxfv0t5",
+            "role": "harmony",
+            "section": 3,
+            "notes": 32
+          },
+          {
+            "id": "clip-9zhuxfv0t6",
+            "role": "bass",
+            "section": 3,
+            "notes": 8
+          }
+        ],
+        "originalBlocksUnchanged": true,
+        "otherSectionsUnchanged": true,
+        "melodyUnchanged": true,
+        "sameSongId": true,
+        "tempo": [
+          100,
+          100
+        ]
+      },
+      "before": {
+        "sampleRate": 44100,
+        "seconds": 10.25,
+        "peak": 0.3141,
+        "rms": 0.07033,
+        "peakDb": -10.06,
+        "rmsDb": -23.06,
+        "longestSilenceS": 0.05
+      },
+      "after": {
+        "sampleRate": 44100,
+        "seconds": 10.05,
+        "peak": 0.3174,
+        "rms": 0.06749,
+        "peakDb": -9.97,
+        "rmsDb": -23.42,
+        "longestSilenceS": 0.05
+      }
+    }
+  ]
+}

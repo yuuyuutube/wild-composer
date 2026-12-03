@@ -7,6 +7,7 @@ import { clearHandoffHash, handoffFromHash, putHandoff, siblingUrl, takeHandoff,
 import { harmonyOf } from '@core/harmony/model';
 import { download, type Palette } from './palette';
 import { melodyNotes } from './ops';
+import { openIn04, returnInfoOf } from '@core/storage/collageReturn';
 
 const DEV = import.meta.env.DEV;
 
@@ -44,6 +45,18 @@ export async function receiveHandoff(pal: Palette): Promise<boolean> {
     pal.bp.setLibTab('recipes');
     await pal.bp.drawCards('melody');
   }
+  if (h.from === '04' && returnInfoOf(r.project)) { pal.say('從 04 帶來了：挑好和聲後按上方「帶回 04」，只會換掉那一段的和聲', 'info'); return true; }
   pal.say(harmonyOf(r.project) ? '從 01 帶回來了：旋律不會被改。左邊有三組別的和聲可以試，原本的和聲還在' : '從 01 帶來了：左邊是替這段旋律找的三組和聲', 'info');
   return true;
+}
+
+/** 「帶回 04」: the work goes back; 04 takes only the harmony and bass voices from it. */
+export async function sendBackTo04(pal: Palette) {
+  pal.stop();
+  await pal.saveNow();
+  if (!harmonyOf(pal.project)) { pal.say('還沒有和聲：先點一格配上和聲再帶回去', 'warn'); return; }
+  const f = pal.exportMerged();
+  if (openIn04('02', pal.project.title, await f.blob.text(), DEV)) return;
+  download(f.name, f.blob);
+  pal.say('已存成 .wild.json：在 04 按「匯入」打開它，會問你要放回哪裡', 'info');
 }

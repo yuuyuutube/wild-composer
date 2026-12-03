@@ -13,7 +13,8 @@ import { WizardButton, WizardPanel, WizardStart } from './Wizard';
 import { ApplyAskDialog, Recipes } from './Recipes';
 import { Collection } from './Collection';
 import { BreedPanel, JourneyPanel } from './Explore';
-import { receiveHandoff } from '../app/handoff';
+import { receiveHandoff, sendBackTo04 } from '../app/handoff';
+import { ReturnTo04Bar } from '@core/ui/returnTo04';
 import { Curator } from '@core/ui/curator/Curator';
 import { curatorShelves02 } from './curatorShelves02';
 
@@ -80,6 +81,7 @@ export function App() {
       <main class="cp-main">
         <aside class="cp-lib"><LeftPanel /></aside>
         <div class="cp-center">
+          <ReturnTo04Bar project={s.project} what="帶回 04（只換和聲）" onSend={() => void sendBackTo04(palette)} />
           <VersionBar />
           <Band />
           {s.candidate?.kind !== 'wizard' && <CandidateBar />}
