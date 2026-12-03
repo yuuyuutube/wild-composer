@@ -1,9 +1,9 @@
-import {fitMelody,repairArrangement,FIT_VERSION,sameNotes} from './harmony-fit.mjs?v=1.0.1-efec247ab133';
-import {clone,uid,random} from './core/src/domain.mjs?v=1.0.1-efec247ab133';
-import {validateAsset} from './core/src/validation.mjs?v=1.0.1-efec247ab133';
-import {validateRhythm} from './core/src/rhythm/contract.mjs?v=1.0.1-efec247ab133';
-import {validateProject as validateHarmony} from './core/02-chord-palette/harmony.mjs?v=1.0.1-efec247ab133';
-import {generate,musicalKey,C} from './composer.mjs?v=1.0.1-efec247ab133';
+import {fitMelody,repairArrangement,FIT_VERSION,sameNotes} from './harmony-fit.mjs?v=1.0.2-9abfe83b5210';
+import {clone,uid,random} from './core/src/domain.mjs?v=1.0.2-9abfe83b5210';
+import {validateAsset} from './core/src/validation.mjs?v=1.0.2-9abfe83b5210';
+import {validateRhythm} from './core/src/rhythm/contract.mjs?v=1.0.2-9abfe83b5210';
+import {validateProject as validateHarmony} from './core/02-chord-palette/harmony.mjs?v=1.0.2-9abfe83b5210';
+import {generate,musicalKey,C} from './composer.mjs?v=1.0.2-9abfe83b5210';
 export const FORMAT='wild-composer-codex-lite';
 export function create(seed=Math.floor(Math.random()*4294967296)) {
   return {format:FORMAT,version:1,id:uid('lite'),title:'還沒命名的海',seed:seed>>>0,step:0,choices:Array(6).fill(null),rounds:Array(6).fill(0),pins:Array.from({length:6},()=>[]),batch:[],batchStep:0,createdAt:Date.now(),updatedAt:Date.now(),finished:false};

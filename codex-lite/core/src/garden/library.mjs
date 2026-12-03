@@ -1,4 +1,4 @@
-import {catalog,entryAsset} from '../library/catalog.mjs?v=1.0.1-efec247ab133';import {clone,blank,presets} from '../domain.mjs?v=1.0.1-efec247ab133';
+import {catalog,entryAsset} from '../library/catalog.mjs?v=1.0.2-9abfe83b5210';import {clone,blank,presets} from '../domain.mjs?v=1.0.2-9abfe83b5210';
 export const categories=['歌唱性','律動','問句','回答','低音','裝飾','極簡','意外音程'];
 const picks=[0,1,12,5,9,18,2,20,23,3,25,27,28,30,31,10,11,36,4,6,42,14,50,57];
 export const seeds=picks.map((index,i)=>{const entry=catalog.filter(e=>e.type==='stamp')[index];return {id:'garden-seed-'+String(i+1).padStart(2,'0'),name:entry.name,category:categories[Math.floor(i/3)],entry,source:'既有旋律印章 · '+entry.name,version:1};});

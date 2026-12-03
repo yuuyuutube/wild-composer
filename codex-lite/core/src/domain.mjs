@@ -1,4 +1,4 @@
-import {newPresets} from './library/sound.mjs?v=1.0.1-efec247ab133';
+import {newPresets} from './library/sound.mjs?v=1.0.2-9abfe83b5210';
 export const PPQ = 960;
 export const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
 export const clone = v => structuredClone(v);

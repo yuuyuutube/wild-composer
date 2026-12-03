@@ -1,7 +1,7 @@
-import {settings as harmonySettings,melodyOnly} from './harmony-context.mjs?v=1.0.1-efec247ab133';
-import {allCharacters as characters,allStamps as stamps,allSketches as sketches,candidate,acceptCandidate,fingerprint} from './creative.mjs?v=1.0.1-efec247ab133';
-import {allGrooves as grooves} from './groove.mjs?v=1.0.1-efec247ab133';
-import {clone,allPresets as presets} from './domain.mjs?v=1.0.1-efec247ab133';
+import {settings as harmonySettings,melodyOnly} from './harmony-context.mjs?v=1.0.2-9abfe83b5210';
+import {allCharacters as characters,allStamps as stamps,allSketches as sketches,candidate,acceptCandidate,fingerprint} from './creative.mjs?v=1.0.2-9abfe83b5210';
+import {allGrooves as grooves} from './groove.mjs?v=1.0.2-9abfe83b5210';
+import {clone,allPresets as presets} from './domain.mjs?v=1.0.2-9abfe83b5210';
 export function installCreative(api){
  const {get,commit,engine,message,overlay,draw}=api;
  const panel=document.createElement('section');panel.className='creative-panel';panel.innerHTML=`<div class="creative-entry"><button id="inspire-open">給我靈感</button><button id="stamp-open">蓋個印章</button><button id="groove-open">律動夥伴</button><label>音樂底稿 <select id="sketch-choice"><option value="">不顯示</option></select></label></div>
