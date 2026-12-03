@@ -1,0 +1,113 @@
+{
+  "when": "2026-12-03T16:52:23.223Z",
+  "results": [
+    {
+      "id": "01-1",
+      "name": "01: first visit shows the invitation and a dot on 導覽; the tour does not open by itself",
+      "ok": true,
+      "detail": "{\"invite\":true,\"dot\":true,\"open\":false}"
+    },
+    {
+      "id": "01-2",
+      "name": "01: five steps — 這裡能做出什麼、核心能力、會練到什麼、下一站、從這裡開始; each lights a real element and the dialog sits beside it, inside the screen",
+      "ok": true,
+      "detail": "[{\"s\":\"canvas\",\"lit\":\"1348×782\",\"beside\":false,\"out\":\"tour-block\",\"tried\":true},{\"s\":\"listen\",\"lit\":\"212×66\",\"beside\":true,\"out\":\"tour-block\",\"tried\":true},{\"s\":\"phrase\",\"lit\":\"340×58\",\"beside\":true,\"out\":\"tour-block\",\"tried\":false},{\"s\":\"next\",\"lit\":\"95×51\",\"beside\":true,\"out\":\"tour-block\",\"tried\":false},{\"s\":\"start\",\"lit\":\"95×51\",\"beside\":true,\"out\":\"tour-block\",\"tried\":false}]"
+    },
+    {
+      "id": "01-3",
+      "name": "01: 「試一下」 only previews — the work is the same after the tour",
+      "ok": true,
+      "detail": "unchanged"
+    },
+    {
+      "id": "01-4",
+      "name": "01: seen is remembered (no invitation or dot after reload); 導覽 reopens at step 1; → / ← move, Esc leaves",
+      "ok": true,
+      "detail": "{\"again\":{\"invite\":false,\"dot\":false},\"s2\":\"2 / 5\",\"s1\":\"1 / 5\",\"closed\":true}"
+    },
+    {
+      "id": "02-1",
+      "name": "02: first visit shows the invitation and a dot on 導覽; the tour does not open by itself",
+      "ok": true,
+      "detail": "{\"invite\":true,\"dot\":true,\"open\":false}"
+    },
+    {
+      "id": "02-2",
+      "name": "02: five steps — 這裡能做出什麼、核心能力、會練到什麼、下一站、從這裡開始; each lights a real element and the dialog sits beside it, inside the screen",
+      "ok": true,
+      "detail": "[{\"s\":\"colours\",\"lit\":\"316×770\",\"beside\":true,\"out\":\"tour-block\",\"tried\":true},{\"s\":\"band\",\"lit\":\"776×206\",\"beside\":true,\"out\":\"tour-block\",\"tried\":false},{\"s\":\"compare\",\"lit\":\"336×770\",\"beside\":true,\"out\":\"tour-block\",\"tried\":false},{\"s\":\"next\",\"lit\":\"56×52\",\"beside\":true,\"out\":\"tour-block\",\"tried\":false},{\"s\":\"start\",\"lit\":\"147×51\",\"beside\":true,\"out\":\"tour-block\",\"tried\":false}]"
+    },
+    {
+      "id": "02-3",
+      "name": "02: 「試一下」 only previews — the work is the same after the tour",
+      "ok": true,
+      "detail": "unchanged"
+    },
+    {
+      "id": "02-4",
+      "name": "02: seen is remembered (no invitation or dot after reload); 導覽 reopens at step 1; → / ← move, Esc leaves",
+      "ok": true,
+      "detail": "{\"again\":{\"invite\":false,\"dot\":false},\"s2\":\"2 / 5\",\"s1\":\"1 / 5\",\"closed\":true}"
+    },
+    {
+      "id": "04-1",
+      "name": "04: first visit shows the invitation and a dot on 導覽; the tour does not open by itself",
+      "ok": true,
+      "detail": "{\"invite\":true,\"dot\":true,\"open\":false}"
+    },
+    {
+      "id": "04-2",
+      "name": "04: five steps — 這裡能做出什麼、核心能力、會練到什麼、下一站、從這裡開始; each lights a real element and the dialog sits beside it, inside the screen",
+      "ok": true,
+      "detail": "[{\"s\":\"materials\",\"lit\":\"306×762\",\"beside\":true,\"out\":\"tour-block\",\"tried\":true},{\"s\":\"structure\",\"lit\":\"776×112\",\"beside\":true,\"out\":\"tour-block\",\"tried\":false},{\"s\":\"choose\",\"lit\":\"346×762\",\"beside\":true,\"out\":\"tour-block\",\"tried\":false},{\"s\":\"next\",\"lit\":\"95×51\",\"beside\":true,\"out\":\"tour-block\",\"tried\":false},{\"s\":\"start\",\"lit\":\"157×49\",\"beside\":true,\"out\":\"tour-block\",\"tried\":false}]"
+    },
+    {
+      "id": "04-3",
+      "name": "04: 「試一下」 only previews — the work is the same after the tour",
+      "ok": true,
+      "detail": "unchanged"
+    },
+    {
+      "id": "04-4",
+      "name": "04: seen is remembered (no invitation or dot after reload); 導覽 reopens at step 1; → / ← move, Esc leaves",
+      "ok": true,
+      "detail": "{\"again\":{\"invite\":false,\"dot\":false},\"s2\":\"2 / 5\",\"s1\":\"1 / 5\",\"closed\":true}"
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors (desktop)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "D",
+      "name": "「不用了」 hides the invitation for good on that tool only (04 still invites); nothing opens",
+      "ok": true,
+      "detail": "{\"dis\":{\"invite\":false,\"open\":false},\"other\":true}"
+    },
+    {
+      "id": "01-P",
+      "name": "01 phone: the invitation folds into a dot; every step is a sheet inside the screen that does not cover the lit part; the right phone tab is shown; buttons ≥ 40 px; no sideways scroll",
+      "ok": true,
+      "detail": "[{\"s\":\"canvas\",\"lit\":true,\"clear\":false,\"sheet\":\"539+293\"},{\"s\":\"listen\",\"lit\":true,\"clear\":true,\"sheet\":\"12+270\"},{\"s\":\"phrase\",\"lit\":true,\"clear\":true,\"sheet\":\"12+245\"},{\"s\":\"next\",\"lit\":true,\"clear\":true,\"sheet\":\"587+245\"},{\"s\":\"start\",\"lit\":true,\"clear\":true,\"sheet\":\"587+245\"}]"
+    },
+    {
+      "id": "02-P",
+      "name": "02 phone: the invitation folds into a dot; every step is a sheet inside the screen that does not cover the lit part; the right phone tab is shown; buttons ≥ 40 px; no sideways scroll",
+      "ok": true,
+      "detail": "[{\"s\":\"colours\",\"lit\":true,\"clear\":true,\"sheet\":\"12+264\"},{\"s\":\"band\",\"lit\":true,\"clear\":true,\"sheet\":\"587+245\"},{\"s\":\"compare\",\"lit\":true,\"clear\":false,\"sheet\":\"587+245\"},{\"s\":\"next\",\"lit\":true,\"clear\":true,\"sheet\":\"610+222\"},{\"s\":\"start\",\"lit\":true,\"clear\":true,\"sheet\":\"610+222\"}]"
+    },
+    {
+      "id": "04-P",
+      "name": "04 phone: the invitation folds into a dot; every step is a sheet inside the screen that does not cover the lit part; the right phone tab is shown; buttons ≥ 40 px; no sideways scroll",
+      "ok": true,
+      "detail": "[{\"s\":\"materials\",\"lit\":true,\"clear\":false,\"sheet\":\"568+264\"},{\"s\":\"structure\",\"lit\":true,\"clear\":true,\"sheet\":\"616+216\"},{\"s\":\"choose\",\"lit\":true,\"clear\":false,\"sheet\":\"610+222\"},{\"s\":\"next\",\"lit\":true,\"clear\":true,\"sheet\":\"564+268\"},{\"s\":\"start\",\"lit\":true,\"clear\":true,\"sheet\":\"610+222\"}]"
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors (phone)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

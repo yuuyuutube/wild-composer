@@ -69,6 +69,7 @@ const paths: Record<string, JSX.Element> = {
   extend: <g><path d="M4 6v12" /><path d="M8 12h11" /><path d="m15 8 4 4-4 4" /></g>,
   save: <g><path d="M6 4.5h9.5l3 3V19a.5.5 0 0 1-.5.5H6a.5.5 0 0 1-.5-.5V5a.5.5 0 0 1 .5-.5z" stroke-linejoin="round" /><path d="M8.5 4.5v4h6v-4M8.5 19.5v-5h7v5" /></g>,
   chords: <g><rect x="4" y="13" width="4.5" height="7" rx="1.2" /><rect x="9.75" y="9" width="4.5" height="11" rx="1.2" /><rect x="15.5" y="5" width="4.5" height="15" rx="1.2" /></g>,
+  compass: <g><circle cx="12" cy="12" r="8" /><path d="m14.8 9.2-1.6 4-4 1.6 1.6-4z" stroke-linejoin="round" /></g>,
   zoomOut: <g><circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4.5 4.5M8 10.5h5" /></g>,
 };
 

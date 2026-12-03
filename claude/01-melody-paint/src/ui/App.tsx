@@ -22,6 +22,8 @@ import { curatorShelves01 } from './curator/shelves01';
 import { grooveById } from '../domain/grooves';
 import { studio, useStudio } from './studio';
 import { pigment } from './theme';
+import { Tour, TourInvite, useTour } from './tour';
+import { tour01Steps } from './tour01';
 
 type PanelId = 'palette' | 'timbre' | 'tracks' | 'settings' | 'works' | 'brush' | 'groove' | 'dice' | 'stamps' | 'sketch' | 'backing' | null;
 
@@ -46,6 +48,7 @@ export function App() {
   const fileRef = useRef<HTMLInputElement>(null);
   const tempoBase = useRef<typeof s.project | null>(null);
   const toggle = (id: PanelId) => setPanel((p) => (p === id ? null : id));
+  const tour = useTour('01');
 
   // ./#guide (the homepage's 「引導創作」 link) opens the wizard's 「從哪裡開始？」 page
   useEffect(() => {
@@ -146,6 +149,7 @@ export function App() {
           <span class="save-text">{saveText}</span>
         </span>
         {s.saveState === 'error' && <button type="button" class="link-btn" onClick={() => setExportOpen(true)}>匯出備份</button>}
+        <TourInvite tour={tour} text="第一次來？看看這裡能做什麼" hidden={!!s.wizard} />
         <div class="top-actions">
           <IconButton icon="undo" label={s.history.canUndo ? `復原：${s.history.undoLabel}` : '復原'} disabled={!s.history.canUndo && !s.pending} onClick={() => s.undo()} />
           <IconButton icon="redo" label={s.history.canRedo ? `重做：${s.history.redoLabel}` : '重做'} disabled={!s.history.canRedo} onClick={() => s.redo()} />
@@ -154,6 +158,7 @@ export function App() {
           <IconButton icon="upload" label="匯入" showLabel onClick={() => fileRef.current?.click()} />
           <IconButton icon="download" label="匯出" showLabel onClick={() => setExportOpen(true)} />
           <IconButton icon="library" label="素材館" showLabel onClick={() => setCuratorOpen(true)} />
+          <IconButton icon="compass" label="導覽" class={tour.seen ? '' : 'has-dot'} onClick={() => { setPanel(null); tour.start(); }} />
           <input ref={fileRef} type="file" accept=".json,.wild.json,application/json" class="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => { const f = (e.currentTarget as HTMLInputElement).files?.[0]; if (f) readFile(f); (e.currentTarget as HTMLInputElement).value = ''; }} />
         </div>
       </header>
@@ -227,7 +232,7 @@ export function App() {
           </button>
         </nav>
 
-        <main class={`stage${s.wizard ? ' has-wizard' : ''}`}>
+        <main class={`stage${s.wizard ? ' has-wizard' : ''}`} data-tour="canvas">
           <MusicCanvas />
           {s.shown.notes.length === 0 && !s.candidate && !s.wizard && s.ready && (
             <div class="entry" role="group" aria-label="開始">
@@ -295,7 +300,7 @@ export function App() {
       </div>
 
       <footer class="dock">
-        <div class="transport" role="group" aria-label="播放">
+        <div class="transport" role="group" aria-label="播放" data-tour="transport">
           <IconButton icon={s.playing ? 'pause' : 'play'} label={s.playing ? '暫停（空白鍵）' : '播放（空白鍵）'} size="lg" class="play-btn" onClick={() => s.togglePlay()} />
           <IconButton icon="stop" label="停止並回到開頭" onClick={() => s.stop()} />
           <IconButton icon="loop" label={s.loopOn ? '循環：開' : '循環：關'} pressed={s.loopOn} active={s.loopOn} onClick={() => s.setLoopOn(!s.loopOn)} />
@@ -355,6 +360,7 @@ export function App() {
         <GroovePanel open={panel === 'groove'} onClose={() => setPanel(null)} />
       </footer>
       <WorksPanel open={panel === 'works'} onClose={() => setPanel(null)} />
+      <Tour tour={tour} steps={tour01Steps(s)} />
       <Curator open={curatorOpen} onClose={() => setCuratorOpen(false)} shelves={() => curatorShelves01(studio)} host={{ baseMaster: studio.settings.master ?? 0.7, stopApp: () => studio.stop(), restoreGroove: () => studio.restoreGroove() }} />
       <ExportDialog open={exportOpen} onClose={() => setExportOpen(false)} />
       <ImportDialog result={imp} onClose={() => setImp(null)} />

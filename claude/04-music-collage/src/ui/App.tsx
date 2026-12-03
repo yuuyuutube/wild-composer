@@ -11,6 +11,8 @@ import { FamilyTreeDialog } from './FamilyTree';
 import { BlueprintDialog } from './Blueprint';
 import { WizardPanel, WizardStart } from './Wizard';
 import { IBtn, Icon } from './icons';
+import { Tour, TourInvite, useTour } from '@core/ui/tour';
+import { tour04Steps } from './tour04';
 
 type MobileTab = 'lib' | 'stage' | 'tools';
 
@@ -20,6 +22,7 @@ export function App() {
   const [send, setSend] = useState<'01' | '02' | null>(null);
   const [tool, setTool] = useState<ToolTab>('layout');
   const [tab, setTab] = useState<MobileTab>('stage');
+  const tour = useTour('04');
   const file = useRef<HTMLInputElement>(null);
   const dock = useRef<HTMLElement>(null);
 
@@ -88,6 +91,7 @@ export function App() {
         <button type="button" class={`btn btn-sm wiz-btn${wizard ? ' btn-ink' : ''}`} onClick={() => (wizard ? collage.setView('studio') : s.wiz ? collage.setView('wizard') : setDlg('wizard'))} data-act="wizard">
           <Icon name="wizard" size={18} /><span>{wizard ? '回到 Studio' : s.wiz ? '繼續：我的第一首作品' : '我的第一首作品'}</span>
         </button>
+        <TourInvite tour={tour} text="第一次來？看看這裡能做什麼" hidden={s.view === 'wizard'} />
         <div class="top-actions">
           <IBtn icon="undo" label={s.canUndo ? `復原：${s.undoLabel}` : '復原'} disabled={!s.canUndo} onClick={() => collage.undo()} data="undo" />
           <IBtn icon="redo" label={s.canRedo ? `重做：${s.redoLabel}` : '重做'} disabled={!s.canRedo} onClick={() => collage.redo()} data="redo" />
@@ -95,6 +99,7 @@ export function App() {
           <IBtn icon="folder" label="作品" showLabel onClick={() => setDlg('works')} data="works" />
           <IBtn icon="upload" label="匯入" showLabel onClick={() => file.current?.click()} data="import" />
           <IBtn icon="download" label="匯出" showLabel onClick={() => setDlg('export')} data="export" />
+          <IBtn icon="compass" label="導覽" class={tour.seen ? '' : 'has-dot'} onClick={() => tour.start()} data="tour" />
           <input ref={file} type="file" accept=".json,.wild.json,application/json" class="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => { const f = (e.currentTarget as HTMLInputElement).files?.[0]; if (f) void collage.importFile(f); (e.currentTarget as HTMLInputElement).value = ''; }} data-file />
         </div>
       </header>
@@ -131,6 +136,7 @@ export function App() {
       <SendDialog tool={send} onClose={() => setSend(null)} />
       <FamilyTreeDialog />
       <BlueprintDialog />
+      <Tour tour={tour} steps={tour04Steps(collage, setTab, setTool)} />
       <AskDialog />
       {s.notice && <div key={s.notice.id} class={`toast is-${s.notice.kind}`} role="status">{s.notice.text}</div>}
     </div>

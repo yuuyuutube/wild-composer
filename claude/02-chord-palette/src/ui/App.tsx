@@ -18,6 +18,8 @@ import { receiveHandoff, sendBackTo04 } from '../app/handoff';
 import { ReturnTo04Bar } from '@core/ui/returnTo04';
 import { Curator } from '@core/ui/curator/Curator';
 import { curatorShelves02 } from './curatorShelves02';
+import { Tour, TourInvite, useTour } from '@core/ui/tour';
+import { tour02Steps } from './tour02';
 
 type MobileTab = 'lib' | 'mix' | 'idea';
 
@@ -25,6 +27,7 @@ export function App() {
   const s = usePalette();
   const [dlg, setDlg] = useState<null | 'works' | 'import' | 'export' | 'wizard' | 'curator'>(null);
   const [tab, setTab] = useState<MobileTab>('lib');
+  const tour = useTour('02');
 
   // ./#guide (the homepage's 「引導創作」 link) opens 「帶我一步步做」
   useEffect(() => {
@@ -69,6 +72,7 @@ export function App() {
           <span class="dot" />{s.saveState === 'saved' ? '已存' : s.saveState === 'saving' ? '儲存中' : s.saveState === 'error' ? '沒有存到' : ''}
         </span>
         {!s.wizard && <WizardButton onOpen={() => setDlg('wizard')} />}
+        <TourInvite tour={tour} text="第一次來？看看這裡能做什麼" hidden={!!s.wizard} />
         <div class="top-actions">
           <IconButton icon="undo" label={s.history.undoLabel ? `復原：${s.history.undoLabel}` : '復原'} disabled={!s.history.canUndo} onClick={() => s.undo()} />
           <IconButton icon="redo" label={s.history.redoLabel ? `重做：${s.history.redoLabel}` : '重做'} disabled={!s.history.canRedo} onClick={() => s.redo()} />
@@ -76,6 +80,7 @@ export function App() {
           <IconButton icon="upload" label="匯入" onClick={() => setDlg('import')} />
           <IconButton icon="download" label="匯出" onClick={() => setDlg('export')} />
           <IconButton icon="library" label="素材館" onClick={() => setDlg('curator')} />
+          <IconButton icon="compass" label="導覽" class={tour.seen ? '' : 'has-dot'} onClick={() => tour.start()} />
         </div>
       </header>
 
@@ -105,6 +110,7 @@ export function App() {
       <ExportDialog open={dlg === 'export'} onClose={() => setDlg(null)} />
       <WizardStart open={dlg === 'wizard'} onClose={() => setDlg(null)} onImport={() => setDlg('import')} />
       <Curator open={dlg === 'curator'} onClose={() => setDlg(null)} shelves={() => curatorShelves02(palette)} host={{ baseMaster: palette.settings.master ?? 0.7, stopApp: () => palette.stop(), restoreGroove: () => palette.restoreGroove() }} />
+      <Tour tour={tour} steps={tour02Steps(palette, setTab)} />
       <ApplyAskDialog />
       <DnaDialog />
       <ConfirmDialog />
