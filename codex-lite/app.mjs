@@ -1,10 +1,10 @@
-import {waveFrame} from './water.mjs?v=1.0.3-80efc6f1f7f1';
-import {playbackTime} from './playback-time.mjs?v=1.0.3-80efc6f1f7f1';
-import * as State from './state.mjs?v=1.0.3-80efc6f1f7f1';
-import {STEPS,preview,song,selection,C} from './composer.mjs?v=1.0.3-80efc6f1f7f1';
-import {player,playable,render as renderAudio,wavBytes} from './sound.mjs?v=1.0.3-80efc6f1f7f1';
-import {scene,icons,poster} from './art.mjs?v=1.0.3-80efc6f1f7f1';
-import * as Store from './storage.mjs?v=1.0.3-80efc6f1f7f1';
+import {waveFrame} from './water.mjs?v=1.0.4-f975533780c4';
+import {playbackTime} from './playback-time.mjs?v=1.0.4-f975533780c4';
+import * as State from './state.mjs?v=1.0.4-f975533780c4';
+import {STEPS,preview,song,selection,C} from './composer.mjs?v=1.0.4-f975533780c4';
+import {player,playable,render as renderAudio,wavBytes} from './sound.mjs?v=1.0.4-f975533780c4';
+import {scene,icons,poster} from './art.mjs?v=1.0.4-f975533780c4';
+import * as Store from './storage.mjs?v=1.0.4-f975533780c4';
 
 const app=document.querySelector('#app'), saved=document.querySelector('#saved');
 const dialog=document.querySelector('#dialog'), body=document.querySelector('#dialog-body');
@@ -107,7 +107,7 @@ function deck(finished=false){
   footer.append(row);app.append(footer);updateAudio(audio.playing?'播放中':playingName?'已停止':'點一張卡，聽聽看');
 }
 function wizard(){
-  const main=el('section','','wizard');main.append(stepper());const q=el('div','','question');q.append(el('p','YOUR SONG, LITTLE BY LITTLE · '+(p.step+1)+' / 7','eyebrow'),el('h1',STEPS[p.step].title),el('p',STEPS[p.step].subtitle));main.append(q);
+  const main=el('section','','wizard');main.append(stepper());const q=el('div','','question');q.append(el('h1',STEPS[p.step].title),el('p',STEPS[p.step].subtitle));main.append(q);
   if(p.step===4){const controls=el('div','','preview-options');for(const [value,label]of [['excerpt','先聽故事片段'],['full','聽完整故事']]){const b=button(label,()=>{stop();mode=value;draw();},'pill');b.setAttribute('aria-pressed',String(mode===value));controls.append(b);}main.append(controls);}
   const cards=el('div','','cards');for(const c of p.batch)cards.append(drawCard(c));main.append(cards);
   const kept=el('div','','kept'),extras=[p.choices[p.step],...p.pins[p.step]].filter((x,i,a)=>x&&!p.batch.some(c=>c.id===x.id)&&a.findIndex(c=>c?.id===x.id)===i);
@@ -115,9 +115,9 @@ function wizard(){
   main.append(el('p','喜歡的卡，按「留著」再抽。還不知道怎麼選，也可以讓我幫你。','cards-note'));app.append(main);deck();
 }
 function finish(){
-  const project=song(p),main=el('section','','finish');main.append(stepper());const q=el('div','','question');q.append(el('p','MADE OF YOUR LITTLE CHOICES','eyebrow'),el('h1','這首，是你的。'));main.append(q);const grid=el('div','','finished-grid');
-  const record=el('div','','record'),art=el('div');art.innerHTML=scene({hero:true,seed:p.seed,shape:p.choices[0].shape,color:p.choices[0].color,notes:selection(p,2).asset.notes});record.append(art.firstChild);const label=el('div','','record-label');label.append(el('p','WILD COMPOSER · LITE'));const title=el('h2',p.title);title.id='record-title';label.append(title);record.append(label);grid.append(record);
-  const copy=el('div','','finish-copy');copy.append(el('p','七個選擇，長成完整的風景。'));const total=playbackTime(0,C.length(project),project.tempoBpm).total;const meta=el('p',`${Math.floor(total/60)} 分 ${total%60} 秒 · ${project.sections.length} 個段落`,'finish-duration');copy.append(meta);
+  const project=song(p),main=el('section','','finish');main.append(stepper());const q=el('div','','question');q.append(el('h1','這首，是你的。'));main.append(q);const grid=el('div','','finished-grid');
+  const record=el('div','','record'),art=el('div');art.innerHTML=scene({hero:true,seed:p.seed,shape:p.choices[0].shape,color:p.choices[0].color,notes:selection(p,2).asset.notes});record.append(art.firstChild);const label=el('div','','record-label');const title=el('h2',p.title);title.id='record-title';label.append(title);record.append(label);grid.append(record);
+  const copy=el('div','','finish-copy');const total=playbackTime(0,C.length(project),project.tempoBpm).total;const meta=el('p',`${Math.floor(total/60)} 分 ${total%60} 秒 · ${project.sections.length} 個段落`,'finish-duration');copy.append(meta);
   const play=withIcon(button('從頭聽完整首',()=>listenFull(),'primary coral'),'play');play.id='full-play';const listenActions=el('div','','finish-listen');listenActions.append(play,button('讓旋律更合拍',repairMusic,'secondary'));copy.append(listenActions);
   const clock=el('output','','playback-time');clock.id='playback-time';clock.dataset.ticks=C.length(project);clock.dataset.tempo=project.tempoBpm;clock.setAttribute('role','timer');clock.setAttribute('aria-live','off');copy.append(clock);
   const track=el('span','','time-track');track.setAttribute('aria-hidden','true');track.append(el('i'));clock.append(el('span','00:00','time-elapsed'),track,el('span','','time-total'));
@@ -141,14 +141,14 @@ async function exportWav(){
 }
 async function repairMusic(){stop();await persist();const before=p.id,next=State.repair(p);State.validate(next,schema);await commit(next);draw();notify(next.id===before?'這首的旋律已經配合目前和聲，保留原樣。':'已另存合拍版，原作品也保留。按播放聽聽看。');}
 function chooseStep(){modal('想換哪一點？',host=>{host.append(el('p','先聽新的選擇。採用之後，才會另留一個新版本。'));const actions=el('div','','modal-actions');STEPS.slice(0,6).forEach((s,i)=>actions.append(button(s.name,()=>{dialog.close();return navigate(i);},'pill')));host.append(actions);});}
-function fullTools(){modal('把這些喜歡，帶去下一個地方',host=>{
+function fullTools(){modal('帶到完整版繼續玩',host=>{
   host.append(el('p','這裡可以下載各部分，匯入完整版繼續創作。完整編排請用 04 專案；Lite 備份保留全部選擇。'));
   const actions=el('div','','modal-actions');for(const [label,data,suffix]of [['01／05 · 我的主題旋律',selection(p,2).asset,'-melody.wild.json'],['05 · 我的另一句',selection(p,3).asset,'-response.wild.json'],['02 · 我的和聲',selection(p,0).asset,'-harmony.wild.json'],['03 · 我的節奏',selection(p,1).rhythm,'.wild-rhythm.json'],['04 · 我的完整編排',song(p),'.collage.json']])actions.append(button(label,()=>download(JSON.stringify(data,null,2),suffix,'application/json'),'pill'));host.append(actions);
 });}
 function importBackup(){const input=el('input');input.type='file';input.accept='.json';input.onchange=()=>run(async()=>{
   const f=input.files[0];if(!f)return;if(f.size>32*1024*1024)throw Error('備份超過 32 MB');const next=State.parse(await f.text(),schema);await persist();stop();await commit(next);focused=null;dialog.close();hash(stepRoute());draw();notify('已另存匯入的作品，原來的版本仍然保留。');
 });input.click();}
-async function works(){await persist();const works=await Store.list();modal('把喜歡的，都留著',host=>{
+async function works(){await persist();const works=await Store.list();modal('我的作品',host=>{
   host.append(el('p','作品存在這個瀏覽器。換裝置前，請下載作品備份。'));
   if(!works.length)host.append(el('p','你的第一首，正在等你開始。'));
   for(const w of works){const row=el('article','','work-row'),info=el('div');info.append(el('h3',w.title),el('p',(w.finished?'已完成':'第 '+(w.step+1)+' 步')+' · '+new Date(w.updatedAt).toLocaleDateString('zh-TW')+(w.parentId?' · 另留的版本':'')));row.append(info,button('繼續',async()=>{State.validate(w,schema);stop();p=State.prepare(structuredClone(w));focused=p.choices[p.step]?.id??null;await persist();dialog.close();hash(stepRoute());draw();},'pill'));host.append(row);}

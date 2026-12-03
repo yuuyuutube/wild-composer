@@ -1,7 +1,7 @@
-import {clone,uid,sliceNote,presets} from '../src/domain.mjs?v=1.0.3-80efc6f1f7f1';
-import {allGrooves as grooves} from '../src/groove.mjs?v=1.0.3-80efc6f1f7f1';
-import {newProject as harmonyProject,compose as composeHarmony,candidates as harmonyCandidates} from '../02-chord-palette/harmony.mjs?v=1.0.3-80efc6f1f7f1';
-import {BAR,sections,length,makeBlock,addSection,addBlock,sculpt,candidate,resizeSection,blockSlice,roles,renderPlan,flatten,fitExpression} from './model.mjs?v=1.0.3-80efc6f1f7f1';
+import {clone,uid,sliceNote,presets} from '../src/domain.mjs?v=1.0.4-f975533780c4';
+import {allGrooves as grooves} from '../src/groove.mjs?v=1.0.4-f975533780c4';
+import {newProject as harmonyProject,compose as composeHarmony,candidates as harmonyCandidates} from '../02-chord-palette/harmony.mjs?v=1.0.4-f975533780c4';
+import {BAR,sections,length,makeBlock,addSection,addBlock,sculpt,candidate,resizeSection,blockSlice,roles,renderPlan,flatten,fitExpression} from './model.mjs?v=1.0.4-f975533780c4';
 
 export const layouts=[
  {id:'journey',name:'小小旅程',order:[0,1,2,0],hint:'走過兩次變化，再回到最初。'},

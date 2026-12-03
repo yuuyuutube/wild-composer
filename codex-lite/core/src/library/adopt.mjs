@@ -1,7 +1,7 @@
-import {clone} from '../domain.mjs?v=1.0.3-80efc6f1f7f1';
-import {replaceRegions,regionFromSwatch} from '../../02-chord-palette/harmony.mjs?v=1.0.3-80efc6f1f7f1';
-import {bake} from '../../02-chord-palette/blueprints.mjs?v=1.0.3-80efc6f1f7f1';
-import {placeTemplate,alchemy,worldCandidate,assertLocks,preserveBass} from '../../02-chord-palette/blueprint-model.mjs?v=1.0.3-80efc6f1f7f1';
+import {clone} from '../domain.mjs?v=1.0.4-f975533780c4';
+import {replaceRegions,regionFromSwatch} from '../../02-chord-palette/harmony.mjs?v=1.0.4-f975533780c4';
+import {bake} from '../../02-chord-palette/blueprints.mjs?v=1.0.4-f975533780c4';
+import {placeTemplate,alchemy,worldCandidate,assertLocks,preserveBass} from '../../02-chord-palette/blueprint-model.mjs?v=1.0.4-f975533780c4';
 export function adoptHarmonyEntry(project,e,{range={start:0,duration:project.source.lengthTicks},seed=713}={}){let p=clone(project);
  if(e.type==='recipe')p=placeTemplate(p,e.id,{mode:'fit',performance:e.material.performance,seed});
  else if(e.type==='swatch')p=replaceRegions(p,[regionFromSwatch(e.material,range.start,range.duration,{gain:.24,bassGain:.17})]);

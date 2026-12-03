@@ -1,25 +1,25 @@
-import {rhythmFromGroove} from '../src/rhythm/adapters.mjs?v=1.0.3-80efc6f1f7f1';
-import {installGardenBridge} from '../src/garden/bridge-ui.mjs?v=1.0.3-80efc6f1f7f1';
-import {installRhythmBridge} from '../src/rhythm/bridge-ui.mjs?v=1.0.3-80efc6f1f7f1';
-import {installCurator} from '../src/library/curator.mjs?v=1.0.3-80efc6f1f7f1';
-import {adoptHarmonyEntry} from '../src/library/adopt.mjs?v=1.0.3-80efc6f1f7f1';
-import {entryAsset,entryProject} from '../src/library/catalog.mjs?v=1.0.3-80efc6f1f7f1';
-import {installCollageLink} from '../src/collage-link.mjs?v=1.0.3-80efc6f1f7f1';
-import {installQuickDice} from '../src/quick-dice-ui.mjs?v=1.0.3-80efc6f1f7f1';
-import {capturePatch} from './blueprints.mjs?v=1.0.3-80efc6f1f7f1';
-import {selectedAsset} from '../src/asset-range.mjs?v=1.0.3-80efc6f1f7f1';
-import {installBlueprint,COLLECTION_KEY,WIZARD_KEY} from './blueprint-ui.mjs?v=1.0.3-80efc6f1f7f1';
-import {receiveAsset} from '../src/exchange.mjs?v=1.0.3-80efc6f1f7f1';
-import {rebaseWizardState,assertLocks} from './blueprint-model.mjs?v=1.0.3-80efc6f1f7f1';
-import {clone,uid,History,clamp,allPresets as presets} from '../src/domain.mjs?v=1.0.3-80efc6f1f7f1';
-import {AudioEngine,renderAsync,wavBytes} from '../src/audio.mjs?v=1.0.3-80efc6f1f7f1';
-import {allGrooves as grooves} from '../src/groove.mjs?v=1.0.3-80efc6f1f7f1';
-import {importWild,validateAsset,exportWild} from '../src/validation.mjs?v=1.0.3-80efc6f1f7f1';
-import {midiBytes,midiLoss} from '../src/midi.mjs?v=1.0.3-80efc6f1f7f1';
-import {allSwatches as swatches,groups,featured,allPerformances as performances,defaults,newProject,materialize,regionFromSwatch,compose,replaceRegions,moveRegion,blend,candidates,sketchNames,sketch,fingerprint,validateProject} from './harmony.mjs?v=1.0.3-80efc6f1f7f1';
-import {openHarmonyStore,stored,validateSwatch} from './storage.mjs?v=1.0.3-80efc6f1f7f1';
-import {installGuide} from './guide.mjs?v=1.0.3-80efc6f1f7f1';
-import {GUIDE_KEY} from './guide-model.mjs?v=1.0.3-80efc6f1f7f1';
+import {rhythmFromGroove} from '../src/rhythm/adapters.mjs?v=1.0.4-f975533780c4';
+import {installGardenBridge} from '../src/garden/bridge-ui.mjs?v=1.0.4-f975533780c4';
+import {installRhythmBridge} from '../src/rhythm/bridge-ui.mjs?v=1.0.4-f975533780c4';
+import {installCurator} from '../src/library/curator.mjs?v=1.0.4-f975533780c4';
+import {adoptHarmonyEntry} from '../src/library/adopt.mjs?v=1.0.4-f975533780c4';
+import {entryAsset,entryProject} from '../src/library/catalog.mjs?v=1.0.4-f975533780c4';
+import {installCollageLink} from '../src/collage-link.mjs?v=1.0.4-f975533780c4';
+import {installQuickDice} from '../src/quick-dice-ui.mjs?v=1.0.4-f975533780c4';
+import {capturePatch} from './blueprints.mjs?v=1.0.4-f975533780c4';
+import {selectedAsset} from '../src/asset-range.mjs?v=1.0.4-f975533780c4';
+import {installBlueprint,COLLECTION_KEY,WIZARD_KEY} from './blueprint-ui.mjs?v=1.0.4-f975533780c4';
+import {receiveAsset} from '../src/exchange.mjs?v=1.0.4-f975533780c4';
+import {rebaseWizardState,assertLocks} from './blueprint-model.mjs?v=1.0.4-f975533780c4';
+import {clone,uid,History,clamp,allPresets as presets} from '../src/domain.mjs?v=1.0.4-f975533780c4';
+import {AudioEngine,renderAsync,wavBytes} from '../src/audio.mjs?v=1.0.4-f975533780c4';
+import {allGrooves as grooves} from '../src/groove.mjs?v=1.0.4-f975533780c4';
+import {importWild,validateAsset,exportWild} from '../src/validation.mjs?v=1.0.4-f975533780c4';
+import {midiBytes,midiLoss} from '../src/midi.mjs?v=1.0.4-f975533780c4';
+import {allSwatches as swatches,groups,featured,allPerformances as performances,defaults,newProject,materialize,regionFromSwatch,compose,replaceRegions,moveRegion,blend,candidates,sketchNames,sketch,fingerprint,validateProject} from './harmony.mjs?v=1.0.4-f975533780c4';
+import {openHarmonyStore,stored,validateSwatch} from './storage.mjs?v=1.0.4-f975533780c4';
+import {installGuide} from './guide.mjs?v=1.0.4-f975533780c4';
+import {GUIDE_KEY} from './guide-model.mjs?v=1.0.4-f975533780c4';
 let guideController,blueprintController;
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const schema=await fetch('../contracts/wmf-melody-v0.1.schema.json').then(r=>r.json());
@@ -131,7 +131,7 @@ function render(){blueprintController?.sync();renderSwatches();renderCanvas();re
 function updatePlayback(){$('play').textContent=mainAudio.playing?'▶ 播放中':'▶ 播放';}
 async function startPlayback(from){stopPreview();const a=compose(project,{listen,includeGroove:true});validateAsset(a,schema);const local=$('local-loop').checked;await mainAudio.play(a,{from:from??(local?range.start:mainAudio.positionTick||0),to:local?range.start+range.duration:a.lengthTicks,loop:$('loop').checked});updatePlayback();}
 async function resize(length){const p=clone(project),affected=p.source.notes.filter(n=>n.startTick+n.durationTicks>length).length+p.regions.filter(r=>r.startTick+r.durationTicks>length).length;if(length<p.source.lengthTicks&&affected){if(!await ask('縮短會裁掉資料',`將影響 ${affected} 個音符或色格。這是明確裁切原素材的操作；建議先備份。`,'裁切'))return; // use shared slicing to preserve curve edges
- const {sliceNote}=await import('../src/domain.mjs?v=1.0.3-80efc6f1f7f1');p.source.notes=p.source.notes.map(n=>sliceNote(n,0,length)).filter(Boolean);p.source.strokes=(p.source.strokes??[]).filter(s=>s.startTick<length).map(s=>({...s,endTick:Math.min(length,s.endTick)}));p.regions=p.regions.filter(r=>r.startTick<length).map(r=>moveRegion(r,r.startTick,Math.min(r.durationTicks,length-r.startTick)));
+ const {sliceNote}=await import('../src/domain.mjs?v=1.0.4-f975533780c4');p.source.notes=p.source.notes.map(n=>sliceNote(n,0,length)).filter(Boolean);p.source.strokes=(p.source.strokes??[]).filter(s=>s.startTick<length).map(s=>({...s,endTick:Math.min(length,s.endTick)}));p.regions=p.regions.filter(r=>r.startTick<length).map(r=>moveRegion(r,r.startTick,Math.min(r.durationTicks,length-r.startTick)));
  }p.source.lengthTicks=length;commit(p);}
 function download(name,bytes,type='application/json'){const url=URL.createObjectURL(new Blob([bytes],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),15000);}
 function safeName(){return project.title.replace(/[^\p{L}\p{N}._-]/gu,'-').slice(0,80)||'和聲作品';}
@@ -201,7 +201,7 @@ $('blend-actions').replaceChildren(...[['common','保留共同聲音'],['add','�
 on('pick-b',()=>dialog('挑一個混色 B','<div id="b-options" class="swatch-grid"></div>',{confirm:false,setup:body=>{for(const w of allSwatches()){const b=button('',()=>{bSwatch=w;renderMixer();$('modal').close();},'swatch');b.innerHTML=art(w.fixedPitches??w.intervals.map(x=>48+x),w.color)+`<strong>${esc(w.name)}</strong>`;body.querySelector('#b-options').append(b);}}}));
 on('listen-b',()=>preview([regionFromSwatch(bSwatch,range.start,range.duration,working.settings)],{solo:true}));on('compare-ab',async()=>{const p=newProject();p.source.tempoBpm=project.source.tempoBpm;p.source.lengthTicks=range.duration*2;p.regions=[moveRegion(currentDraft(),0,range.duration),regionFromSwatch(bSwatch,range.duration,range.duration,working.settings)];await playPreviewAsset(compose(p,{harmonyOnly:true}));});on('favorite',favorite);on('delete-favorite',async()=>{const w=privateSwatches.find(w=>w.id===selectedSwatch.id);if(w&&await ask('刪除私人色票？',`刪除「${w.name}」；作品裡已接受的聲音保留。`,'刪除')){await stored(db,'swatches','readwrite',s=>s.delete(w.id));privateSwatches=privateSwatches.filter(x=>x.id!==w.id);selectedSwatch=swatches[0];renderSwatches();renderMixer();}});
 on('palette-backup',()=>download('私人和聲色票.harmony-palette.json',JSON.stringify({format:'codex-harmony-swatches',version:1,swatches:privateSwatches},null,2)));
-on('magnet',()=>{const p=clone(project);p.magnet=$('magnet').checked;commit(p,{keepWork:true});},'change');on('suggest',()=>{draftSeed=(draftSeed+1)>>>0;suggestions=candidates(project,range.start,range.duration,draftSeed);renderInspiration();renderMixer();});on('draw',async()=>{const {random}=await import('../src/domain.mjs?v=1.0.3-80efc6f1f7f1');const rnd=random(++draftSeed);await chooseSwatch(swatches[Math.floor(rnd()*swatches.length)]);});
+on('magnet',()=>{const p=clone(project);p.magnet=$('magnet').checked;commit(p,{keepWork:true});},'change');on('suggest',()=>{draftSeed=(draftSeed+1)>>>0;suggestions=candidates(project,range.start,range.duration,draftSeed);renderInspiration();renderMixer();});on('draw',async()=>{const {random}=await import('../src/domain.mjs?v=1.0.4-f975533780c4');const rnd=random(++draftSeed);await chooseSwatch(swatches[Math.floor(rnd()*swatches.length)]);});
 on('sketch-listen',()=>{if(!sketchDraft)return;draftValid(sketchDraft.revision);return preview(sketchDraft.regions);});
 on('sketch-all',()=>sketchDraft&&accept(sketchDraft.regions,sketchDraft.revision));
 on('sketch-part',async()=>{if(!sketchDraft)return;draftValid(sketchDraft.revision);const v={regions:sketchDraft.regions};await adoptVersionPart(v);});
