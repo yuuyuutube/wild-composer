@@ -2,12 +2,15 @@
 import { useRef, useState } from 'preact/hooks';
 import { collage, useCollage } from '../app/store';
 import { coverage, layout, transitionAfter } from '../model/song';
-import { SECTION_COLORS, type TransitionKind } from '../model/types';
+import { SECTION_COLORS, type Transition, type TransitionKind } from '../model/types';
 import { IBtn, Icon } from './icons';
 import { barsText, ROLE_COLOR, secText } from './util';
 
+/** A seam's name as shown (a bridge says its chord). */
+export const seamName = (t: Transition | null) => (t ? `${TRANSITION_NAMES[t.kind]}${t.kind === 'bridge' && t.chord ? ` ${t.chord}` : ''}` : '直接');
+
 export const TRANSITION_NAMES: Record<TransitionKind, string> = {
-  direct: '直接', breath: '留一口氣', fadein: '漸漸浮現', fadeout: '回聲退場', hush: '突然安靜', fill: '鼓手過門', preview: '下一幕預告', falseend: '假結局', reunion: '重逢',
+  direct: '直接', breath: '留一口氣', fadein: '漸漸浮現', fadeout: '回聲退場', hush: '突然安靜', fill: '鼓手過門', preview: '下一幕預告', falseend: '假結局', reunion: '重逢', bridge: '和聲橋梁',
 };
 
 export function Storyboard() {
@@ -97,7 +100,7 @@ export function Storyboard() {
               {i < song.sections.length - 1 && (
                 <button type="button" class={`seam${t ? ' has-t' : ''}${s.candidate?.kind === 'transition' && s.sel.sectionId === sec.id ? ' is-open' : ''}`}
                   onClick={() => { collage.selectSection(sec.id); collage.transitionCandidate(sec.id, t?.beats ?? 2); }}
-                  aria-label={`第 ${i + 1}、${i + 2} 段的接縫：${t ? TRANSITION_NAMES[t.kind] : '直接接上'}`} data-seam={sec.id}>
+                  aria-label={`第 ${i + 1}、${i + 2} 段的接縫：${t ? seamName(t) : '直接接上'}`} data-seam={sec.id}>
                   <Icon name="seam" size={18} />
                   <span>{t ? TRANSITION_NAMES[t.kind] : '接縫'}</span>
                 </button>

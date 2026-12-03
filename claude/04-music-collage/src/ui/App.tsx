@@ -7,6 +7,7 @@ import { Timeline } from './Timeline';
 import { CandidateBar, Inspector, type ToolTab } from './Inspector';
 import { Transport } from './Transport';
 import { AskDialog, ExportDialog, SendDialog, WorksDialog } from './Dialogs';
+import { FamilyTreeDialog } from './FamilyTree';
 import { WizardPanel, WizardStart } from './Wizard';
 import { IBtn, Icon } from './icons';
 
@@ -127,6 +128,7 @@ export function App() {
       <ExportDialog open={dlg === 'export'} onClose={() => setDlg(null)} />
       <WizardStart open={dlg === 'wizard'} onClose={() => setDlg(null)} />
       <SendDialog tool={send} onClose={() => setSend(null)} />
+      <FamilyTreeDialog />
       <AskDialog />
       {s.notice && <div key={s.notice.id} class={`toast is-${s.notice.kind}`} role="status">{s.notice.text}</div>}
     </div>

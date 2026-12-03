@@ -129,7 +129,8 @@ export type TransitionKind =
   | 'fill' // 鼓手過門 (P1)
   | 'preview' // 下一幕預告 (P1)
   | 'falseend' // 假結局 (P1)
-  | 'reunion'; // 重逢 (P1)
+  | 'reunion' // 重逢 (P1)
+  | 'bridge'; // 和聲橋梁 (P1)
 
 export interface Transition {
   id: string;
@@ -140,7 +141,10 @@ export interface Transition {
   beats: number;
   /** Affected lanes; empty = every unlocked lane. */
   laneIds: string[];
-  /** Clips this transition added (preview / reunion); removed with it. */
+  /** 和聲橋梁: which lean, and the chord's name (the notes live in the added clips). */
+  style?: 'dominant' | 'chromatic' | 'sus';
+  chord?: string;
+  /** Clips this transition added (preview / reunion / bridge); removed with it. */
   addedClipIds?: string[];
 }
 

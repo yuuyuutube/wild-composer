@@ -644,6 +644,165 @@ try {
   check('P1-5', 'P1', 'advanced seams (drum fill, preview, false ending, reunion) change the song and Undo restores it exactly', Object.values(p1.seams).every(Boolean), JSON.stringify(p1.seams));
   check('P1-6', 'P1', 'WAV stems: one file per sounding player, identical length, none silent', p1.stems.length >= 2 && p1.stemLens.length === 1 && p1.stems.every((x) => x.peak > 0.001), JSON.stringify({ stems: p1.stems, lengths: p1.stemLens }));
 
+  // ── P1 (second batch): harmony bridge, locks / 育種 / 回溯 / 家族樹, time scaling, pan ──
+  await S(page, async () => {
+    const c = window.__collage;
+    await c.newSongNow('p1b');
+    const refs = await c.ensureReference();
+    c.layoutCandidate(refs, 'all');
+    c.pickOption(c.candidate.options.findIndex((o) => o.id === 'journey'));
+    await c.acceptCandidate();
+    // the second section ends one bar early (on Fmaj7) so every lean is possible
+    await c.resizeSection(c.song.sections[1].id, 3);
+  });
+  await page.locator('[data-ask]').first().waitFor({ timeout: 1500 }).then(() => page.locator('[data-ask]').first().click()).catch(() => {});
+  await page.waitForTimeout(150);
+  const br0 = await S(page, () => {
+    const c = window.__collage; const T = window.__collageTest;
+    const sp = T.layout(c.song)[1];
+    return { secId: c.song.sections[1].id, len: c.song.sections[1].lengthTicks, song: JSON.stringify({ clips: c.song.clips, lanes: c.song.lanes, transitions: c.song.transitions, sections: c.song.sections }), outside: T.materialize(c.song).notes.filter((n) => n.start < sp.end - 1920 || n.start >= sp.end).map((n) => `${n.start}:${n.pitch}`).sort().join(), end: sp.end };
+  });
+  await page.locator('[data-tab=seam]').click();
+  await page.locator(`[data-seam-row="${br0.secId}"]`).click();
+  const bridgeOpts = await page.locator('[data-opt^="bridge-"]').allTextContents();
+  await page.locator('[data-opt="bridge-dominant"]').click();
+  await page.locator('[data-act=cand-accept]').click();
+  await page.waitForTimeout(200);
+  const seamText = await page.locator(`[data-seam-row="${br0.secId}"] .seam-kind`).textContent();
+  await page.screenshot({ path: join(out, '14-p1-bridge.png') });
+  const br1 = await S(page, async (b0) => {
+    const c = window.__collage; const T = window.__collageTest;
+    const t = c.song.transitions.find((x) => x.afterSectionId === b0.secId);
+    const sp = T.layout(c.song)[1];
+    const plan = T.materialize(c.song);
+    const inside = plan.notes.filter((n) => n.start >= sp.end - 1920 && n.start < sp.end);
+    const outside = plan.notes.filter((n) => n.start < sp.end - 1920 || n.start >= sp.end).map((n) => `${n.start}:${n.pitch}`).sort().join();
+    // the seam really sounds: render 2 s around it
+    const win = T.windowPlan(plan, sp.end - 1920, sp.end + 960);
+    const buf = await T.renderPlan({ ...win, tail: 'exact' }, { sampleRate: 22050 });
+    let pk = 0; for (let ch = 0; ch < 2; ch++) for (const v of buf.getChannelData(ch)) pk = Math.max(pk, Math.abs(v));
+    const blocksUntouched = c.song.clips.filter((k) => !(t.addedClipIds ?? []).includes(k.id)).every((k) => JSON.parse(b0.song).clips.some((o) => JSON.stringify(o) === JSON.stringify(k)));
+    c.undo();
+    const back = JSON.stringify({ clips: c.song.clips, lanes: c.song.lanes, transitions: c.song.transitions, sections: c.song.sections }) === b0.song;
+    return { kind: t?.kind, chord: t?.chord, added: t?.addedClipIds?.length ?? 0, bridgeNotes: inside.filter((n) => t.addedClipIds.includes(n.clipId)).map((n) => n.pitch), sameOutside: outside === b0.outside, blocksUntouched, peak: +pk.toFixed(3), undo: back };
+  }, br0);
+  check('P1-7', 'P1', '和聲橋梁: three leans offered by chord name (no score); the chosen one adds a real chord before the seam, hushes only the old harmony under it, leaves every other note and both sections\' clips as they were, sounds, and Undo restores exactly', bridgeOpts.length === 3 && br1.kind === 'bridge' && br1.chord === 'G7' && /和聲橋梁 G7/.test(seamText ?? '') && br1.bridgeNotes.length >= 3 && br1.sameOutside && br1.blocksUntouched && br1.peak > 0.01 && br1.undo, JSON.stringify({ bridgeOpts, seamText, ...br1 }));
+
+  // locks, 育種, 回溯, 家族樹 — through the grow tab
+  const g0 = await S(page, () => {
+    const c = window.__collage;
+    const role = (k) => c.song.lanes.find((l) => l.id === k.laneId)?.role;
+    const mel = c.song.clips.find((k) => role(k) === 'melody' && k.sectionId === c.song.sections[0].id);
+    c.selectSection(mel.sectionId); c.selectClips([mel.id]);
+    const b = c.song.blocks.find((x) => x.id === mel.blockId);
+    const win = (blk, k) => blk.snapshot.notes.filter((n) => n.trackId === k.partId && n.startTick >= k.offset && n.startTick < k.offset + k.length).sort((x, y) => x.startTick - y.startTick || x.pitch - y.pitch);
+    return { melId: mel.id, blockId: b.id, snap: JSON.stringify(b.snapshot), rhythm: win(b, mel).map((n) => `${n.startTick}/${n.durationTicks}`).join() };
+  });
+  await page.locator('[data-tab=grow]').click();
+  await page.locator('[data-lock=rhythm]').click();
+  await page.locator('[data-grow=stranger]').click();
+  const lockTitle = await page.locator('.cand h3').textContent();
+  const lockOpts = await page.locator('.cand [data-opt]').allTextContents(); // 輪廓一樣、節奏不一樣 cannot keep the rhythm: left out
+  await page.locator('[data-act=cand-accept]').click();
+  await page.waitForTimeout(150);
+  const g1 = await S(page, (g) => {
+    const c = window.__collage;
+    const k = c.song.clips.find((x) => x.id === g.melId);
+    const b = c.song.blocks.find((x) => x.id === k.blockId);
+    const win = b.snapshot.notes.filter((n) => n.trackId === k.partId && n.startTick >= k.offset && n.startTick < k.offset + k.length).sort((x, y) => x.startTick - y.startTick || x.pitch - y.pitch);
+    return { newBlock: b.id !== g.blockId, rhythm: win.map((n) => `${n.startTick}/${n.durationTicks}`).join() === g.rhythm, parent: b.parentIds[0] === g.blockId };
+  }, g0);
+  await page.locator('[data-lock=rhythm]').click(); // unlock
+  await page.locator('[data-grow=mirror]').click(); // a further generation from the child
+  await page.locator('[data-act=cand-accept]').click();
+  await page.locator('[data-grow=breed]').click();
+  const mates = await page.locator('[data-mate]').count();
+  await page.locator('[data-act=breed-with]').first().click();
+  const breedTitle = await page.locator('.cand h3').textContent();
+  const breedOpts = await page.locator('.cand [data-opt]').count();
+  await page.locator('[data-act=cand-accept]').click();
+  await page.waitForTimeout(150);
+  const lineage = await page.locator('[data-lineage]').count();
+  const g2 = await S(page, (g) => {
+    const c = window.__collage;
+    const k = c.song.clips.find((x) => x.id === g.melId);
+    const b = c.song.blocks.find((x) => x.id === k.blockId);
+    return { parents: b.parentIds.length, op: b.transform?.op, inLibrary: c.library.some((x) => x.id === b.id) };
+  }, g0);
+  await page.locator('[data-act=open-tree]').click();
+  const treeNodes = await page.locator('[data-tree-node]').count();
+  await page.screenshot({ path: join(out, '15-p1-family-tree.png') });
+  await page.locator('.dialog [data-tree-node] [data-act=use-revision]').first().click(); // 回溯 to the first version
+  await page.waitForTimeout(150);
+  await page.keyboard.press('Escape');
+  const g3 = await S(page, (g) => {
+    const c = window.__collage;
+    const k = c.song.clips.find((x) => x.id === g.melId);
+    return { back: k.blockId === g.blockId, original: JSON.stringify(c.song.blocks.find((x) => x.id === g.blockId).snapshot) === g.snap, treeOpen: !!c.treeFor };
+  }, g0);
+  check('P1-8', 'P1', 'locks / 育種 / 回溯 / 家族樹: a rhythm lock keeps every onset; 育種 with another line gives children with two parents (saved to the library); the lineage and family tree list every generation; 換成這一版 puts the first version back in that clip; the original block never changes', g1.newBlock && g1.rhythm && g1.parent && /鎖住：節奏/.test(lockTitle ?? '') && lockOpts.length === 1 && mates >= 2 && /育種/.test(breedTitle ?? '') && breedOpts === 3 && g2.parents === 2 && g2.op === 'breed' && g2.inLibrary && lineage >= 4 && treeNodes >= 4 && g3.back && g3.original, JSON.stringify({ g1, lockTitle, lockOpts, mates, breedTitle, breedOpts, g2, lineage, treeNodes, g3 }));
+
+  // time scaling: a block at 80 BPM placed with 「保持原本的秒數」, then a clip slowed ×2 (asks before growing its section)
+  await S(page, async () => {
+    const c = window.__collage;
+    await c.newSongNow('p1-time');
+    const refs = await c.ensureReference();
+    await c.useBlock(refs[0], 'section');
+    const r = refs[1];
+    const b80 = { ...structuredClone(r), id: `${r.id}-80`, name: '80 BPM 的 A′', tempoBpm: 80, snapshot: { ...structuredClone(r.snapshot), id: `${r.snapshot.id}-80`, tempoBpm: 80 } };
+    window.__p1time = c.useBlock(b80, 'section');
+  });
+  const askStretch = await page.locator('[data-ask=stretch]').count();
+  await page.locator('[data-ask=stretch]').click();
+  const t1 = await S(page, async () => {
+    const c = window.__collage; const T = window.__collageTest;
+    await window.__p1time;
+    const sec = c.song.sections[1];
+    const k = c.song.clips.filter((x) => x.sectionId === sec.id);
+    const plan = T.materialize(c.song);
+    const sp = T.layout(c.song)[1];
+    const mel = plan.notes.filter((n) => n.start >= sp.start && n.start < sp.end && c.song.lanes.find((l) => l.id === n.laneId)?.role === 'melody');
+    const lastSec = (mel[mel.length - 1].start - sp.start) / 960 * 60 / c.song.tempoBpm;
+    const src = c.song.blocks.find((b) => b.id === k[0].blockId);
+    const srcLast = Math.max(...src.snapshot.notes.filter((n) => n.trackId === 'melody').map((n) => n.startTick)) / 960 * 60 / 80;
+    c.selectSection(sec.id); c.selectClips([k.find((x) => x.partId === 'melody').id]);
+    return { scale: k.map((x) => x.scale), secLen: sec.lengthTicks, lastSec: +lastSec.toFixed(4), srcLast: +srcLast.toFixed(4), valid: T.validateSong(c.song).length === 0 };
+  });
+  await page.locator('[data-tab=layout]').click();
+  await page.locator('[data-scale="2"]').click();
+  const askGrow = await page.locator('[data-ask=grow]').count();
+  await page.locator('[data-ask=grow]').click();
+  await page.waitForTimeout(150);
+  const t2 = await S(page, () => {
+    const c = window.__collage; const T = window.__collageTest;
+    const sec = c.song.sections[1];
+    const k = c.song.clips.find((x) => x.id === c.sel.clipIds[0]);
+    const others = c.song.clips.filter((x) => x.sectionId === sec.id && x.id !== k.id).map((x) => x.scale);
+    const r = { scale: k.scale, secLen: sec.lengthTicks, end: k.at + Math.round(k.length * k.scale), others, valid: T.validateSong(c.song).length === 0 };
+    c.undo();
+    r.undo = c.song.clips.find((x) => x.id === k.id).scale === 1.25 && c.song.sections[1].lengthTicks === 19200;
+    return r;
+  });
+  check('P1-9', 'P1', 'time scaling: a different-tempo block can keep its original seconds (asked, never silent: ×1.25, section rounded up to a beat, the last note at the same second as at 80 BPM); a clip slowed ×2 asks before its section grows; other clips untouched; Undo', askStretch === 1 && t1.scale.every((x) => x === 1.25) && t1.secLen === 19200 && Math.abs(t1.lastSec - t1.srcLast) < 0.002 && t1.valid && askGrow === 1 && t2.scale === 2 && t2.secLen >= t2.end && t2.others.every((x) => x === 1.25) && t2.valid && t2.undo, JSON.stringify({ askStretch, t1, askGrow, t2 }));
+
+  // pan: one player hard left really comes out of the left channel
+  const pan = await S(page, async () => {
+    const c = window.__collage; const T = window.__collageTest;
+    const mel = c.song.lanes.find((l) => l.role === 'melody');
+    const rms = async () => {
+      const sp = T.layout(c.song)[0];
+      const buf = await T.renderPlan({ ...T.windowPlan(T.materialize(c.song, { forExport: true }), sp.start, sp.start + 3840 * 2), tail: 'exact' }, { sampleRate: 22050 });
+      return [0, 1].map((ch) => { let s2 = 0; const d = buf.getChannelData(ch); for (const v of d) s2 += v * v; return Math.sqrt(s2 / d.length); });
+    };
+    c.song.lanes.filter((l) => l.id !== mel.id).forEach((l) => c.setLane(l.id, { mute: true }, '靜音'));
+    const mid = await rms();
+    c.setLane(mel.id, { pan: -1 }, '左右');
+    const left = await rms();
+    const ok = c.song.lanes.find((l) => l.id === mel.id).pan === -1;
+    return { mid: mid.map((x) => +x.toFixed(4)), left: left.map((x) => +x.toFixed(4)), ok };
+  });
+  check('P1-10', 'P1', 'pan: a player panned hard left is heard (much) more on the left; centered it is balanced', pan.ok && Math.abs(pan.mid[0] - pan.mid[1]) / Math.max(pan.mid[0], pan.mid[1]) < 0.15 && pan.left[0] > pan.left[1] * 3, JSON.stringify(pan));
+
   // C36: phone layout with touch: the three tabs switch views
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const pp = await phone.newPage();

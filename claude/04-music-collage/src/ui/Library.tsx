@@ -130,7 +130,7 @@ export function BlockCard({ b }: { b: Block }) {
         <dl class="bcard-detail">
           <dt>來源</dt><dd>{b.source.tool === 'reference' ? '共同素材' : b.source.tool === 'groove' ? '鼓點' : b.source.tool === 'file' ? `檔案 ${b.source.fileName ?? ''}` : b.source.tool === '04' ? '在 04 變化出來的' : `${b.source.tool}：${b.source.title}`}</dd>
           {b.transform && <><dt>怎麼來的</dt><dd>{b.transform.label}</dd></>}
-          {family > 1 && <><dt>同一家族</dt><dd>{family} 段</dd></>}
+          {family > 1 && <><dt>同一家族</dt><dd>{family} 段 <button type="button" class="btn btn-sm" onClick={() => collage.openTree(b)} data-act="family-tree"><Icon name="sprout" size={16} /><span>家族樹</span></button></dd></>}
           <dt>聲部</dt><dd>{b.parts.map((p) => `${p.name}（${p.noteCount || '鼓'}）`).join('、')}</dd>
           {fallback && <><dt>音色</dt><dd>有音色來自別的實作，會用檔案裡的可攜版本播放</dd></>}
         </dl>

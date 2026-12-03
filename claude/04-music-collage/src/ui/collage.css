@@ -349,3 +349,29 @@ body { background-image: var(--board); background-size: 7px 7px, 11px 11px; }
 @media (prefers-reduced-motion: reduce) {
   .scard, .scard-main { transition: none; }
 }
+
+/* ── P1: family tree, locks, breeding ─────────────── */
+.ft, .ft-kids { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ft-kids { margin: 6px 0 0 18px; padding-left: 12px; border-left: 2px solid var(--line); }
+.ft-node { display: flex; align-items: flex-start; gap: 8px; border: 1px solid var(--line); background: var(--paper); border-radius: 10px; padding: 8px; box-shadow: inset 4px 0 0 var(--c); }
+.ft-node.is-current { border-color: var(--ink); background: var(--card); }
+.ft-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ft-name { font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.ft-meta { font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+.ft-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.ft-tag { font-size: 11px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; color: var(--ink-2); }
+.ft-tag.is-ink { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ft-acts { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+.lock-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.lock-chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 5px 10px; font-size: 12px; cursor: pointer; color: var(--ink-2); min-height: 32px; }
+.lock-chip.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.lineage { display: flex; flex-direction: column; gap: 4px; }
+.lineage-row { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.lineage-row .lineage-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lineage-row.is-current .lineage-name { font-weight: 700; }
+.mate-list { display: flex; flex-direction: column; gap: 4px; max-height: 220px; overflow-y: auto; }
+.mate { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 4px 6px; font-size: 13px; }
+.mate-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 640px) { .ft-node { flex-wrap: wrap; } .ft-acts { flex-direction: row; width: 100%; justify-content: flex-end; } .ft-kids { margin-left: 8px; } }
+.grow-btn.is-active { border-color: var(--ink); background: var(--card); }
+.scale-row { display: flex; flex-direction: column; gap: 4px; }

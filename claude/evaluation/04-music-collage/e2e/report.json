@@ -1,7 +1,7 @@
 {
-  "when": "2026-12-03T02:34:58.124Z",
-  "pass": 35,
-  "total": 35,
+  "when": "2026-12-03T14:41:20.878Z",
+  "pass": 39,
+  "total": 39,
   "results": [
     {
       "id": "E01",
@@ -15,7 +15,7 @@
       "covers": "C02,C35",
       "name": "each block can be auditioned; starting another stops the first (one transport)",
       "ok": true,
-      "detail": "{\"aud1\":\"blk-2s2uxyv7j5\",\"aud2\":{\"a\":\"blk-2s2uxyv7g4\",\"playing\":true}}"
+      "detail": "{\"aud1\":\"blk-x9ecnwwq45\",\"aud2\":{\"a\":\"blk-x9ecnwwq24\",\"playing\":true}}"
     },
     {
       "id": "E03",
@@ -57,7 +57,7 @@
       "covers": "C13,C14",
       "name": "a brush click erases one bar of one player (fewer notes play), clicking again restores every note; 「只留下和聲」 never touches a locked player",
       "ok": true,
-      "detail": "{\"n0\":30,\"n1\":27,\"n2\":30,\"cell\":\"lane-2s2uxyvoz3z:8\",\"lockedSame\":true}"
+      "detail": "{\"n0\":30,\"n1\":27,\"n2\":30,\"cell\":\"lane-x9ecnwx7l3z:8\",\"lockedSame\":true}"
     },
     {
       "id": "E09",
@@ -71,7 +71,7 @@
       "covers": "C18",
       "name": "five P0 transitions each change the music differently; 留一口氣 lengthens the song by exactly 2 beats; the others keep the length",
       "ok": true,
-      "detail": "[\"direct:0\",\"breath:1920\",\"fadein:0\",\"fadeout:0\",\"hush:0\",\"fill:0\",\"preview:0\",\"falseend:1920\",\"reunion:0\"]"
+      "detail": "[\"direct:0\",\"breath:1920\",\"fadein:0\",\"fadeout:0\",\"hush:0\",\"fill:0\",\"preview:0\",\"falseend:1920\",\"reunion:0\",\"bridge-chromatic:0\",\"bridge-sus:0\"]"
     },
     {
       "id": "E11",
@@ -233,6 +233,34 @@
       "name": "WAV stems: one file per sounding player, identical length, none silent",
       "ok": true,
       "detail": "{\"stems\":[{\"lane\":\"主旋律\",\"peak\":0.324},{\"lane\":\"和聲\",\"peak\":0.214},{\"lane\":\"低音\",\"peak\":0.136}],\"lengths\":[2306476]}"
+    },
+    {
+      "id": "P1-7",
+      "covers": "P1",
+      "name": "和聲橋梁: three leans offered by chord name (no score); the chosen one adds a real chord before the seam, hushes only the old harmony under it, leaves every other note and both sections' clips as they were, sounds, and Undo restores exactly",
+      "ok": true,
+      "detail": "{\"bridgeOpts\":[\"和聲橋梁 G7最後幾拍換成「往下一段走」的和弦（02 的平滑銜接）；兩段原本的音樂不改\",\"和聲橋梁 Db7最後幾拍從高半音的和弦滑進下一段；兩段原本的音樂不改\",\"和聲橋梁 G7sus4最後幾拍懸著，在下一段門口等一下；兩段原本的音樂不改\"],\"seamText\":\"和聲橋梁 G7\",\"kind\":\"bridge\",\"chord\":\"G7\",\"added\":2,\"bridgeNotes\":[53,59,62,67,43],\"sameOutside\":true,\"blocksUntouched\":true,\"peak\":0.415,\"undo\":true}"
+    },
+    {
+      "id": "P1-8",
+      "covers": "P1",
+      "name": "locks / 育種 / 回溯 / 家族樹: a rhythm lock keeps every onset; 育種 with another line gives children with two parents (saved to the library); the lineage and family tree list every generation; 換成這一版 puts the first version back in that clip; the original block never changes",
+      "ok": true,
+      "detail": "{\"g1\":{\"newBlock\":true,\"rhythm\":true,\"parent\":true},\"lockTitle\":\"讓旋律長大（鎖住：節奏）\",\"lockOpts\":[\"節奏一樣，音不一樣\"],\"mates\":28,\"breedTitle\":\"育種：和「共同素材 A」\",\"breedOpts\":3,\"g2\":{\"parents\":2,\"op\":\"breed\",\"inLibrary\":true},\"lineage\":4,\"treeNodes\":10,\"g3\":{\"back\":true,\"original\":true,\"treeOpen\":false}}"
+    },
+    {
+      "id": "P1-9",
+      "covers": "P1",
+      "name": "time scaling: a different-tempo block can keep its original seconds (asked, never silent: ×1.25, section rounded up to a beat, the last note at the same second as at 80 BPM); a clip slowed ×2 asks before its section grows; other clips untouched; Undo",
+      "ok": true,
+      "detail": "{\"askStretch\":1,\"t1\":{\"scale\":[1.25,1.25,1.25],\"secLen\":19200,\"lastSec\":10.5,\"srcLast\":10.5,\"valid\":true},\"askGrow\":1,\"t2\":{\"scale\":2,\"secLen\":30720,\"end\":30720,\"others\":[1.25,1.25],\"valid\":true,\"undo\":true}}"
+    },
+    {
+      "id": "P1-10",
+      "covers": "P1",
+      "name": "pan: a player panned hard left is heard (much) more on the left; centered it is balanced",
+      "ok": true,
+      "detail": "{\"mid\":[0.0712,0.0706],\"left\":[0.1006,0.0081],\"ok\":true}"
     },
     {
       "id": "E26",

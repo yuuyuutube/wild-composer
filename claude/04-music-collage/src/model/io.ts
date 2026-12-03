@@ -167,6 +167,7 @@ export function exportCollageMidi(song: Song, opts: { range?: { a: number; b: nu
   if (frac) info.push(`${frac} 個音符介於兩個半音之間，MIDI 會四捨五入到最近的半音`);
   if (curved) info.push(`${curved} 個音符有滑音，MIDI 只保留起音的音高`);
   info.push('音色不會帶進 MIDI，其他軟體會用自己的樂器');
+  if (song.lanes.some((l) => Math.abs(l.pan) > 0.01)) info.push('左右位置（聲像）沒有寫進 MIDI');
   if (opts.withDrums && plan.drums.length) info.push('鼓點放在第 10 軌（GM 鼓組），每種鼓對應最接近的 GM 樂器');
   const mpq = Math.round(60_000_000 / project.tempoBpm);
   const chunks: number[][] = [trk([

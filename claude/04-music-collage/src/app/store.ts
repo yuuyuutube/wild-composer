@@ -21,7 +21,7 @@ import { returnInfoOf, withReturnInfo, type CollageReturn } from '@core/storage/
 import { BAR, BEAT, GROOVE_PART, type Block, type Clip, type Role, type Song, type TransitionKind } from '../model/types';
 import {
   addLane, addSection, blockOf, clipById, copyClipsTo, deleteClips, deleteSection, duplicateSection, layout, moveClips, moveSection,
-  newSong, placeBlock, removeLane, renameSection, repeatClips, resizeSection, setClipGain, setErased, setLane, setSectionGain, setTempo,
+  newSong, placeBlock, removeLane, renameSection, repeatClips, resizeSection, secondsScale, setClipGain, setClipScale, clampScale, setErased, setLane, setSectionGain, setTempo,
   setTransition, sliceClips, songLength, spanOf, splitSection, swapBlock, transitionAfter, trimClip, validateSong, withBlock, pruneBlocks,
   type ExtendMode,
 } from '../model/song';
@@ -31,7 +31,8 @@ import { planSeconds, player, renderPlan } from '../audio/player';
 import { referenceProject, REF_NAMES } from '../model/reference';
 import { buildLayout, LAYOUTS } from '../model/templates';
 import { applySculpt, rangeOf, SCULPTS, toggleCell } from '../model/sculpt';
-import { canGrow, growCandidates, type GrowOp } from '../model/grow';
+import { canGrow, GROW_LOCKS, growCandidates, partnerParts, type GrowLock, type GrowOp, type Partner } from '../model/grow';
+import { BRIDGE_HINTS, BRIDGE_STYLES, withBridge } from '../model/bridge';
 import { COLLAGE_EXT, exportCollageMidi, exportWmf, makeBackup, readBackup } from '../model/io';
 import * as db from './db';
 import { WIZ_EXT, wizOf, type Entry, type WizState } from '../wizard/flow';
@@ -114,6 +115,10 @@ export class Collage {
   busy: string | null = null;
   /** Sculpt brush on the timeline. */
   sculptMode = false;
+  /** GROW locks (P1): kept by every variation and 育種 child until turned off. */
+  growLocks: GrowLock[] = [];
+  /** The family shown in the 家族樹 dialog. */
+  treeFor: Block | null = null;
   snap = true;
   zoom = 1;
 
@@ -452,16 +457,20 @@ export class Collage {
   // ── placing blocks ──
 
   /** Tempo check before a block goes into the song (C10): explicit choice, cancel changes nothing. */
-  private async tempoOk(b: Block): Promise<'ok' | 'new' | null> {
+  private async tempoOk(b: Block): Promise<'ok' | 'new' | 'stretch' | null> {
     if (!this.song.sections.length) return 'ok';
     if (b.tempoBpm === this.song.tempoBpm) return 'ok';
+    const k = this.song.tempoBpm / b.tempoBpm;
+    const canStretch = k >= 0.25 && k <= 4;
     const id = await this.ask('速度不一樣', [
       { id: 'keep', label: `跟著這首歌的速度（${this.song.tempoBpm} BPM）`, hint: '拍子數不變，聽起來會比原本快或慢一點', primary: true },
+      ...(canStretch ? [{ id: 'stretch', label: '保持原本的秒數（時間縮放）', hint: `音高不變，長度變成 ${Math.round(k * 100) / 100} 倍拍子；拍點不一定對齊這首歌的小節` }] : []),
       { id: 'new', label: `另開一首新作品（${b.tempoBpm} BPM）`, hint: '這首歌不受影響' },
       { id: 'no', label: '取消' },
     ], `「${b.name}」原本是 ${b.tempoBpm} BPM，這首歌是 ${this.song.tempoBpm} BPM。`);
     if (id === 'keep') return 'ok';
     if (id === 'new') return 'new';
+    if (id === 'stretch') return 'stretch';
     return null;
   }
 
@@ -474,17 +483,19 @@ export class Collage {
     if (!s.sections.length) s = setTempo({ ...s, title: s.title === '未命名作品' ? b.name : s.title }, b.tempoBpm);
     let sectionId = this.sel.sectionId;
     let at = 0;
+    const scale = t === 'stretch' ? secondsScale(b.tempoBpm, s.tempoBpm) : 1;
     if (how === 'section' || !sectionId) {
-      const r = addSection(s, { lengthTicks: b.lengthTicks, afterId: sectionId });
+      // a stretched block gets a section rounded up to the next whole beat (the rest is silence)
+      const r = addSection(s, { lengthTicks: scale === 1 ? b.lengthTicks : Math.ceil((b.lengthTicks * scale) / BEAT) * BEAT, afterId: sectionId });
       s = r.song;
       sectionId = r.sectionId;
     } else {
       const sp = spanOf(s, sectionId);
       if (sp && this.cursor > sp.start && this.cursor < sp.end) at = Math.floor((this.cursor - sp.start) / BAR) * BAR;
     }
-    const r = placeBlock(s, b, sectionId, at, { parts });
+    const r = placeBlock(s, b, sectionId, at, { parts, scale });
     if (!s.seedIds.length) r.song.seedIds = [b.id];
-    this.commit(r.song, how === 'layer' ? `疊上「${b.name}」` : `放入「${b.name}」`);
+    this.commit(r.song, `${how === 'layer' ? `疊上「${b.name}」` : `放入「${b.name}」`}${scale !== 1 ? `（保持原本秒數，×${scale}）` : ''}`);
     this.sel = { sectionId, clipIds: r.clipIds };
     if (!this.library.some((x) => x.id === b.id)) await this.addToLibrary(b, true);
     this.emit();
@@ -649,6 +660,23 @@ export class Collage {
     }
     this.commit(s, '裁切片段');
   }
+  /** 時間縮放 of the selected clips. If they would run past their section, ask (never silently). */
+  async setSelScale(k: number) {
+    const cs = this.selClips;
+    if (!cs.length) return;
+    let s = setClipScale(this.song, cs.map((c) => c.id), k);
+    const over = cs.map((c) => { const sec = s.sections.find((x) => x.id === c.sectionId)!; const n = clipById(s, c.id)!; return { sec, end: n.at + Math.round(n.length * n.scale) }; }).filter((x) => x.end > x.sec.lengthTicks);
+    if (over.length) {
+      const id = await this.ask('會超出段落', [
+        { id: 'grow', label: '段落跟著拉長', hint: '段落尾巴多出留白，其他片段不變', primary: true },
+        { id: 'keep', label: '段落不變', hint: '超出段落的部分不會發聲（畫面上看得到）' },
+        { id: 'no', label: '取消' },
+      ], '片段放慢以後比段落長。');
+      if (!id || id === 'no') return;
+      if (id === 'grow') for (const o of over) s = resizeSection(s, o.sec.id, Math.max(Math.ceil(o.end / BEAT) * BEAT, s.sections.find((x) => x.id === o.sec.id)!.lengthTicks), 'rest');
+    }
+    this.commit(s, `時間比例 ×${clampScale(k)}`);
+  }
   setSelGain(g: number) { if (this.sel.clipIds.length) this.commit(setClipGain(this.song, this.sel.clipIds, g), '片段音量'); }
   moveSelToLane(laneId: string) { if (this.sel.clipIds.length) this.commit(moveClips(this.song, this.sel.clipIds, { laneId }), '換樂手'); }
 
@@ -675,6 +703,57 @@ export class Collage {
 
   // ── sculpt ──
   toggleSculptMode() { this.sculptMode = !this.sculptMode; this.emit(); }
+  openTree(b: Block) { this.treeFor = b; this.emit(); }
+  closeTree() { this.treeFor = null; this.emit(); }
+  toggleGrowLock(l: GrowLock) {
+    this.growLocks = this.growLocks.includes(l) ? this.growLocks.filter((x) => x !== l) : [...this.growLocks, l];
+    this.emit();
+  }
+
+  /** Pitched lines that can be the other parent for 育種 (library and this song; not the selected one). */
+  breedPartners(): Array<{ block: Block; partId: string; name: string }> {
+    const c = this.selClips[0];
+    const seen = new Set<string>();
+    const out: Array<{ block: Block; partId: string; name: string }> = [];
+    for (const b of [...this.song.blocks, ...this.library]) {
+      if (seen.has(b.id) || b.source.tool === 'groove' || b.transform?.op === 'bridge') continue;
+      seen.add(b.id);
+      for (const p of partnerParts(b)) {
+        if (c && b.id === c.blockId && p.partId === c.partId) continue;
+        out.push({ block: b, partId: p.partId, name: b.parts.length > 1 ? `${b.name}・${p.name}` : b.name });
+      }
+    }
+    // melodies first, then other single lines (a bass line can breed too)
+    const rank = (x: { block: Block; partId: string }) => { const r = x.block.parts.find((p) => p.id === x.partId)?.role; return r === 'melody' ? 0 : r === 'response' ? 1 : 2; };
+    return out.map((x, i) => ({ x, i })).sort((a, b) => rank(a.x) - rank(b.x) || a.i - b.i).map(({ x }) => x).slice(0, 40);
+  }
+
+  /** 回溯: the selected clip plays another revision of its family (only this clip; nothing is deleted). */
+  useRevision(target: Block) {
+    const c = this.selClips[0];
+    const cur = c && blockOf(this.song, c.blockId);
+    if (!c || !cur) { this.say('先在時間軸上點一個片段', 'warn'); return; }
+    if (cur.familyId !== target.familyId) { this.say('只能換成同一家族的版本', 'warn'); return; }
+    if (cur.id === target.id) return;
+    if (!target.parts.some((p) => p.id === c.partId)) { this.say('那個版本沒有這個聲部', 'warn'); return; }
+    this.commit(swapBlock(this.song, [c.id], target), `換成「${target.name}」`);
+    this.emit();
+  }
+
+  /** Every revision of a block's family this session knows (library + this song). */
+  familyOf(b: Block): Block[] {
+    const m = new Map<string, Block>();
+    for (const x of [...this.library, ...this.song.blocks]) if (x.familyId === b.familyId && !m.has(x.id)) m.set(x.id, x);
+    return [...m.values()].sort((x, y) => x.createdAt - y.createdAt);
+  }
+
+  /** Blocks from the same source work (not the same family): a plain fact, not a similarity guess. */
+  sameSource(b: Block): Block[] {
+    const key = (x: Block) => (x.source.workKey ? `w:${x.source.workKey}` : x.source.tool === 'file' || x.source.tool === '01' || x.source.tool === '02' ? `t:${x.source.tool}:${x.source.title}` : null);
+    const k = key(b);
+    if (!k) return [];
+    return this.library.filter((x) => x.familyId !== b.familyId && key(x) === k);
+  }
   eraseCell(laneId: string, a: number, b: number, erase: boolean) {
     const lane = this.song.lanes.find((l) => l.id === laneId);
     if (lane?.locked) { this.say('這位樂手鎖住了，先解鎖再擦', 'warn'); return; }
@@ -709,7 +788,8 @@ export class Collage {
   }
 
   // ── grow (variations) ──
-  growCandidate(op: GrowOp, seed = 1) {
+  /** `locks` default to the Studio's lock chips; the Wizard passes none (it has no lock UI). */
+  growCandidate(op: GrowOp, seed = 1, partner?: Partner, locks: GrowLock[] = this.growLocks) {
     const c = this.selClips[0];
     if (!c) { this.say('先點一個旋律片段', 'warn'); return; }
     const b = blockOf(this.song, c.blockId);
@@ -724,7 +804,7 @@ export class Collage {
       const sp = spanOf(this.song, cc.sectionId);
       if (!sp) return null;
       const opts: CandOption[] = [];
-      for (const g of growCandidates(bb, cc, op, sd)) {
+      for (const g of growCandidates(bb, cc, op, sd, locks, partner)) {
         let s = this.song;
         if (op === 'again' || !g.block) {
           const r = repeatClips(s, [cc.id], 1);
@@ -745,13 +825,13 @@ export class Collage {
       if (!opts.length) return null;
       const end = Math.max(sp.end, ...opts.map((o) => { const x = o.song.clips.find((k) => k.id === cc.id); const sp2 = spanOf(o.song, cc.sectionId); return x && sp2 ? sp2.start + x.at + Math.round(x.length * x.scale) * (op === 'again' ? 2 : 1) : sp.end; }));
       return {
-        kind: 'grow', title: '讓旋律長大', index: 0, baseRev: this.rev, range: { a: sp.start, b: Math.min(end, songLength(opts[0].song)) }, listen: 'B', seed: sd,
+        kind: 'grow', title: `${op === 'breed' && partner ? `育種：和「${partner.block.name}」` : '讓旋律長大'}${locks.length && op !== 'response' && op !== 'again' ? `（鎖住：${locks.map((l) => GROW_LOCKS.find((x) => x.id === l)!.name).join('、')}）` : ''}`, index: 0, baseRev: this.rev, range: { a: sp.start, b: Math.min(end, songLength(opts[0].song)) }, listen: 'B', seed: sd,
         options: opts, remake: (n) => make(n),
         after: (o) => { if (o.block) void this.addToLibrary(o.block, true); },
       };
     };
     const cand = make(seed);
-    if (!cand) { this.say('這段沒辦法這樣變化', 'warn'); return; }
+    if (!cand) { this.say(locks.length && op !== 'response' && op !== 'again' ? '鎖住的部分讓這個變化做不出來：解開一個鎖，或換一種變化' : '這段沒辦法這樣變化', 'warn'); return; }
     this.setCandidate(cand);
   }
 
@@ -777,11 +857,16 @@ export class Collage {
         const s = this.withTransition(s0, afterSectionId, kind, beats);
         if (s) opts.push({ id: kind, label, note, song: s });
       }
+      // 和聲橋梁 (P1): suggestions only, each named by its chord, no "best" mark
+      for (const style of BRIDGE_STYLES) {
+        const r = withBridge(s0, afterSectionId, beats, style);
+        if (r) opts.push({ id: `bridge-${style}`, label: `和聲橋梁 ${r.plan.chord}`.trim(), note: `${BRIDGE_HINTS[style]}；兩段原本的音樂不改`, song: r.song });
+      }
       const cur = transitionAfter(s0, afterSectionId);
       const sp = layout(s0)[i];
       const seam = this.settings.seamBars ?? 1;
       return {
-        kind: 'transition', title: '接縫', index: Math.max(0, opts.findIndex((o) => o.id === (cur?.kind ?? 'direct'))), baseRev: this.rev, listen: 'B', seed: 1,
+        kind: 'transition', title: '接縫', index: Math.max(0, opts.findIndex((o) => o.id === (cur?.kind === 'bridge' ? `bridge-${cur.style}` : cur?.kind ?? 'direct'))), baseRev: this.rev, listen: 'B', seed: 1,
         range: { a: Math.max(0, sp.end - seam * BAR), b: sp.end + (sp.restAfter || 0) + Math.max(beats * BEAT, 0) + seam * BAR },
         options: opts, remake: () => make(),
       };

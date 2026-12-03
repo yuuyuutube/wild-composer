@@ -236,7 +236,7 @@ describe('grow (C16, C17)', () => {
     const { mel, b } = setup();
     const ops = GROWS.filter((g) => g.tier === 'p0');
     expect(ops.length).toBeGreaterThanOrEqual(6);
-    for (const g of GROWS) {
+    for (const g of GROWS.filter((x) => x.id !== 'breed')) { // 育種 needs a second line (tests/p1.test.ts)
       const cands = growCandidates(b, mel, g.id, 3);
       expect(cands.length, g.id).toBeGreaterThanOrEqual(1);
       for (const c of cands) {

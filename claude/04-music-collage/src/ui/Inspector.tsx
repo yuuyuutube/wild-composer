@@ -4,13 +4,12 @@ import { Slider, Switch } from '@core/ui/controls';
 import { TIMBRES } from '@core/audio/patches';
 import { appendSong, collage, useCollage, type Candidate } from '../app/store';
 import { applySculpt } from '../model/sculpt';
-import { GROWS } from '../model/grow';
-import { canGrow } from '../model/grow';
+import { canGrow, GROW_LOCKS, GROWS } from '../model/grow';
 import { blockOf, setTempo, spanOf, transitionAfter } from '../model/song';
 import { BAR, type Block } from '../model/types';
 import { IBtn, Icon } from './icons';
 import { barsText, blockColor, BlockThumb, RoleDot } from './util';
-import { TRANSITION_NAMES } from './Storyboard';
+import { seamName } from './Storyboard';
 
 export type ToolTab = 'layout' | 'sculpt' | 'grow' | 'seam' | 'band' | 'lab';
 const TABS: Array<[ToolTab, string, string]> = [
@@ -172,21 +171,74 @@ function SculptTool() {
 
 function GrowTool({ onSend }: { onSend: (tool: '01' | '02') => void }) {
   const s = useCollage();
+  const [mating, setMating] = useState(false);
   const c = s.selClips[0];
   const b = c ? blockOf(s.song, c.blockId) : null;
   const why = c && b ? canGrow(b, c) : '先在時間軸上點一個旋律片段';
+  useEffect(() => setMating(false), [c?.id]);
+  // the line this clip came from: parents up to the first one (first parent at each step)
+  const lineage: Block[] = [];
+  if (b) {
+    const fam = collage.familyOf(b);
+    let x: Block | undefined = b;
+    const seen = new Set<string>();
+    while (x && !seen.has(x.id)) { seen.add(x.id); lineage.unshift(x); const pid: string | undefined = x.parentIds[0]; x = fam.find((m) => m.id === pid); }
+  }
+  const famSize = b ? collage.familyOf(b).length : 0;
+  const mates = mating ? collage.breedPartners() : [];
   return (
     <div class="tool">
       <p class="tool-say">讓一句旋律長大：每個選項都會給你幾個版本先聽，採用才會改，也會存成新素材（原本的不變）。</p>
       {why ? <p class="tool-note">{why}</p> : <p class="tool-note">正在變化：{b!.name}・{b!.parts.find((p) => p.id === c!.partId)?.name}</p>}
+      <div class="lock-row" role="group" aria-label="鎖住不變的部分">
+        <span class="tool-note">鎖住：</span>
+        {GROW_LOCKS.map((l) => {
+          const on = s.growLocks.includes(l.id);
+          return (
+            <button type="button" class={`lock-chip${on ? ' is-on' : ''}`} aria-pressed={on} title={l.hint} onClick={() => collage.toggleGrowLock(l.id)} data-lock={l.id}>
+              <Icon name={on ? 'lock' : 'unlock'} size={14} /><span>{l.name}</span>
+            </button>
+          );
+        })}
+      </div>
       <div class="grow-grid">
         {GROWS.map((g) => (
-          <button type="button" class="grow-btn" disabled={!!why} onClick={() => collage.growCandidate(g.id)} title={g.hint} data-grow={g.id}>
+          <button type="button" class={`grow-btn${g.id === 'breed' && mating ? ' is-active' : ''}`} disabled={!!why} aria-expanded={g.id === 'breed' ? mating : undefined}
+            onClick={() => (g.id === 'breed' ? setMating(!mating) : collage.growCandidate(g.id))} title={g.hint} data-grow={g.id}>
             <span class="grow-name">{g.name}</span>
             <span class="grow-hint">{g.hint}</span>
           </button>
         ))}
       </div>
+      {mating && !why && (
+        <div class="mate-pick">
+          <p class="tool-note">和哪一句育種？孩子會住在這個片段的位置，長度不變；那一句的音會移到靠近這一句的八度。</p>
+          <div class="mate-list">
+            {mates.map((m) => (
+              <div class="mate" data-mate={`${m.block.id}:${m.partId}`}>
+                <IBtn icon={s.playing && s.auditioning === m.block.id ? 'stop' : 'play'} label={`試聽「${m.name}」`} size="sm" onClick={() => void collage.auditionBlock(m.block, [m.partId])} />
+                <span class="mate-name">{m.name}</span>
+                <span class="seed-meta">{barsText(m.block.lengthTicks)}</span>
+                <button type="button" class="btn btn-sm" onClick={() => { setMating(false); collage.growCandidate('breed', 1, { block: m.block, partId: m.partId, offset: 0, length: m.block.lengthTicks }); }} data-act="breed-with"><span>選這句</span></button>
+              </div>
+            ))}
+            {!mates.length && <p class="lib-empty">素材庫裡還沒有別的旋律。</p>}
+          </div>
+        </div>
+      )}
+      {b && lineage.length > 1 && (
+        <div class="lineage" aria-label="這一句的來歷">
+          <h3 class="tool-h">這一句的來歷</h3>
+          {lineage.map((x) => (
+            <div class={`lineage-row${x.id === b.id ? ' is-current' : ''}`} data-lineage={x.id}>
+              <IBtn icon={s.playing && s.auditioning === x.id ? 'stop' : 'play'} label={`試聽「${x.name}」`} size="sm" onClick={() => void collage.auditionBlock(x)} />
+              <span class="lineage-name" title={x.name}>{x.transform?.label ?? x.name}</span>
+              {x.id !== b.id ? <button type="button" class="btn btn-sm" onClick={() => collage.useRevision(x)} data-act="backtrack"><Icon name="undo" size={14} /><span>回到這一版</span></button> : <span class="seed-meta">現在</span>}
+            </div>
+          ))}
+        </div>
+      )}
+      {b && famSize > 1 && <button type="button" class="btn btn-sm" onClick={() => collage.openTree(b)} data-act="open-tree"><Icon name="sprout" size={16} /><span>家族樹（{famSize} 版）</span></button>}
       <p class="tool-note">只有和聲、想寫新旋律？選一個段落，按下面的「帶去 01 畫旋律」。</p>
       {s.sel.sectionId && <button type="button" class="btn" onClick={() => onSend('01')} data-act="grow-send01"><Icon name="send" size={18} /><span>帶去 01 畫旋律</span></button>}
     </div>
@@ -209,7 +261,7 @@ function SeamTool() {
             <li>
               <button type="button" class={`seam-row${s.candidate?.kind === 'transition' && s.sel.sectionId === x.id ? ' is-active' : ''}`} onClick={() => { collage.selectSection(x.id); collage.transitionCandidate(x.id, t?.beats ?? 2); }} data-seam-row={x.id}>
                 <span>{i + 1}. {x.title} → {secs[i + 1].title}</span>
-                <span class="seam-kind">{t ? TRANSITION_NAMES[t.kind] : '直接'}</span>
+                <span class="seam-kind">{seamName(t)}</span>
               </button>
             </li>
           );
@@ -310,6 +362,27 @@ function LabTool() {
   );
 }
 
+// ── time scale of the selected clip (P1) ──
+
+const SCALES: Array<[number, string]> = [[0.5, '快一倍'], [0.75, '快一點'], [1, '原速'], [1.5, '慢一點'], [2, '慢一倍']];
+
+function ScaleRow({ b, k, songBpm }: { b: Block; k: number; songBpm: number }) {
+  const keep = b.tempoBpm !== songBpm ? Math.round((songBpm / b.tempoBpm) * 10000) / 10000 : null;
+  const opts: Array<[number, string]> = keep && !SCALES.some(([x]) => x === keep) ? [...SCALES, [keep, `原本的秒數（${b.tempoBpm} BPM）`]] : SCALES;
+  return (
+    <div class="scale-row">
+      <span class="tool-note">時間比例（音高不變）：目前 ×{k}</span>
+      <div class="lock-row" role="radiogroup" aria-label="時間比例">
+        {opts.map(([x, name]) => (
+          <button type="button" role="radio" aria-checked={Math.abs(k - x) < 1e-4} class={`lock-chip${Math.abs(k - x) < 1e-4 ? ' is-on' : ''}`} onClick={() => void collage.setSelScale(x)} data-scale={x}>
+            <span>{name}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ── the selected section: send to 01 / 02 ──
 
 function SectionBox({ onSend }: { onSend: (tool: '01' | '02') => void }) {
@@ -325,6 +398,7 @@ function SectionBox({ onSend }: { onSend: (tool: '01' | '02') => void }) {
         <div class="secbox-clip">
           <BlockThumb b={b} w={200} h={26} />
           <LiveSlider label="這個片段的音量" min={0} max={1.5} step={0.05} value={c.gain} text={(v) => `${Math.round(v * 100)}%`} onCommit={(v) => collage.setSelGain(v)} />
+          <ScaleRow b={b} k={c.scale} songBpm={s.song.tempoBpm} />
           <div class="tool-acts">
             <IBtn icon="left" label="前面裁掉一拍" size="sm" disabled={c.length <= 960} onClick={() => collage.trimSel(960, 0)} data="trim-front" />
             <IBtn icon="right" label="後面裁掉一拍" size="sm" disabled={c.length <= 960} onClick={() => collage.trimSel(0, 960)} data="trim-back" />

@@ -80,6 +80,8 @@ function hushRanges(s: Song, lay: SectionSpan[]): Map<string, Array<[number, num
     const lanes = affectedLanes(s, t.laneIds);
     const w = Math.round(t.beats * BEAT);
     if (t.kind === 'hush') for (const l of lanes) add(l, Math.max(sp.start, sp.end - w), sp.end);
+    // the bridge replaces the earlier harmony under it (its own clips are never hushed)
+    if (t.kind === 'bridge' && t.laneIds.length) for (const l of lanes) add(l, Math.max(sp.start, sp.end - w), sp.end);
     if (t.kind === 'fill') for (const l of lanes) if (s.lanes.find((x) => x.id === l)?.role === 'drums') add(l, Math.max(sp.start, sp.end - w), sp.end);
   }
   return out;
@@ -234,13 +236,14 @@ export function materialize(s: Song, opts: MaterializeOpts = {}): RenderPlan {
   const notes: PlanNote[] = [];
   const drums: PlanDrum[] = [];
   let spilled = 0;
+  const added = new Set(s.transitions.flatMap((t) => t.addedClipIds ?? []));
   for (const c of s.clips) {
     const lane = s.lanes.find((l) => l.id === c.laneId);
     if (!lane || !keepLane(lane.id)) continue;
     const span = clipSpan(s, c, lay);
     const gates: Array<[number, number]> = [
       ...c.erased.map(([a, b]) => [span.start + a, span.start + b] as [number, number]),
-      ...(hush.get(lane.id) ?? []),
+      ...(added.has(c.id) ? [] : hush.get(lane.id) ?? []),
       [span.end, Number.POSITIVE_INFINITY],
       [end, Number.POSITIVE_INFINITY],
     ];

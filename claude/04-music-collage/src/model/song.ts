@@ -285,6 +285,8 @@ export interface PlaceOpts {
   /** Source window (default: whole block). */
   offset?: number;
   length?: number;
+  /** Time scale (P1 時間縮放): 1.25 = sounds 1.25× as long. */
+  scale?: number;
 }
 
 /** Find (or make) a lane for each part: same role, not already taken by another part of this placement. */
@@ -319,13 +321,29 @@ export function placeBlock(s: Song, b: Block, sectionId: string, at: number, opt
   const length = Math.max(1, Math.min(b.lengthTicks - offset, Math.round(opts.length ?? b.lengthTicks - offset)));
   const clips: Clip[] = partIds.filter((pid) => lanes.map[pid]).map((pid) => ({
     id: newId('clip'), groupId, blockId: b.id, partId: pid, laneId: lanes.map[pid], sectionId, at: Math.max(0, Math.round(at)),
-    offset, length, scale: 1, gain: opts.gain ?? 1, erased: [],
+    offset, length, scale: clampScale(opts.scale ?? 1), gain: opts.gain ?? 1, erased: [],
   }));
   return { song: touch(song, { clips: [...song.clips, ...clips] }), clipIds: clips.map((c) => c.id) };
 }
 
 export const clipById = (s: Song, id: string) => s.clips.find((c) => c.id === id) ?? null;
 export const groupClips = (s: Song, groupId: string) => s.clips.filter((c) => c.groupId === groupId);
+
+/** Time scales are kept to 4 decimals, 1/8 … 8 (one rounding rule everywhere: each event is
+ *  placed at round(sourceOffset × scale) from the clip start, so nothing drifts bar by bar). */
+export const clampScale = (k: number) => Math.round(Math.max(0.125, Math.min(8, k)) * 10000) / 10000;
+
+/** Change how fast clips play (pitch unchanged). Erased ranges stretch with them. */
+export function setClipScale(s: Song, ids: string[], scale: number): Song {
+  const k = clampScale(scale);
+  return updateClips(s, new Set(ids), (c) => {
+    const f = k / c.scale;
+    return { ...c, scale: k, erased: mergeRanges(c.erased.map(([a, b]) => [Math.round(a * f), Math.round(b * f)] as [number, number])) };
+  });
+}
+
+/** The ratio that keeps a block's original seconds in a song at another tempo. */
+export const secondsScale = (blockBpm: number, songBpm: number) => clampScale(songBpm / blockBpm);
 
 function updateClips(s: Song, ids: Set<string>, fn: (c: Clip) => Clip | null): Song {
   const clips: Clip[] = [];

@@ -17,7 +17,24 @@ import { makeRng } from '@core/domain/rng';
 import { deriveBlock } from './blocks';
 import { BAR, BEAT, GROOVE_PART, type Block, type Clip } from './types';
 
-export type GrowOp = 'again' | 'ending' | 'fewer' | 'slower' | 'octave' | 'rhythm' | 'response' | 'stranger' | 'mirror';
+export type GrowOp = 'again' | 'ending' | 'fewer' | 'slower' | 'octave' | 'rhythm' | 'response' | 'stranger' | 'mirror' | 'breed';
+
+/**
+ * Locks (P1): what every variation must keep exactly as it is. A candidate that cannot keep a
+ * locked part is left out (and the user is told), never quietly changed.
+ *   rhythm – every onset and length;  pitch – every pitch (and its curve), in order;
+ *   head   – the opening motif (first notes);  tail – the last notes.
+ */
+export type GrowLock = 'rhythm' | 'pitch' | 'head' | 'tail';
+export const GROW_LOCKS: Array<{ id: GrowLock; name: string; hint: string }> = [
+  { id: 'rhythm', name: '節奏', hint: '每個音什麼時候出來、多長，都不變' },
+  { id: 'pitch', name: '音高', hint: '每個音的高低和順序都不變' },
+  { id: 'head', name: '開頭', hint: '開頭的動機不變' },
+  { id: 'tail', name: '結尾', hint: '最後幾個音不變' },
+];
+
+/** The other parent for 育種 (a pitched part of another block, its whole length or a window). */
+export interface Partner { block: Block; partId: string; offset: number; length: number }
 
 export interface GrowDef { id: GrowOp; name: string; hint: string; tier: 'p0' | 'p1' }
 
@@ -31,6 +48,7 @@ export const GROWS: GrowDef[] = [
   { id: 'response', name: '回應一句', hint: '在空檔裡放一句短短的回應，原句不動', tier: 'p1' },
   { id: 'stranger', name: '熟悉的陌生人', hint: '保留節奏或輪廓其中一個，改變另一個', tier: 'p1' },
   { id: 'mirror', name: '倒影', hint: '上下翻過來，節奏不變', tier: 'p1' },
+  { id: 'breed', name: '育種', hint: '和另一句旋律生孩子：一個給節奏，一個給音', tier: 'p1' },
 ];
 
 export interface GrowCandidate {
@@ -75,13 +93,51 @@ const step = (p: Project, n: Note, dir: 1 | -1, k = 1) => {
   return clampPitch(x);
 };
 
+/** Locks in force while candidates are made (growCandidates is synchronous). */
+let LOCKS: GrowLock[] = [];
+
+const headCount = (ns: Note[]) => Math.min(3, Math.max(1, ns.length - 1));
+const sameNotes = (a: Note[], b: Note[]) => a.length === b.length && a.every((n, i) => n.startTick === b[i].startTick && n.durationTicks === b[i].durationTicks && n.pitch === b[i].pitch && JSON.stringify(n.pitchCurve ?? null) === JSON.stringify(b[i].pitchCurve ?? null));
+const byTime = (x: Note, y: Note) => x.startTick - y.startTick || x.pitch - y.pitch;
+
+/** Put the locked parts of `old` back into `fresh`. Null = this variation cannot keep them. */
+export function enforceLocks(old: Note[], fresh: Note[], locks: GrowLock[]): Note[] | null {
+  if (!locks.length) return fresh;
+  const o = [...old].sort(byTime);
+  let out = [...fresh].sort(byTime);
+  const rhythm = locks.includes('rhythm');
+  const pitch = locks.includes('pitch');
+  if (rhythm || pitch) {
+    if (out.length !== o.length) return null;
+    out = out.map((n, i) => ({
+      ...n,
+      ...(rhythm ? { startTick: o[i].startTick, durationTicks: o[i].durationTicks } : {}),
+      ...(pitch ? { pitch: o[i].pitch, pitchCurve: o[i].pitchCurve } : {}),
+    }));
+  }
+  if (locks.includes('head') && o.length > 1) {
+    const k = headCount(o);
+    const edge = o[k]?.startTick ?? Number.POSITIVE_INFINITY;
+    out = [...o.slice(0, k).map((n) => ({ ...n })), ...out.filter((n) => n.startTick >= edge)];
+  }
+  if (locks.includes('tail') && o.length > 1) {
+    const k = tailCount(o);
+    const edge = o[o.length - k].startTick;
+    out = [...out.filter((n) => n.startTick < edge), ...o.slice(-k).map((n) => ({ ...n }))];
+  }
+  out.sort(byTime);
+  return sameNotes(o, out) ? null : out;
+}
+
 /** Make a snapshot where the part's notes inside [lo, hi) are replaced. */
 function rebuild(b: Block, c: Clip, replace: (ns: Note[]) => Note[], opts: { length?: number } = {}): Project | null {
   const lo = c.offset;
   const hi = c.offset + c.length;
   const inWin = (n: Note) => n.trackId === c.partId && n.startTick >= lo && n.startTick < hi;
   const old = b.snapshot.notes.filter(inWin).sort((x, y) => x.startTick - y.startTick);
-  const fresh = replace(old.map((n) => ({ ...n }))).map((n) => ({ ...n, id: newId('n'), trackId: c.partId }));
+  const made = enforceLocks(old, replace(old.map((n) => ({ ...n }))), LOCKS);
+  if (!made) return null;
+  const fresh = made.map((n) => ({ ...n, id: newId('n'), trackId: c.partId }));
   const lengthTicks = Math.max(b.lengthTicks, opts.length ?? 0, ...fresh.map((n) => n.startTick + n.durationTicks));
   const p: Project = { ...b.snapshot, id: newId('var'), lengthTicks: Math.ceil(lengthTicks / BEAT) * BEAT, notes: [...b.snapshot.notes.filter((n) => !inWin(n)), ...fresh] };
   // keep curves legal after any duration change
@@ -212,7 +268,7 @@ function rhythm(b: Block, c: Clip): GrowCandidate[] {
   const swing = derive(b, c, rebuild(b, c, (ns) => {
     // long–short pairs inside each pair of original onsets
     const on = ns.map((n) => n.startTick);
-    return retime(ns, on.map((t, i) => (i % 2 === 1 && i + 1 < on.length ? Math.round(on[i - 1] + (on[i + 1] - on[i - 1]) * 0.66 / 240) * 240 : t)).map((t, i, arr) => (i > 0 && t <= arr[i - 1] ? arr[i - 1] + 120 : t)));
+    return retime(ns, on.map((t, i) => (i % 2 === 1 && i + 1 < on.length ? Math.round((on[i - 1] + (on[i + 1] - on[i - 1]) * 0.66) / 240) * 240 : t)).map((t, i, arr) => (i > 0 && t <= arr[i - 1] ? arr[i - 1] + 120 : t)));
   }), 'rhythm', '長短長短');
   const sync = derive(b, c, rebuild(b, c, (ns) => {
     // every other note arrives an eighth early (anticipation), never before the previous one
@@ -295,10 +351,63 @@ function mirror(b: Block, c: Clip): GrowCandidate[] {
   return blk ? [{ id: 'mirror', label: '倒影', block: blk }] : [];
 }
 
-export function growCandidates(b: Block, c: Clip, op: GrowOp, seed = 1): GrowCandidate[] {
+// ── 育種: two parents, one child line in the first parent's window ──
+
+/** Pitched lines another block can give (for the partner list). */
+export function partnerParts(b: Block): Array<{ partId: string; name: string }> {
+  return b.parts.filter((p) => p.id !== GROOVE_PART && !canGrow(b, { partId: p.id, offset: 0, length: b.lengthTicks } as Clip)).map((p) => ({ partId: p.id, name: p.name }));
+}
+
+function breed(b: Block, c: Clip, mate: Partner): GrowCandidate[] {
+  const a = windowNotes(b, c);
+  const m = windowNotes(mate.block, { partId: mate.partId, offset: mate.offset, length: mate.length } as Clip);
+  if (a.length < 2 || m.length < 2) return [];
+  const lo = c.offset;
+  const hi = c.offset + c.length;
+  // the mate's time mapped into this window (same proportions)
+  const k = c.length / mate.length;
+  const mt = m.map((n) => ({ ...n, startTick: Math.round(lo + (n.startTick - mate.offset) * k), durationTicks: Math.max(30, Math.round(n.durationTicks * k)), pitchCurve: n.pitchCurve?.map((x) => ({ ...x, tickOffset: Math.round(x.tickOffset * k) })).filter((x, i, arr) => i === 0 || x.tickOffset > arr[i - 1].tickOffset) }));
+  // the mate's pitches moved by whole octaves to sit near this line (its own key is kept)
+  const octaveNear = (from: number, to: number) => Math.round((to - from) / 12) * 12;
+  const shift = octaveNear(m[0].pitch, a[0].pitch);
+  const mp = (n: Note) => clampPitch(n.pitch + shift);
+  const fit = (ns: Note[]) => ns.filter((n) => n.startTick >= lo && n.startTick < hi).map((n) => ({ ...n, durationTicks: Math.max(30, Math.min(n.durationTicks, hi - n.startTick)) }));
+  const parents = [b.id, mate.block.id];
+  const make = (id: string, label: string, notes: () => Note[]): GrowCandidate | null => {
+    const short = id === 'breed-halves' ? '育種（前後半）' : id === 'breed-rhythm-a' ? '育種（這句的節奏）' : '育種（那句的節奏）';
+    const blk = derive(b, c, rebuild(b, c, () => fit(notes())), 'breed', short, { partner: mate.block.id, partnerPart: mate.partId, partnerName: mate.block.name });
+    if (!blk) return null;
+    blk.parentIds = parents;
+    return { id, label, block: blk };
+  };
+  return [
+    make('breed-rhythm-a', '這句的節奏・那句的音', () => a.map((n, i) => ({ ...n, pitch: mp(m[i % m.length]), pitchCurve: undefined }))),
+    make('breed-rhythm-b', '那句的節奏・這句的音', () => mt.map((n, i) => ({ ...n, pitch: a[i % a.length].pitch, pitchCurve: a[i % a.length].pitchCurve?.filter((x) => x.tickOffset <= n.durationTicks) }))),
+    make('breed-halves', '前半這句・後半那句', () => {
+      const mid = lo + Math.round(c.length / 2 / BEAT) * BEAT;
+      const first = a.filter((n) => n.startTick < mid).map((n) => ({ ...n, durationTicks: Math.min(n.durationTicks, mid - n.startTick) }));
+      const second = mt.filter((n) => n.startTick >= mid);
+      if (!first.length || !second.length) return a;
+      const sh = octaveNear(second[0].pitch, first[first.length - 1].pitch);
+      return [...first, ...second.map((n) => ({ ...n, pitch: clampPitch(n.pitch + sh) }))];
+    }),
+  ].filter((x): x is GrowCandidate => !!x);
+}
+
+export function growCandidates(b: Block, c: Clip, op: GrowOp, seed = 1, locks: GrowLock[] = [], partner?: Partner): GrowCandidate[] {
   if (op === 'again') return [{ id: 'again', label: '原樣再說一次', block: null }];
   if (canGrow(b, c)) return [];
+  LOCKS = op === 'response' ? [] : locks; // an answer never changes the original line
+  try {
+    return pick(b, c, op, seed, partner);
+  } finally {
+    LOCKS = [];
+  }
+}
+
+function pick(b: Block, c: Clip, op: Exclude<GrowOp, 'again'>, seed: number, partner?: Partner): GrowCandidate[] {
   switch (op) {
+    case 'breed': return partner ? breed(b, c, partner) : [];
     case 'ending': return endings(b, c);
     case 'fewer': return fewer(b, c);
     case 'slower': return slower(b, c);

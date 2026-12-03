@@ -267,7 +267,7 @@ function ClipView({ c, song, px, lay }: { c: Clip; song: Song; px: number; lay: 
       style={{ left: `${span.start * px}px`, width: `${w}px`, transform: drag ? `translate(${drag.dx}px, ${drag.dy}px)` : undefined }}
       aria-pressed={sel}
       aria-label={`${b.name}・${part?.name ?? ''}${spill ? '（超出段落的部分不會發聲）' : ''}`}
-      title={`${b.name}・${part?.name ?? ''}${c.scale !== 1 ? `（放慢 ×${c.scale}）` : ''}${spill ? '：超出段落的部分不會發聲' : ''}`}
+      title={`${b.name}・${part?.name ?? ''}${c.scale !== 1 ? `（時間 ×${c.scale}）` : ''}${spill ? '：超出段落的部分不會發聲' : ''}`}
       onPointerDown={onDown}
       onDblClick={() => collage.selectGroup(c.id)}
       onKeyDown={(e) => {

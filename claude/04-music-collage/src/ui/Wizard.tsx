@@ -15,7 +15,7 @@ import { ENTRIES, LAYOUT_PICKS, STEPS, type Entry } from '../wizard/flow';
 import { CandidateBar } from './Inspector';
 import { Icon } from './icons';
 import { barsText, blockColor, BlockThumb, clock, secText } from './util';
-import { TRANSITION_NAMES } from './Storyboard';
+import { seamName } from './Storyboard';
 
 export function WizardStart({ open, onClose }: { open: boolean; onClose: () => void }) {
   const s = useCollage();
@@ -175,7 +175,7 @@ function StepAgain() {
       {growWhy ? <p class="tool-note">{growWhy}</p> : (
         <div class="grow-grid">
           {GROWS.filter((g) => g.tier === 'p0').map((g) => (
-            <button type="button" class="grow-btn" onClick={() => { collage.selectClips([melClip!.id]); collage.growCandidate(g.id); }} title={g.hint} data-grow={g.id}>
+            <button type="button" class="grow-btn" onClick={() => { collage.selectClips([melClip!.id]); collage.growCandidate(g.id, 1, undefined, []); }} title={g.hint} data-grow={g.id}>
               <span class="grow-name">{g.name}</span><span class="grow-hint">{g.hint}</span>
             </button>
           ))}
@@ -231,7 +231,7 @@ function StepSeams() {
           const t = transitionAfter(s.song, x.id);
           return (
             <button type="button" class={`part-chip${s.candidate?.kind === 'transition' && s.sel.sectionId === x.id ? ' is-on' : ''}`} onClick={() => { collage.selectSection(x.id); collage.transitionCandidate(x.id, t?.beats ?? 2); void collage.auditionCandidate(); }} data-wiz-seam={i}>
-              <Icon name="seam" size={16} /><span>{i + 1}→{i + 2}：{t ? TRANSITION_NAMES[t.kind] : '直接'}</span>
+              <Icon name="seam" size={16} /><span>{i + 1}→{i + 2}：{seamName(t)}</span>
             </button>
           );
         })}

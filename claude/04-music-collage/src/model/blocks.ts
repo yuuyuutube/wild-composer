@@ -116,6 +116,12 @@ export function blockFromGroove(presetId: string, bars: number, tempoBpm: number
   };
 }
 
+/** 「A・倒影」; a longer chain keeps its first name and the newest step: 「A・…・育種」. */
+export function derivedName(parent: string, label: string): string {
+  const parts = parent.split('・');
+  return parts.length >= 2 ? `${parts[0]}・…・${label}` : `${parent}・${label}`;
+}
+
 /** A new revision made from `parent`: same family, its own id, the parent's music untouched. */
 export function deriveBlock(parent: Block, snapshot: Project, transform: NonNullable<Block['transform']>, name?: string): Block {
   const groove = parent.groove;
@@ -124,7 +130,7 @@ export function deriveBlock(parent: Block, snapshot: Project, transform: NonNull
     id: newId('blk'),
     familyId: parent.familyId,
     parentIds: [parent.id],
-    name: name ?? `${parent.name}・${transform.label}`,
+    name: name ?? derivedName(parent.name, transform.label),
     createdAt: Date.now(),
     source: { tool: '04', title: parent.source.title },
     transform,

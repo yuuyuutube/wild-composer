@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const core = resolve(__dirname, '../01-melody-paint/src');
+/** 02's pure chord helpers (naming), read-only reuse. */
+const palette = resolve(__dirname, '../02-chord-palette/src');
 
 /** Dev-only: lets eval.html write listening files into ../evaluation/04-music-collage. Never in the build. */
 function evaluationWriter(): Plugin {
@@ -37,7 +39,7 @@ export default defineConfig({
   base: './',
   plugins: [preact(), evaluationWriter()],
   resolve: {
-    alias: { '@core': core },
+    alias: { '@core': core, '@palette': palette },
     // the core lives outside this folder: make sure it uses this project's single copy
     dedupe: ['preact', 'ajv'],
   },

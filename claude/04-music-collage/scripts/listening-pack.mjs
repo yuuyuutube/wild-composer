@@ -16,7 +16,10 @@ import { chromium } from 'playwright';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = resolve(root, '../evaluation/04-music-collage/listening');
-rmSync(out, { recursive: true, force: true });
+// a full run starts clean; `--only=a,b` clears just those sets
+const ONLY_ARG = process.argv.find((x) => x.startsWith('--only='))?.slice(7).split(',') ?? null;
+if (ONLY_ARG) for (const set of ONLY_ARG) rmSync(join(out, set), { recursive: true, force: true });
+else rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const SITES = [
   ['/wc/claude/04-music-collage/', join(root, 'dist')],
@@ -63,6 +66,9 @@ const matchSet = (items) => {
   return items.map((it) => { const s = wavStats(it.wav); const g = target / s.rms; return { ...it, wav: scaleWav(it.wav, g), gainDb: +(20 * Math.log10(g)).toFixed(2), raw: s }; });
 };
 
+/** `--only=bridge` (comma list) makes just those sets and merges them into the existing index. */
+const ONLY = ONLY_ARG;
+const want = (set) => !ONLY || ONLY.includes(set);
 const manifests = {};
 const addEntry = (set, e) => { (manifests[set] ??= { set, entries: [] }).entries.push(e); };
 const decisions = [];
@@ -131,7 +137,7 @@ try {
   const refs = await S(async () => (await window.__collage.ensureReference()).map((b) => b.id));
 
   // ── reference-A / A1 / A2 ──
-  {
+  if (want('reference')) {
     const items = [];
     for (const [i, nm] of [['0', 'reference-A'], ['1', 'reference-A1'], ['2', 'reference-A2']]) {
       await S(async (a) => { const c = window.__collage; await c.newSongNow(a.nm); await c.useBlock(c.library.find((b) => b.id === a.id), 'section'); }, { nm, id: refs[+i] });
@@ -142,7 +148,7 @@ try {
 
   // ── layouts ──
   const keys = {};
-  {
+  if (want('layout')) {
     const items = [];
     for (const id of ['journey', 'awakening', 'dialogue']) {
       await S(async (a) => { const c = window.__collage; await c.newSongNow(`layout-${a.id}`); c.layoutCandidate(c.library.filter((b) => a.refs.includes(b.id)).sort((x, y) => a.refs.indexOf(x.id) - a.refs.indexOf(y.id)), 'all', [a.id]); c.pickOption(0); await c.acceptCandidate(); }, { id, refs });
@@ -153,7 +159,7 @@ try {
   }
 
   // ── sculpt-before / after ──
-  {
+  if (want('sculpt')) {
     await S(async () => { const c = window.__collage; const T = window.__collageTest; await c.newSongNow('sculpt'); c.layoutCandidate(c.library.filter((b) => b.source.tool === 'reference').slice(0, 3), 'all', ['journey']); c.pickOption(0); await c.acceptCandidate(); c.commit({ ...c.song, transitions: [] }, '拿掉接縫'); c.restoreRange(0, T.songLength(c.song)); });
     const before = await capture('sculpt', 'sculpt-before', { ops: ['構圖 journey', '拿掉接縫效果、擦掉的地方全部補回：所有樂手全程出聲'] });
     await S(async () => { const c = window.__collage; c.arrangeCandidate(); const i = c.candidate.options.findIndex((o) => o.id === 'awake'); c.pickOption(i); await c.acceptCandidate(); });
@@ -162,7 +168,7 @@ try {
   }
 
   // ── grow ──
-  {
+  if (want('grow')) {
     await S(async (id) => { const c = window.__collage; await c.newSongNow('grow'); await c.useBlock(c.library.find((b) => b.id === id), 'section'); }, refs[0]);
     const melId = await S(() => { const c = window.__collage; return c.song.clips.find((k) => c.song.lanes.find((l) => l.id === k.laneId)?.role === 'melody').id; });
     const items = [await capture('grow', 'grow-original', { ops: ['共同素材 A 原樣（旋律＋和聲＋低音）'] })];
@@ -175,7 +181,7 @@ try {
   }
 
   // ── transitions ──
-  {
+  if (want('transition')) {
     await S(async (a) => { const c = window.__collage; await c.newSongNow('transition'); await c.useBlock(c.library.find((b) => b.id === a[0]), 'section'); await c.useBlock(c.library.find((b) => b.id === a[1]), 'section'); }, refs);
     const items = [];
     for (const [kind, nm, desc] of [['direct', 'transition-direct', '直接接上'], ['breath', 'transition-breath', '留一口氣（2 拍休止）'], ['fadeout', 'transition-fade', '前段淡出（2 拍）']]) {
@@ -254,11 +260,11 @@ try {
       files: { sent: `${set}/sent-by-04.wild.json`, returned: `${set}/returned-from-${tool}.wild.json`, before: [`${set}/song-before.json`, `${set}/section-before.wav`], after: [`${set}/song-after.json`, `${set}/section-after.wav`], diff: `${set}/semantic-diff.json` }, diff, before: wavStats(Buffer.from(wb.b64, 'base64')), after: wavStats(Buffer.from(wa.b64, 'base64')) });
     return diff;
   };
-  console.log('roundtrip 01', JSON.stringify(await roundtrip('01', 1)).slice(0, 300));
-  console.log('roundtrip 02', JSON.stringify(await roundtrip('02', 2)).slice(0, 300));
+  if (want('roundtrip-01-04')) console.log('roundtrip 01', JSON.stringify(await roundtrip('01', 1)).slice(0, 300));
+  if (want('roundtrip-02-04')) console.log('roundtrip 02', JSON.stringify(await roundtrip('02', 2)).slice(0, 300));
 
   // ── my-first-composition: an original 4-bar line, drawn in 01, harmonised in 02, grown in 04's wizard ──
-  {
+  if (want('my-first-composition')) {
     const set = 'my-first-composition';
     await page.goto(A01);
     await page.waitForFunction(() => window.__studio?.ready === true);
@@ -367,8 +373,33 @@ try {
     manifests[set].durationOk = secs >= 30 && secs <= 90;
   }
 
+  // ── P1 和聲橋梁: one seam, played straight and with each of the three leans ──
+  if (want('bridge')) {
+    await S(async (a) => {
+      const c = window.__collage;
+      await c.newSongNow('bridge');
+      await c.useBlock(c.library.find((b) => b.id === a[0]), 'section');
+      await c.useBlock(c.library.find((b) => b.id === a[2]), 'section');
+      await c.resizeSection(c.song.sections[0].id, 3); // the first part now ends on Fmaj7, the second starts on Cmaj7
+    }, refs);
+    const items = [];
+    for (const style of ['direct', 'dominant', 'chromatic', 'sus']) {
+      const chord = await S((st) => {
+        const c = window.__collage;
+        c.transitionCandidate(c.song.sections[0].id, 2);
+        const i = c.candidate.options.findIndex((o) => o.id === (st === 'direct' ? 'direct' : `bridge-${st}`));
+        c.pickOption(i);
+        const label = c.candidate.options[i].label;
+        return c.acceptCandidate().then(() => label);
+      }, style);
+      items.push(await capture('bridge', `bridge-${style}`, { ops: ['共同素材 A（縮成 3 小節，停在 Fmaj7）→ 共同素材 A″（從 Cmaj7 開始）', style === 'direct' ? '接縫：直接接上（原本的樣子）' : `接縫：${chord}，接縫前 2 拍；和聲與低音只在這 2 拍換成橋梁和弦，旋律與兩段原本的片段不變`] }));
+      await S(() => window.__collage.undo());
+    }
+    flush('bridge', items, { note: '同一個接縫：直接接上，以及三種和聲橋梁（屬七、高半音滑入、掛留）。只是建議，沒有「最好」的分數。' });
+  }
+
   // ── long-form 64 / 75 bars (objective stress test, not art) ──
-  {
+  if (want('long-form')) {
     const set = 'long-form';
     await S(() => window.__collage.setSetting({ portable: true }));
     const items = [];
@@ -417,9 +448,13 @@ try {
 }
 
 // ── manifests + index ──
-const all = Object.values(manifests);
-for (const m of all) write(`${m.set}/manifest.json`, JSON.stringify(m, null, 2));
+const made = Object.values(manifests);
+for (const m of made) write(`${m.set}/manifest.json`, JSON.stringify(m, null, 2));
+// a partial run keeps the other sets in the index (their files are untouched)
+const all = ONLY && existsSync(join(out, 'manifest.json'))
+  ? [...JSON.parse(readFileSync(join(out, 'manifest.json'), 'utf8')).sets.filter((x) => !manifests[x.set]).map((x) => ({ set: x.set, entries: x.files.map((files) => ({ files })) })), ...made]
+  : made;
 write('manifest.json', JSON.stringify({ track: 'claude', tool: '04 MUSIC COLLAGE LITE', made: new Date().toISOString(), how: 'scripts/listening-pack.mjs on the built 01 / 02 / 04 (one origin, as deployed)', listened: false, note: 'Objective render and data checks only. Comparison sets are loudness-matched (equal RMS, −1 dBFS peak ceiling); the gain for each file is recorded.', errors, sets: all.map((m) => ({ set: m.set, files: m.entries.map((e) => e.files) })) }, null, 2));
 console.log(`\nwrote ${all.length} sets to ${out}; page errors: ${errors.length}`);
-for (const m of all) for (const e of m.entries) console.log(`  ${e.name}: ${e.delivered ? `${e.delivered.seconds}s peak ${e.delivered.peakDb} dB rms ${e.delivered.rmsDb} dB gain ${e.gainDb} dB` : ''} ${e.info ? `${e.info.bars} bars` : ''}`);
+for (const m of made) for (const e of m.entries) console.log(`  ${e.name}: ${e.delivered ? `${e.delivered.seconds}s peak ${e.delivered.peakDb} dB rms ${e.delivered.rmsDb} dB gain ${e.gainDb} dB` : ''} ${e.info ? `${e.info.bars} bars` : ''}`);
 if (manifests['my-first-composition']) console.log('  first piece duration ok:', manifests['my-first-composition'].durationOk);
