@@ -21,7 +21,7 @@ repo 根目錄的 `.claude/launch.json` 也有 `chord-palette-claude` 這個設�
 | 指令 | 用途 |
 |---|---|
 | `npm run dev` | 開發伺服器（5190）。`/eval.html` 是只在開發時能用的評測頁，會把試聽檔寫到 `../evaluation/02-chord-palette/` |
-| `npm test` | Vitest：資料規則、真實 fixture、匯出驗證、版本、精靈流程、2.1 的配方／煉金／抽卡／P1（69 項）。和聲引擎本身的測試在 01 的 `tests/harmony.test.ts`（35 項） |
+| `npm test` | Vitest：資料規則、真實 fixture、匯出驗證、版本、精靈流程、2.1 的配方／煉金／抽卡／P1／P2、素材庫（104 項）。和聲引擎本身的測試在 01 的 `tests/harmony.test.ts`（35 項） |
 | `npm run build` | 型別檢查＋產生 `dist/`（相對路徑，可以放在任何子路徑下） |
 | `npm run e2e` | 用系統 Chrome 測試建置後的 02 和 01（26 項，包含把 02 的檔案拿到 01 開啟）。執行前 01 也要先 build |
 | `npm run e2e:wizard` | 精靈模式端對端測試（16 項） |
@@ -29,6 +29,7 @@ repo 根目錄的 `.claude/launch.json` 也有 `chord-palette-claude` 這個設�
 | `npm run e2e:2.1` | Phase 2.1 端對端測試（31 項，含 02 ↔ 01 互通）。執行前 02 和 01 都要先 build |
 | `npm run e2e:step6` | STEP 6：02 精靈 → 01 → 02 的完整創作旅程（14 項，照正式網站的目錄擺放，含一鍵交接） |
 | `node scripts/stress-2.1.mjs` | 2.1 的 3 分鐘壓力測試：煉金 A/B、世界、配方預聽、跳位、停止再播 |
+| `npm run e2e:p2` | Phase 2.1 P2：世界混合（整首／選取的格子）、我的世界、和聲基因（紀錄開關、清除、匯出）、跳出舒適圈、資料庫 v2 → v3、手機（11 項）。只需要先 build 02 |
 | `npm run e2e:library` | 素材庫第一冊：01 與 02 的素材館、標記共用、隱藏、盲聽、A/B、精靈候選、手機（11 項）。執行前 02 和 01 都要先 build |
 | `/eval.html?task=library01` | 產生素材庫第一冊的聽測包（響度對齊的 `S###.wav`＋`manifest.json`）到 `../evaluation/02-chord-palette/library-01/` |
 | `/eval.html?task=phase21` | 產生 2.1 共同聽測素材 A01–F01 到 `../evaluation/02-chord-palette/phase-2.1/` |
@@ -45,6 +46,8 @@ repo 根目錄的 `.claude/launch.json` 也有 `chord-palette-claude` 這個設�
 - **鎖**：調色區的圖釘鎖住整格，錨形按鈕只鎖低音。煉金、驚喜卡、平行世界、育種都不會動鎖住的東西。
 - **驚喜卡**：對現在這首做一個小實驗（明亮的悲傷、假裝要回家、地面消失了⋯⋯），先聽再決定。
 - **平行世界**：同樣的和弦和旋律，換到深夜酒吧、夢境深處、奇怪的舞會⋯⋯（音色、彈法、低音、鼓一起換，速度不變）。
+- **自己配一個世界**（P2）：平行世界下面的「自己配一個世界」，或選好一個世界後按「拆開來配」。和聲的聲音、低音的聲音、彈法、低音怎麼走、鼓，五個部分各自從任何世界拿（也可以留原本的）。選了一格時可以「只用在選取的格子」（只換彈法和低音的走法，兩種聲音和鼓是整首共用的，會寫出來）。喜歡的組合「存成我的世界」，之後可以再聽、改名、刪除。
+- **我的和聲基因**（P2）：「收藏」分頁下面。只數你留下來的東西（收藏、存起來的作品、按了「採用」的操作），每一項都寫出母數和範圍，不夠多就說「還在探索」，沒有分數也沒有百分比。可以關掉紀錄、清除、匯出。下面的「跳出舒適圈」從你最少用的三種風格各挑一組配方，也可以「完全隨機」。
 - **育種**：從現在的和聲生出三個孩子，挑一個繼續生，可以回到任何祖先，也可以和收藏的一組融合。
 - **和聲旅程**：把幾段和聲接成一段（可以重複、靜音、換順序），選交界（直接轉身、平滑銜接、留白）和結尾，再帶去 01 畫旋律。
 - **帶去 01**：精靈完成頁、匯出視窗或和聲旅程的「帶去 01 畫旋律」：在正式網站上一鍵打開 01（開成新作品，和聲是鎖住的伴奏，01 的導引照實際和弦提示）。開發伺服器上會改成下載 `.wild.json`，在 01 用「和聲底色 → 從 02 帶進來」或精靈的「02 的作品」開啟。
@@ -130,8 +133,9 @@ repo 根目錄的 `.claude/launch.json` 也有 `chord-palette-claude` 這個設�
 
 ## 資料放在哪裡
 
-- 作品、私人色票和（2.1 起）和聲收藏存在 IndexedDB `wild-composer-claude-02`（version 2；升級只新增 `progressions`，舊作品不動）。這是 02 自己的資料庫，不會讀取或改動 01 的 `wild-composer-claude-01`。
+- 作品、私人色票和（2.1 起）和聲收藏存在 IndexedDB `wild-composer-claude-02`（version 3。2.1 升到 2 時只新增 `progressions`；P2 升到 3 時只新增 `worlds`（我的世界）和 `dna`（採用紀錄），舊資料都不動）。這是 02 自己的資料庫，不會讀取或改動 01 的 `wild-composer-claude-01`。
 - 育種樹、和聲旅程和套用紀錄存在作品的 `extensions['claude.wild-composer']`（`breeding`、`journey`、`blueprint`）。「只有和聲」的匯出不帶它們。
+- 和聲基因的採用紀錄只存在這台裝置，可以在基因頁關掉、清除或匯出；不上傳，也不跨站。
 - 設定存在 localStorage 的 `wild-composer-claude-02:settings`。
 - 和聲的「格子」資訊存在作品的 `extensions['claude.wild-composer'].harmony` 裡，真正播放的是一般的 WMF notes。所以另一個實作、或還不認識和聲的 01，都能把它當成多聲部旋律播放和編輯。
 - **備份**：匯出 →「本工具備份」會把作品和你的全部色票一起存下來，從「匯入」還原。「我的色票庫」可以單獨備份色票。這兩種都是本軌自己的格式，不是共同契約。
@@ -140,15 +144,17 @@ repo 根目錄的 `.claude/launch.json` 也有 `chord-palette-claude` 這個設�
 
 ```text
 src/blueprint/ 2.1 純函式：chords（和弦符號）、recipes（40 組配方）、lead（聲部連接）、blueprint（具體化、套用、擷取）、
-              draw（抽卡）、alchemy（10 個煉金工具）、surprise、worlds、breed、journey
+              draw（抽卡）、alchemy（10 個煉金工具）、surprise、worlds、breed、journey、
+              worldmix（P2 世界混合）、dna（P2 和聲基因與跳出舒適圈）
 src/wizard/   flow.ts（精靈的步驟與選項，純資料）、session.ts（狀態：上一步、跳過、換一批、繼續上次）
 src/app/      palette.ts（控制器：播放、候選、儲存、匯入匯出）、ops.ts（純函式：放置、編輯、版本、匯出）、
-              blueprints.ts（配方、抽卡、煉金、鎖、收藏）、explore.ts（驚喜卡、世界、育種、旅程）、db.ts、demo.ts
+              blueprints.ts（配方、抽卡、煉金、鎖、收藏）、explore.ts（驚喜卡、世界、育種、旅程）、
+              personal.ts（P2：世界混合、我的世界、和聲基因）、db.ts、demo.ts
 src/ui/       App、Library（色票）、Recipes（配方）、Collection（收藏）、Band（色帶）、Mixer（調色區）、Drawer（靈感）、
-              Alchemy、Explore（驚喜卡、世界、育種、旅程）、Transport、dialogs、glyphs、bpGlyphs、palette.css
+              Alchemy、Explore（驚喜卡、世界、世界混合、育種、旅程）、Dna（和聲基因）、Transport、dialogs、glyphs、bpGlyphs、palette.css
 src/eval/     開發用評測頁（產生試聽素材）
 tests/        Vitest
-scripts/      e2e.mjs、e2e-wizard.mjs、e2e-2.1.mjs、stress.mjs、stress-2.1.mjs
+scripts/      e2e.mjs、e2e-wizard.mjs、e2e-2.1.mjs、e2e-p2.mjs、e2e-step6.mjs、e2e-library.mjs、stress.mjs、stress-2.1.mjs
 docs/         DECISIONS.md、TEST-REPORT.md、DECISIONS-2.1.md、TEST-REPORT-2.1.md
 ../01-melody-paint/src/harmony/   和聲核心（色票、排列、演奏、上下文、混色、底稿、資料模型），01 的 Phase 1.2 可以共用
 ```
@@ -163,5 +169,5 @@ docs/         DECISIONS.md、TEST-REPORT.md、DECISIONS-2.1.md、TEST-REPORT-2.1
 - Safari、iPhone 和 iPad 實機都還沒測過。
 - 和另一軌之間的互通還沒有實測，因為我沒有讀取對方的檔案。
 - 這些還沒做：分項磁力、第二層和聲、從多聲部推測和弦格。
-- 2.1 還沒做：P2（和聲 DNA 分析、世界拆開混搭）、旅程的局部速度與變拍。
+- 2.1 還沒做：旅程的局部速度與變拍。和聲基因只統計，不會自動改變其他推薦。
 - 02 ↔ 01 一鍵交接只在兩邊同源時能用（正式網站）；開發伺服器上會退回檔案。

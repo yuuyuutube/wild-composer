@@ -1,10 +1,11 @@
 /** P1 panels: surprise cards and parallel worlds (drawer), breeding and the journey (center). */
-import { useState } from 'preact/hooks';
-import { TextField } from '@core/ui/controls';
+import { useEffect, useState } from 'preact/hooks';
+import { Switch, TextField } from '@core/ui/controls';
 import { Icon } from '@core/ui/icons';
 import { usePalette } from '../app/palette';
 import { sendTo01 } from '../app/handoff';
-import { WORLDS } from '../blueprint/worlds';
+import { WORLDS, worldById } from '../blueprint/worlds';
+import { describeMix, mixOf, WORLD_PARTS } from '../blueprint/worldmix';
 import { CARDS } from '../blueprint/surprise';
 import { DRAFTS, ENDING_NAMES, IMAGES, JUNCTION_NAMES, journeyLength, sectionLength, type Ending, type Junction } from '../blueprint/journey';
 import { recipeById } from '../blueprint/recipes';
@@ -57,15 +58,17 @@ export function SurpriseSection() {
 // ── drawer: worlds ──
 export function WorldsSection() {
   const s = usePalette();
+  const me = s.me;
+  useEffect(() => { void me.load(); }, []);
   const has = s.regions.some((r) => r.upper.length);
-  const on = s.candidate?.kind === 'world' ? s.ex.world : null;
+  const on = s.candidate?.kind === 'world' && s.candidate.ref !== 'mix' ? s.ex.world : null;
   return (
     <div class="drawer-sec" aria-label="平行世界">
       <h3 class="sec-title"><Icon name="layers" size={18} />平行世界</h3>
       {!has ? <p class="hint-line small">先放一組和聲，再換一個世界聽它</p> : (
         <>
           <div class="worlds" role="radiogroup" aria-label="世界">
-            <button type="button" role="radio" aria-checked={!on} class={`world${!on ? ' is-active' : ''}`} onClick={() => void s.ex.previewWorld(null)}><strong>原本的</strong><small>現在的樣子</small></button>
+            <button type="button" role="radio" aria-checked={!on && !me.mixPreviewing} class={`world${!on && !me.mixPreviewing ? ' is-active' : ''}`} onClick={() => void s.ex.previewWorld(null)}><strong>原本的</strong><small>現在的樣子</small></button>
             {WORLDS.map((w) => (
               <button type="button" role="radio" aria-checked={on === w.id} class={`world${on === w.id ? ' is-active' : ''}`} onClick={() => void s.ex.previewWorld(w.id)} data-world={w.id}>
                 <strong>{w.name}</strong><small>{w.hint}</small>
@@ -73,9 +76,79 @@ export function WorldsSection() {
             ))}
           </div>
           <p class="hint-line small">同樣的和弦和旋律，換音色、彈法、低音和鼓；速度不變。</p>
-          {on && <div class="alc-foot"><button type="button" class="pill pill-solid" onClick={() => s.acceptCandidate()} data-accept-world><Icon name="check" size={16} />住進這個世界</button></div>}
+          {on && <div class="alc-foot">
+            <button type="button" class="pill pill-sm" onClick={() => void me.openMixer(mixOf(on))} data-mix-from={on}><Icon name="sliders" size={14} />拆開來配</button>
+            <button type="button" class="pill pill-solid" onClick={() => s.acceptCandidate()} data-accept-world><Icon name="check" size={16} />住進這個世界</button>
+          </div>}
+          {!me.mixerOpen && !on && <div class="alc-foot"><button type="button" class="pill pill-sm" onClick={() => void me.openMixer()} data-open-mixer><Icon name="sliders" size={14} />自己配一個世界</button></div>}
+          {me.mixerOpen && <WorldMixer />}
+          {me.worlds.length > 0 && <MyWorlds />}
         </>
       )}
+    </div>
+  );
+}
+
+function WorldMixer() {
+  const s = usePalette();
+  const me = s.me;
+  const [naming, setNaming] = useState(false);
+  const any = WORLD_PARTS.some((p) => me.mix[p.id]);
+  return (
+    <div class="wmix" data-mixer aria-label="自己配一個世界">
+      <div class="wmix-head">
+        <strong>自己配</strong>
+        <button type="button" class="ibtn ibtn-sm" aria-label="收起" onClick={() => me.closeMixer()}><Icon name="close" size={16} /></button>
+      </div>
+      {WORLD_PARTS.map((part) => {
+        const cur = me.mix[part.id];
+        const off = me.mixLocal && part.whole;
+        return (
+          <div class={`wmix-row${off ? ' is-off' : ''}`} data-part={part.id}>
+            <span class="wmix-name">{part.name}</span>
+            <button type="button" class={`wmix-pick${cur ? ' is-set' : ''}`} aria-expanded={me.picking === part.id} onClick={() => me.pick(part.id)} disabled={off}>
+              <span>{cur ? worldById(cur)?.name ?? '？' : '原本的'}</span><Icon name={me.picking === part.id ? 'up' : 'down'} size={14} />
+            </button>
+            {me.picking === part.id && (
+              <div class="wmix-chips" role="radiogroup" aria-label={part.name}>
+                <button type="button" role="radio" aria-checked={!cur} class={`pill pill-sm${!cur ? ' is-active' : ''}`} onClick={() => void me.setPart(part.id, null)}>原本的</button>
+                {WORLDS.map((w) => <button type="button" role="radio" aria-checked={cur === w.id} class={`pill pill-sm${cur === w.id ? ' is-active' : ''}`} onClick={() => void me.setPart(part.id, w.id)} data-pick={w.id}>{w.name}</button>)}
+              </div>
+            )}
+          </div>
+        );
+      })}
+      {s.target && <Switch checked={me.mixLocal} onChange={(v) => void me.setLocal(v)} label="只用在選取的格子" hint={me.mixLocal ? '彈法和低音只換選取的格子；兩種聲音和鼓是整首共用的，不會換' : '關著：整首都換'} />}
+      {me.mixPreviewing && s.candidate && <p class="hint-line small" data-mix-reason>{s.candidate.reason}</p>}
+      {naming && <TextField label="給這個世界一個名字" value="" maxLength={30} autoFocus onCommit={async (v) => { if (await me.saveWorld(v)) setNaming(false); }} />}
+      <div class="alc-foot">
+        <button type="button" class="pill pill-sm" disabled={!any || me.mixLocal} onClick={() => setNaming(!naming)} data-save-world><Icon name="heart" size={14} />存成我的世界</button>
+        {me.mixPreviewing && <button type="button" class="pill pill-solid" onClick={() => s.acceptCandidate()} data-accept-mix><Icon name="check" size={16} />採用</button>}
+      </div>
+    </div>
+  );
+}
+
+function MyWorlds() {
+  const s = usePalette();
+  const me = s.me;
+  const [edit, setEdit] = useState<string | null>(null);
+  return (
+    <div class="myworlds" aria-label="我的世界">
+      <h4 class="sub-title">我的世界</h4>
+      {me.worlds.map((w) => (
+        <div class="myworld" data-myworld={w.id}>
+          <div class="myworld-main">
+            {edit === w.id
+              ? <TextField label="世界名稱" value={w.name} maxLength={30} autoFocus onCommit={(v) => { void me.renameWorld(w.id, v || w.name); setEdit(null); }} />
+              : <strong>{w.name}</strong>}
+            <small>{describeMix(w.mix)}</small>
+          </div>
+          <button type="button" class="ibtn ibtn-sm" aria-label={`聽「${w.name}」`} onClick={() => void me.tryWorld(w.id)}><Icon name="play" size={16} /></button>
+          <button type="button" class={`ibtn ibtn-sm${edit === w.id ? ' is-active' : ''}`} aria-label="改名" onClick={() => setEdit(edit === w.id ? null : w.id)}><Icon name="edit" size={16} /></button>
+          <button type="button" class="ibtn ibtn-sm" aria-label={`刪除「${w.name}」`} onClick={() => void me.deleteWorld(w.id)}><Icon name="trash" size={16} /></button>
+        </div>
+      ))}
     </div>
   );
 }

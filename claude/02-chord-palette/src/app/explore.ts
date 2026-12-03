@@ -54,7 +54,7 @@ export class Explore {
   private async previewSurprise() {
     const r = this.surprise?.result;
     if (r?.project) {
-      this.pal.propose({ kind: 'surprise', label: r.card.name, reason: r.card.hint, project: r.project, focus: { start: 0, end: r.project.lengthTicks }, regionIds: r.changed });
+      this.pal.propose({ kind: 'surprise', ref: `card:${r.card.id}`, label: r.card.name, reason: r.card.hint, project: r.project, focus: { start: 0, end: r.project.lengthTicks }, regionIds: r.changed });
       if (!this.pal.playing || this.pal.previewing) await this.pal.loopAll();
     } else this.pal.cancelCandidate(false);
     this.pal.emit();
@@ -65,6 +65,7 @@ export class Explore {
     if (!r?.project) return;
     this.pal.cancelCandidate(false);
     this.pal.commit(takeCell(this.pal.project, r.project, span), `驚喜：${r.card.name}（一格）`);
+    this.pal.me.log('surprise', `${r.card.name}（一格）`, `card:${r.card.id}`);
     this.surprise = null;
   }
   closeSurprise() { if (this.pal.candidate?.kind === 'surprise') this.pal.cancelCandidate(false); this.surprise = null; this.pal.emit(); }
@@ -75,7 +76,7 @@ export class Explore {
     const w = id ? worldById(id) : null;
     if (!w || !harmonyOf(this.pal.project)) { this.pal.cancelCandidate(false); this.pal.emit(); return; }
     const { project, changed } = enterWorld(this.pal.project, w);
-    this.pal.propose({ kind: 'world', label: w.name, reason: `${w.hint}；和弦和旋律都不變`, project, focus: { start: 0, end: project.lengthTicks }, regionIds: changed });
+    this.pal.propose({ kind: 'world', ref: `world:${w.id}`, label: w.name, reason: `${w.hint}；和弦和旋律都不變`, project, focus: { start: 0, end: project.lengthTicks }, regionIds: changed });
     engine.setGroove(w.groove.on, w.groove.preset ? { preset: w.groove.preset } : undefined);
     if (!this.pal.playing || this.pal.previewing) await this.pal.loopAll();
   }

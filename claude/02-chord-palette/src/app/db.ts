@@ -2,17 +2,23 @@
  * 02's own local storage. Database `wild-composer-claude-02` (never opens 01's
  * database or any other one). Stores: works, private swatches and (since 2.1,
  * DB version 2) saved progressions. Upgrading only adds the new store: works
- * and swatches are never cleared or rewritten. Settings in localStorage under
+ * and swatches are never cleared or rewritten. Version 3 (P2) adds `worlds`
+ * (personal worlds) and `dna` (the optional log of accepted actions), again
+ * without touching anything already there. Settings in localStorage under
  * its own key.
  */
 import type { Project } from '@core/domain/types';
 import type { Blueprint } from '../blueprint/blueprint';
+import type { PersonalWorld } from '../blueprint/worldmix';
+import type { DnaEvent } from '../blueprint/dna';
 
 const DB = 'wild-composer-claude-02';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 const WORKS = 'projects';
 const SWATCHES = 'swatches';
 const PROGRESSIONS = 'progressions';
+const WORLDS = 'worlds';
+const DNA = 'dna';
 const SETTINGS = 'wild-composer-claude-02:settings';
 
 export interface WorkRecord {
@@ -55,6 +61,8 @@ function open(): Promise<IDBDatabase> {
       if (!db.objectStoreNames.contains(WORKS)) db.createObjectStore(WORKS, { keyPath: 'key' }).createIndex('updatedAt', 'updatedAt');
       if (!db.objectStoreNames.contains(SWATCHES)) db.createObjectStore(SWATCHES, { keyPath: 'id' });
       if (!db.objectStoreNames.contains(PROGRESSIONS)) db.createObjectStore(PROGRESSIONS, { keyPath: 'id' });
+      if (!db.objectStoreNames.contains(WORLDS)) db.createObjectStore(WORLDS, { keyPath: 'id' });
+      if (!db.objectStoreNames.contains(DNA)) db.createObjectStore(DNA, { keyPath: 'id' });
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error ?? new Error('無法開啟本機儲存'));
@@ -142,6 +150,20 @@ export async function deleteProgression(id: string): Promise<void> {
   await tx(PROGRESSIONS, 'readwrite', (s) => s.delete(id));
 }
 
+export async function listPersonalWorlds(): Promise<PersonalWorld[]> {
+  const all = await tx<PersonalWorld[]>(WORLDS, 'readonly', (s) => s.getAll());
+  return all.sort((a, b) => b.updatedAt - a.updatedAt);
+}
+export async function savePersonalWorld(w: PersonalWorld): Promise<void> { await tx(WORLDS, 'readwrite', (s) => s.put(w)); }
+export async function deletePersonalWorld(id: string): Promise<void> { await tx(WORLDS, 'readwrite', (s) => s.delete(id)); }
+
+export async function listDnaEvents(): Promise<DnaEvent[]> {
+  const all = await tx<DnaEvent[]>(DNA, 'readonly', (s) => s.getAll());
+  return all.sort((a, b) => a.at - b.at);
+}
+export async function addDnaEvent(e: DnaEvent): Promise<void> { await tx(DNA, 'readwrite', (s) => s.put(e)); }
+export async function clearDnaEvents(): Promise<void> { await tx(DNA, 'readwrite', (s) => s.clear()); }
+
 export interface Settings {
   lastWorkKey?: string;
   master?: number;
@@ -154,6 +176,8 @@ export interface Settings {
   fixedCompare?: boolean;
   /** Left panel: swatches, recipes or the collection. */
   libTab?: 'chips' | 'recipes' | 'mine';
+  /** P2: keep a local log of accepted actions for 和聲基因 (off = nothing is recorded). */
+  dnaLog?: boolean;
   /** Resumable wizard sessions, per work. */
   wizardSessions?: Record<string, { entry: string; index: number; page: number; seed: number; at: number }>;
 }

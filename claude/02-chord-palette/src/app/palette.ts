@@ -33,6 +33,7 @@ import type { PerfId } from '@core/harmony/performance';
 import * as db from './db';
 import { Blueprints } from './blueprints';
 import { Explore } from './explore';
+import { Personal } from './personal';
 import * as wiz from '../wizard/session';
 import type { WizOption } from '../wizard/flow';
 import {
@@ -63,6 +64,8 @@ export interface Candidate {
   regionIds: string[];
   /** For "place onto an occupied span": the user can switch between replace and insert. */
   overlap?: { mode: Overlap; region: HarmonyRegion; insertOk: boolean };
+  /** What it came from, for the optional 和聲基因 log (`recipe:<id>`, `world:<id>`, `card:<id>`, `mix`). */
+  ref?: string;
 }
 
 export interface Suggestions {
@@ -247,6 +250,7 @@ class Palette {
     this.sel = null; this.slot = null; this.candidate = null; this.suggestions = null; this.sketch = null; this.mix = null; this.wizard = null;
     this.bp?.reset();
     this.ex?.reset();
+    this.me?.reset();
     this.cursorTick = 0;
     this.applyGroove();
     this.updateSettings({ lastWorkKey: key });
@@ -525,6 +529,7 @@ class Palette {
     this.stopAll();
     this.candidate = null;
     this.commit(next, c.kind === 'sketch' ? `採用底稿` : `採用${c.label}`);
+    this.me.log(c.kind, c.label, c.ref);
     if (c.kind === 'world') { this.applyGroove(); this.ex.world = null; }
     if (c.kind === 'surprise') this.ex.surprise = null;
     if (c.regionIds.length === 1) { this.sel = c.regionIds[0]; this.slot = null; }
@@ -697,6 +702,7 @@ class Palette {
   // ── Phase 2.1: recipes, draw, alchemy, collection (see blueprints.ts) ──
   bp: Blueprints = new Blueprints(this);
   ex: Explore = new Explore(this);
+  me: Personal = new Personal(this);
   /** Make a candidate from outside (blueprint tools); the work is not changed. */
   propose(c: Omit<Candidate, 'base'>) { this.candidate = { ...c, base: this.project }; this.emit(); }
   get previewSource(): Project { return this.candidate && !this.stale ? this.candidate.project : this.project; }

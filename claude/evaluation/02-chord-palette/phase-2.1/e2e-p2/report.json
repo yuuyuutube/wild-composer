@@ -1,0 +1,71 @@
+{
+  "when": "2026-12-03T15:34:18.783Z",
+  "results": [
+    {
+      "id": "P2-6",
+      "name": "a version-2 database opens as version 3: works, private swatches and saved progressions are all kept; the two new stores start empty",
+      "ok": true,
+      "detail": "{\"version\":3,\"stores\":[\"dna\",\"progressions\",\"projects\",\"swatches\",\"worlds\"],\"saved\":[\"深夜散步\"],\"privates\":1,\"worlds\":0,\"works\":1}"
+    },
+    {
+      "id": "P2-1",
+      "name": "world mixer: 和聲的聲音 from one world, 彈法 from another, 鼓 from a third; previewed as a looping candidate without touching the work; 採用 keeps every chord and the melody; one 復原 returns",
+      "ok": true,
+      "detail": "{\"label\":\"和聲的聲音：夢境深處・彈法：深夜酒吧・鼓：奇怪的舞會\",\"after\":{\"world\":{\"id\":\"mix\",\"version\":1,\"mix\":{\"sound\":\"dream\",\"bassSound\":null,\"playing\":\"bar\",\"bassline\":null,\"drums\":\"odd\"}},\"perfs\":[\"swing\"],\"groove\":true,\"cand\":false}}"
+    },
+    {
+      "id": "P2-2",
+      "name": "only the selected strip: 彈法 changes in that strip alone; the harmony sound stays and the preview says why (整首共用)",
+      "ok": true,
+      "detail": "{\"ids\":[\"hr-ehm6psowyu\"],\"sel\":\"hr-ehm6psowyu\",\"reason\":\"只換選取範圍裡的 1 格；和聲的聲音、鼓是整首共用的，只套在選取的格子時不會換\",\"others\":true,\"mine\":\"cut\",\"soundSame\":true,\"soundOff\":true}"
+    },
+    {
+      "id": "P2-3",
+      "name": "存成我的世界 → it survives a reload, plays as a preview, can be renamed, and is deleted only after a confirm",
+      "ok": true,
+      "detail": "{\"saved1\":1,\"listed\":\"雨天的爵士\\n和聲的聲音：深夜酒吧・低音怎麼走：夢境深處\",\"tried\":{\"ref\":\"mix\",\"mix\":{\"sound\":\"bar\",\"bassSound\":null,\"playing\":null,\"bassline\":\"dream\",\"drums\":null}},\"renamed\":\"雨天\",\"gone\":0}"
+    },
+    {
+      "id": "P2-4a",
+      "name": "和聲基因 counts only what was kept (2 saved, the works, accepted actions), every number shows its denominator, sections below the minimum say 還在探索, no percentages",
+      "ok": true,
+      "detail": "{\"counts\":{\"saved\":2,\"works\":1,\"events\":2},\"quality\":{\"total\":16,\"enough\":true,\"sum\":16},\"exploring\":6,\"meta\":\"2 組收藏・1 首作品・2 次採用・2026-12-03\",\"rowsText\":[\"7 / 16\",\"5 / 16\",\"2 / 16\"],\"pct\":false}"
+    },
+    {
+      "id": "P2-4b",
+      "name": "the log is optional: switched off, an accepted world is not recorded; switched on, only 採用 is recorded (a preview that is cancelled is not)",
+      "ok": true,
+      "detail": "{\"ev0\":2,\"evOff\":2,\"evOn\":3,\"lastEv\":{\"id\":\"dna-wwddptf4911\",\"at\":1796312053449,\"kind\":\"world\",\"label\":\"深夜酒吧\",\"ref\":\"world:bar\"}}"
+    },
+    {
+      "id": "P2-4c",
+      "name": "匯出 gives a readable JSON (counts + the log, nothing else); 清除採用紀錄 asks first, empties only the log, the collection is untouched",
+      "ok": true,
+      "detail": "{\"name\":\"harmony-dna.json\",\"events\":3,\"evCleared\":0,\"keptAfterClear\":{\"saved\":2,\"events\":0}}"
+    },
+    {
+      "id": "P2-5",
+      "name": "跳出舒適圈: three recipes from three different styles; 換三張 gives another three; a card plays; 用這組 closes the DNA and asks how to put it in (nothing is written yet); 完全隨機 draws from everything",
+      "ok": true,
+      "detail": "{\"z1\":[\"P99\",\"P65\",\"P80\"],\"styles\":[\"electronic\",\"rnb\",\"rock\"],\"z2\":[\"P105\",\"P33\",\"P69\"],\"zp\":true,\"zu\":{\"dna\":false,\"ask\":true,\"same\":true}}"
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors (desktop)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "P2-7",
+      "name": "phone: the mixer and the DNA work by tapping; choosers ≥ 36 px tall; no sideways scroll",
+      "ok": true,
+      "detail": "{\"phone1\":{\"cand\":\"mix\",\"w\":390},\"phone2\":{\"w\":390,\"dw\":358,\"inner\":true},\"pick\":38,\"accept\":38}"
+    },
+    {
+      "id": "RUN",
+      "name": "no console errors (phone)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

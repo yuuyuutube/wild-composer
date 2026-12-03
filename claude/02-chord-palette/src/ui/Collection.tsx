@@ -37,6 +37,7 @@ export function Collection() {
       <div class="opt-row opt-wrap coll-backup">
         <button type="button" class="pill pill-sm" disabled={!b.saved.length} onClick={() => { const f = b.exportCollection(); download(f.name, f.blob); }}><Icon name="download" size={14} />備份全部收藏</button>
         <button type="button" class="pill pill-sm" onClick={() => file.current?.click()}><Icon name="upload" size={14} />從備份放回</button>
+        <button type="button" class="pill pill-sm" onClick={() => void s.me.openDna()} data-open-dna><Icon name="chords" size={14} />我的和聲基因</button>
         <input ref={file} type="file" accept=".json,application/json" class="sr-only" tabIndex={-1} aria-hidden="true"
           onChange={async (e) => {
             const el = e.currentTarget as HTMLInputElement; const f0 = el.files?.[0]; el.value = '';

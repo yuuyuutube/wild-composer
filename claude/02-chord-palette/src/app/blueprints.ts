@@ -19,6 +19,9 @@ import { addVersion, harmonyOnly, melodyNotes, regionsOf, versionsOf } from './o
 import * as db from './db';
 import type { Palette } from './palette';
 
+/** For the 和聲基因 log: which library recipe a blueprint came from. */
+const bpRef = (bp: Blueprint) => (bp.source.kind === 'recipe' && bp.source.id ? `recipe:${bp.source.id}` : undefined);
+
 export interface LibFilter { style: Style | null; mood: Mood | null; length: 'short' | 'long' | null; tension: 1 | 2 | 3 | null; fav: boolean; q: string }
 export const EMPTY_FILTER: LibFilter = { style: null, mood: null, length: null, tension: null, fav: false, q: '' };
 
@@ -129,7 +132,7 @@ export class Blueprints {
     if (res.error) { this.pal.say(res.error, 'warn'); return; }
     const bars = p.lengthTicks / TICKS_PER_BAR;
     const reason = res.repeats > 1 ? `重複 ${res.repeats} 次填滿 ${bars} 小節${res.cut ? '（最後一次只放一部分）' : ''}` : res.cut ? `只放前 ${bars} 小節` : '旋律不變';
-    this.pal.propose({ kind: 'recipe', label, reason: res.skipped ? `${reason}；鎖住的 ${res.skipped} 格不動` : reason, project: res.project, focus: { start: 0, end: p.lengthTicks }, regionIds: res.regionIds });
+    this.pal.propose({ kind: 'recipe', ref: bpRef(bp), label, reason: res.skipped ? `${reason}；鎖住的 ${res.skipped} 格不動` : reason, project: res.project, focus: { start: 0, end: p.lengthTicks }, regionIds: res.regionIds });
     await this.pal.loopAll();
   }
 
@@ -147,6 +150,7 @@ export class Blueprints {
       const named = p.title.startsWith('未命名') ? { ...res.project, title: label } : res.project;
       this.pal.cancelCandidate(false);
       this.pal.commit(named, `套用「${label}」`);
+      this.pal.me.log('recipe', label, bpRef(bp));
       this.pal.say(`「${label}」放好了：${bp.lengthTicks / TICKS_PER_BAR} 小節，每一格都可以改`, 'info');
       await this.pal.loopAll();
       return;
@@ -178,7 +182,7 @@ export class Blueprints {
       res = applyBlueprint(withV, a.bp, { at: 0, fill: p.lengthTicks, timbres });
       if (!res.error) {
         const v = versionsOf(res.project)!;
-        this.pal.propose({ kind: 'recipe', label: a.label, reason: `新的版本 ${v.list[v.active].name}；原本的和聲留在版本 ${v.list[0].name}，旋律不變`, project: res.project, focus: { start: 0, end: p.lengthTicks }, regionIds: res.regionIds });
+        this.pal.propose({ kind: 'recipe', ref: bpRef(a.bp), label: a.label, reason: `新的版本 ${v.list[v.active].name}；原本的和聲留在版本 ${v.list[0].name}，旋律不變`, project: res.project, focus: { start: 0, end: p.lengthTicks }, regionIds: res.regionIds });
         await this.pal.loopAll();
         return;
       }
@@ -195,7 +199,7 @@ export class Blueprints {
     }
     if (res.error) { this.pal.say(res.error, 'warn'); return; }
     const why = how === 'replace' ? (res.repeats > 1 ? `整段換掉，重複 ${res.repeats} 次` : '整段換掉，旋律不變') : how === 'append' ? ((res as { note?: string }).note ?? '接在最後一格後面') : '只放進選取的範圍';
-    this.pal.propose({ kind: 'recipe', label: a.label, reason: res.skipped ? `${why}；鎖住的 ${res.skipped} 格不動` : why, project: res.project, focus: { start: 0, end: res.project.lengthTicks }, regionIds: res.regionIds });
+    this.pal.propose({ kind: 'recipe', ref: bpRef(a.bp), label: a.label, reason: res.skipped ? `${why}；鎖住的 ${res.skipped} 格不動` : why, project: res.project, focus: { start: 0, end: res.project.lengthTicks }, regionIds: res.regionIds });
     await this.pal.loopAll();
   }
   cancelAsk() { this.ask = null; this.pal.emit(); }

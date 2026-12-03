@@ -19,7 +19,7 @@ import { RECIPES, type Mood, type Recipe } from './recipes';
 import { prefs } from '@core/library/prefs';
 
 /** The user's own marks: hidden or disliked recipes are never drawn (Curator Mode). */
-const allowed = (r: Recipe) => { const p = prefs(); const k = `recipe:${r.id}`; return !p.hidden.includes(k) && p.rating[k] !== 'dislike'; };
+export const recipeAllowed = (r: Recipe) => { const p = prefs(); const k = `recipe:${r.id}`; return !p.hidden.includes(k) && p.rating[k] !== 'dislike'; };
 
 export type DrawMode = 'random' | 'feeling' | 'melody' | 'continue';
 export type Tendency = 'fit' | 'contrast' | 'surprise';
@@ -75,13 +75,13 @@ function shuffle<T>(a: T[], seed: number): T[] {
 }
 
 export function drawRandom(i: DrawInput): DrawCard[] {
-  const pool = (i.pool ?? RECIPES).filter((r) => allowed(r) && !(i.exclude ?? []).includes(r.id));
+  const pool = (i.pool ?? RECIPES).filter((r) => recipeAllowed(r) && !(i.exclude ?? []).includes(r.id));
   return diversify(shuffle(pool, i.seed), i.count ?? 3, i.seed).map((r) => ({ key: key(r.id, 0), recipeId: r.id, transpose: 0, reason: '' }));
 }
 
 export function drawFeeling(i: DrawInput): DrawCard[] {
   const moods = i.moods ?? [];
-  const pool = (i.pool ?? RECIPES).filter((r) => allowed(r) && !(i.exclude ?? []).includes(r.id));
+  const pool = (i.pool ?? RECIPES).filter((r) => recipeAllowed(r) && !(i.exclude ?? []).includes(r.id));
   const rng = makeRng(i.seed ^ 0xfee1);
   const scored = pool.map((r) => ({ r, s: r.moods.filter((m) => moods.includes(m)).length + rng.next() * 0.9 })).filter((x) => !moods.length || x.s >= 1);
   scored.sort((a, b) => b.s - a.s);
@@ -134,7 +134,7 @@ export function fitScore(m: MelodyFacts, r: Recipe, t: number): { fit: number; c
 export function drawForMelody(p: Project, i: DrawInput): { cards: DrawCard[]; note?: string } {
   const m = melodyFacts(p);
   if (!m.notes.length) return { cards: drawRandom(i), note: m.micro ? '旋律裡大多是半音之間的音，沒辦法判斷搭配，先隨便抽三張' : '還沒有旋律，先隨便抽三張' };
-  const pool = (i.pool ?? RECIPES).filter((r) => allowed(r) && !(i.exclude ?? []).includes(r.id));
+  const pool = (i.pool ?? RECIPES).filter((r) => recipeAllowed(r) && !(i.exclude ?? []).includes(r.id));
   const rng = makeRng(i.seed ^ 0x3e1);
   const scored = pool.map((r) => {
     let best = { t: 0, fit: -1, clash: 1 };
@@ -177,7 +177,7 @@ export function drawContinue(p: Project, i: DrawInput): { cards: DrawCard[]; not
   if (!last) return { cards: drawRandom(i), note: '還沒有和聲，先隨便抽三張' };
   const lastPcs = new Set([...last.upper, ...(last.bass === null ? [] : [last.bass])].map(m12));
   const lastRoot = m12(last.root);
-  const pool = (i.pool ?? RECIPES).filter((r) => allowed(r) && !(i.exclude ?? []).includes(r.id));
+  const pool = (i.pool ?? RECIPES).filter((r) => recipeAllowed(r) && !(i.exclude ?? []).includes(r.id));
   const rng = makeRng(i.seed ^ 0xc0e);
   const scored = pool.map((r) => {
     let best = { t: 0, v: -Infinity, common: 0 };

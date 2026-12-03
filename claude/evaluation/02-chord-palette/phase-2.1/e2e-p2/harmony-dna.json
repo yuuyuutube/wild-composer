@@ -1,0 +1,256 @@
+{
+  "format": "claude.wild-composer.harmony-dna",
+  "version": 1,
+  "savedAt": "2026-12-03T15:34:13.685Z",
+  "report": {
+    "sections": [
+      {
+        "id": "quality",
+        "title": "最常出現的和弦顏色",
+        "scope": "16 個和弦，來自 2 組收藏和 1 首作品",
+        "total": 16,
+        "rows": [
+          {
+            "key": "q:",
+            "label": "晨光",
+            "theory": "大三和弦",
+            "count": 7
+          },
+          {
+            "key": "q:m",
+            "label": "雨滴",
+            "theory": "m",
+            "count": 5
+          },
+          {
+            "key": "q:7",
+            "label": "問號",
+            "theory": "7",
+            "count": 2
+          },
+          {
+            "key": "q:m7",
+            "label": "未寄出的信",
+            "theory": "m7",
+            "count": 1
+          },
+          {
+            "key": "q:maj7",
+            "label": "舊照片",
+            "theory": "maj7",
+            "count": 1
+          }
+        ],
+        "enough": true
+      },
+      {
+        "id": "extension",
+        "title": "有沒有加延伸音（更多層的顏色）",
+        "scope": "16 個和弦，來自 2 組收藏和 1 首作品",
+        "total": 16,
+        "rows": [
+          {
+            "key": "plain",
+            "label": "沒有延伸音",
+            "count": 16
+          }
+        ],
+        "enough": true
+      },
+      {
+        "id": "bass",
+        "title": "低音怎麼移動",
+        "scope": "13 次換和弦，來自 2 組收藏和 1 首作品",
+        "total": 13,
+        "rows": [
+          {
+            "key": "down-step",
+            "label": "一步一步往下",
+            "count": 7
+          },
+          {
+            "key": "fourth-fifth",
+            "label": "跳四度或五度（最常見的「往前走」）",
+            "count": 3
+          },
+          {
+            "key": "leap",
+            "label": "其他的跳躍",
+            "count": 2
+          },
+          {
+            "key": "up-step",
+            "label": "一步一步往上",
+            "count": 1
+          }
+        ],
+        "enough": true
+      },
+      {
+        "id": "ending",
+        "title": "收藏的結尾",
+        "scope": "2 組收藏（兩個和弦以上）",
+        "total": 2,
+        "rows": [
+          {
+            "key": "away",
+            "label": "停在別的地方（沒有回到開頭）",
+            "count": 2
+          }
+        ],
+        "enough": false
+      },
+      {
+        "id": "family",
+        "title": "喜歡的配方風格",
+        "scope": "3 次（收藏的配方＋採用的配方）",
+        "total": 3,
+        "rows": [
+          {
+            "key": "jpop",
+            "label": "日系",
+            "count": 1
+          },
+          {
+            "key": "citypop",
+            "label": "城市流行",
+            "count": 1
+          },
+          {
+            "key": "pop",
+            "label": "流行",
+            "count": 1
+          }
+        ],
+        "enough": false
+      },
+      {
+        "id": "perf",
+        "title": "常用的彈法",
+        "scope": "16 個和弦，來自 2 組收藏和 1 首作品",
+        "total": 16,
+        "rows": [
+          {
+            "key": "rain",
+            "label": "雨落",
+            "count": 8
+          },
+          {
+            "key": "swing",
+            "label": "搖擺",
+            "count": 8
+          }
+        ],
+        "enough": true
+      },
+      {
+        "id": "world",
+        "title": "作品住在哪個世界",
+        "scope": "1 首有選世界的作品（共 1 首作品）",
+        "total": 1,
+        "rows": [
+          {
+            "key": "bar",
+            "label": "深夜酒吧",
+            "count": 1
+          }
+        ],
+        "enough": false
+      },
+      {
+        "id": "origin",
+        "title": "收藏從哪裡來",
+        "scope": "2 組收藏",
+        "total": 2,
+        "rows": [
+          {
+            "key": "recipe",
+            "label": "配方",
+            "count": 2
+          }
+        ],
+        "enough": false
+      },
+      {
+        "id": "actions",
+        "title": "採用過的操作",
+        "scope": "3 次採用（只算按了「採用」的，試聽不算）",
+        "total": 3,
+        "rows": [
+          {
+            "key": "world",
+            "label": "平行世界",
+            "count": 2
+          },
+          {
+            "key": "recipe",
+            "label": "用了一組配方",
+            "count": 1
+          }
+        ],
+        "enough": false
+      },
+      {
+        "id": "tags",
+        "title": "你自己貼的標籤",
+        "scope": "4 個標籤，來自 2 組收藏（情緒只看你寫的字，不從音符猜）",
+        "total": 4,
+        "rows": [
+          {
+            "key": "t:city",
+            "label": "city",
+            "count": 1
+          },
+          {
+            "key": "t:danger",
+            "label": "danger",
+            "count": 1
+          },
+          {
+            "key": "t:room",
+            "label": "room",
+            "count": 1
+          },
+          {
+            "key": "t:summer",
+            "label": "summer",
+            "count": 1
+          }
+        ],
+        "enough": false
+      }
+    ],
+    "range": {
+      "from": 1796312019490,
+      "to": 1796312053449
+    },
+    "counts": {
+      "saved": 2,
+      "works": 1,
+      "events": 3
+    }
+  },
+  "events": [
+    {
+      "id": "dna-ehm6psowyx",
+      "at": 1796312019490,
+      "kind": "recipe",
+      "label": "青春的陰影",
+      "ref": "recipe:P08"
+    },
+    {
+      "id": "dna-ehm6pspno16",
+      "at": 1796312020452,
+      "kind": "world",
+      "label": "和聲的聲音：夢境深處・彈法：深夜酒吧・鼓：奇怪的舞會",
+      "ref": "mix"
+    },
+    {
+      "id": "dna-wwddptf4911",
+      "at": 1796312053449,
+      "kind": "world",
+      "label": "深夜酒吧",
+      "ref": "world:bar"
+    }
+  ]
+}

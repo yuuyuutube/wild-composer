@@ -1,3 +1,4 @@
+import { DnaDialog } from './Dna';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { IconButton, TextField } from '@core/ui/controls';
 import { Icon } from '@core/ui/icons';
@@ -105,6 +106,7 @@ export function App() {
       <WizardStart open={dlg === 'wizard'} onClose={() => setDlg(null)} onImport={() => setDlg('import')} />
       <Curator open={dlg === 'curator'} onClose={() => setDlg(null)} shelves={() => curatorShelves02(palette)} host={{ baseMaster: palette.settings.master ?? 0.7, stopApp: () => palette.stop(), restoreGroove: () => palette.restoreGroove() }} />
       <ApplyAskDialog />
+      <DnaDialog />
       <ConfirmDialog />
       {s.notice && <Toast key={s.notice.id} text={s.notice.text} kind={s.notice.kind} />}
       {s.audio === 'error' && <div class="toast is-error" role="alert">這個瀏覽器無法發出聲音</div>}
