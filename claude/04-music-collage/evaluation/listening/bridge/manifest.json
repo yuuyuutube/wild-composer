@@ -1,0 +1,252 @@
+{
+  "set": "bridge",
+  "entries": [
+    {
+      "name": "bridge-direct",
+      "info": {
+        "title": "bridge",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 7,
+        "seconds": 16.8,
+        "sections": [
+          "開場（3 小節）",
+          "出發（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 52,
+        "drumHits": 0
+      },
+      "operations": [
+        "共同素材 A（縮成 3 小節，停在 Fmaj7）→ 共同素材 A″（從 Cmaj7 開始）",
+        "接縫：直接接上（原本的樣子）"
+      ],
+      "files": {
+        "wmf": [
+          "bridge/bridge-direct.wild.json"
+        ],
+        "wav": "bridge/bridge-direct.wav"
+      },
+      "renderMs": 480,
+      "wmfNotes": [
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 2.63,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 17.45,
+        "peak": 0.3141,
+        "rms": 0.07389,
+        "peakDb": -10.06,
+        "rmsDb": -22.63,
+        "longestSilenceS": 0.05
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 17.45,
+        "peak": 0.4251,
+        "rms": 0.1,
+        "peakDb": -7.43,
+        "rmsDb": -20,
+        "longestSilenceS": 0.05
+      },
+      "loudnessMatched": true
+    },
+    {
+      "name": "bridge-dominant",
+      "info": {
+        "title": "bridge",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 7,
+        "seconds": 16.8,
+        "sections": [
+          "開場（3 小節）",
+          "出發（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [
+          "bridge/2 拍"
+        ],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 57,
+        "drumHits": 0
+      },
+      "operations": [
+        "共同素材 A（縮成 3 小節，停在 Fmaj7）→ 共同素材 A″（從 Cmaj7 開始）",
+        "接縫：和聲橋梁 G7，接縫前 2 拍；和聲與低音只在這 2 拍換成橋梁和弦，旋律與兩段原本的片段不變"
+      ],
+      "files": {
+        "wmf": [
+          "bridge/bridge-dominant.wild.json"
+        ],
+        "wav": "bridge/bridge-dominant.wav"
+      },
+      "renderMs": 479,
+      "wmfNotes": [
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 2.54,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 17.45,
+        "peak": 0.3141,
+        "rms": 0.07468,
+        "peakDb": -10.06,
+        "rmsDb": -22.54,
+        "longestSilenceS": 0.05
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 17.45,
+        "peak": 0.4206,
+        "rms": 0.1,
+        "peakDb": -7.52,
+        "rmsDb": -20,
+        "longestSilenceS": 0.05
+      },
+      "loudnessMatched": true
+    },
+    {
+      "name": "bridge-chromatic",
+      "info": {
+        "title": "bridge",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 7,
+        "seconds": 16.8,
+        "sections": [
+          "開場（3 小節）",
+          "出發（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [
+          "bridge/2 拍"
+        ],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 57,
+        "drumHits": 0
+      },
+      "operations": [
+        "共同素材 A（縮成 3 小節，停在 Fmaj7）→ 共同素材 A″（從 Cmaj7 開始）",
+        "接縫：和聲橋梁 Db7，接縫前 2 拍；和聲與低音只在這 2 拍換成橋梁和弦，旋律與兩段原本的片段不變"
+      ],
+      "files": {
+        "wmf": [
+          "bridge/bridge-chromatic.wild.json"
+        ],
+        "wav": "bridge/bridge-chromatic.wav"
+      },
+      "renderMs": 483,
+      "wmfNotes": [
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 2.54,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 17.45,
+        "peak": 0.3141,
+        "rms": 0.07468,
+        "peakDb": -10.06,
+        "rmsDb": -22.54,
+        "longestSilenceS": 0.05
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 17.45,
+        "peak": 0.4206,
+        "rms": 0.1,
+        "peakDb": -7.52,
+        "rmsDb": -20,
+        "longestSilenceS": 0.05
+      },
+      "loudnessMatched": true
+    },
+    {
+      "name": "bridge-sus",
+      "info": {
+        "title": "bridge",
+        "bpm": 100,
+        "meter": "4/4",
+        "ppq": 960,
+        "bars": 7,
+        "seconds": 16.8,
+        "sections": [
+          "開場（3 小節）",
+          "出發（4 小節）"
+        ],
+        "voices": [
+          "melody",
+          "harmony",
+          "bass"
+        ],
+        "drums": false,
+        "transitions": [
+          "bridge/2 拍"
+        ],
+        "tail": "natural",
+        "timbre": "portable（可攜音色，跨軌比較基準）",
+        "pitchedNotes": 57,
+        "drumHits": 0
+      },
+      "operations": [
+        "共同素材 A（縮成 3 小節，停在 Fmaj7）→ 共同素材 A″（從 Cmaj7 開始）",
+        "接縫：和聲橋梁 G7sus4，接縫前 2 拍；和聲與低音只在這 2 拍換成橋梁和弦，旋律與兩段原本的片段不變"
+      ],
+      "files": {
+        "wmf": [
+          "bridge/bridge-sus.wild.json"
+        ],
+        "wav": "bridge/bridge-sus.wav"
+      },
+      "renderMs": 482,
+      "wmfNotes": [
+        "房間殘響、淡出曲線、段落與轉場的結構只存在 04 的完整備份裡"
+      ],
+      "gainDb": 2.53,
+      "render": {
+        "sampleRate": 44100,
+        "seconds": 17.45,
+        "peak": 0.3141,
+        "rms": 0.07476,
+        "peakDb": -10.06,
+        "rmsDb": -22.53,
+        "longestSilenceS": 0.05
+      },
+      "delivered": {
+        "sampleRate": 44100,
+        "seconds": 17.45,
+        "peak": 0.4201,
+        "rms": 0.1,
+        "peakDb": -7.53,
+        "rmsDb": -20,
+        "longestSilenceS": 0.05
+      },
+      "loudnessMatched": true
+    }
+  ],
+  "note": "同一個接縫：直接接上，以及三種和聲橋梁（屬七、高半音滑入、掛留）。只是建議，沒有「最好」的分數。"
+}

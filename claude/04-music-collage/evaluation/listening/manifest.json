@@ -1,7 +1,7 @@
 {
   "track": "claude",
   "tool": "04 MUSIC COLLAGE LITE",
-  "made": "2026-12-03T02:20:24.159Z",
+  "made": "2026-12-03T14:37:57.998Z",
   "how": "scripts/listening-pack.mjs on the built 01 / 02 / 04 (one origin, as deployed)",
   "listened": false,
   "note": "Objective render and data checks only. Comparison sets are loudness-matched (equal RMS, −1 dBFS peak ceiling); the gain for each file is recorded.",
@@ -184,6 +184,35 @@
           ],
           "midi": "long-form/long-form-75.mid",
           "wav": "long-form/long-form-75.wav"
+        }
+      ]
+    },
+    {
+      "set": "bridge",
+      "files": [
+        {
+          "wmf": [
+            "bridge/bridge-direct.wild.json"
+          ],
+          "wav": "bridge/bridge-direct.wav"
+        },
+        {
+          "wmf": [
+            "bridge/bridge-dominant.wild.json"
+          ],
+          "wav": "bridge/bridge-dominant.wav"
+        },
+        {
+          "wmf": [
+            "bridge/bridge-chromatic.wild.json"
+          ],
+          "wav": "bridge/bridge-chromatic.wav"
+        },
+        {
+          "wmf": [
+            "bridge/bridge-sus.wild.json"
+          ],
+          "wav": "bridge/bridge-sus.wav"
         }
       ]
     }
