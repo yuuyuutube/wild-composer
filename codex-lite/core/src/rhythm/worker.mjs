@@ -1,0 +1,1 @@
+import {renderRhythm} from './render.mjs';self.onmessage=({data})=>{try{const out=renderRhythm(data.project,data.options);self.postMessage(out,[out.samples.buffer]);}catch(e){self.postMessage({error:e.message});}};

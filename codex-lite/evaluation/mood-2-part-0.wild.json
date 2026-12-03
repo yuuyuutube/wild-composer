@@ -1,0 +1,367 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "harmony-mx7ri213-105-ensemble",
+  "title": "無重力",
+  "ppq": 960,
+  "tempoBpm": 80,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "lite-h-606375527-2-0-upper",
+      "name": "無重力 · 1・上方",
+      "patchId": "lite-h-606375527-2-0-upper-patch",
+      "gain": 0.24,
+      "extensions": {
+        "codex.harmony": {
+          "role": "upper",
+          "regionId": "lite-h-606375527-2-0"
+        }
+      }
+    },
+    {
+      "id": "lite-h-606375527-2-0-bass",
+      "name": "無重力 · 1・底色",
+      "patchId": "lite-h-606375527-2-0-bass-patch",
+      "gain": 0.17,
+      "extensions": {
+        "codex.harmony": {
+          "role": "bass",
+          "regionId": "lite-h-606375527-2-0"
+        }
+      }
+    },
+    {
+      "id": "lite-h-606375527-2-1-upper",
+      "name": "無重力 · 2・上方",
+      "patchId": "lite-h-606375527-2-1-upper-patch",
+      "gain": 0.24,
+      "extensions": {
+        "codex.harmony": {
+          "role": "upper",
+          "regionId": "lite-h-606375527-2-1"
+        }
+      }
+    },
+    {
+      "id": "lite-h-606375527-2-1-bass",
+      "name": "無重力 · 2・底色",
+      "patchId": "lite-h-606375527-2-1-bass-patch",
+      "gain": 0.17,
+      "extensions": {
+        "codex.harmony": {
+          "role": "bass",
+          "regionId": "lite-h-606375527-2-1"
+        }
+      }
+    }
+  ],
+  "patches": [
+    {
+      "id": "lite-h-606375527-2-0-upper-patch",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.65,
+        "sustain": 0.25,
+        "releaseSec": 0.38,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "柔軟、有彈性的琴鍵"
+        }
+      }
+    },
+    {
+      "id": "lite-h-606375527-2-0-bass-patch",
+      "name": "低語",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 0.998,
+            "amplitude": 0.29
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.13
+          }
+        ],
+        "attackSec": 0.08,
+        "decaySec": 0.3,
+        "sustain": 0.65,
+        "releaseSec": 0.4,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "貼近耳邊的細顫"
+        }
+      }
+    },
+    {
+      "id": "lite-h-606375527-2-1-upper-patch",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.65,
+        "sustain": 0.25,
+        "releaseSec": 0.38,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "柔軟、有彈性的琴鍵"
+        }
+      }
+    },
+    {
+      "id": "lite-h-606375527-2-1-bass-patch",
+      "name": "低語",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.48
+          },
+          {
+            "ratio": 0.998,
+            "amplitude": 0.29
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.13
+          }
+        ],
+        "attackSec": 0.08,
+        "decaySec": 0.3,
+        "sustain": 0.65,
+        "releaseSec": 0.4,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "貼近耳邊的細顫"
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "lite-h-606375527-2-0-n0",
+      "startTick": 0,
+      "durationTicks": 6298,
+      "pitch": 60,
+      "velocity": 0.26959435982230784,
+      "trackId": "lite-h-606375527-2-0-upper"
+    },
+    {
+      "id": "lite-h-606375527-2-0-n1",
+      "startTick": 0,
+      "durationTicks": 6298,
+      "pitch": 62,
+      "velocity": 0.2747568050103946,
+      "trackId": "lite-h-606375527-2-0-upper"
+    },
+    {
+      "id": "lite-h-606375527-2-0-n2",
+      "startTick": 0,
+      "durationTicks": 6298,
+      "pitch": 64,
+      "velocity": 0.27991925019848135,
+      "trackId": "lite-h-606375527-2-0-upper"
+    },
+    {
+      "id": "lite-h-606375527-2-0-n3",
+      "startTick": 0,
+      "durationTicks": 6298,
+      "pitch": 65,
+      "velocity": 0.28508169538656813,
+      "trackId": "lite-h-606375527-2-0-upper"
+    },
+    {
+      "id": "lite-h-606375527-2-0-n4",
+      "startTick": 0,
+      "durationTicks": 6298,
+      "pitch": 67,
+      "velocity": 0.26959435982230784,
+      "trackId": "lite-h-606375527-2-0-upper"
+    },
+    {
+      "id": "lite-h-606375527-2-0-n5",
+      "startTick": 0,
+      "durationTicks": 6298,
+      "pitch": 69,
+      "velocity": 0.2747568050103946,
+      "trackId": "lite-h-606375527-2-0-upper"
+    },
+    {
+      "id": "lite-h-606375527-2-0-n6",
+      "startTick": 0,
+      "durationTicks": 6912,
+      "pitch": 38,
+      "velocity": 0.30862891688550503,
+      "trackId": "lite-h-606375527-2-0-bass"
+    },
+    {
+      "id": "lite-h-606375527-2-1-n0",
+      "startTick": 7680,
+      "durationTicks": 6298,
+      "pitch": 59,
+      "velocity": 0.3416137664174558,
+      "trackId": "lite-h-606375527-2-1-upper"
+    },
+    {
+      "id": "lite-h-606375527-2-1-n1",
+      "startTick": 7680,
+      "durationTicks": 6298,
+      "pitch": 62,
+      "velocity": 0.34815530662544963,
+      "trackId": "lite-h-606375527-2-1-upper"
+    },
+    {
+      "id": "lite-h-606375527-2-1-n2",
+      "startTick": 7680,
+      "durationTicks": 6298,
+      "pitch": 64,
+      "velocity": 0.35469684683344344,
+      "trackId": "lite-h-606375527-2-1-upper"
+    },
+    {
+      "id": "lite-h-606375527-2-1-n3",
+      "startTick": 7680,
+      "durationTicks": 6298,
+      "pitch": 67,
+      "velocity": 0.3612383870414373,
+      "trackId": "lite-h-606375527-2-1-upper"
+    },
+    {
+      "id": "lite-h-606375527-2-1-n4",
+      "startTick": 7680,
+      "durationTicks": 6912,
+      "pitch": 38,
+      "velocity": 0.3766510757936051,
+      "trackId": "lite-h-606375527-2-1-bass"
+    }
+  ],
+  "assistance": {
+    "mode": "zero-gravity",
+    "pitchSnap": "off",
+    "timeSnapTicks": 0,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "extensions": {
+    "codex.harmonyContext": {
+      "version": 1,
+      "owner": "codex",
+      "trackIds": [
+        "lite-h-606375527-2-0-upper",
+        "lite-h-606375527-2-0-bass",
+        "lite-h-606375527-2-1-upper",
+        "lite-h-606375527-2-1-bass"
+      ],
+      "digest": "82110f2",
+      "regions": [
+        {
+          "startTick": 0,
+          "endTick": 7680,
+          "label": "無重力 · 1",
+          "color": "#c9b590",
+          "source": "local-02",
+          "confidence": "known",
+          "corePitchClasses": [
+            0,
+            2,
+            4,
+            5,
+            7,
+            9
+          ],
+          "bassPitchClass": 2,
+          "sourceTrackIds": [
+            "lite-h-606375527-2-0-upper",
+            "lite-h-606375527-2-0-bass"
+          ]
+        },
+        {
+          "startTick": 7680,
+          "endTick": 15360,
+          "label": "無重力 · 2",
+          "color": "#c9b590",
+          "source": "local-02",
+          "confidence": "known",
+          "corePitchClasses": [
+            11,
+            2,
+            4,
+            7
+          ],
+          "bassPitchClass": 2,
+          "sourceTrackIds": [
+            "lite-h-606375527-2-1-upper",
+            "lite-h-606375527-2-1-bass"
+          ]
+        }
+      ]
+    }
+  }
+}
