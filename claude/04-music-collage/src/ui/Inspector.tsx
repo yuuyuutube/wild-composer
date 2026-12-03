@@ -112,6 +112,10 @@ function LayoutTool() {
         <button type="button" class="btn btn-ink" disabled={!chosen.length} onClick={() => collage.layoutCandidate(chosen)} data-act="layouts"><Icon name="cards" size={18} /><span>看六種構圖</span></button>
         <button type="button" class="btn" disabled={!chosen.length} onClick={() => collage.layoutCandidate(chosen, 'all')} data-act="layouts-all"><span>更多構圖</span></button>
       </div>
+      <div class="tool-acts">
+        <button type="button" class="btn" disabled={!chosen.length || !s.blueprints.length} onClick={() => { collage.bpSeeds = seeds; collage.blueprintCandidate(); }} data-act="my-layouts"><Icon name="heart" size={18} /><span>我的構圖{s.blueprints.length ? `（${s.blueprints.length}）` : ''}</span></button>
+        <button type="button" class="btn" onClick={() => collage.openBlueprints(seeds)} data-act="blueprints"><Icon name="ear" size={18} /><span>構圖觀察簿</span></button>
+      </div>
       {s.song.sections.length > 0 && (
         <div class="tool-acts">
           <button type="button" class="btn" onClick={() => doubleCandidate()} data-act="double"><Icon name="extend" size={18} /><span>把整首拉長一倍（草稿）</span></button>

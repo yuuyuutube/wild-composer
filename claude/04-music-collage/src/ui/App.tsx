@@ -8,6 +8,7 @@ import { CandidateBar, Inspector, type ToolTab } from './Inspector';
 import { Transport } from './Transport';
 import { AskDialog, ExportDialog, SendDialog, WorksDialog } from './Dialogs';
 import { FamilyTreeDialog } from './FamilyTree';
+import { BlueprintDialog } from './Blueprint';
 import { WizardPanel, WizardStart } from './Wizard';
 import { IBtn, Icon } from './icons';
 
@@ -129,6 +130,7 @@ export function App() {
       <WizardStart open={dlg === 'wizard'} onClose={() => setDlg(null)} />
       <SendDialog tool={send} onClose={() => setSend(null)} />
       <FamilyTreeDialog />
+      <BlueprintDialog />
       <AskDialog />
       {s.notice && <div key={s.notice.id} class={`toast is-${s.notice.kind}`} role="status">{s.notice.text}</div>}
     </div>

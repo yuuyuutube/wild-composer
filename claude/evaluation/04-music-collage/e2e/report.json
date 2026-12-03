@@ -1,7 +1,7 @@
 {
-  "when": "2026-12-03T14:41:20.878Z",
-  "pass": 39,
-  "total": 39,
+  "when": "2026-12-03T15:14:30.953Z",
+  "pass": 46,
+  "total": 46,
   "results": [
     {
       "id": "E01",
@@ -15,7 +15,7 @@
       "covers": "C02,C35",
       "name": "each block can be auditioned; starting another stops the first (one transport)",
       "ok": true,
-      "detail": "{\"aud1\":\"blk-x9ecnwwq45\",\"aud2\":{\"a\":\"blk-x9ecnwwq24\",\"playing\":true}}"
+      "detail": "{\"aud1\":\"blk-mkegp2m2d5\",\"aud2\":{\"a\":\"blk-mkegp2m2b4\",\"playing\":true}}"
     },
     {
       "id": "E03",
@@ -57,7 +57,7 @@
       "covers": "C13,C14",
       "name": "a brush click erases one bar of one player (fewer notes play), clicking again restores every note; 「只留下和聲」 never touches a locked player",
       "ok": true,
-      "detail": "{\"n0\":30,\"n1\":27,\"n2\":30,\"cell\":\"lane-x9ecnwx7l3z:8\",\"lockedSame\":true}"
+      "detail": "{\"n0\":30,\"n1\":27,\"n2\":30,\"cell\":\"lane-mkegp2mj73z:8\",\"lockedSame\":true}"
     },
     {
       "id": "E09",
@@ -261,6 +261,55 @@
       "name": "pan: a player panned hard left is heard (much) more on the left; centered it is balanced",
       "ok": true,
       "detail": "{\"mid\":[0.0712,0.0706],\"left\":[0.1006,0.0081],\"ok\":true}"
+    },
+    {
+      "id": "P2-1",
+      "covers": "P2",
+      "name": "構圖觀察簿: taps (keys and buttons, on a real clock) become section cards — new sections, the melody and drums coming in, the climax and the theme coming back; the cards can be edited (length, rest card, a player coming in late, seam, energy) and collected into IndexedDB",
+      "ok": true,
+      "detail": "{\"obs\":{\"marks\":[\"melody-in\",\"section\",\"drums-in\",\"section\",\"climax\",\"section\",\"theme\"],\"seconds\":8.27,\"bpm\":240},\"cards0\":[{\"bars\":2,\"letter\":0,\"drums\":\"off\",\"melody\":\"on\",\"energy\":2},{\"bars\":2,\"letter\":1,\"drums\":\"on\",\"melody\":\"on\",\"energy\":2},{\"bars\":2,\"letter\":2,\"drums\":\"on\",\"melody\":\"on\",\"energy\":4},{\"bars\":2,\"letter\":0,\"drums\":\"on\",\"melody\":\"on\",\"energy\":2}],\"saved\":{\"n\":1,\"inDb\":1,\"sections\":[{\"bars\":3,\"letter\":0,\"bass\":\"on\",\"seam\":\"breath\",\"energy\":2},{\"bars\":2,\"letter\":1,\"bass\":\"late\",\"seam\":\"direct\",\"energy\":2},{\"bars\":2,\"letter\":null,\"bass\":\"on\",\"seam\":\"direct\",\"energy\":4},{\"bars\":2,\"letter\":0,\"bass\":\"on\",\"seam\":\"direct\",\"energy\":0}]}}"
+    },
+    {
+      "id": "P2-2",
+      "covers": "P2",
+      "name": "用它排我的素材: a layout candidate on the chosen seeds; cards shorter than their 4-bar seed keep the whole seed (said, never cut), the rest card keeps its 2 bars of silence, the seam and the late player kept, drums added from the shared groove (said), sounding, valid; nothing changes until 採用; Undo",
+      "ok": true,
+      "detail": "{\"cand\":{\"kind\":\"layout\",\"title\":\"我的構圖\",\"opts\":1,\"note\":\"第 1 段「開頭」：保留素材完整的 4 小節（構圖寫 3 小節），不裁切。第 2 段「第 2 段」：保留素材完整的 4 小節（構圖寫 2 小節），不裁切。第 4 段「主題回來」：保留素材完整的 4 小節（構圖寫 2 小節），不裁切。素材沒有鼓：鼓手用共用鼓點「Velvet Groove」\",\"secLens\":[4,4,2,4],\"restClips\":0,\"seam\":\"breath\",\"valid\":0,\"notes\":88,\"drums\":144,\"bassLate\":true,\"songBefore\":0},\"acc\":{\"secs\":4,\"valid\":0,\"undone\":0}}"
+    },
+    {
+      "id": "P2-3",
+      "covers": "P2",
+      "name": "收藏這首的構圖 makes one card per section of the current song; the collection (and the song) survive a reload; 我的構圖 lists every collected layout as candidates",
+      "ok": true,
+      "detail": "{\"fromSong\":{\"cards\":4,\"secs\":4,\"bars\":[4,4,2,4],\"letters\":[0,1,null,0]},\"afterReload\":[\"p2-blueprint 的構圖\",\"觀察到的構圖\"],\"reloadedSong\":{\"title\":\"p2-blueprint\",\"secs\":4},\"mine\":2}"
+    },
+    {
+      "id": "P2-4",
+      "covers": "P2",
+      "name": "a layout exports as .blueprint.json and imports back the same; broken / unknown files are refused and change nothing; duplicate adds one; delete asks first (取消 keeps it) and then removes one",
+      "ok": true,
+      "detail": "{\"files\":{\"name\":\"p2-blueprint 的構圖.blueprint.json\",\"n1\":3,\"same\":true,\"n2\":3},\"before\":3,\"dup\":4,\"asked\":1,\"kept\":4,\"del\":3}"
+    },
+    {
+      "id": "P2-5",
+      "covers": "P2,C36",
+      "name": "phone (touch): observing and editing cards fit the screen without horizontal scroll; tap buttons are at least 44 px tall",
+      "ok": true,
+      "detail": "{\"ph\":{\"overflow\":false,\"btn\":76,\"marks\":1},\"ph2\":{\"overflow\":false}}"
+    },
+    {
+      "id": "P2-6",
+      "covers": "P2",
+      "name": "storage upgrade: a version-1 database with a song and a block opens as version 2; the song and the block are still there and load; the new collection works",
+      "ok": true,
+      "detail": "{\"version\":2,\"title\":\"v1 的作品\",\"sections\":4,\"songs\":[\"v1 的作品\"],\"lib\":1,\"saved\":true,\"bps\":1}"
+    },
+    {
+      "id": "P2-7",
+      "covers": "P2",
+      "name": "03 / 05 adapter: a 05 database on the same site is read (read-only, version unchanged); only the valid WMF work appears, tagged 05, and comes into the library; an invalid and a foreign record are skipped; the missing 03 database is never created",
+      "ok": true,
+      "detail": "{\"n05\":1,\"titles\":[\"05 的作品\"],\"added\":\"05\",\"notes\":30,\"has03\":false,\"v05\":1,\"tag\":1}"
     },
     {
       "id": "E26",

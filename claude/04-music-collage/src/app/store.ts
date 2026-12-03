@@ -33,6 +33,7 @@ import { buildLayout, LAYOUTS } from '../model/templates';
 import { applySculpt, rangeOf, SCULPTS, toggleCell } from '../model/sculpt';
 import { canGrow, GROW_LOCKS, growCandidates, partnerParts, type GrowLock, type GrowOp, type Partner } from '../model/grow';
 import { BRIDGE_HINTS, BRIDGE_STYLES, withBridge } from '../model/bridge';
+import { applyBlueprint, blueprintBars, BP_FORMAT, fromMarks, fromSong, newBlueprint, readBlueprint, writeBlueprint, type Blueprint, type BpMark } from '../model/blueprint';
 import { COLLAGE_EXT, exportCollageMidi, exportWmf, makeBackup, readBackup } from '../model/io';
 import * as db from './db';
 import { WIZ_EXT, wizOf, type Entry, type WizState } from '../wizard/flow';
@@ -119,6 +120,13 @@ export class Collage {
   growLocks: GrowLock[] = [];
   /** The family shown in the 家族樹 dialog. */
   treeFor: Block | null = null;
+  /** 構圖觀察簿 (P2): the personal layout collection, the dialog, the card being edited. */
+  blueprints: Blueprint[] = [];
+  bpOpen = false;
+  bpView: 'list' | 'observe' | 'edit' = 'list';
+  bpDraft: Blueprint | null = null;
+  /** Seeds chosen in the 構圖 tool (A, A′, A″) for 「用它排我的素材」. */
+  bpSeeds: string[] = [];
   snap = true;
   zoom = 1;
 
@@ -224,6 +232,7 @@ export class Collage {
         if (first && list[0]) { this.key = list[0].key; this.song = first; }
       }
       this.songs = await db.listSongs();
+      try { this.blueprints = await db.listBlueprints(); } catch { this.blueprints = []; }
       this.saveState = 'saved';
     } catch (e) {
       this.saveState = 'error';
@@ -416,6 +425,7 @@ export class Collage {
   async importText(text: string, fileName = '') {
     let head: { format?: unknown } | null = null;
     try { head = JSON.parse(text.slice(0, 200).includes('"format"') ? text : '{}') as { format?: unknown }; } catch { head = null; }
+    if (head && head.format === BP_FORMAT) { await this.importBlueprintText(text); return; }
     if (head && typeof head.format === 'string' && head.format.startsWith('claude.wild-composer.collage')) { await this.restoreBackup(text); return; }
     if (text.length > 10 * 1024 * 1024) { this.say('WMF 檔案超過 10 MB，無法匯入（共通格式的上限）', 'error'); return; }
     const r = parseWild(text);
@@ -705,6 +715,99 @@ export class Collage {
   toggleSculptMode() { this.sculptMode = !this.sculptMode; this.emit(); }
   openTree(b: Block) { this.treeFor = b; this.emit(); }
   closeTree() { this.treeFor = null; this.emit(); }
+
+  // ── 構圖觀察簿 / personal layout collection (P2) ──
+  openBlueprints(seedIds: string[] = this.bpSeeds) { this.bpSeeds = seedIds; this.bpOpen = true; if (!this.bpDraft) this.bpView = 'list'; this.emit(); }
+  closeBlueprints() { this.bpOpen = false; this.emit(); }
+  setBpView(v: 'list' | 'observe' | 'edit', draft?: Blueprint | null) {
+    if (draft !== undefined) this.bpDraft = draft;
+    this.bpView = v;
+    this.emit();
+  }
+  /** Change the card being edited (not saved until 「收藏」). */
+  editDraft(fn: (bp: Blueprint) => Blueprint) {
+    if (!this.bpDraft) return;
+    this.bpDraft = fn(this.bpDraft);
+    this.emit();
+  }
+  /** Start a new observation (taps only; nothing is recorded or fetched). */
+  startObservation() { this.setBpView('observe', { ...newBlueprint('觀察到的構圖', 'observed'), sections: [] }); }
+  /** Turn the taps into section cards (the taps are kept: the cards can be re-made). */
+  marksToCards(marks: BpMark[], seconds: number, bpm: number) {
+    const name = this.bpDraft?.name || '觀察到的構圖';
+    const bp = fromMarks(marks, seconds, bpm, name);
+    this.setBpView('edit', { ...bp, id: this.bpDraft?.id ?? bp.id, note: this.bpDraft?.note ?? '', createdAt: this.bpDraft?.createdAt ?? bp.createdAt });
+    if (!bp.sections.length) this.say('沒有段落：至少要有一點長度', 'warn');
+  }
+  blueprintFromSong() {
+    if (!this.song.sections.length) { this.say('這首還沒有段落', 'warn'); return; }
+    this.setBpView('edit', fromSong(this.song));
+  }
+  newBlankBlueprint() { this.setBpView('edit', newBlueprint()); }
+  async saveBlueprint(bp: Blueprint = this.bpDraft!) {
+    if (!bp || !bp.sections.length) { this.say('構圖裡至少要有一段', 'warn'); return false; }
+    if (blueprintBars(bp) > MAX_SONG_BARS) { this.say(`太長了：最多 ${MAX_SONG_BARS} 小節`, 'warn'); return false; }
+    const rec = { ...bp, updatedAt: Date.now() };
+    try { await db.saveBlueprint(rec); } catch (e) { this.say(`沒存成：${(e as Error).message}`, 'error'); return false; }
+    this.blueprints = [rec, ...this.blueprints.filter((x) => x.id !== rec.id)];
+    if (this.bpDraft?.id === rec.id) this.bpDraft = rec;
+    this.say(`「${rec.name}」收進我的構圖了`);
+    this.emit();
+    return true;
+  }
+  async duplicateBlueprint(id: string) {
+    const bp = this.blueprints.find((x) => x.id === id);
+    if (!bp) return;
+    const now = Date.now();
+    await this.saveBlueprint({ ...structuredClone(bp), id: newId('bp'), name: `${bp.name} 的副本`.slice(0, 60), createdAt: now, updatedAt: now });
+  }
+  async deleteBlueprint(id: string) {
+    const bp = this.blueprints.find((x) => x.id === id);
+    if (!bp) return;
+    const ok = await this.ask('刪除構圖', [{ id: 'del', label: '刪除', danger: true }, { id: 'no', label: '取消', primary: true }], `「${bp.name}」會從我的構圖刪除。用它排過的作品不受影響。這個動作不能復原。`);
+    if (ok !== 'del') return;
+    try { await db.deleteBlueprint(id); } catch (e) { this.say(`沒刪成：${(e as Error).message}`, 'error'); return; }
+    this.blueprints = this.blueprints.filter((x) => x.id !== id);
+    if (this.bpDraft?.id === id) { this.bpDraft = null; this.bpView = 'list'; }
+    this.emit();
+  }
+  exportBlueprintFile(bp: Blueprint): { name: string; blob: Blob } {
+    return { name: safeFileName(bp.name, '.blueprint.json'), blob: new Blob([writeBlueprint(bp)], { type: 'application/json' }) };
+  }
+  async importBlueprintText(text: string) {
+    const r = readBlueprint(text);
+    if (!r.bp) { this.say(`不能匯入構圖：${r.errors.slice(0, 2).join('；')}`, 'error', 7000); return; }
+    await this.saveBlueprint(r.bp);
+  }
+  /** A seam on a blueprint card, made the same way the 接縫 tool makes it. */
+  private seamFor = (s: Song, afterId: string, kind: TransitionKind, beats: number): Song | null => {
+    if (kind === 'bridge') { for (const st of BRIDGE_STYLES) { const r = withBridge(s, afterId, beats, st); if (r) return r.song; } return null; }
+    return this.withTransition(s, afterId, kind, beats);
+  };
+  /** The seeds for 「用它排我的素材」: the ones picked in the 構圖 tool, else this song's own. */
+  blueprintSeeds(): Block[] {
+    const pool = this.library.filter((b) => b.source.tool !== 'groove');
+    const ids = this.bpSeeds.length ? this.bpSeeds : this.song.seedIds;
+    return ids.map((id) => pool.find((b) => b.id === id)).filter(Boolean).slice(0, 3) as Block[];
+  }
+  /** Personal layouts as a candidate (the same listen / accept as the built-in layouts). */
+  blueprintCandidate(first?: Blueprint) {
+    const seeds = this.blueprintSeeds();
+    if (!seeds.length) { this.say('先在「構圖」裡挑一到三段素材', 'warn'); return false; }
+    const list = first ? [first, ...this.blueprints.filter((x) => x.id !== first.id)] : this.blueprints;
+    if (!list.length) { this.say('我的構圖還是空的', 'warn'); return false; }
+    const make = (): Candidate => ({
+      kind: 'layout', title: '我的構圖', index: 0, baseRev: this.rev, range: null, listen: 'B', seed: 1,
+      options: list.slice(0, 12).map((bp) => {
+        const r = applyBlueprint(bp, seeds, { title: this.song.sections.length ? `${this.song.title}・${bp.name}` : (this.song.title === '未命名作品' ? seeds[0].name : this.song.title), tempoBpm: this.song.sections.length ? this.song.tempoBpm : seeds[0].tempoBpm, lanes: this.song.sections.length ? [] : this.song.lanes, master: this.song.master, tail: this.song.tail }, this.seamFor);
+        return { id: `bp-${bp.id}`, label: bp.name, note: r.notes.length ? r.notes.join('。') : `${bp.sections.length} 段・${blueprintBars(bp)} 小節`, song: r.song };
+      }),
+      remake: () => make(),
+    });
+    this.bpOpen = false;
+    this.setCandidate(make());
+    return true;
+  }
   toggleGrowLock(l: GrowLock) {
     this.growLocks = this.growLocks.includes(l) ? this.growLocks.filter((x) => x !== l) : [...this.growLocks, l];
     this.emit();

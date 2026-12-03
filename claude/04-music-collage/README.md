@@ -20,11 +20,12 @@ npm run dev          # http://localhost:5200
 
 ```bash
 export PATH=~/.nvm/versions/node/v24.12.0/bin:$PATH
-npm test                     # 模型單元測試（32 項）
+npm test                     # 模型單元測試（44 項）
 npm run typecheck
 # 端對端與聽測素材用建置後的 01、02、04，照正式網站的目錄擺在同一個網址下
 (cd ../01-melody-paint && npm run build) && (cd ../02-chord-palette && npm run build) && npm run build
-node scripts/e2e.mjs             # P0 C01–C40 對應的 29 項＋P1 10 項 → ../evaluation/04-music-collage/e2e/
+node scripts/e2e.mjs             # P0 C01–C40 對應的 29 項＋P1 10 項＋P2 7 項 → ../evaluation/04-music-collage/e2e/
+node scripts/e2e-p2.mjs          # 只跑 P2 那 7 項（只需要建置好的 04）
 node scripts/listening-pack.mjs  # §17.2 聽測素材 → ../evaluation/04-music-collage/listening/
 node scripts/listening-pack.mjs --only=bridge  # 只重做某幾組，其他組不動
 ```
@@ -59,6 +60,8 @@ node scripts/listening-pack.mjs --only=bridge  # 只重做某幾組，其他組�
 - **這一句的來歷／家族樹**：每一代都還在，可以先聽，再「回到這一版」（只換這一個片段）。素材卡「細節」裡也能打開家族樹。
 - **和聲橋梁**（轉場）：接縫前幾拍放一個靠向下一段的和弦（屬七、高半音滑入、掛留），兩段原本的音樂不改。
 - **時間比例**：選中的片段可以快一倍到慢一倍（音高不變）；不同速度的素材可以「保持原本的秒數」放進來。
+- **構圖觀察簿**（構圖分頁）：在任何地方播一首歌（或播目前這首），聽到變化就按記號——新段落、主旋律出現／離開、鼓進來／停了、有人回應、主題回來、高潮、安靜下來（鍵盤 Enter、M、N、D、S、R、T、C、Q）。整理成段落卡後可以改長度、用哪段素材、誰在演奏、多活躍、怎麼接；也可以「收藏這首的構圖」或自己排。只記時間點和段落，不錄音、不下載、不記旋律或歌詞。
+- **我的構圖**：收藏的構圖可以「用它排我的素材」（先聽再採用，素材不會被裁切）、編輯、複製、匯出 `.blueprint.json`、匯入、刪除。
 - 所有候選都先試聽（可 A／B 對照原版），按「採用」才改作品；作品若在這之間被改過，候選會標示失效，要「重新產生」。
 - 復原／重做（⌘Z／⌘⇧Z）、空白鍵播放、Delete 刪除片段、⌘D 複製。
 
@@ -80,15 +83,15 @@ node scripts/listening-pack.mjs --only=bridge  # 只重做某幾組，其他組�
 
 ## 資料
 
-- IndexedDB：`wild-composer-claude-04`（作品、素材庫、版本），設定在 localStorage `wild-composer-claude-04:settings`。
-- 01／02 的資料庫只讀不寫。一鍵往返用同網站的 localStorage 交接一個 WMF 檔，讀完就刪。
+- IndexedDB：`wild-composer-claude-04` 第 2 版（作品、素材庫、版本、我的構圖；從第 1 版升級只新增「我的構圖」），設定在 localStorage `wild-composer-claude-04:settings`。
+- 01／02 的資料庫只讀不寫。03／05 用同一套讀法先準備好（`src/app/db.ts` 的 `SIBLING_SOURCES`），資料庫存在時才會讀，作品要通過完整 WMF 檢查；Claude 軌的 03、05 還沒做。一鍵往返用同網站的 localStorage 交接一個 WMF 檔，讀完就刪。
 - 不上傳任何東西，不用付費 AI。
 
 ## 檔案
 
-- `src/model/`：歌曲模型（段落、樂手、片段、擦除範圍、轉場）、構圖模板、減法、旋律變化、render plan、WMF／MIDI／備份
+- `src/model/`：歌曲模型（段落、樂手、片段、擦除範圍、轉場）、構圖模板、減法、旋律變化、render plan、WMF／MIDI／備份；`blueprint.ts` 是構圖觀察簿（記號 → 段落卡、作品 → 構圖、構圖 → 作品、檔案檢查）
 - `src/audio/player.ts`：單一播放器（預先排程、循環、seek）與離線 WAV
 - `src/app/store.ts`：狀態、候選、Undo、儲存、往返；`src/wizard/flow.ts`：Wizard 步驟
-- `src/ui/`：Studio、Wizard、對話框
-- `scripts/e2e.mjs`、`scripts/listening-pack.mjs`：驗收與聽測素材
+- `src/ui/`：Studio、Wizard、對話框；`Blueprint.tsx` 是構圖觀察簿與我的構圖
+- `scripts/e2e.mjs`（P2 在 `scripts/e2e-p2.mjs`）、`scripts/listening-pack.mjs`：驗收與聽測素材
 - 01／02 為往返新增：`../01-melody-paint/src/storage/collageReturn.ts`、`../01-melody-paint/src/ui/returnTo04.tsx`、兩邊 `handoff.ts` 的「帶回 04」

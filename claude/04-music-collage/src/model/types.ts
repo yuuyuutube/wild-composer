@@ -50,7 +50,9 @@ export interface BlockGroove extends GrooveSettings {
   volume: number;
 }
 
-export type SourceTool = '01' | '02' | '04' | 'file' | 'reference' | 'demo' | 'groove';
+/** Tools 04 can read works from on the same site (03 / 05: adapter ready, tools not built yet). */
+export type SiblingTool = '01' | '02' | '03' | '05';
+export type SourceTool = SiblingTool | '04' | 'file' | 'reference' | 'demo' | 'groove';
 
 export interface Block {
   /** Revision id: unique, its music never changes. */

@@ -398,6 +398,53 @@ try {
     flush('bridge', items, { note: '同一個接縫：直接接上，以及三種和聲橋梁（屬七、高半音滑入、掛留）。只是建議，沒有「最好」的分數。' });
   }
 
+  // ── P2 構圖觀察簿: a structure tapped by hand, and a collected structure, put on the shared A / A′ / A″ ──
+  if (want('blueprint')) {
+    const set = 'blueprint';
+    const items = [];
+    // 1. taps as a person would make them while listening (100 BPM: one bar = 2.4 s)
+    const tapped = await S(async (ids) => {
+      const c = window.__collage; const T = window.__collageTest;
+      await c.newSongNow('構圖觀察：聽到的樣子');
+      const m = (at, kind) => ({ id: `m${at}${kind}`, at, kind });
+      const marks = [
+        m(0.4, 'melody-in'),
+        m(9.7, 'section'), m(10.0, 'drums-in'),
+        m(19.3, 'section'), m(19.6, 'response'), m(28.4, 'quiet'),
+        m(29.0, 'section'), m(29.4, 'climax'),
+        m(38.5, 'section'), m(38.8, 'theme'), m(42.5, 'drums-out'),
+      ];
+      const bp = T.fromMarks(marks, 48.2, 100, '聽到的樣子');
+      c.bpSeeds = ids;
+      await c.saveBlueprint(bp);
+      c.blueprintCandidate(bp);
+      const note = c.candidate.options[0].note;
+      await c.acceptCandidate();
+      return { bp: T.writeBlueprint(bp), note, cards: bp.sections.map((x) => `${x.name} ${x.bars} 小節 ${x.letter === null ? '留白' : ['A', 'A′', 'A″'][x.letter]} 鼓:${x.who.drums} 主旋律:${x.who.melody} 能量:${x.energy} 接縫:${x.seam}`) };
+    }, refs);
+    const e1 = await capture(set, 'tapped', { ops: ['構圖觀察簿：在 48 秒裡按了 11 個記號（100 BPM）', ...tapped.cards, `排到共同素材 A / A′ / A″ 時的說明：${tapped.note}`] });
+    e1.files.blueprint = write(`${set}/tapped.blueprint.json`, tapped.bp);
+    items.push(e1);
+    // 2. 收藏這首的構圖: the structure of a built-in layout, collected, then used again on the same seeds
+    const collected = await S(async (ids) => {
+      const c = window.__collage; const T = window.__collageTest;
+      await c.newSongNow('構圖收藏：小小旅程');
+      c.layoutCandidate(ids.map((id) => c.library.find((b) => b.id === id)), 'all', ['journey']); c.pickOption(0); await c.acceptCandidate();
+      const bp = { ...T.fromSong(c.song), name: '小小旅程的構圖' };
+      const original = T.materialize(c.song).notes.length;
+      await c.saveBlueprint(bp);
+      await c.newSongNow('構圖收藏：再用一次');
+      c.bpSeeds = ids;
+      c.blueprintCandidate(bp);
+      await c.acceptCandidate();
+      return { bp: T.writeBlueprint(bp), original, again: T.materialize(c.song).notes.length, cards: bp.sections.map((x) => `${x.name} ${x.bars} 小節 ${x.letter === null ? '留白' : ['A', 'A′', 'A″'][x.letter]}`) };
+    }, refs);
+    const e2 = await capture(set, 'collected', { ops: ['「小小旅程」構圖 → 收藏這首的構圖 → 新作品裡用它排同樣三段素材', ...collected.cards, `音符數：原本 ${collected.original}，再用一次 ${collected.again}${collected.original === collected.again ? '（這個構圖的擦除都落在半段邊界上，所以完全重現）' : '（構圖只記到「前半／後半」，比這更細的擦除位置不會被重現）'}`] });
+    e2.files.blueprint = write(`${set}/collected.blueprint.json`, collected.bp);
+    items.push(e2);
+    flush(set, items, { note: '構圖觀察簿（P2）。只保存抽象結構（段落長度、用哪段素材、誰在演奏、活躍程度、接縫），沒有任何外部歌曲的音訊、旋律或歌詞。第一首是手按記號做出的構圖；第二首是把一個構圖收藏後再用一次。' });
+  }
+
   // ── long-form 64 / 75 bars (objective stress test, not art) ──
   if (want('long-form')) {
     const set = 'long-form';

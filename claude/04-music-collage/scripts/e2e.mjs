@@ -11,6 +11,7 @@ import { readFileSync, existsSync, mkdirSync, writeFileSync, statSync } from 'no
 import { extname, join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { runP2 } from './e2e-p2.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = resolve(root, '../evaluation/04-music-collage/e2e');
@@ -802,6 +803,9 @@ try {
     return { mid: mid.map((x) => +x.toFixed(4)), left: left.map((x) => +x.toFixed(4)), ok };
   });
   check('P1-10', 'P1', 'pan: a player panned hard left is heard (much) more on the left; centered it is balanced', pan.ok && Math.abs(pan.mid[0] - pan.mid[1]) / Math.max(pan.mid[0], pan.mid[1]) < 0.15 && pan.left[0] > pan.left[1] * 3, JSON.stringify(pan));
+
+  // P2: 構圖觀察簿, 我的構圖, storage upgrade, the 03 / 05 adapter
+  await runP2({ browser, page, A04, out, check, S, ready04, sleep });
 
   // C36: phone layout with touch: the three tabs switch views
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });

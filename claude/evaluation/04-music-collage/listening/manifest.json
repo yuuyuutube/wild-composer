@@ -1,7 +1,7 @@
 {
   "track": "claude",
   "tool": "04 MUSIC COLLAGE LITE",
-  "made": "2026-12-03T14:37:57.998Z",
+  "made": "2026-12-03T15:15:24.218Z",
   "how": "scripts/listening-pack.mjs on the built 01 / 02 / 04 (one origin, as deployed)",
   "listened": false,
   "note": "Objective render and data checks only. Comparison sets are loudness-matched (equal RMS, −1 dBFS peak ceiling); the gain for each file is recorded.",
@@ -213,6 +213,25 @@
             "bridge/bridge-sus.wild.json"
           ],
           "wav": "bridge/bridge-sus.wav"
+        }
+      ]
+    },
+    {
+      "set": "blueprint",
+      "files": [
+        {
+          "wmf": [
+            "blueprint/tapped.wild.json"
+          ],
+          "blueprint": "blueprint/tapped.blueprint.json",
+          "wav": "blueprint/tapped.wav"
+        },
+        {
+          "wmf": [
+            "blueprint/collected.wild.json"
+          ],
+          "blueprint": "blueprint/collected.blueprint.json",
+          "wav": "blueprint/collected.wav"
         }
       ]
     }

@@ -4,7 +4,7 @@
 |---|---|---|
 | 01 MELODY PAINT 旋律畫布 | [`01-melody-paint/`](01-melody-paint/README.md) | 1.0／1.1／1.2 完成（含精靈） |
 | 02 CHORD PALETTE 和聲調色盤 | [`02-chord-palette/`](02-chord-palette/README.md) | 2.0 與 2.1 MUSICAL BLUEPRINT：P0、P1 完成，P2 未做 |
-| 04 MUSIC COLLAGE LITE 音樂拼貼工作室 | [`04-music-collage/`](04-music-collage/README.md) | P0、P1 完成；P2 未做 |
+| 04 MUSIC COLLAGE LITE 音樂拼貼工作室 | [`04-music-collage/`](04-music-collage/README.md) | P0、P1、P2 完成（P2 的 03／05 adapter 已備好，等 03、05 做出來才會用到） |
 
 共同規格：`../docs/wild-composer-kit/`（唯讀）。這個資料夾不讀取也不修改 `../codex/`。
 
