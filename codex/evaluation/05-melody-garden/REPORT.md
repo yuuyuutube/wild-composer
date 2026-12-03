@@ -1,5 +1,7 @@
 # 05 MELODY GARDEN · 開發與驗收
 
+**最新補完**：[深入培育報告](complete/REPORT.md)。局部配時／重排／和聲重塑、進階手工與比較、草稿／還原、私人研究及素材已補齊；全站254 tests，合計46比較／94 WAV／46 MIDI。以下保留首版驗收歷史。
+
 日期：2026-12-03（Asia/Taipei）。Codex 獨立軌，延續 main 8844970。03 收尾已獨立 commit／push／發布：8844970；Pages 94c18d5，run 46929800180 成功。04 與 Library Expansion 的既有成果、私人作品及契約保留；另一軌原始碼未修改。
 
 ## 範圍與階段

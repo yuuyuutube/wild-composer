@@ -232,4 +232,4 @@ node scripts/evaluate-melody-guide.mjs
 
 [Wizard 從種子到自己的旋律](https://yuuyuutube.github.io/wild-composer/codex/05-melody-garden/#guide) · [自由花園](https://yuuyuutube.github.io/wild-composer/codex/05-melody-garden/#studio) · [WILD GYM Lite](https://yuuyuutube.github.io/wild-composer/codex/05-melody-garden/#lab)。24顆種子、手工三音、基因保護、六子代、三種接句／雜交比較、2→16小節、植物標本、多父家族、01–04互通及完整備份。原作不重新生成，背景／旋律／鼓點分開交換。
 
-[操作說明](05-melody-garden/README.md) · [逐項驗收與限制](evaluation/05-melody-garden/REPORT.md) · [共同聽測標本館](evaluation/05-melody-garden/index.html)。229測試、29比較與60WAV；真人聽感、另一Agent交換及真機Safari仍未測。
+[操作說明](05-melody-garden/README.md) · [逐項驗收與限制](evaluation/05-melody-garden/REPORT.md) · [共同聽測標本館](evaluation/05-melody-garden/index.html)。254測試、46比較與94 WAV；[深入培育補完](evaluation/05-melody-garden/complete/REPORT.md)加入局部配時、重排、和聲重塑、手工 Gym、家族比較、私人技法／草稿與安全還原。自由花園按「深入培育」即可開始；真人聽感、另一Agent交換及真機Safari仍未測。

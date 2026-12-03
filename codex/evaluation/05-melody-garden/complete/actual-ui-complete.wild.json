@@ -1,0 +1,279 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "garden-asset-mx7ojutk-3x",
+  "title": "玻璃裡的水流・換一種呼吸・小句重新排列・手改・手改",
+  "ppq": 960,
+  "tempoBpm": 96,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 23040,
+  "tracks": [
+    {
+      "id": "theme-lead",
+      "name": "第一層",
+      "patchId": "codex-glass",
+      "gain": 0.8
+    }
+  ],
+  "patches": [
+    {
+      "id": "codex-glass",
+      "name": "玻璃微光",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.56
+          },
+          {
+            "ratio": 2.01,
+            "amplitude": 0.2
+          },
+          {
+            "ratio": 3.97,
+            "amplitude": 0.11
+          },
+          {
+            "ratio": 6.1,
+            "amplitude": 0.05
+          }
+        ],
+        "attackSec": 0.004,
+        "decaySec": 0.7,
+        "sustain": 0.1,
+        "releaseSec": 0.65,
+        "gain": 0.7
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "透明、細碎的共鳴"
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "garden-theme-water-v1-note-1",
+      "trackId": "theme-lead",
+      "startTick": 7916,
+      "durationTicks": 713,
+      "pitch": 60.25,
+      "velocity": 0.58
+    },
+    {
+      "id": "garden-theme-water-v1-note-2",
+      "trackId": "theme-lead",
+      "startTick": 8625,
+      "durationTicks": 354,
+      "pitch": 64.25,
+      "velocity": 0.6599999999999999
+    },
+    {
+      "id": "garden-theme-water-v1-note-3",
+      "trackId": "theme-lead",
+      "startTick": 9216,
+      "durationTicks": 590,
+      "pitch": 62.25,
+      "velocity": 0.74,
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 0
+        },
+        {
+          "tickOffset": 384,
+          "semitones": 1.5
+        },
+        {
+          "tickOffset": 590,
+          "semitones": 0.5
+        }
+      ]
+    },
+    {
+      "id": "garden-theme-water-v1-note-4",
+      "trackId": "theme-lead",
+      "startTick": 10161,
+      "durationTicks": 708,
+      "pitch": 69.25,
+      "velocity": 0.58
+    },
+    {
+      "id": "garden-theme-water-v1-note-5",
+      "trackId": "theme-lead",
+      "startTick": 11696,
+      "durationTicks": 473,
+      "pitch": 60.25,
+      "velocity": 0.58
+    },
+    {
+      "id": "garden-theme-water-v1-note-6",
+      "trackId": "theme-lead",
+      "startTick": 12405,
+      "durationTicks": 354,
+      "pitch": 64.25,
+      "velocity": 0.6599999999999999
+    },
+    {
+      "id": "garden-theme-water-v1-note-7",
+      "trackId": "theme-lead",
+      "startTick": 12996,
+      "durationTicks": 590,
+      "pitch": 62.25,
+      "velocity": 0.74,
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 0
+        },
+        {
+          "tickOffset": 384,
+          "semitones": 1.5
+        },
+        {
+          "tickOffset": 590,
+          "semitones": 0.5
+        }
+      ]
+    },
+    {
+      "id": "garden-theme-water-v1-note-8",
+      "trackId": "theme-lead",
+      "startTick": 13941,
+      "durationTicks": 708,
+      "pitch": 71.25,
+      "velocity": 0.58
+    },
+    {
+      "id": "garden-theme-water-v1-note-9",
+      "trackId": "theme-lead",
+      "startTick": 855,
+      "durationTicks": 488,
+      "pitch": 61.25,
+      "velocity": 0.58
+    },
+    {
+      "id": "garden-theme-water-v1-note-10",
+      "trackId": "theme-lead",
+      "startTick": 1586,
+      "durationTicks": 366,
+      "pitch": 65.25,
+      "velocity": 0.6599999999999999
+    },
+    {
+      "id": "garden-theme-water-v1-note-11",
+      "trackId": "theme-lead",
+      "startTick": 2378,
+      "durationTicks": 610,
+      "pitch": 69.25,
+      "velocity": 0.74,
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 0
+        },
+        {
+          "tickOffset": 397,
+          "semitones": 1.5
+        },
+        {
+          "tickOffset": 610,
+          "semitones": 0.5
+        }
+      ]
+    },
+    {
+      "id": "garden-theme-water-v1-note-12",
+      "trackId": "theme-lead",
+      "startTick": 4024,
+      "durationTicks": 487,
+      "pitch": 60.25,
+      "velocity": 0.58
+    },
+    {
+      "id": "garden-theme-water-v1-note-13",
+      "trackId": "theme-lead",
+      "startTick": 4755,
+      "durationTicks": 366,
+      "pitch": 64.25,
+      "velocity": 0.6599999999999999
+    },
+    {
+      "id": "garden-theme-water-v1-note-14",
+      "trackId": "theme-lead",
+      "startTick": 5974,
+      "durationTicks": 1462,
+      "pitch": 60.25,
+      "velocity": 0.74,
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 0
+        },
+        {
+          "tickOffset": 950,
+          "semitones": 1.5
+        },
+        {
+          "tickOffset": 1462,
+          "semitones": 0.5
+        }
+      ]
+    },
+    {
+      "id": "hand-note-mx7ojum5-3v",
+      "trackId": "theme-lead",
+      "startTick": 15600,
+      "durationTicks": 480,
+      "pitch": 60,
+      "velocity": 0.7
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "codex.gardenSeed": {
+      "id": "garden-theme-water-v1",
+      "source": "Codex 手工編寫四小節主題",
+      "version": 1,
+      "category": "歌唱性",
+      "reused": false
+    },
+    "codex.gardenWorkshop": {
+      "version": 1,
+      "operation": "rearrange",
+      "scope": {
+        "start": 0,
+        "end": 15360,
+        "trackIds": [
+          "theme-lead"
+        ],
+        "noteIds": null,
+        "boundary": "protect"
+      },
+      "cells": 2,
+      "order": [
+        1,
+        0
+      ],
+      "crossingIds": [],
+      "semantics": "order lists source cell at each output cell; rests travel with cell"
+    }
+  }
+}

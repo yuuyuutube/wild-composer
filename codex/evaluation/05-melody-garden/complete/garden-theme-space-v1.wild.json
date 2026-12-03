@@ -1,0 +1,115 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "garden-theme-space-v1",
+  "title": "四片留白",
+  "ppq": 960,
+  "tempoBpm": 96,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "theme-lead",
+      "name": "第一層",
+      "patchId": "codex-mist",
+      "gain": 0.8
+    }
+  ],
+  "patches": [
+    {
+      "id": "codex-mist",
+      "name": "月霧",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.37
+          },
+          {
+            "ratio": 1.004,
+            "amplitude": 0.34
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.32,
+        "decaySec": 0.7,
+        "sustain": 0.72,
+        "releaseSec": 1.2,
+        "gain": 0.65
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "緩慢浮現的長音"
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "garden-theme-space-v1-note-1",
+      "trackId": "theme-lead",
+      "startTick": 240,
+      "durationTicks": 960,
+      "pitch": 55,
+      "velocity": 0.55
+    },
+    {
+      "id": "garden-theme-space-v1-note-2",
+      "trackId": "theme-lead",
+      "startTick": 4800,
+      "durationTicks": 1440,
+      "pitch": 62,
+      "velocity": 0.5900000000000001
+    },
+    {
+      "id": "garden-theme-space-v1-note-3",
+      "trackId": "theme-lead",
+      "startTick": 8160,
+      "durationTicks": 600,
+      "pitch": 58,
+      "velocity": 0.63
+    },
+    {
+      "id": "garden-theme-space-v1-note-4",
+      "trackId": "theme-lead",
+      "startTick": 12480,
+      "durationTicks": 1680,
+      "pitch": 55,
+      "velocity": 0.67
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "codex.gardenSeed": {
+      "id": "garden-theme-space-v1",
+      "source": "Codex 手工編寫四小節主題",
+      "version": 1,
+      "category": "極簡",
+      "reused": false
+    }
+  }
+}

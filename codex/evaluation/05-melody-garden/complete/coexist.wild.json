@@ -1,0 +1,243 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "garden-seed-reference",
+  "title": "Garden seed reference × 共同旋律：漂浮的金屬",
+  "ppq": 960,
+  "tempoBpm": 100,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 8160,
+  "tracks": [
+    {
+      "id": "garden-lead",
+      "name": "Lead",
+      "patchId": "garden-reference-patch",
+      "gain": 0.8
+    },
+    {
+      "id": "symbiosis-track-mx7pqyn0-a",
+      "name": "Lead",
+      "patchId": "symbiosis-patch-mx7pqyn0-8",
+      "gain": 0.48
+    },
+    {
+      "id": "symbiosis-track-mx7pqyn0-e",
+      "name": "Reply",
+      "patchId": "symbiosis-patch-mx7pqyn0-9",
+      "gain": 0.39
+    }
+  ],
+  "patches": [
+    {
+      "id": "garden-reference-patch",
+      "name": "Garden reference portable",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.7
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.2
+          }
+        ],
+        "attackSec": 0.02,
+        "decaySec": 0.1,
+        "sustain": 0.7,
+        "releaseSec": 0.15,
+        "gain": 0.65
+      }
+    },
+    {
+      "id": "symbiosis-patch-mx7pqyn0-8",
+      "name": "Reference Soft",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.65
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.2
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.05
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.22,
+        "sustain": 0.44,
+        "releaseSec": 0.18,
+        "gain": 0.28
+      }
+    },
+    {
+      "id": "symbiosis-patch-mx7pqyn0-9",
+      "name": "Reference Bell",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.56
+          },
+          {
+            "ratio": 2.4,
+            "amplitude": 0.18
+          },
+          {
+            "ratio": 3.1,
+            "amplitude": 0.08
+          }
+        ],
+        "attackSec": 0.005,
+        "decaySec": 0.45,
+        "sustain": 0.15,
+        "releaseSec": 0.3,
+        "gain": 0.24
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "g1",
+      "trackId": "garden-lead",
+      "startTick": 240,
+      "durationTicks": 480,
+      "pitch": 60,
+      "velocity": 0.72
+    },
+    {
+      "id": "g2",
+      "trackId": "garden-lead",
+      "startTick": 960,
+      "durationTicks": 720,
+      "pitch": 64,
+      "velocity": 0.82
+    },
+    {
+      "id": "g3",
+      "trackId": "garden-lead",
+      "startTick": 1980,
+      "durationTicks": 360,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "g4",
+      "trackId": "garden-lead",
+      "startTick": 2460,
+      "durationTicks": 600,
+      "pitch": 65,
+      "velocity": 0.74
+    },
+    {
+      "id": "g5",
+      "trackId": "garden-lead",
+      "startTick": 3840,
+      "durationTicks": 720,
+      "pitch": 64,
+      "velocity": 0.78
+    },
+    {
+      "id": "g6",
+      "trackId": "garden-lead",
+      "startTick": 4800,
+      "durationTicks": 480,
+      "pitch": 62,
+      "velocity": 0.68
+    },
+    {
+      "id": "g7",
+      "trackId": "garden-lead",
+      "startTick": 5520,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.8
+    },
+    {
+      "id": "symbiosis-note-mx7pqyn0-b",
+      "trackId": "symbiosis-track-mx7pqyn0-a",
+      "startTick": 617,
+      "durationTicks": 1000,
+      "pitch": 48.25,
+      "velocity": 0.74,
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 0
+        },
+        {
+          "tickOffset": 400,
+          "semitones": 1.35
+        },
+        {
+          "tickOffset": 1000,
+          "semitones": -0.3
+        }
+      ]
+    },
+    {
+      "id": "symbiosis-note-mx7pqyn0-c",
+      "trackId": "symbiosis-track-mx7pqyn0-a",
+      "startTick": 2231,
+      "durationTicks": 1300,
+      "pitch": 46.75,
+      "velocity": 0.82,
+      "pitchCurve": [
+        {
+          "tickOffset": 0,
+          "semitones": 0.2
+        },
+        {
+          "tickOffset": 1300,
+          "semitones": 5.1
+        }
+      ]
+    },
+    {
+      "id": "symbiosis-note-mx7pqyn0-d",
+      "trackId": "symbiosis-track-mx7pqyn0-a",
+      "startTick": 5481,
+      "durationTicks": 912,
+      "pitch": 51.125,
+      "velocity": 0.56
+    },
+    {
+      "id": "symbiosis-note-mx7pqyn0-f",
+      "trackId": "symbiosis-track-mx7pqyn0-e",
+      "startTick": 960,
+      "durationTicks": 843,
+      "pitch": 54.5,
+      "velocity": 0.5
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "test.garden": {
+      "preserveMe": [
+        "seed",
+        7
+      ]
+    }
+  }
+}

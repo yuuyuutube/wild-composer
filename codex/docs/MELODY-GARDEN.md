@@ -13,3 +13,11 @@
 P0-A／P0-B／P0-C及P1增量均已落地。完整清單、G05-01–42、實際UI證據、聲音／資料驗證與未測限制見 `evaluation/05-melody-garden/REPORT.md`；簡明操作見 `05-melody-garden/README.md`。自動測試229項，29組比較、60 WAV、29 MIDI、7可還原花園，四輪實際播放153.661333秒、phaseError=0、剩餘sources=0。沒有修改WMF／WRF契約或另一軌程式。
 
 模組邊界：music為合法事件與鎖定；variation為演化／雜交／生長與有限批次；model為不可變revision與DAG；environment為獨立背景與來源可信度；journey為具體樂句帶；editor與gym保留手工創作；exchange處理指定目標，不猜主旋律。可供未來角色重用，不預先實作其他Roadmap工具。
+
+## 深入培育補完（2026-12-03）
+
+完成局部配時／片段重排／和聲重塑、十方向指定、共生設定、累計鎖定的私人技法路線、手工單特質 Gym、跨代圖與 A/B、SVG／PNG／動態植物、預設關閉的私人選擇描述、真實送出足跡、草稿及非覆寫還原。舊二十四素材逐份比對已發布 WMF 完全相等，再新增三個手工四小節主題。完整花園帶走相關 Curator 記憶與筆記；WMF／WRF schema 無變動。
+
+新增模組：workbench（選區與音樂變換）、routes（有界組合策略）、manual（手工限制與音域）、insights（描述與 DAG）、records（草稿／收藏／足跡）、specimen（原生 SVG）。garden-1.1 只標記新增結果，舊作品不重算。可編輯事件上限依選區計算，保護外音符逐事件留存；和聲／播放一致尊重 backing offset 與 repeat／stop。
+
+全站254 tests；新增17比較／34 WAV／17 MIDI，共46比較／94 WAV／46 MIDI。實際七個版本資料、256分枝容量、完整備份還原、05→04及19.2667秒播放驗收通過。證據、P1/P2對應與未測：[深入培育報告](../evaluation/05-melody-garden/complete/REPORT.md)。真人美學、真機及另一 Agent 05 交換仍未測。

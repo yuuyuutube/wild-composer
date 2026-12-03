@@ -1,0 +1,195 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "garden-theme-letter-v1",
+  "title": "窗台的回信",
+  "ppq": 960,
+  "tempoBpm": 96,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "theme-lead",
+      "name": "第一層",
+      "patchId": "codex-amber",
+      "gain": 0.8
+    }
+  ],
+  "patches": [
+    {
+      "id": "codex-amber",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.17
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.13
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.65,
+        "sustain": 0.25,
+        "releaseSec": 0.38,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "柔軟、有彈性的琴鍵"
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "garden-theme-letter-v1-note-1",
+      "trackId": "theme-lead",
+      "startTick": 240,
+      "durationTicks": 480,
+      "pitch": 60,
+      "velocity": 0.58
+    },
+    {
+      "id": "garden-theme-letter-v1-note-2",
+      "trackId": "theme-lead",
+      "startTick": 960,
+      "durationTicks": 360,
+      "pitch": 64,
+      "velocity": 0.6599999999999999
+    },
+    {
+      "id": "garden-theme-letter-v1-note-3",
+      "trackId": "theme-lead",
+      "startTick": 1560,
+      "durationTicks": 600,
+      "pitch": 67,
+      "velocity": 0.74
+    },
+    {
+      "id": "garden-theme-letter-v1-note-4",
+      "trackId": "theme-lead",
+      "startTick": 2520,
+      "durationTicks": 720,
+      "pitch": 65,
+      "velocity": 0.58
+    },
+    {
+      "id": "garden-theme-letter-v1-note-5",
+      "trackId": "theme-lead",
+      "startTick": 4080,
+      "durationTicks": 480,
+      "pitch": 60,
+      "velocity": 0.58
+    },
+    {
+      "id": "garden-theme-letter-v1-note-6",
+      "trackId": "theme-lead",
+      "startTick": 4800,
+      "durationTicks": 360,
+      "pitch": 64,
+      "velocity": 0.6599999999999999
+    },
+    {
+      "id": "garden-theme-letter-v1-note-7",
+      "trackId": "theme-lead",
+      "startTick": 5400,
+      "durationTicks": 600,
+      "pitch": 67,
+      "velocity": 0.74
+    },
+    {
+      "id": "garden-theme-letter-v1-note-8",
+      "trackId": "theme-lead",
+      "startTick": 6360,
+      "durationTicks": 720,
+      "pitch": 67,
+      "velocity": 0.58
+    },
+    {
+      "id": "garden-theme-letter-v1-note-9",
+      "trackId": "theme-lead",
+      "startTick": 8640,
+      "durationTicks": 480,
+      "pitch": 60,
+      "velocity": 0.58
+    },
+    {
+      "id": "garden-theme-letter-v1-note-10",
+      "trackId": "theme-lead",
+      "startTick": 9360,
+      "durationTicks": 360,
+      "pitch": 62,
+      "velocity": 0.6599999999999999
+    },
+    {
+      "id": "garden-theme-letter-v1-note-11",
+      "trackId": "theme-lead",
+      "startTick": 10140,
+      "durationTicks": 600,
+      "pitch": 65,
+      "velocity": 0.74
+    },
+    {
+      "id": "garden-theme-letter-v1-note-12",
+      "trackId": "theme-lead",
+      "startTick": 11760,
+      "durationTicks": 480,
+      "pitch": 60,
+      "velocity": 0.58
+    },
+    {
+      "id": "garden-theme-letter-v1-note-13",
+      "trackId": "theme-lead",
+      "startTick": 12480,
+      "durationTicks": 360,
+      "pitch": 64,
+      "velocity": 0.6599999999999999
+    },
+    {
+      "id": "garden-theme-letter-v1-note-14",
+      "trackId": "theme-lead",
+      "startTick": 13680,
+      "durationTicks": 1440,
+      "pitch": 60,
+      "velocity": 0.74
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "codex.gardenSeed": {
+      "id": "garden-theme-letter-v1",
+      "source": "Codex 手工編寫四小節主題",
+      "version": 1,
+      "category": "回答",
+      "reused": false
+    }
+  }
+}
