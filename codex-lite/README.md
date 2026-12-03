@@ -33,3 +33,7 @@ node scripts/verify.mjs
 `node scripts/deploy-pages.mjs` 只更新 gh-pages 的 `codex-lite/`、分組首頁與 `.nojekyll`；遇到另一軌同時發佈，最多三次從最新版本套用，沒有強制推送。原版 Codex 只有共用的首頁分組器新增 Lite 區塊；01–05 創作核心、介面、音色及資料庫未改。
 
 [聽測室](evaluation/index.html) · [實際驗收與未測限制](evaluation/REPORT.md)
+
+## 1.0.1 · 海浪與合拍
+
+海浪會隨播放律動，未播放時輕輕漂浮；系統設定「減少動態」時保持靜止。修正「另一句」的意外半音間音高、大跳與和聲對應，主題和收尾也加入整理。舊作品可在完成頁按「讓旋律更合拍」，另存修正版，原曲保留。新候選自動使用新版，已採用作品不暗改。共21項測試；[修正前後試聽](evaluation/harmony-fix/index.html)及[驗收](evaluation/harmony-fix/REPORT.md)。

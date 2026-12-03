@@ -1,0 +1,3637 @@
+{
+  "format": "wild-composer-codex-lite",
+  "version": 1,
+  "id": "lite-mx7sbs3s-1",
+  "title": "還沒命名的海",
+  "seed": 0,
+  "step": 3,
+  "choices": [
+    {
+      "id": "lite-0-606290984-0",
+      "step": 0,
+      "seed": 606290984,
+      "label": "暖暖的，像午後",
+      "hint": "明亮的和聲，柔軟地展開。",
+      "shape": "disc",
+      "color": "#e5533d",
+      "data": {
+        "mood": "sun",
+        "project": {
+          "format": "codex-harmony-project",
+          "version": 1,
+          "id": "harmony-mx7sbs3z-3",
+          "title": "無聲的告白",
+          "source": {
+            "format": "wild-music",
+            "version": "0.1.0",
+            "kind": "melody",
+            "id": "work-mx7sbs3z-2",
+            "title": "尚未放入旋律",
+            "ppq": 960,
+            "tempoBpm": 96,
+            "meter": [
+              4,
+              4
+            ],
+            "lengthTicks": 15360,
+            "tracks": [
+              {
+                "id": "lead",
+                "name": "第一層",
+                "patchId": "codex-wood",
+                "gain": 0.8
+              }
+            ],
+            "patches": [
+              {
+                "id": "codex-wood",
+                "name": "溫木",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.65
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.19
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.09
+                    },
+                    {
+                      "ratio": 4,
+                      "amplitude": 0.03
+                    }
+                  ],
+                  "attackSec": 0.006,
+                  "decaySec": 0.24,
+                  "sustain": 0.13,
+                  "releaseSec": 0.19,
+                  "gain": 0.72
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "乾燥、輕巧的敲擊"
+                  }
+                }
+              },
+              {
+                "id": "codex-glass",
+                "name": "玻璃微光",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.56
+                    },
+                    {
+                      "ratio": 2.01,
+                      "amplitude": 0.2
+                    },
+                    {
+                      "ratio": 3.97,
+                      "amplitude": 0.11
+                    },
+                    {
+                      "ratio": 6.1,
+                      "amplitude": 0.05
+                    }
+                  ],
+                  "attackSec": 0.004,
+                  "decaySec": 0.7,
+                  "sustain": 0.1,
+                  "releaseSec": 0.65,
+                  "gain": 0.7
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "透明、細碎的共鳴"
+                  }
+                }
+              },
+              {
+                "id": "codex-amber",
+                "name": "琥珀琴",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.6
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.17
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.13
+                    },
+                    {
+                      "ratio": 5,
+                      "amplitude": 0.06
+                    }
+                  ],
+                  "attackSec": 0.012,
+                  "decaySec": 0.65,
+                  "sustain": 0.25,
+                  "releaseSec": 0.38,
+                  "gain": 0.72
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "柔軟、有彈性的琴鍵"
+                  }
+                }
+              },
+              {
+                "id": "codex-mist",
+                "name": "月霧",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.37
+                    },
+                    {
+                      "ratio": 1.004,
+                      "amplitude": 0.34
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.17
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.06
+                    }
+                  ],
+                  "attackSec": 0.32,
+                  "decaySec": 0.7,
+                  "sustain": 0.72,
+                  "releaseSec": 1.2,
+                  "gain": 0.65
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "緩慢浮現的長音"
+                  }
+                }
+              },
+              {
+                "id": "codex-whisper",
+                "name": "低語",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.48
+                    },
+                    {
+                      "ratio": 0.998,
+                      "amplitude": 0.29
+                    },
+                    {
+                      "ratio": 2.003,
+                      "amplitude": 0.13
+                    }
+                  ],
+                  "attackSec": 0.08,
+                  "decaySec": 0.3,
+                  "sustain": 0.65,
+                  "releaseSec": 0.4,
+                  "gain": 0.7
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "貼近耳邊的細顫"
+                  }
+                }
+              },
+              {
+                "id": "codex-metal",
+                "name": "黑色金屬",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.48
+                    },
+                    {
+                      "ratio": 1.414,
+                      "amplitude": 0.25
+                    },
+                    {
+                      "ratio": 2.76,
+                      "amplitude": 0.14
+                    },
+                    {
+                      "ratio": 5.4,
+                      "amplitude": 0.08
+                    }
+                  ],
+                  "attackSec": 0.003,
+                  "decaySec": 0.42,
+                  "sustain": 0.12,
+                  "releaseSec": 0.6,
+                  "gain": 0.67
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "不規則泛音、冷冽尾韻"
+                  }
+                }
+              },
+              {
+                "id": "codex-rubber",
+                "name": "橡皮糖",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.45
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.25
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.16
+                    },
+                    {
+                      "ratio": 4,
+                      "amplitude": 0.08
+                    },
+                    {
+                      "ratio": 6,
+                      "amplitude": 0.03
+                    }
+                  ],
+                  "attackSec": 0.016,
+                  "decaySec": 0.16,
+                  "sustain": 0.22,
+                  "releaseSec": 0.12,
+                  "gain": 0.75
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "圓潤、帶鼻音的彈跳"
+                  }
+                }
+              },
+              {
+                "id": "codex-paper",
+                "name": "紙上顆粒",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.3
+                    },
+                    {
+                      "ratio": 1.37,
+                      "amplitude": 0.23
+                    },
+                    {
+                      "ratio": 2.19,
+                      "amplitude": 0.17
+                    },
+                    {
+                      "ratio": 3.51,
+                      "amplitude": 0.13
+                    },
+                    {
+                      "ratio": 7.13,
+                      "amplitude": 0.1
+                    }
+                  ],
+                  "attackSec": 0.003,
+                  "decaySec": 0.07,
+                  "sustain": 0.03,
+                  "releaseSec": 0.07,
+                  "gain": 0.85
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "短促、沙沙的摩擦"
+                  }
+                }
+              },
+              {
+                "id": "codex-ocean",
+                "name": "深海",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 0.5,
+                      "amplitude": 0.27
+                    },
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.48
+                    },
+                    {
+                      "ratio": 2,
+                      "amplitude": 0.14
+                    },
+                    {
+                      "ratio": 3,
+                      "amplitude": 0.07
+                    }
+                  ],
+                  "attackSec": 0.05,
+                  "decaySec": 0.4,
+                  "sustain": 0.6,
+                  "releaseSec": 0.55,
+                  "gain": 0.7
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "厚實低頻與柔和輪廓"
+                  }
+                }
+              },
+              {
+                "id": "codex-orbit",
+                "name": "軌道琴",
+                "portable": {
+                  "partials": [
+                    {
+                      "ratio": 1,
+                      "amplitude": 0.48
+                    },
+                    {
+                      "ratio": 1.501,
+                      "amplitude": 0.24
+                    },
+                    {
+                      "ratio": 2.003,
+                      "amplitude": 0.16
+                    },
+                    {
+                      "ratio": 4.09,
+                      "amplitude": 0.07
+                    }
+                  ],
+                  "attackSec": 0.035,
+                  "decaySec": 0.9,
+                  "sustain": 0.35,
+                  "releaseSec": 0.9,
+                  "gain": 0.7
+                },
+                "extensions": {
+                  "codex.paint": {
+                    "description": "交錯漂浮的金屬弦"
+                  }
+                }
+              }
+            ],
+            "notes": [],
+            "strokes": [],
+            "assistance": {
+              "mode": "greenhouse",
+              "pitchSnap": "scale",
+              "timeSnapTicks": 240,
+              "rootPitchClass": 0,
+              "scaleIntervals": [
+                0,
+                2,
+                4,
+                7,
+                9
+              ]
+            },
+            "extensions": {
+              "codex.paint": {
+                "version": 1
+              }
+            }
+          },
+          "regions": [
+            {
+              "id": "lite-h-606290984-0-0",
+              "name": "無聲的告白 · 1",
+              "color": "#c9b590",
+              "startTick": 0,
+              "durationTicks": 3840,
+              "pitches": [
+                60,
+                62,
+                64,
+                67
+              ],
+              "settings": {
+                "spread": "close",
+                "density": "original",
+                "inversion": 0,
+                "bassOn": true,
+                "bassPitch": 48,
+                "bassGain": 0.17,
+                "gain": 0.24,
+                "velocity": 0.52,
+                "patchId": "codex-amber",
+                "performance": "held"
+              },
+              "seed": 606290984,
+              "theory": {
+                "symbol": "Cadd9",
+                "root": 0,
+                "quality": "add9",
+                "intervals": [
+                  0,
+                  4,
+                  7,
+                  14
+                ],
+                "bass": 0,
+                "startTick": 0,
+                "durationTicks": 3840
+              },
+              "template": {
+                "id": "P06",
+                "version": 1
+              },
+              "locks": {
+                "whole": false,
+                "bass": false
+              },
+              "swatchId": null,
+              "notes": [
+                {
+                  "id": "lite-h-606290984-0-0-n0",
+                  "role": "upper",
+                  "startTick": 0,
+                  "durationTicks": 3610,
+                  "pitch": 60,
+                  "velocity": 0.4233132173698336
+                },
+                {
+                  "id": "lite-h-606290984-0-0-n1",
+                  "role": "upper",
+                  "startTick": 0,
+                  "durationTicks": 3610,
+                  "pitch": 62,
+                  "velocity": 0.431419215149256
+                },
+                {
+                  "id": "lite-h-606290984-0-0-n2",
+                  "role": "upper",
+                  "startTick": 0,
+                  "durationTicks": 3610,
+                  "pitch": 64,
+                  "velocity": 0.43952521292867835
+                },
+                {
+                  "id": "lite-h-606290984-0-0-n3",
+                  "role": "upper",
+                  "startTick": 0,
+                  "durationTicks": 3610,
+                  "pitch": 67,
+                  "velocity": 0.4476312107081007
+                },
+                {
+                  "id": "lite-h-606290984-0-0-n4",
+                  "role": "bass",
+                  "startTick": 0,
+                  "durationTicks": 3456,
+                  "pitch": 48,
+                  "velocity": 0.36404936693805695
+                }
+              ],
+              "patchSnapshot": {
+                "upper": {
+                  "id": "codex-amber",
+                  "name": "琥珀琴",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.17
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.06
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.65,
+                    "sustain": 0.25,
+                    "releaseSec": 0.38,
+                    "gain": 0.72
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "柔軟、有彈性的琴鍵"
+                    }
+                  }
+                },
+                "bass": {
+                  "id": "codex-whisper",
+                  "name": "低語",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.48
+                      },
+                      {
+                        "ratio": 0.998,
+                        "amplitude": 0.29
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.13
+                      }
+                    ],
+                    "attackSec": 0.08,
+                    "decaySec": 0.3,
+                    "sustain": 0.65,
+                    "releaseSec": 0.4,
+                    "gain": 0.7
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "貼近耳邊的細顫"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-1",
+              "name": "無聲的告白 · 2",
+              "color": "#c9b590",
+              "startTick": 3840,
+              "durationTicks": 3840,
+              "pitches": [
+                59,
+                62,
+                67
+              ],
+              "settings": {
+                "spread": "close",
+                "density": "original",
+                "inversion": 0,
+                "bassOn": true,
+                "bassPitch": 47,
+                "bassGain": 0.17,
+                "gain": 0.24,
+                "velocity": 0.538,
+                "patchId": "codex-amber",
+                "performance": "held"
+              },
+              "seed": 606290984,
+              "theory": {
+                "symbol": "G/B",
+                "root": 7,
+                "quality": "major",
+                "intervals": [
+                  0,
+                  4,
+                  7
+                ],
+                "bass": 11,
+                "startTick": 3840,
+                "durationTicks": 3840
+              },
+              "template": {
+                "id": "P06",
+                "version": 1
+              },
+              "locks": {
+                "whole": false,
+                "bass": false
+              },
+              "swatchId": null,
+              "notes": [
+                {
+                  "id": "lite-h-606290984-0-1-n0",
+                  "role": "upper",
+                  "startTick": 3840,
+                  "durationTicks": 3610,
+                  "pitch": 59,
+                  "velocity": 0.5057200000000001
+                },
+                {
+                  "id": "lite-h-606290984-0-1-n1",
+                  "role": "upper",
+                  "startTick": 3840,
+                  "durationTicks": 3610,
+                  "pitch": 62,
+                  "velocity": 0.515404
+                },
+                {
+                  "id": "lite-h-606290984-0-1-n2",
+                  "role": "upper",
+                  "startTick": 3840,
+                  "durationTicks": 3610,
+                  "pitch": 67,
+                  "velocity": 0.525088
+                },
+                {
+                  "id": "lite-h-606290984-0-1-n3",
+                  "role": "bass",
+                  "startTick": 3840,
+                  "durationTicks": 3456,
+                  "pitch": 47,
+                  "velocity": 0.45990392
+                }
+              ],
+              "patchSnapshot": {
+                "upper": {
+                  "id": "codex-amber",
+                  "name": "琥珀琴",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.17
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.06
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.65,
+                    "sustain": 0.25,
+                    "releaseSec": 0.38,
+                    "gain": 0.72
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "柔軟、有彈性的琴鍵"
+                    }
+                  }
+                },
+                "bass": {
+                  "id": "codex-whisper",
+                  "name": "低語",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.48
+                      },
+                      {
+                        "ratio": 0.998,
+                        "amplitude": 0.29
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.13
+                      }
+                    ],
+                    "attackSec": 0.08,
+                    "decaySec": 0.3,
+                    "sustain": 0.65,
+                    "releaseSec": 0.4,
+                    "gain": 0.7
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "貼近耳邊的細顫"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-2",
+              "name": "無聲的告白 · 3",
+              "color": "#c9b590",
+              "startTick": 7680,
+              "durationTicks": 3840,
+              "pitches": [
+                60,
+                64,
+                67,
+                69
+              ],
+              "settings": {
+                "spread": "close",
+                "density": "original",
+                "inversion": 0,
+                "bassOn": true,
+                "bassPitch": 45,
+                "bassGain": 0.17,
+                "gain": 0.24,
+                "velocity": 0.556,
+                "patchId": "codex-amber",
+                "performance": "held"
+              },
+              "seed": 606290984,
+              "theory": {
+                "symbol": "Am7",
+                "root": 9,
+                "quality": "m7",
+                "intervals": [
+                  0,
+                  3,
+                  7,
+                  10
+                ],
+                "bass": 9,
+                "startTick": 7680,
+                "durationTicks": 3840
+              },
+              "template": {
+                "id": "P06",
+                "version": 1
+              },
+              "locks": {
+                "whole": false,
+                "bass": false
+              },
+              "swatchId": null,
+              "notes": [
+                {
+                  "id": "lite-h-606290984-0-2-n0",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 60,
+                  "velocity": 0.4526195170338991
+                },
+                {
+                  "id": "lite-h-606290984-0-2-n1",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 64,
+                  "velocity": 0.46128669927497373
+                },
+                {
+                  "id": "lite-h-606290984-0-2-n2",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 67,
+                  "velocity": 0.46995388151604844
+                },
+                {
+                  "id": "lite-h-606290984-0-2-n3",
+                  "role": "upper",
+                  "startTick": 7680,
+                  "durationTicks": 3610,
+                  "pitch": 69,
+                  "velocity": 0.4786210637571231
+                },
+                {
+                  "id": "lite-h-606290984-0-2-n4",
+                  "role": "bass",
+                  "startTick": 7680,
+                  "durationTicks": 3456,
+                  "pitch": 45,
+                  "velocity": 0.3892527846491532
+                }
+              ],
+              "patchSnapshot": {
+                "upper": {
+                  "id": "codex-amber",
+                  "name": "琥珀琴",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.17
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.06
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.65,
+                    "sustain": 0.25,
+                    "releaseSec": 0.38,
+                    "gain": 0.72
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "柔軟、有彈性的琴鍵"
+                    }
+                  }
+                },
+                "bass": {
+                  "id": "codex-whisper",
+                  "name": "低語",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.48
+                      },
+                      {
+                        "ratio": 0.998,
+                        "amplitude": 0.29
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.13
+                      }
+                    ],
+                    "attackSec": 0.08,
+                    "decaySec": 0.3,
+                    "sustain": 0.65,
+                    "releaseSec": 0.4,
+                    "gain": 0.7
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "貼近耳邊的細顫"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-3",
+              "name": "無聲的告白 · 4",
+              "color": "#c9b590",
+              "startTick": 11520,
+              "durationTicks": 3840,
+              "pitches": [
+                60,
+                64,
+                65,
+                69
+              ],
+              "settings": {
+                "spread": "close",
+                "density": "original",
+                "inversion": 0,
+                "bassOn": true,
+                "bassPitch": 41,
+                "bassGain": 0.17,
+                "gain": 0.24,
+                "velocity": 0.52,
+                "patchId": "codex-amber",
+                "performance": "held"
+              },
+              "seed": 606290984,
+              "theory": {
+                "symbol": "Fmaj7",
+                "root": 5,
+                "quality": "maj7",
+                "intervals": [
+                  0,
+                  4,
+                  7,
+                  11
+                ],
+                "bass": 5,
+                "startTick": 11520,
+                "durationTicks": 3840
+              },
+              "template": {
+                "id": "P06",
+                "version": 1
+              },
+              "locks": {
+                "whole": false,
+                "bass": false
+              },
+              "swatchId": null,
+              "notes": [
+                {
+                  "id": "lite-h-606290984-0-3-n0",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 60,
+                  "velocity": 0.4233132173698336
+                },
+                {
+                  "id": "lite-h-606290984-0-3-n1",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 64,
+                  "velocity": 0.431419215149256
+                },
+                {
+                  "id": "lite-h-606290984-0-3-n2",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 65,
+                  "velocity": 0.43952521292867835
+                },
+                {
+                  "id": "lite-h-606290984-0-3-n3",
+                  "role": "upper",
+                  "startTick": 11520,
+                  "durationTicks": 3610,
+                  "pitch": 69,
+                  "velocity": 0.4476312107081007
+                },
+                {
+                  "id": "lite-h-606290984-0-3-n4",
+                  "role": "bass",
+                  "startTick": 11520,
+                  "durationTicks": 3456,
+                  "pitch": 41,
+                  "velocity": 0.36404936693805695
+                }
+              ],
+              "patchSnapshot": {
+                "upper": {
+                  "id": "codex-amber",
+                  "name": "琥珀琴",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.17
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.06
+                      }
+                    ],
+                    "attackSec": 0.012,
+                    "decaySec": 0.65,
+                    "sustain": 0.25,
+                    "releaseSec": 0.38,
+                    "gain": 0.72
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "柔軟、有彈性的琴鍵"
+                    }
+                  }
+                },
+                "bass": {
+                  "id": "codex-whisper",
+                  "name": "低語",
+                  "portable": {
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.48
+                      },
+                      {
+                        "ratio": 0.998,
+                        "amplitude": 0.29
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.13
+                      }
+                    ],
+                    "attackSec": 0.08,
+                    "decaySec": 0.3,
+                    "sustain": 0.65,
+                    "releaseSec": 0.4,
+                    "gain": 0.7
+                  },
+                  "extensions": {
+                    "codex.paint": {
+                      "description": "貼近耳邊的細顫"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "selectedTick": 0,
+          "mode": "greenhouse",
+          "magnet": true,
+          "pitchSnap": "off",
+          "timeSnapTicks": 240,
+          "seed": 137,
+          "groove": null,
+          "versions": [],
+          "privateSwatches": [],
+          "blueprint": {
+            "version": 1,
+            "template": {
+              "id": "P06",
+              "version": 1
+            },
+            "center": "C",
+            "loop": true
+          }
+        },
+        "asset": {
+          "format": "wild-music",
+          "version": "0.1.0",
+          "kind": "melody",
+          "id": "harmony-mx7sbs3z-3-ensemble",
+          "title": "無聲的告白",
+          "ppq": 960,
+          "tempoBpm": 96,
+          "meter": [
+            4,
+            4
+          ],
+          "lengthTicks": 15360,
+          "tracks": [
+            {
+              "id": "lite-h-606290984-0-0-upper",
+              "name": "無聲的告白 · 1・上方",
+              "patchId": "lite-h-606290984-0-0-upper-patch",
+              "gain": 0.24,
+              "extensions": {
+                "codex.harmony": {
+                  "role": "upper",
+                  "regionId": "lite-h-606290984-0-0"
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-0-bass",
+              "name": "無聲的告白 · 1・底色",
+              "patchId": "lite-h-606290984-0-0-bass-patch",
+              "gain": 0.17,
+              "extensions": {
+                "codex.harmony": {
+                  "role": "bass",
+                  "regionId": "lite-h-606290984-0-0"
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-1-upper",
+              "name": "無聲的告白 · 2・上方",
+              "patchId": "lite-h-606290984-0-1-upper-patch",
+              "gain": 0.24,
+              "extensions": {
+                "codex.harmony": {
+                  "role": "upper",
+                  "regionId": "lite-h-606290984-0-1"
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-1-bass",
+              "name": "無聲的告白 · 2・底色",
+              "patchId": "lite-h-606290984-0-1-bass-patch",
+              "gain": 0.17,
+              "extensions": {
+                "codex.harmony": {
+                  "role": "bass",
+                  "regionId": "lite-h-606290984-0-1"
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-2-upper",
+              "name": "無聲的告白 · 3・上方",
+              "patchId": "lite-h-606290984-0-2-upper-patch",
+              "gain": 0.24,
+              "extensions": {
+                "codex.harmony": {
+                  "role": "upper",
+                  "regionId": "lite-h-606290984-0-2"
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-2-bass",
+              "name": "無聲的告白 · 3・底色",
+              "patchId": "lite-h-606290984-0-2-bass-patch",
+              "gain": 0.17,
+              "extensions": {
+                "codex.harmony": {
+                  "role": "bass",
+                  "regionId": "lite-h-606290984-0-2"
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-3-upper",
+              "name": "無聲的告白 · 4・上方",
+              "patchId": "lite-h-606290984-0-3-upper-patch",
+              "gain": 0.24,
+              "extensions": {
+                "codex.harmony": {
+                  "role": "upper",
+                  "regionId": "lite-h-606290984-0-3"
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-3-bass",
+              "name": "無聲的告白 · 4・底色",
+              "patchId": "lite-h-606290984-0-3-bass-patch",
+              "gain": 0.17,
+              "extensions": {
+                "codex.harmony": {
+                  "role": "bass",
+                  "regionId": "lite-h-606290984-0-3"
+                }
+              }
+            }
+          ],
+          "patches": [
+            {
+              "id": "lite-h-606290984-0-0-upper-patch",
+              "name": "琥珀琴",
+              "portable": {
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.6
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.17
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.13
+                  },
+                  {
+                    "ratio": 5,
+                    "amplitude": 0.06
+                  }
+                ],
+                "attackSec": 0.012,
+                "decaySec": 0.65,
+                "sustain": 0.25,
+                "releaseSec": 0.38,
+                "gain": 0.72
+              },
+              "extensions": {
+                "codex.paint": {
+                  "description": "柔軟、有彈性的琴鍵"
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-0-bass-patch",
+              "name": "低語",
+              "portable": {
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.48
+                  },
+                  {
+                    "ratio": 0.998,
+                    "amplitude": 0.29
+                  },
+                  {
+                    "ratio": 2.003,
+                    "amplitude": 0.13
+                  }
+                ],
+                "attackSec": 0.08,
+                "decaySec": 0.3,
+                "sustain": 0.65,
+                "releaseSec": 0.4,
+                "gain": 0.7
+              },
+              "extensions": {
+                "codex.paint": {
+                  "description": "貼近耳邊的細顫"
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-1-upper-patch",
+              "name": "琥珀琴",
+              "portable": {
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.6
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.17
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.13
+                  },
+                  {
+                    "ratio": 5,
+                    "amplitude": 0.06
+                  }
+                ],
+                "attackSec": 0.012,
+                "decaySec": 0.65,
+                "sustain": 0.25,
+                "releaseSec": 0.38,
+                "gain": 0.72
+              },
+              "extensions": {
+                "codex.paint": {
+                  "description": "柔軟、有彈性的琴鍵"
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-1-bass-patch",
+              "name": "低語",
+              "portable": {
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.48
+                  },
+                  {
+                    "ratio": 0.998,
+                    "amplitude": 0.29
+                  },
+                  {
+                    "ratio": 2.003,
+                    "amplitude": 0.13
+                  }
+                ],
+                "attackSec": 0.08,
+                "decaySec": 0.3,
+                "sustain": 0.65,
+                "releaseSec": 0.4,
+                "gain": 0.7
+              },
+              "extensions": {
+                "codex.paint": {
+                  "description": "貼近耳邊的細顫"
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-2-upper-patch",
+              "name": "琥珀琴",
+              "portable": {
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.6
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.17
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.13
+                  },
+                  {
+                    "ratio": 5,
+                    "amplitude": 0.06
+                  }
+                ],
+                "attackSec": 0.012,
+                "decaySec": 0.65,
+                "sustain": 0.25,
+                "releaseSec": 0.38,
+                "gain": 0.72
+              },
+              "extensions": {
+                "codex.paint": {
+                  "description": "柔軟、有彈性的琴鍵"
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-2-bass-patch",
+              "name": "低語",
+              "portable": {
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.48
+                  },
+                  {
+                    "ratio": 0.998,
+                    "amplitude": 0.29
+                  },
+                  {
+                    "ratio": 2.003,
+                    "amplitude": 0.13
+                  }
+                ],
+                "attackSec": 0.08,
+                "decaySec": 0.3,
+                "sustain": 0.65,
+                "releaseSec": 0.4,
+                "gain": 0.7
+              },
+              "extensions": {
+                "codex.paint": {
+                  "description": "貼近耳邊的細顫"
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-3-upper-patch",
+              "name": "琥珀琴",
+              "portable": {
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.6
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.17
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.13
+                  },
+                  {
+                    "ratio": 5,
+                    "amplitude": 0.06
+                  }
+                ],
+                "attackSec": 0.012,
+                "decaySec": 0.65,
+                "sustain": 0.25,
+                "releaseSec": 0.38,
+                "gain": 0.72
+              },
+              "extensions": {
+                "codex.paint": {
+                  "description": "柔軟、有彈性的琴鍵"
+                }
+              }
+            },
+            {
+              "id": "lite-h-606290984-0-3-bass-patch",
+              "name": "低語",
+              "portable": {
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.48
+                  },
+                  {
+                    "ratio": 0.998,
+                    "amplitude": 0.29
+                  },
+                  {
+                    "ratio": 2.003,
+                    "amplitude": 0.13
+                  }
+                ],
+                "attackSec": 0.08,
+                "decaySec": 0.3,
+                "sustain": 0.65,
+                "releaseSec": 0.4,
+                "gain": 0.7
+              },
+              "extensions": {
+                "codex.paint": {
+                  "description": "貼近耳邊的細顫"
+                }
+              }
+            }
+          ],
+          "notes": [
+            {
+              "id": "lite-h-606290984-0-0-n0",
+              "startTick": 0,
+              "durationTicks": 3610,
+              "pitch": 60,
+              "velocity": 0.4233132173698336,
+              "trackId": "lite-h-606290984-0-0-upper"
+            },
+            {
+              "id": "lite-h-606290984-0-0-n1",
+              "startTick": 0,
+              "durationTicks": 3610,
+              "pitch": 62,
+              "velocity": 0.431419215149256,
+              "trackId": "lite-h-606290984-0-0-upper"
+            },
+            {
+              "id": "lite-h-606290984-0-0-n2",
+              "startTick": 0,
+              "durationTicks": 3610,
+              "pitch": 64,
+              "velocity": 0.43952521292867835,
+              "trackId": "lite-h-606290984-0-0-upper"
+            },
+            {
+              "id": "lite-h-606290984-0-0-n3",
+              "startTick": 0,
+              "durationTicks": 3610,
+              "pitch": 67,
+              "velocity": 0.4476312107081007,
+              "trackId": "lite-h-606290984-0-0-upper"
+            },
+            {
+              "id": "lite-h-606290984-0-0-n4",
+              "startTick": 0,
+              "durationTicks": 3456,
+              "pitch": 48,
+              "velocity": 0.36404936693805695,
+              "trackId": "lite-h-606290984-0-0-bass"
+            },
+            {
+              "id": "lite-h-606290984-0-1-n0",
+              "startTick": 3840,
+              "durationTicks": 3610,
+              "pitch": 59,
+              "velocity": 0.5057200000000001,
+              "trackId": "lite-h-606290984-0-1-upper"
+            },
+            {
+              "id": "lite-h-606290984-0-1-n1",
+              "startTick": 3840,
+              "durationTicks": 3610,
+              "pitch": 62,
+              "velocity": 0.515404,
+              "trackId": "lite-h-606290984-0-1-upper"
+            },
+            {
+              "id": "lite-h-606290984-0-1-n2",
+              "startTick": 3840,
+              "durationTicks": 3610,
+              "pitch": 67,
+              "velocity": 0.525088,
+              "trackId": "lite-h-606290984-0-1-upper"
+            },
+            {
+              "id": "lite-h-606290984-0-1-n3",
+              "startTick": 3840,
+              "durationTicks": 3456,
+              "pitch": 47,
+              "velocity": 0.45990392,
+              "trackId": "lite-h-606290984-0-1-bass"
+            },
+            {
+              "id": "lite-h-606290984-0-2-n0",
+              "startTick": 7680,
+              "durationTicks": 3610,
+              "pitch": 60,
+              "velocity": 0.4526195170338991,
+              "trackId": "lite-h-606290984-0-2-upper"
+            },
+            {
+              "id": "lite-h-606290984-0-2-n1",
+              "startTick": 7680,
+              "durationTicks": 3610,
+              "pitch": 64,
+              "velocity": 0.46128669927497373,
+              "trackId": "lite-h-606290984-0-2-upper"
+            },
+            {
+              "id": "lite-h-606290984-0-2-n2",
+              "startTick": 7680,
+              "durationTicks": 3610,
+              "pitch": 67,
+              "velocity": 0.46995388151604844,
+              "trackId": "lite-h-606290984-0-2-upper"
+            },
+            {
+              "id": "lite-h-606290984-0-2-n3",
+              "startTick": 7680,
+              "durationTicks": 3610,
+              "pitch": 69,
+              "velocity": 0.4786210637571231,
+              "trackId": "lite-h-606290984-0-2-upper"
+            },
+            {
+              "id": "lite-h-606290984-0-2-n4",
+              "startTick": 7680,
+              "durationTicks": 3456,
+              "pitch": 45,
+              "velocity": 0.3892527846491532,
+              "trackId": "lite-h-606290984-0-2-bass"
+            },
+            {
+              "id": "lite-h-606290984-0-3-n0",
+              "startTick": 11520,
+              "durationTicks": 3610,
+              "pitch": 60,
+              "velocity": 0.4233132173698336,
+              "trackId": "lite-h-606290984-0-3-upper"
+            },
+            {
+              "id": "lite-h-606290984-0-3-n1",
+              "startTick": 11520,
+              "durationTicks": 3610,
+              "pitch": 64,
+              "velocity": 0.431419215149256,
+              "trackId": "lite-h-606290984-0-3-upper"
+            },
+            {
+              "id": "lite-h-606290984-0-3-n2",
+              "startTick": 11520,
+              "durationTicks": 3610,
+              "pitch": 65,
+              "velocity": 0.43952521292867835,
+              "trackId": "lite-h-606290984-0-3-upper"
+            },
+            {
+              "id": "lite-h-606290984-0-3-n3",
+              "startTick": 11520,
+              "durationTicks": 3610,
+              "pitch": 69,
+              "velocity": 0.4476312107081007,
+              "trackId": "lite-h-606290984-0-3-upper"
+            },
+            {
+              "id": "lite-h-606290984-0-3-n4",
+              "startTick": 11520,
+              "durationTicks": 3456,
+              "pitch": 41,
+              "velocity": 0.36404936693805695,
+              "trackId": "lite-h-606290984-0-3-bass"
+            }
+          ],
+          "assistance": {
+            "mode": "zero-gravity",
+            "pitchSnap": "off",
+            "timeSnapTicks": 0,
+            "rootPitchClass": 0,
+            "scaleIntervals": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          "extensions": {
+            "codex.harmonyContext": {
+              "version": 1,
+              "owner": "codex",
+              "trackIds": [
+                "lite-h-606290984-0-0-upper",
+                "lite-h-606290984-0-0-bass",
+                "lite-h-606290984-0-1-upper",
+                "lite-h-606290984-0-1-bass",
+                "lite-h-606290984-0-2-upper",
+                "lite-h-606290984-0-2-bass",
+                "lite-h-606290984-0-3-upper",
+                "lite-h-606290984-0-3-bass"
+              ],
+              "digest": "6eedf7bd",
+              "regions": [
+                {
+                  "startTick": 0,
+                  "endTick": 3840,
+                  "label": "無聲的告白 · 1",
+                  "color": "#c9b590",
+                  "source": "local-02",
+                  "confidence": "known",
+                  "corePitchClasses": [
+                    0,
+                    2,
+                    4,
+                    7
+                  ],
+                  "bassPitchClass": 0,
+                  "sourceTrackIds": [
+                    "lite-h-606290984-0-0-upper",
+                    "lite-h-606290984-0-0-bass"
+                  ]
+                },
+                {
+                  "startTick": 3840,
+                  "endTick": 7680,
+                  "label": "無聲的告白 · 2",
+                  "color": "#c9b590",
+                  "source": "local-02",
+                  "confidence": "known",
+                  "corePitchClasses": [
+                    11,
+                    2,
+                    7
+                  ],
+                  "bassPitchClass": 11,
+                  "sourceTrackIds": [
+                    "lite-h-606290984-0-1-upper",
+                    "lite-h-606290984-0-1-bass"
+                  ]
+                },
+                {
+                  "startTick": 7680,
+                  "endTick": 11520,
+                  "label": "無聲的告白 · 3",
+                  "color": "#c9b590",
+                  "source": "local-02",
+                  "confidence": "known",
+                  "corePitchClasses": [
+                    0,
+                    4,
+                    7,
+                    9
+                  ],
+                  "bassPitchClass": 9,
+                  "sourceTrackIds": [
+                    "lite-h-606290984-0-2-upper",
+                    "lite-h-606290984-0-2-bass"
+                  ]
+                },
+                {
+                  "startTick": 11520,
+                  "endTick": 15360,
+                  "label": "無聲的告白 · 4",
+                  "color": "#c9b590",
+                  "source": "local-02",
+                  "confidence": "known",
+                  "corePitchClasses": [
+                    0,
+                    4,
+                    5,
+                    9
+                  ],
+                  "bassPitchClass": 5,
+                  "sourceTrackIds": [
+                    "lite-h-606290984-0-3-upper",
+                    "lite-h-606290984-0-3-bass"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lite-1-3260726745-1",
+      "step": 1,
+      "seed": 3260726745,
+      "label": "穩穩走",
+      "hint": "讓每一步，都有落腳的地方。",
+      "shape": "square",
+      "color": "#f0b43c",
+      "data": {
+        "rhythm": {
+          "format": "wild-rhythm",
+          "version": "0.1.0",
+          "kind": "rhythm",
+          "id": "rhythm-mx7sbs4f-1i",
+          "title": "Minimal",
+          "ppq": 960,
+          "meter": [
+            4,
+            4
+          ],
+          "tempoBpm": 96,
+          "lengthTicks": 15360,
+          "voices": [
+            {
+              "id": "pad-0",
+              "name": "低鼓",
+              "role": "kick",
+              "gain": 0.41600000000000004
+            },
+            {
+              "id": "pad-1",
+              "name": "軍鼓",
+              "role": "snare",
+              "gain": 0.41600000000000004
+            },
+            {
+              "id": "pad-2",
+              "name": "短鈸",
+              "role": "closed-hat",
+              "gain": 0.312
+            },
+            {
+              "id": "pad-3",
+              "name": "開鈸",
+              "role": "open-hat",
+              "gain": 0.312
+            },
+            {
+              "id": "pad-4",
+              "name": "手掌",
+              "role": "clap",
+              "gain": 0.312
+            },
+            {
+              "id": "pad-5",
+              "name": "鼓框",
+              "role": "rim",
+              "gain": 0.312
+            },
+            {
+              "id": "pad-6",
+              "name": "低通鼓",
+              "role": "low-tom",
+              "gain": 0.312
+            },
+            {
+              "id": "pad-7",
+              "name": "高通鼓",
+              "role": "high-tom",
+              "gain": 0.312
+            },
+            {
+              "id": "pad-8",
+              "name": "碎鈸",
+              "role": "crash",
+              "gain": 0.312
+            },
+            {
+              "id": "pad-9",
+              "name": "叮叮鈸",
+              "role": "ride",
+              "gain": 0.312
+            },
+            {
+              "id": "pad-10",
+              "name": "沙鈴",
+              "role": "shaker",
+              "gain": 0.312
+            },
+            {
+              "id": "pad-11",
+              "name": "鈴鼓",
+              "role": "tambourine",
+              "gain": 0.312
+            },
+            {
+              "id": "pad-12",
+              "name": "牛鈴",
+              "role": "cowbell",
+              "gain": 0.312
+            },
+            {
+              "id": "pad-13",
+              "name": "木塊",
+              "role": "woodblock",
+              "gain": 0.312
+            },
+            {
+              "id": "pad-14",
+              "name": "手鼓",
+              "role": "hand-drum",
+              "gain": 0.312
+            },
+            {
+              "id": "pad-15",
+              "name": "星塵",
+              "role": "fx",
+              "gain": 0.312
+            }
+          ],
+          "hits": [
+            {
+              "id": "hit-mx7sbs4f-1j",
+              "voiceId": "pad-0",
+              "tick": 0,
+              "velocity": 0.8
+            },
+            {
+              "id": "hit-mx7sbs4f-1k",
+              "voiceId": "pad-2",
+              "tick": 960,
+              "velocity": 0.5
+            },
+            {
+              "id": "hit-mx7sbs4f-1l",
+              "voiceId": "pad-13",
+              "tick": 1920,
+              "velocity": 0.8
+            },
+            {
+              "id": "hit-mx7sbs4f-1m",
+              "voiceId": "pad-2",
+              "tick": 2880,
+              "velocity": 0.32
+            },
+            {
+              "id": "hit-mx7sbs4f-1n",
+              "voiceId": "pad-0",
+              "tick": 3840,
+              "velocity": 0.8
+            },
+            {
+              "id": "hit-mx7sbs4f-1o",
+              "voiceId": "pad-2",
+              "tick": 4800,
+              "velocity": 0.5
+            },
+            {
+              "id": "hit-mx7sbs4f-1p",
+              "voiceId": "pad-13",
+              "tick": 5760,
+              "velocity": 0.8
+            },
+            {
+              "id": "hit-mx7sbs4f-1q",
+              "voiceId": "pad-2",
+              "tick": 6720,
+              "velocity": 0.32
+            },
+            {
+              "id": "hit-mx7sbs4f-1r",
+              "voiceId": "pad-0",
+              "tick": 7680,
+              "velocity": 0.8
+            },
+            {
+              "id": "hit-mx7sbs4f-1s",
+              "voiceId": "pad-2",
+              "tick": 8640,
+              "velocity": 0.5
+            },
+            {
+              "id": "hit-mx7sbs4f-1t",
+              "voiceId": "pad-13",
+              "tick": 9600,
+              "velocity": 0.8
+            },
+            {
+              "id": "hit-mx7sbs4f-1u",
+              "voiceId": "pad-2",
+              "tick": 10560,
+              "velocity": 0.32
+            },
+            {
+              "id": "hit-mx7sbs4f-1v",
+              "voiceId": "pad-0",
+              "tick": 11520,
+              "velocity": 0.8
+            },
+            {
+              "id": "hit-mx7sbs4f-1w",
+              "voiceId": "pad-2",
+              "tick": 12480,
+              "velocity": 0.5
+            },
+            {
+              "id": "hit-mx7sbs4f-1x",
+              "voiceId": "pad-13",
+              "tick": 13440,
+              "velocity": 0.8
+            },
+            {
+              "id": "hit-mx7sbs4f-1y",
+              "voiceId": "pad-2",
+              "tick": 14400,
+              "velocity": 0.32
+            }
+          ],
+          "extensions": {
+            "codex.rhythmSource": {
+              "grooveId": "groove-5",
+              "concrete": true
+            },
+            "codex.rhythmKit": {
+              "id": "velvet"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lite-2-1620195210-2",
+      "step": 2,
+      "seed": 1620195210,
+      "label": "有一點小跳步",
+      "hint": "短短的動機，回來打個招呼。",
+      "shape": "tri",
+      "color": "#232b3a",
+      "data": {
+        "asset": {
+          "format": "wild-music",
+          "version": "0.1.0",
+          "kind": "melody",
+          "id": "lite-theme-1620195210-2",
+          "title": "我的第一句",
+          "ppq": 960,
+          "tempoBpm": 96,
+          "meter": [
+            4,
+            4
+          ],
+          "lengthTicks": 15360,
+          "tracks": [
+            {
+              "id": "melody-mx7sbs4s-3k",
+              "name": "新的旋律",
+              "patchId": "codex-wood",
+              "gain": 0.66
+            }
+          ],
+          "patches": [
+            {
+              "id": "codex-wood",
+              "name": "溫木",
+              "portable": {
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.65
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.19
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.09
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.03
+                  }
+                ],
+                "attackSec": 0.006,
+                "decaySec": 0.24,
+                "sustain": 0.13,
+                "releaseSec": 0.19,
+                "gain": 0.72
+              },
+              "extensions": {
+                "codex.paint": {
+                  "description": "乾燥、輕巧的敲擊"
+                }
+              }
+            }
+          ],
+          "notes": [
+            {
+              "id": "lite-theme-1620195210-2-note-0",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 0,
+              "durationTicks": 360,
+              "pitch": 67,
+              "velocity": 0.6656991413218785,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-1",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 480,
+              "durationTicks": 360,
+              "pitch": 71,
+              "velocity": 0.5927051001534565,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-2",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 960,
+              "durationTicks": 480,
+              "pitch": 67,
+              "velocity": 0.6738292325696092,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-3",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 1920,
+              "durationTicks": 360,
+              "pitch": 72,
+              "velocity": 0.5828392294105142,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-4",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 2400,
+              "durationTicks": 360,
+              "pitch": 71,
+              "velocity": 0.6940808366932324,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-5",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 2880,
+              "durationTicks": 480,
+              "pitch": 76,
+              "velocity": 0.7016931031682762,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-6",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 3840,
+              "durationTicks": 360,
+              "pitch": 71,
+              "velocity": 0.6665367390050088,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-7",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 4440,
+              "durationTicks": 360,
+              "pitch": 72,
+              "velocity": 0.6224886126124183,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-8",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 4800,
+              "durationTicks": 480,
+              "pitch": 71,
+              "velocity": 0.6574049861639505,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-9",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 5880,
+              "durationTicks": 360,
+              "pitch": 74,
+              "velocity": 0.6628408502333912,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-10",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 6240,
+              "durationTicks": 360,
+              "pitch": 72,
+              "velocity": 0.6382310362937859,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-11",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 6840,
+              "durationTicks": 480,
+              "pitch": 74,
+              "velocity": 0.655183214658813,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-12",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 7680,
+              "durationTicks": 360,
+              "pitch": 69,
+              "velocity": 0.6656991413218785,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-13",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 8160,
+              "durationTicks": 360,
+              "pitch": 71,
+              "velocity": 0.5927051001534565,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-14",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 8640,
+              "durationTicks": 480,
+              "pitch": 69,
+              "velocity": 0.6738292325696092,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-15",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 9600,
+              "durationTicks": 360,
+              "pitch": 72,
+              "velocity": 0.5828392294105142,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-16",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 10080,
+              "durationTicks": 360,
+              "pitch": 71,
+              "velocity": 0.6940808366932324,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-17",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 10560,
+              "durationTicks": 480,
+              "pitch": 76,
+              "velocity": 0.7016931031682762,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-18",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 11520,
+              "durationTicks": 480,
+              "pitch": 69,
+              "velocity": 0.6682119343712694,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197267,
+                  "template": "dice-8",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-19",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 13080,
+              "durationTicks": 480,
+              "pitch": 71,
+              "velocity": 0.6820556375303422,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197267,
+                  "template": "dice-8",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "lite-theme-1620195210-2-note-20",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 14400,
+              "durationTicks": 480,
+              "pitch": 72,
+              "velocity": 0.6245564933526329,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197267,
+                  "template": "dice-8",
+                  "intent": "靈感"
+                }
+              }
+            }
+          ],
+          "assistance": {
+            "mode": "greenhouse",
+            "pitchSnap": "scale",
+            "timeSnapTicks": 120,
+            "rootPitchClass": 0,
+            "scaleIntervals": [
+              0,
+              2,
+              4,
+              5,
+              7,
+              9,
+              11
+            ]
+          },
+          "extensions": {},
+          "strokes": []
+        }
+      }
+    },
+    null,
+    null,
+    null
+  ],
+  "rounds": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "pins": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "batch": [
+    {
+      "id": "lite-3-4274630971-0",
+      "step": 3,
+      "seed": 4274630971,
+      "label": "再靠近一點",
+      "hint": "留住熟悉的輪廓，換一點呼吸。",
+      "shape": "disc",
+      "color": "#e5533d",
+      "data": {
+        "asset": {
+          "format": "wild-music",
+          "version": "0.1.0",
+          "kind": "melody",
+          "id": "lite-second-4274630971-0",
+          "title": "我的另一句",
+          "ppq": 960,
+          "tempoBpm": 96,
+          "meter": [
+            4,
+            4
+          ],
+          "lengthTicks": 15360,
+          "tracks": [
+            {
+              "id": "melody-mx7sbs4s-3k",
+              "name": "新的旋律",
+              "patchId": "codex-wood",
+              "gain": 0.66
+            }
+          ],
+          "patches": [
+            {
+              "id": "codex-wood",
+              "name": "溫木",
+              "portable": {
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.65
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.19
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.09
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.03
+                  }
+                ],
+                "attackSec": 0.006,
+                "decaySec": 0.24,
+                "sustain": 0.13,
+                "releaseSec": 0.19,
+                "gain": 0.72
+              },
+              "extensions": {
+                "codex.paint": {
+                  "description": "乾燥、輕巧的敲擊"
+                }
+              }
+            }
+          ],
+          "notes": [
+            {
+              "id": "growth-mx7sbs51-3m",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 0,
+              "durationTicks": 360,
+              "pitch": 67,
+              "velocity": 0.6656991413218785,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs51-3n",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 480,
+              "durationTicks": 360,
+              "pitch": 72,
+              "velocity": 0.5927051001534565,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs51-3o",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 960,
+              "durationTicks": 480,
+              "pitch": 67,
+              "velocity": 0.6738292325696092,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs51-3p",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 1920,
+              "durationTicks": 360,
+              "pitch": 72,
+              "velocity": 0.5828392294105142,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs51-3q",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 2400,
+              "durationTicks": 360,
+              "pitch": 73,
+              "velocity": 0.6940808366932324,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs51-3r",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 2880,
+              "durationTicks": 480,
+              "pitch": 76,
+              "velocity": 0.7016931031682762,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs51-3s",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 3840,
+              "durationTicks": 360,
+              "pitch": 71,
+              "velocity": 0.6665367390050088,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs51-3t",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 4440,
+              "durationTicks": 360,
+              "pitch": 74,
+              "velocity": 0.6224886126124183,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs51-3u",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 4800,
+              "durationTicks": 480,
+              "pitch": 71,
+              "velocity": 0.6574049861639505,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs51-3v",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 5880,
+              "durationTicks": 360,
+              "pitch": 74,
+              "velocity": 0.6628408502333912,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs51-3w",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 6240,
+              "durationTicks": 360,
+              "pitch": 74,
+              "velocity": 0.6382310362937859,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs52-3x",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 6840,
+              "durationTicks": 480,
+              "pitch": 74,
+              "velocity": 0.655183214658813,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs52-3y",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 7680,
+              "durationTicks": 360,
+              "pitch": 69,
+              "velocity": 0.6656991413218785,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs52-3z",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 8160,
+              "durationTicks": 360,
+              "pitch": 73,
+              "velocity": 0.5927051001534565,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs52-40",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 8640,
+              "durationTicks": 480,
+              "pitch": 69,
+              "velocity": 0.6738292325696092,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs52-41",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 9600,
+              "durationTicks": 360,
+              "pitch": 72,
+              "velocity": 0.5828392294105142,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs52-42",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 10080,
+              "durationTicks": 360,
+              "pitch": 73,
+              "velocity": 0.6940808366932324,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs52-43",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 10560,
+              "durationTicks": 576,
+              "pitch": 72,
+              "velocity": 0.7016931031682762,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs52-44",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 11520,
+              "durationTicks": 576,
+              "pitch": 72,
+              "velocity": 0.6682119343712694,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197267,
+                  "template": "dice-8",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs52-45",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 13080,
+              "durationTicks": 576,
+              "pitch": 73,
+              "velocity": 0.6820556375303422,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197267,
+                  "template": "dice-8",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs52-46",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 14400,
+              "durationTicks": 576,
+              "pitch": 72,
+              "velocity": 0.6245564933526329,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197267,
+                  "template": "dice-8",
+                  "intent": "靈感"
+                }
+              }
+            }
+          ],
+          "assistance": {
+            "mode": "greenhouse",
+            "pitchSnap": "scale",
+            "timeSnapTicks": 120,
+            "rootPitchClass": 0,
+            "scaleIntervals": [
+              0,
+              2,
+              4,
+              5,
+              7,
+              9,
+              11
+            ]
+          },
+          "extensions": {
+            "codex.gardenOperation": {
+              "operation": "sing",
+              "amount": "sister",
+              "seed": 4274630971,
+              "algorithm": "garden-1.1"
+            },
+            "codex.gardenSelection": {
+              "sourceId": "lite-theme-1620195210-2",
+              "startTick": 15360,
+              "endTick": 30720,
+              "trackIds": [
+                "melody-mx7sbs4s-3k"
+              ]
+            }
+          },
+          "strokes": []
+        },
+        "direction": "restate"
+      }
+    },
+    {
+      "id": "lite-3-4274630971-1",
+      "step": 3,
+      "seed": 4274630971,
+      "label": "像有人輕輕回答",
+      "hint": "另一句回話，讓主題有了陪伴。",
+      "shape": "square",
+      "color": "#f0b43c",
+      "data": {
+        "asset": {
+          "format": "wild-music",
+          "version": "0.1.0",
+          "kind": "melody",
+          "id": "lite-second-4274630971-1",
+          "title": "我的另一句",
+          "ppq": 960,
+          "tempoBpm": 96,
+          "meter": [
+            4,
+            4
+          ],
+          "lengthTicks": 15360,
+          "tracks": [
+            {
+              "id": "melody-mx7sbs4s-3k",
+              "name": "新的旋律",
+              "patchId": "codex-wood",
+              "gain": 0.66
+            }
+          ],
+          "patches": [
+            {
+              "id": "codex-wood",
+              "name": "溫木",
+              "portable": {
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.65
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.19
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.09
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.03
+                  }
+                ],
+                "attackSec": 0.006,
+                "decaySec": 0.24,
+                "sustain": 0.13,
+                "releaseSec": 0.19,
+                "gain": 0.72
+              },
+              "extensions": {
+                "codex.paint": {
+                  "description": "乾燥、輕巧的敲擊"
+                }
+              }
+            }
+          ],
+          "notes": [
+            {
+              "id": "growth-mx7sbs52-48",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 0,
+              "durationTicks": 214,
+              "pitch": 72,
+              "velocity": 0.3461635534873768,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs52-49",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 960,
+              "durationTicks": 286,
+              "pitch": 72,
+              "velocity": 0.35039120093619686,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs52-4a",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 1920,
+              "durationTicks": 306,
+              "pitch": 67,
+              "velocity": 0.4662713835284114,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs52-4b",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 2400,
+              "durationTicks": 306,
+              "pitch": 67,
+              "velocity": 0.555264669354586,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs52-4c",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 2880,
+              "durationTicks": 408,
+              "pitch": 64,
+              "velocity": 0.561354482534621,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4d",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 3840,
+              "durationTicks": 306,
+              "pitch": 67,
+              "velocity": 0.533229391204007,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4e",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 4440,
+              "durationTicks": 306,
+              "pitch": 66.5,
+              "velocity": 0.49799089008993463,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4f",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 4800,
+              "durationTicks": 408,
+              "pitch": 67,
+              "velocity": 0.5259239889311604,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4g",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 5880,
+              "durationTicks": 306,
+              "pitch": 67,
+              "velocity": 0.530272680186713,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4h",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 6240,
+              "durationTicks": 306,
+              "pitch": 66.5,
+              "velocity": 0.5105848290350287,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4i",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 6840,
+              "durationTicks": 408,
+              "pitch": 67,
+              "velocity": 0.5241465717270505,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4j",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 7680,
+              "durationTicks": 306,
+              "pitch": 69,
+              "velocity": 0.5325593130575028,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4k",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 8160,
+              "durationTicks": 306,
+              "pitch": 67,
+              "velocity": 0.4741640801227652,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4l",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 8640,
+              "durationTicks": 408,
+              "pitch": 69,
+              "velocity": 0.5390633860556874,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4m",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 9600,
+              "durationTicks": 306,
+              "pitch": 67,
+              "velocity": 0.4662713835284114,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4n",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 10080,
+              "durationTicks": 306,
+              "pitch": 67,
+              "velocity": 0.555264669354586,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4o",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 11520,
+              "durationTicks": 286,
+              "pitch": 69,
+              "velocity": 0.3474702058730601,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197267,
+                  "template": "dice-8",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4p",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 14400,
+              "durationTicks": 286,
+              "pitch": 65,
+              "velocity": 0.3247693765433691,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197267,
+                  "template": "dice-8",
+                  "intent": "靈感"
+                }
+              }
+            }
+          ],
+          "assistance": {
+            "mode": "greenhouse",
+            "pitchSnap": "scale",
+            "timeSnapTicks": 120,
+            "rootPitchClass": 0,
+            "scaleIntervals": [
+              0,
+              2,
+              4,
+              5,
+              7,
+              9,
+              11
+            ]
+          },
+          "extensions": {
+            "codex.gardenOperation": {
+              "operation": "quiet",
+              "amount": "sister",
+              "seed": 4274630972,
+              "algorithm": "garden-1.1"
+            },
+            "codex.gardenSelection": {
+              "sourceId": "lite-theme-1620195210-2",
+              "startTick": 15360,
+              "endTick": 30720,
+              "trackIds": [
+                "melody-mx7sbs4s-3k"
+              ]
+            }
+          },
+          "strokes": []
+        },
+        "direction": "answer"
+      }
+    },
+    {
+      "id": "lite-3-4274630971-2",
+      "step": 3,
+      "seed": 4274630971,
+      "label": "轉個彎，再往前",
+      "hint": "保留你的主題，找一個新方向。",
+      "shape": "tri",
+      "color": "#232b3a",
+      "data": {
+        "asset": {
+          "format": "wild-music",
+          "version": "0.1.0",
+          "kind": "melody",
+          "id": "lite-second-4274630971-2",
+          "title": "我的另一句",
+          "ppq": 960,
+          "tempoBpm": 96,
+          "meter": [
+            4,
+            4
+          ],
+          "lengthTicks": 15360,
+          "tracks": [
+            {
+              "id": "melody-mx7sbs4s-3k",
+              "name": "新的旋律",
+              "patchId": "codex-wood",
+              "gain": 0.66
+            }
+          ],
+          "patches": [
+            {
+              "id": "codex-wood",
+              "name": "溫木",
+              "portable": {
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.65
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.19
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.09
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.03
+                  }
+                ],
+                "attackSec": 0.006,
+                "decaySec": 0.24,
+                "sustain": 0.13,
+                "releaseSec": 0.19,
+                "gain": 0.72
+              },
+              "extensions": {
+                "codex.paint": {
+                  "description": "乾燥、輕巧的敲擊"
+                }
+              }
+            }
+          ],
+          "notes": [
+            {
+              "id": "growth-mx7sbs53-4r",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 0,
+              "durationTicks": 360,
+              "pitch": 64,
+              "velocity": 0.6656991413218785,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4s",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 480,
+              "durationTicks": 360,
+              "pitch": 70,
+              "velocity": 0.5927051001534565,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4t",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 960,
+              "durationTicks": 480,
+              "pitch": 64,
+              "velocity": 0.6738292325696092,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4u",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 1920,
+              "durationTicks": 360,
+              "pitch": 67,
+              "velocity": 0.5828392294105142,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4v",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 2400,
+              "durationTicks": 360,
+              "pitch": 60,
+              "velocity": 0.6940808366932324,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4w",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 2880,
+              "durationTicks": 480,
+              "pitch": 64,
+              "velocity": 0.7016931031682762,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4x",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 3840,
+              "durationTicks": 360,
+              "pitch": 59,
+              "velocity": 0.6665367390050088,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4y",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 4440,
+              "durationTicks": 360,
+              "pitch": 69,
+              "velocity": 0.6224886126124183,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-4z",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 4800,
+              "durationTicks": 480,
+              "pitch": 59,
+              "velocity": 0.6574049861639505,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-50",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 5880,
+              "durationTicks": 360,
+              "pitch": 67,
+              "velocity": 0.6628408502333912,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-51",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 6240,
+              "durationTicks": 360,
+              "pitch": 59,
+              "velocity": 0.6382310362937859,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-52",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 6840,
+              "durationTicks": 480,
+              "pitch": 67,
+              "velocity": 0.655183214658813,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197241,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-53",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 7680,
+              "durationTicks": 360,
+              "pitch": 60,
+              "velocity": 0.6656991413218785,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-54",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 8160,
+              "durationTicks": 360,
+              "pitch": 70,
+              "velocity": 0.5927051001534565,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-55",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 8640,
+              "durationTicks": 480,
+              "pitch": 60,
+              "velocity": 0.6738292325696092,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-56",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 9600,
+              "durationTicks": 360,
+              "pitch": 69,
+              "velocity": 0.5828392294105142,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-57",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 10080,
+              "durationTicks": 360,
+              "pitch": 60,
+              "velocity": 0.6940808366932324,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-58",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 10560,
+              "durationTicks": 480,
+              "pitch": 64,
+              "velocity": 0.7016931031682762,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197228,
+                  "template": "dice-0",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-59",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 11520,
+              "durationTicks": 480,
+              "pitch": 60,
+              "velocity": 0.6682119343712694,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197267,
+                  "template": "dice-8",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-5a",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 13080,
+              "durationTicks": 480,
+              "pitch": 70,
+              "velocity": 0.6820556375303422,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197267,
+                  "template": "dice-8",
+                  "intent": "靈感"
+                }
+              }
+            },
+            {
+              "id": "growth-mx7sbs53-5b",
+              "trackId": "melody-mx7sbs4s-3k",
+              "startTick": 14400,
+              "durationTicks": 480,
+              "pitch": 60,
+              "velocity": 0.6245564933526329,
+              "extensions": {
+                "codex.inspiration": {
+                  "version": "1.1.0",
+                  "seed": 1620197267,
+                  "template": "dice-8",
+                  "intent": "靈感"
+                }
+              }
+            }
+          ],
+          "assistance": {
+            "mode": "greenhouse",
+            "pitchSnap": "scale",
+            "timeSnapTicks": 120,
+            "rootPitchClass": 0,
+            "scaleIntervals": [
+              0,
+              2,
+              4,
+              5,
+              7,
+              9,
+              11
+            ]
+          },
+          "extensions": {
+            "codex.gardenSelection": {
+              "sourceId": "lite-theme-1620195210-2",
+              "startTick": 15360,
+              "endTick": 30720,
+              "trackIds": [
+                "melody-mx7sbs4s-3k"
+              ]
+            }
+          },
+          "strokes": []
+        },
+        "direction": "turn"
+      }
+    }
+  ],
+  "batchStep": 3,
+  "createdAt": 1796316269320,
+  "updatedAt": 1796316269361,
+  "finished": false
+}

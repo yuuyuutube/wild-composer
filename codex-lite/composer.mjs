@@ -1,3 +1,4 @@
+import {fitMelody,FIT_VERSION} from './harmony-fit.mjs';
 import {blank, clone, random, uid, allPresets} from '../codex/src/domain.mjs';
 import {templateProject} from '../codex/02-chord-palette/blueprints.mjs';
 import {compose, moveRegion} from '../codex/02-chord-palette/harmony.mjs';
@@ -28,7 +29,7 @@ const MOODS = [
 ];
 const choose = (xs, rng) => xs[Math.floor(rng()*xs.length)];
 const seedAt = (p, step, round=0) => (p.seed + Math.imul(step+1, 2654435761) + Math.imul(round+1, 2246822519)) >>> 0;
-const wrap = (step, seed, i, label, hint, data, extra={}) => ({id:`lite-${step}-${seed}-${i}`, step, seed, label, hint, shape:['disc','square','tri'][i], color:['#e5533d','#f0b43c','#232b3a'][i], data, ...extra});
+const wrap = (step, seed, i, label, hint, data, extra={}) => ({id:`lite-v${FIT_VERSION}-${step}-${seed}-${i}`, generationVersion:FIT_VERSION, step, seed, label, hint, shape:['disc','square','tri'][i], color:['#e5533d','#f0b43c','#232b3a'][i], data, ...extra});
 export const selection = (p, step) => p.choices[step]?.data;
 
 function harmonyChoices(p, seed) {
@@ -64,7 +65,7 @@ function melodyChoices(p,seed) {
       const c=candidate(base,{seed:(seed+i*1009+(bar===2?0:bar*13))>>>0,character:bar===3?8:character,anchor:anchor+(bar===1?2:0),trackId:lead.id,startTick:bar*BAR,lengthTicks:BAR,velocity:.95,harmony:true});
       base=acceptCandidate(base,c);
     }
-    const asset=melodyOnly(base);asset.id=`lite-theme-${seed}-${i}`;asset.notes.forEach((n,j)=>n.id=asset.id+'-note-'+j);asset.title='我的第一句';
+    const asset=fitMelody(melodyOnly(base),h.project);asset.id=`lite-theme-${seed}-${i}`;asset.notes.forEach((n,j)=>n.id=asset.id+'-note-'+j);asset.title='我的第一句';
     return wrap(2,seed,i,['少少的，就很好','像水一樣流動','有一點小跳步'][i],['幾個音，也能留下記憶。','高低起伏，輕輕連成一條線。','短短的動機，回來打個招呼。'][i],{asset});
   });
 }
@@ -75,7 +76,7 @@ function nextChoices(p,seed) {
     // Distinct bounded mutations change only the new phrase; A remains exact.
     if((seed+i)%3)source=evolve(a,i===1?'quiet':i===2?'dance':'sing',{seed:seed+i,amount:'sister',environment:env}).asset;
     const full=grow(source,direction,{lengthTicks:4*BAR,environment:env,guide:'flow'});
-    const asset=cutAsset(full,4*BAR,8*BAR);asset.id=`lite-second-${seed}-${i}`;asset.title='我的另一句';
+    const asset=fitMelody(cutAsset(full,4*BAR,8*BAR),h.project,{previousPitch:[...a.notes].sort((x,y)=>x.startTick-y.startTick).at(-1).pitch});asset.id=`lite-second-${seed}-${i}`;asset.title='我的另一句';
     return wrap(3,seed,i,['再靠近一點','像有人輕輕回答','轉個彎，再往前'][i],['留住熟悉的輪廓，換一點呼吸。','另一句回話，讓主題有了陪伴。','保留你的主題，找一個新方向。'][i],{asset,direction});
   });
 }
@@ -102,7 +103,7 @@ function storyChoices(p,seed) {
   const a=selection(p,2).asset,b=selection(p,3).asset;
   return ['film','wave','pop-form'].map((layout,i)=>{
     let base=C.createProject('我的第一首');base.tempoBpm=selection(p,0).asset.tempoBpm;base.masterGain=.48;
-    const c=evolve(a,'quiet',{seed,amount:'cousin',environment:importedEnvironment(selection(p,0).asset)}).asset;
+    const c=fitMelody(evolve(a,'quiet',{seed,amount:'cousin',environment:importedEnvironment(selection(p,0).asset)}).asset,selection(p,0).project);
     base.assets=[a,b,c].map((m,j)=>C.makeBlock(combined(p,m),{sourceTool:'Codex Lite',name:['熟悉的主題','另一句','留白的主題'][j]}));
     let project=layoutProject(base,base.assets.map(x=>x.id),layout);
     const names=i===0?['遠遠的光','走近','熟悉的主題','打開','另一片海','回應','再見到你','慢慢靠岸']:i===1?['起浪','向前','退後','再靠近','熟悉的光','新的浪','回來','岸邊']:['開場','第一句','抬頭','展開','再走一次','轉彎','最亮的地方','尾聲'];
@@ -122,7 +123,7 @@ function endingChoices(p,seed) {
       const h=selection(p,0).project.regions[0],pcs=h.pitches.map(n=>((n%12)+12)%12),old=selection(p,2).asset.notes.at(-1)?.pitch??64;
       const target=Array.from({length:25},(_,j)=>j+55).filter(n=>pcs.includes(n%12)).sort((a,b)=>Math.abs(a-old)-Math.abs(b-old))[variant];
       melody.notes.push({id:`landing-${seed}-${i}`,trackId:melody.tracks[0].id,startTick:3*BAR+(i===2?0:[120,240,480][variant]),durationTicks:i===2?[480,720,960][variant]:[2880,2640,2400][variant],pitch:target,velocity:i===2?.65:.55});
-      const block=C.makeBlock(combined(p,melody,{cadence:true}),{sourceTool:'Codex Lite',name:'最後的落點'});project.assets.push(block);
+      const block=C.makeBlock(combined(p,fitMelody(melody,combined(p,null,{cadence:true}),{reference:selection(p,0).project}),{cadence:true}),{sourceTool:'Codex Lite',name:'最後的落點'});project.assets.push(block);
       project.clips=project.clips.filter(c=>c.sectionId!==last.id);project=C.addBlock(project,block.id,last.id);
       if(i===2)for(const c of project.clips.filter(c=>c.sectionId===last.id))c.gates.push({start:3*BAR+[720,960,1200][variant],end:4*BAR});
     }

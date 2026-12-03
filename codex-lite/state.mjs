@@ -1,3 +1,4 @@
+import {fitMelody,repairArrangement,FIT_VERSION,sameNotes} from './harmony-fit.mjs';
 import {clone,uid,random} from '../codex/src/domain.mjs';
 import {validateAsset} from '../codex/src/validation.mjs';
 import {validateRhythm} from '../codex/src/rhythm/contract.mjs';
@@ -9,7 +10,7 @@ export function create(seed=Math.floor(Math.random()*4294967296)) {
 }
 export function prepare(p) {
   const out=clone(p);
-  if(out.step<6&&(out.batchStep!==out.step||!out.batch.length)){out.batch=generate(out);out.batchStep=out.step;}
+  if(out.step<6&&(out.batchStep!==out.step||!out.batch.length||out.batch.some(c=>c.generationVersion!==FIT_VERSION))){out.batch=generate(out);out.batchStep=out.step;}
   return out;
 }
 export function adopt(p,c) {
@@ -52,7 +53,7 @@ export function validate(p,schema) {
   if(new TextEncoder().encode(JSON.stringify(p)).length>32*1024*1024)throw Error('作品超過 32 MB，請分開保存');return p;
 }
 function checkChoice(c,step,schema) {
-  if(!object(c)||c.step!==step||!text(c.id,200)||!text(c.label,100)||!text(c.hint,300)||!['disc','square','tri'].includes(c.shape)||!/^#[a-f\d]{6}$/i.test(c.color)||!object(c.data))throw Error('選項資料不完整');
+  if(!object(c)||c.step!==step||!Number.isInteger(c.seed)||c.seed<0||c.seed>4294967295||!text(c.id,200)||!text(c.label,100)||!text(c.hint,300)||!['disc','square','tri'].includes(c.shape)||!/^#[a-f\d]{6}$/i.test(c.color)||!object(c.data))throw Error('選項資料不完整');
   if(step===0){validateHarmony(c.data.project,schema);validateAsset(c.data.asset,schema);if(!['sun','night','cloud'].includes(c.data.mood)||c.data.asset.lengthTicks!==15360||c.data.project.source.lengthTicks!==15360)throw Error('氣氛長度無效');}
   if(step===1){validateRhythm(c.data.rhythm);if(c.data.rhythm.lengthTicks!==15360)throw Error('節奏長度無效');}
   if(step===2||step===3){validateAsset(c.data.asset,schema);if(c.data.asset.lengthTicks!==15360||!c.data.asset.notes.length)throw Error('旋律長度無效');}
@@ -61,4 +62,12 @@ function checkChoice(c,step,schema) {
 export function parse(raw,schema) {
   if(new TextEncoder().encode(raw).length>32*1024*1024)throw Error('備份超過 32 MB');
   const p=clone(validate(JSON.parse(raw),schema));p.parentId=p.id;p.id=uid('lite-restored');p.title=(p.title+'・副本').slice(0,80);p.createdAt=Date.now();return p;
+}
+
+export function repair(p){
+ const out=clone(p),h=out.choices[0]?.data.project;if(!h)throw Error('先選一種喜歡的氣氛。');let changed=false;
+ for(const i of [2,3])if(out.choices[i]){const old=out.choices[i].data.asset,next=fitMelody(old,h,{previousPitch:i===3?[...out.choices[2].data.asset.notes].sort((a,b)=>a.startTick-b.startTick).at(-1)?.pitch??null:null});if(!sameNotes(old,next))changed=true;out.choices[i].data.asset=next;}
+ const firstResponse=p.choices[3]?.data.asset.notes.toSorted((a,b)=>a.startTick-b.startTick)[0]?.id,previousByNoteId=firstResponse?{[firstResponse]:out.choices[2].data.asset.notes.toSorted((a,b)=>a.startTick-b.startTick).at(-1)?.pitch}:{};
+ for(const i of [4,5])if(out.choices[i]){const old=out.choices[i].data.project,next=repairArrangement(old,h,{previousByNoteId});if(old.assets.some((a,j)=>!sameNotes(a.sourceSnapshot,next.assets[j].sourceSnapshot)))changed=true;out.choices[i].data.project=next;}
+ if(!changed)return clone(p);out.parentId=p.id;out.id=uid('lite-tuned');out.title=(p.title+'・合拍版').slice(0,80);out.createdAt=out.updatedAt=Date.now();out.repairedWith=FIT_VERSION;out.batch=[];return prepare(out);
 }

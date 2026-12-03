@@ -1,0 +1,30 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+import * as S from '../state.mjs';import {generate,selection,preview,C} from '../composer.mjs';import {fitMelody,harmonyRegions,sameNotes} from '../harmony-fit.mjs';import {waveFrame} from '../water.mjs';
+const schema=JSON.parse(await readFile(new URL('../../codex/contracts/wmf-melody-v0.1.schema.json',import.meta.url)));
+const pc=n=>((n%12)+12)%12;
+function verifyFit(a,h){const rs=harmonyRegions(h);let prev=null;for(const n of a.notes){assert.ok(Number.isInteger(n.pitch),'No accidental quarter tones');assert.ok(n.pitch>=55&&n.pitch<=81);const spans=rs.filter(r=>n.startTick<r.end&&n.startTick+n.durationTicks>r.start);for(const r of spans)assert.ok(r.tones.includes(pc(n.pitch)),'Each held segment belongs to the actual chord');if(n.startTick%960<240||n.durationTicks>=720)assert.ok(rs.find(r=>n.startTick>=r.start&&n.startTick<r.end).stable.includes(pc(n.pitch)));if(prev)assert.ok(Math.abs(n.pitch-prev.pitch)<=7,'No accidental octave-plus leaps');prev=n;}assert.ok(sameNotes(a,fitMelody(a,h)),'Correction is stable on repeat');}
+
+test('reproduced legacy answer has fractional pitches; the same new card is harmonically fitted',async()=>{
+ const before=JSON.parse(await readFile(new URL('../evaluation/harmony-fix/before.lite.json',import.meta.url))),raw=JSON.parse(await readFile(new URL('../evaluation/harmony-fix/before-phrase.wild.json',import.meta.url))),snapshot=JSON.stringify(before);assert.ok(raw.notes.some(n=>!Number.isInteger(n.pitch)));
+ const current=generate(before,3)[1];verifyFit(current.data.asset,selection(before,0).project);assert.equal(JSON.stringify(before),snapshot);assert.deepEqual(current.data.asset.notes.map(n=>n.startTick),raw.notes.map(n=>n.startTick));
+});
+test('new theme and all answers across moods stay in concert pitch and actual chord spans',()=>{
+ for(let seed=0;seed<80;seed++){let p=S.prepare(S.create(seed*7111));for(let step=0;step<2;step++)p=S.adopt(p,p.batch[(seed+step)%3]);for(const c of p.batch)verifyFit(c.data.asset,selection(p,0).project);p=S.adopt(p,p.batch[seed%3]);for(const c of generate(p))verifyFit(c.data.asset,selection(p,0).project);}
+});
+test('a sustained note crossing a chord change is split with its curve retained, unrelated tracks exact',()=>{
+ const p=S.quick(117),a=structuredClone(selection(p,2).asset),track=a.tracks[0].id;a.tracks.push({...a.tracks[0],id:'other'});a.notes=[{id:'held',trackId:track,startTick:3500,durationTicks:900,pitch:66.5,velocity:.7,pitchCurve:[{tickOffset:0,semitones:0},{tickOffset:900,semitones:.25}]},{id:'untouched',trackId:'other',startTick:20,durationTicks:900,pitch:62.4,velocity:.4}];const h={regions:[{startTick:0,durationTicks:3840,pitches:[60,64,67],theory:{root:0,intervals:[0,4,7]}},{startTick:3840,durationTicks:11520,pitches:[61,65,68],theory:{root:1,intervals:[0,4,7]}}]};const fixed=fitMelody(a,h,{trackIds:[track]});assert.deepEqual(fixed.notes.find(n=>n.id==='untouched'),a.notes[1]);const split=fixed.notes.filter(n=>n.trackId===track);assert.equal(split.length,2);assert.equal(split[0].startTick+split[0].durationTicks,3840);assert.equal(split[1].startTick,3840);assert.ok(split.every(n=>n.pitchCurve?.length));assert.deepEqual(a.notes[0].pitch,66.5);
+});
+test('legacy cached proposals refresh without altering adopted choices or pinned cards',async()=>{
+ const old=JSON.parse(await readFile(new URL('../evaluation/harmony-fix/before.lite.json',import.meta.url))),snapshot=structuredClone(old),next=S.prepare(old);assert.ok(next.batch.every(c=>c.generationVersion===2));assert.deepEqual(next.choices,snapshot.choices);assert.deepEqual(next.pins,snapshot.pins);assert.deepEqual(old,snapshot);
+});
+test('existing finished music is corrected in a new copy; drums, backing, structure and sources remain exact',async()=>{
+ const old=JSON.parse(await readFile(new URL('../evaluation/ui-guided.lite.json',import.meta.url))),snapshot=JSON.stringify(old),next=S.repair(old);assert.notEqual(next.id,old.id);assert.equal(next.parentId,old.id);S.validate(next,schema);assert.equal(JSON.stringify(old),snapshot);assert.deepEqual(next.choices[0],old.choices[0]);assert.deepEqual(next.choices[1],old.choices[1]);assert.deepEqual(next.pins,old.pins);
+ for(const i of [4,5]){const a=old.choices[i].data.project,b=next.choices[i].data.project;assert.deepEqual(b.sections,a.sections);assert.deepEqual(b.clips,a.clips);assert.deepEqual(b.transitions,a.transitions);for(let j=0;j<a.assets.length;j++){const ids=Object.keys(a.assets[j].roles).filter(id=>a.assets[j].roles[id]!=='melody');assert.deepEqual(b.assets[j].sourceSnapshot.notes.filter(n=>ids.includes(n.trackId)).sort((x,y)=>x.id.localeCompare(y.id)),a.assets[j].sourceSnapshot.notes.filter(n=>ids.includes(n.trackId)).sort((x,y)=>x.id.localeCompare(y.id)));assert.deepEqual(b.assets[j].drumEvents,a.assets[j].drumEvents);}}
+ assert.equal(S.repair(next).id,next.id,'No duplicate repair of already fitted notes');
+});
+test('new ending blocks align melody with the actual landing chord, including changed final harmony',()=>{
+ let p=S.quick(111);assert.equal(S.repair(p).id,p.id);p=S.back(p,5);for(const c of generate(p)){C.validateProject(preview(p,c),schema);const last=c.data.project.assets.at(-1);for(const n of last.sourceSnapshot.notes.filter(n=>last.roles[n.trackId]==='melody')){assert.ok(Number.isInteger(n.pitch));const region=harmonyRegions(last.sourceSnapshot,selection(p,0).project).find(r=>n.startTick>=r.start&&n.startTick<r.end);assert.ok(region.tones.includes(pc(n.pitch)));}}
+});
+test('wave motion is periodic, fills every edge, and the foam follows the front surface exactly',()=>{
+ const rest=waveFrame(360,210,3,0);assert.deepEqual(waveFrame(360,210,3,3840),rest);const moving=waveFrame(360,210,3,960);assert.notDeepEqual(moving,rest);assert.ok(moving.layers.every(d=>d.startsWith('M0 ')&&d.endsWith('V210H0Z')&&!/NaN|Infinity/.test(d)));assert.equal(moving.layers[2],moving.foam+'V210H0Z');assert.deepEqual(waveFrame(360,210,3,2193,0),rest);assert.throws(()=>waveFrame(0,210));
+});

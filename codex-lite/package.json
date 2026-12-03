@@ -1,6 +1,6 @@
 {
   "name": "wild-composer-codex-lite",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,6 +9,7 @@
     "test": "node --test tests/*.test.mjs",
     "evaluate": "node scripts/evaluate.mjs",
     "verify": "node scripts/verify.mjs",
-    "check:build": "node scripts/check-build.mjs"
+    "check:build": "node scripts/check-build.mjs",
+    "evaluate:harmony-fix": "node scripts/evaluate-harmony-fix.mjs"
   }
 }
