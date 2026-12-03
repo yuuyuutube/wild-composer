@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f1e6d2">
+  <meta name="description" content="聽、選、下一步。讓一點喜歡，慢慢成為你自己的完整音樂。">
+  <meta property="og:title" content="WILD COMPOSER · LITE">
+  <meta property="og:description" content="一點喜歡，就能成為一首。">
+  <title>WILD COMPOSER · LITE</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#start" aria-label="Wild Composer Lite 首頁">WILD COMPOSER <span>LITE</span></a>
+    <nav aria-label="作品"><span id="saved" role="status">正在準備…</span><button class="text-button" id="works">我的作品</button></nav>
+  </header>
+  <main id="app" aria-busy="true"><p class="loading">正在把聲音與海風準備好。</p></main>
+  <div class="toast" id="notice" role="status" aria-live="polite" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"><header><h2 id="dialog-title"></h2><button class="close" id="close" aria-label="關閉視窗">×</button></header><div id="dialog-body"></div></dialog>
+  <noscript>開啟 JavaScript 後，就能開始你的第一首音樂。</noscript>
+</body>
+</html>

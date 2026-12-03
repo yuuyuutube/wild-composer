@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-04",
+  "source": "Original core composition, authored parameter choices and isolated UI tests; no private user work",
+  "humanListening": "NOT TESTED",
+  "cases": [
+    {
+      "id": "mood-0",
+      "description": "Full32-bar composition: 暖暖的，像午後 / 穩穩走 / 有一點小跳步 / 再靠近一點 / 像海浪，來來回回 / 最後，一起停下來",
+      "files": {
+        "wav": "mood-0.wav",
+        "listen": "mood-0.wav",
+        "collage": "mood-0.collage.json"
+      },
+      "seconds": 80,
+      "peak": 0.21861626207828522,
+      "rms": 0.029348404255966354,
+      "options": {},
+      "previewMatch": {
+        "gain": 1,
+        "policy": "original full-song dynamics"
+      }
+    },
+    {
+      "id": "mood-1",
+      "description": "Full32-bar composition: 有點甜，也有點想念 / 有點跳 / 少少的，就很好 / 像有人輕輕回答 / 出發，再回到喜歡的地方 / 輕輕落在岸上",
+      "files": {
+        "wav": "mood-1.wav",
+        "listen": "mood-1.wav",
+        "collage": "mood-1.collage.json"
+      },
+      "seconds": 87.65274376417234,
+      "peak": 0.17867960035800934,
+      "rms": 0.023579394799996507,
+      "options": {},
+      "previewMatch": {
+        "gain": 1,
+        "policy": "original full-song dynamics"
+      }
+    },
+    {
+      "id": "melody-0",
+      "description": "Same harmony, drums and lead sound; only melodic candidate differs.",
+      "files": {
+        "wav": "melody-0.wav",
+        "listen": "melody-0-listen.wav",
+        "collage": "melody-0.collage.json"
+      },
+      "seconds": 11.289092970521542,
+      "peak": 0.1828409880399704,
+      "rms": 0.0305313690761636,
+      "options": {
+        "startTick": 0,
+        "endTick": 15360
+      },
+      "previewMatch": {
+        "rmsBefore": 0.0305313690761636,
+        "gain": 1.146361956867671,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      }
+    },
+    {
+      "id": "melody-1",
+      "description": "Same harmony, drums and lead sound; only melodic candidate differs.",
+      "files": {
+        "wav": "melody-1.wav",
+        "listen": "melody-1-listen.wav",
+        "collage": "melody-1.collage.json"
+      },
+      "seconds": 11.289092970521542,
+      "peak": 0.19880498945713043,
+      "rms": 0.037640337768715885,
+      "options": {
+        "startTick": 0,
+        "endTick": 15360
+      },
+      "previewMatch": {
+        "rmsBefore": 0.037640337768715885,
+        "gain": 0.9298535049037112,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      }
+    },
+    {
+      "id": "melody-2",
+      "description": "Same harmony, drums and lead sound; only melodic candidate differs.",
+      "files": {
+        "wav": "melody-2.wav",
+        "listen": "melody-2-listen.wav",
+        "collage": "melody-2.collage.json"
+      },
+      "seconds": 11.289092970521542,
+      "peak": 0.1865638792514801,
+      "rms": 0.037480467948999154,
+      "options": {
+        "startTick": 0,
+        "endTick": 15360
+      },
+      "previewMatch": {
+        "rmsBefore": 0.037480467948999154,
+        "gain": 0.9338197177160541,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      }
+    },
+    {
+      "id": "ending-0",
+      "description": "Same song; final two bars compare landing / actual fade / shared stop.",
+      "files": {
+        "wav": "ending-0.wav",
+        "listen": "ending-0-listen.wav",
+        "collage": "ending-0.collage.json"
+      },
+      "seconds": 5.834557823129252,
+      "peak": 0.12140536308288574,
+      "rms": 0.019335776138702767,
+      "options": {
+        "startTick": 115200,
+        "endTick": 122880
+      },
+      "previewMatch": {
+        "rmsBefore": 0.019335776138702767,
+        "gain": 1.8101161157913646,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      }
+    },
+    {
+      "id": "ending-1",
+      "description": "Same song; final two bars compare landing / actual fade / shared stop.",
+      "files": {
+        "wav": "ending-1.wav",
+        "listen": "ending-1-listen.wav",
+        "collage": "ending-1.collage.json"
+      },
+      "seconds": 5.834557823129252,
+      "peak": 0.08085279166698456,
+      "rms": 0.008774128503831368,
+      "options": {
+        "startTick": 115200,
+        "endTick": 122880
+      },
+      "previewMatch": {
+        "rmsBefore": 0.008774128503831368,
+        "gain": 2.5,
+        "estimatedRmsAfter": 0.021935321259578422,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      }
+    },
+    {
+      "id": "ending-2",
+      "description": "Same song; final two bars compare landing / actual fade / shared stop.",
+      "files": {
+        "wav": "ending-2.wav",
+        "listen": "ending-2-listen.wav",
+        "collage": "ending-2.collage.json"
+      },
+      "seconds": 5.454557823129251,
+      "peak": 0.17553797364234924,
+      "rms": 0.02413410751754945,
+      "options": {
+        "startTick": 115200,
+        "endTick": 122880
+      },
+      "previewMatch": {
+        "rmsBefore": 0.02413410751754945,
+        "gain": 1.4502297205127337,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      }
+    },
+    {
+      "id": "mood-2",
+      "description": "Full32-bar composition: 輕輕的，像在漂浮 / 輕輕搖 / 像水一樣流動 / 轉個彎，再往前 / 慢慢長大 / 像浪一樣，慢慢退去",
+      "files": {
+        "wav": "mood-2.wav",
+        "listen": "mood-2.wav",
+        "collage": "mood-2.collage.json"
+      },
+      "seconds": 96.27501133786848,
+      "peak": 0.27115848660469055,
+      "rms": 0.03463120239182559,
+      "options": {},
+      "previewMatch": {
+        "gain": 1,
+        "policy": "original full-song dynamics"
+      }
+    },
+    {
+      "id": "ui-guided-render",
+      "description": "Actual UI WAV download; native backup separately supplied.",
+      "files": {
+        "wav": "ui-guided.wav",
+        "listen": "ui-guided.wav",
+        "collage": "ui-guided-render.collage.json"
+      },
+      "seconds": 87.65274376417234,
+      "peak": 0.215037539601326,
+      "rms": 0.027717416198141658,
+      "options": {},
+      "previewMatch": {
+        "gain": 1,
+        "policy": "original full-song dynamics"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+let dbPromise;
+function db(){return dbPromise??=new Promise((resolve,reject)=>{const r=indexedDB.open('wild-composer-codex-lite-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('works',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+export async function save(p){const database=await db();return new Promise((resolve,reject)=>{const t=database.transaction('works','readwrite');t.objectStore('works').put(structuredClone(p));t.oncomplete=()=>resolve();t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error??Error('保存未完成'));});}
+export async function list(){const database=await db();return new Promise((resolve,reject)=>{const r=database.transaction('works').objectStore('works').getAll();r.onsuccess=()=>resolve(r.result.sort((a,b)=>b.updatedAt-a.updatedAt));r.onerror=()=>reject(r.error);});}
