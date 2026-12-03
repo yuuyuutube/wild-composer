@@ -1,0 +1,473 @@
+{
+  "date": "2026-12-03",
+  "algorithm": "garden-1.1",
+  "humanListening": "NOT TESTED: technical verification and actual UI creation only",
+  "source": "Common original reference, three authored themes, actual agent UI snapshots; no user private music",
+  "cases": [
+    {
+      "id": "reference",
+      "description": "Exact common seven-note source. Remaining examples keep the original source snapshots.",
+      "mode": "solo",
+      "backgroundPolicy": null,
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "notes": 7,
+      "duration": 4.8,
+      "peak": 0.0964280292391777,
+      "rms": 0.03312683752686067,
+      "previewMatch": {
+        "rmsBefore": 0.03312683752686067,
+        "gain": 1.0565451643737647,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "reference.wild.json",
+        "wav": "reference.wav",
+        "listen": "reference-listen.wav",
+        "midi": "reference.mid",
+        "image": "reference.svg"
+      }
+    },
+    {
+      "id": "retime-1",
+      "description": "Only ticks960–6480; {\"scope\":{\"start\":960,\"end\":6480,\"trackIds\":[\"garden-lead\"],\"noteIds\":null,\"boundary\":\"protect\"},\"profile\":\"forward\",\"anchors\":[[960,960],[3720,3600],[6480,6480]],\"crossingIds\":[]}; outside events preserved",
+      "mode": "solo",
+      "backgroundPolicy": null,
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "notes": 7,
+      "duration": 4.8,
+      "peak": 0.09496883302927017,
+      "rms": 0.03320594187247035,
+      "previewMatch": {
+        "rmsBefore": 0.03320594187247035,
+        "gain": 1.054028225864511,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "retime-1.wild.json",
+        "wav": "retime-1.wav",
+        "listen": "retime-1-listen.wav",
+        "midi": "retime-1.mid",
+        "image": "retime-1.svg"
+      }
+    },
+    {
+      "id": "retime-2",
+      "description": "Only ticks960–6480; {\"scope\":{\"start\":960,\"end\":6480,\"trackIds\":[\"garden-lead\"],\"noteIds\":null,\"boundary\":\"protect\"},\"profile\":\"late\",\"anchors\":[[960,960],[3720,3840],[6480,6480]],\"crossingIds\":[]}; outside events preserved",
+      "mode": "solo",
+      "backgroundPolicy": null,
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "notes": 7,
+      "duration": 4.8,
+      "peak": 0.09741375595331192,
+      "rms": 0.033047114996742434,
+      "previewMatch": {
+        "rmsBefore": 0.033047114996742434,
+        "gain": 1.0590939633747174,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "retime-2.wild.json",
+        "wav": "retime-2.wav",
+        "listen": "retime-2-listen.wav",
+        "midi": "retime-2.mid",
+        "image": "retime-2.svg"
+      }
+    },
+    {
+      "id": "retime-3",
+      "description": "Only ticks960–6480; {\"scope\":{\"start\":960,\"end\":6480,\"trackIds\":[\"garden-lead\"],\"noteIds\":null,\"boundary\":\"protect\"},\"profile\":\"breath\",\"anchors\":[[960,960],[6480,6240]],\"crossingIds\":[]}; outside events preserved",
+      "mode": "solo",
+      "backgroundPolicy": null,
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "notes": 7,
+      "duration": 4.8,
+      "peak": 0.09496883302927017,
+      "rms": 0.032595075469167165,
+      "previewMatch": {
+        "rmsBefore": 0.032595075469167165,
+        "gain": 1.0737818365571126,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "retime-3.wild.json",
+        "wav": "retime-3.wav",
+        "listen": "retime-3-listen.wav",
+        "midi": "retime-3.mid",
+        "image": "retime-3.svg"
+      }
+    },
+    {
+      "id": "rearrange-1",
+      "description": "Only ticks960–6480; {\"scope\":{\"start\":960,\"end\":6480,\"trackIds\":[\"garden-lead\"],\"noteIds\":null,\"boundary\":\"protect\"},\"cells\":2,\"order\":[1,0],\"crossingIds\":[],\"semantics\":\"order lists source cell at each output cell; rests travel with cell\"}; outside events preserved",
+      "mode": "solo",
+      "backgroundPolicy": null,
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "notes": 7,
+      "duration": 4.8,
+      "peak": 0.14011424779891968,
+      "rms": 0.0331198259056803,
+      "previewMatch": {
+        "rmsBefore": 0.0331198259056803,
+        "gain": 1.056768839898921,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "rearrange-1.wild.json",
+        "wav": "rearrange-1.wav",
+        "listen": "rearrange-1-listen.wav",
+        "midi": "rearrange-1.mid",
+        "image": "rearrange-1.svg"
+      }
+    },
+    {
+      "id": "harmony-background-only",
+      "description": "Only actual accompaniment; melody exact.",
+      "mode": "ensemble",
+      "backgroundPolicy": {
+        "originalTempo": 96,
+        "originalLength": 15360,
+        "offsetTicks": 0,
+        "repeatPolicy": "repeat",
+        "playbackTempo": 100
+      },
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "notes": 7,
+      "duration": 5.18,
+      "peak": 0.12073393911123276,
+      "rms": 0.03584415066977338,
+      "previewMatch": {
+        "rmsBefore": 0.03584415066977338,
+        "gain": 0.9764494163203807,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "harmony-background-only.wild.json",
+        "wav": "harmony-background-only.wav",
+        "listen": "harmony-background-only-listen.wav",
+        "midi": "harmony-background-only.mid",
+        "image": "harmony-background-only.svg",
+        "environment": "harmony-background-only-environment.json",
+        "backing": "harmony-background-only-backing.wild.json"
+      }
+    },
+    {
+      "id": "harmony-reshape-1",
+      "description": "Actual local pitch changes; relative curves retained; compare background-only.",
+      "mode": "ensemble",
+      "backgroundPolicy": {
+        "originalTempo": 96,
+        "originalLength": 15360,
+        "offsetTicks": 0,
+        "repeatPolicy": "repeat",
+        "playbackTempo": 100
+      },
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "notes": 7,
+      "duration": 5.18,
+      "peak": 0.12073393911123276,
+      "rms": 0.03633483328251019,
+      "previewMatch": {
+        "rmsBefore": 0.03633483328251019,
+        "gain": 0.9632629859030422,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "harmony-reshape-1.wild.json",
+        "wav": "harmony-reshape-1.wav",
+        "listen": "harmony-reshape-1-listen.wav",
+        "midi": "harmony-reshape-1.mid",
+        "image": "harmony-reshape-1.svg",
+        "environment": "harmony-reshape-1-environment.json",
+        "backing": "harmony-reshape-1-backing.wild.json"
+      }
+    },
+    {
+      "id": "harmony-reshape-2",
+      "description": "Actual local pitch changes; relative curves retained; compare background-only.",
+      "mode": "ensemble",
+      "backgroundPolicy": {
+        "originalTempo": 96,
+        "originalLength": 15360,
+        "offsetTicks": 0,
+        "repeatPolicy": "repeat",
+        "playbackTempo": 100
+      },
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "notes": 7,
+      "duration": 5.18,
+      "peak": 0.12073393911123276,
+      "rms": 0.03618481442316711,
+      "previewMatch": {
+        "rmsBefore": 0.03618481442316711,
+        "gain": 0.967256584231408,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "harmony-reshape-2.wild.json",
+        "wav": "harmony-reshape-2.wav",
+        "listen": "harmony-reshape-2-listen.wav",
+        "midi": "harmony-reshape-2.mid",
+        "image": "harmony-reshape-2.svg",
+        "environment": "harmony-reshape-2-environment.json",
+        "backing": "harmony-reshape-2-backing.wild.json"
+      }
+    },
+    {
+      "id": "route-step-1",
+      "description": "Recorded compound route after step1; all stages editable.",
+      "mode": "solo",
+      "backgroundPolicy": null,
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "notes": 7,
+      "duration": 4.8,
+      "peak": 0.09610933810472488,
+      "rms": 0.03312286685172818,
+      "previewMatch": {
+        "rmsBefore": 0.03312286685172818,
+        "gain": 1.0566718200050333,
+        "estimatedRmsAfter": 0.03500000000000001,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "route-step-1.wild.json",
+        "wav": "route-step-1.wav",
+        "listen": "route-step-1-listen.wav",
+        "midi": "route-step-1.mid",
+        "image": "route-step-1.svg"
+      }
+    },
+    {
+      "id": "route-step-2",
+      "description": "Recorded compound route after step2; all stages editable.",
+      "mode": "solo",
+      "backgroundPolicy": null,
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "notes": 7,
+      "duration": 4.8,
+      "peak": 0.09610933810472488,
+      "rms": 0.03312286685172787,
+      "previewMatch": {
+        "rmsBefore": 0.03312286685172787,
+        "gain": 1.0566718200050431,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "route-step-2.wild.json",
+        "wav": "route-step-2.wav",
+        "listen": "route-step-2-listen.wav",
+        "midi": "route-step-2.mid",
+        "image": "route-step-2.svg"
+      }
+    },
+    {
+      "id": "free-pitch-local",
+      "description": "Fractional source pitch, effective curves retimed; source separately retained.",
+      "mode": "solo",
+      "backgroundPolicy": null,
+      "tempoBpm": 96,
+      "lengthTicks": 7680,
+      "notes": 4,
+      "duration": 5,
+      "peak": 0.03789680823683739,
+      "rms": 0.008161064707925807,
+      "previewMatch": {
+        "rmsBefore": 0.008161064707925807,
+        "gain": 2,
+        "estimatedRmsAfter": 0.016322129415851615,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "free-pitch-local.wild.json",
+        "wav": "free-pitch-local.wav",
+        "listen": "free-pitch-local-listen.wav",
+        "midi": "free-pitch-local.mid",
+        "image": "free-pitch-local.svg"
+      }
+    },
+    {
+      "id": "coexist",
+      "description": "Two independent sources; B enters480 ticks later, twelve semitones lower, gain*.6.",
+      "mode": "solo",
+      "backgroundPolicy": null,
+      "tempoBpm": 100,
+      "lengthTicks": 8160,
+      "notes": 11,
+      "duration": 5.1,
+      "peak": 0.10780590027570724,
+      "rms": 0.032477122870831876,
+      "previewMatch": {
+        "rmsBefore": 0.032477122870831876,
+        "gain": 1.077681669623326,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "coexist.wild.json",
+        "wav": "coexist.wav",
+        "listen": "coexist-listen.wav",
+        "midi": "coexist.mid",
+        "image": "coexist.svg"
+      }
+    },
+    {
+      "id": "garden-theme-letter-v1",
+      "description": "Four-bar authored theme; stable actual notes and portable patch. Not a transposed copy of another theme.",
+      "mode": "solo",
+      "backgroundPolicy": null,
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "notes": 14,
+      "duration": 10.223764172335601,
+      "peak": 0.10511507093906403,
+      "rms": 0.02910027776983891,
+      "previewMatch": {
+        "rmsBefore": 0.02910027776983891,
+        "gain": 1.2027376603351836,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "garden-theme-letter-v1.wild.json",
+        "wav": "garden-theme-letter-v1.wav",
+        "listen": "garden-theme-letter-v1-listen.wav",
+        "midi": "garden-theme-letter-v1.mid",
+        "image": "garden-theme-letter-v1.svg"
+      }
+    },
+    {
+      "id": "garden-theme-water-v1",
+      "description": "Four-bar authored theme; stable actual notes and portable patch. Not a transposed copy of another theme.",
+      "mode": "solo",
+      "backgroundPolicy": null,
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "notes": 14,
+      "duration": 10.4937641723356,
+      "peak": 0.13673481345176697,
+      "rms": 0.026784147465918572,
+      "previewMatch": {
+        "rmsBefore": 0.026784147465918572,
+        "gain": 1.3067431040893003,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "garden-theme-water-v1.wild.json",
+        "wav": "garden-theme-water-v1.wav",
+        "listen": "garden-theme-water-v1-listen.wav",
+        "midi": "garden-theme-water-v1.mid",
+        "image": "garden-theme-water-v1.svg"
+      }
+    },
+    {
+      "id": "garden-theme-space-v1",
+      "description": "Four-bar authored theme; stable actual notes and portable patch. Not a transposed copy of another theme.",
+      "mode": "solo",
+      "backgroundPolicy": null,
+      "tempoBpm": 96,
+      "lengthTicks": 15360,
+      "notes": 4,
+      "duration": 10.41875283446712,
+      "peak": 0.06964588910341263,
+      "rms": 0.01614704272947829,
+      "previewMatch": {
+        "rmsBefore": 0.01614704272947829,
+        "gain": 2,
+        "estimatedRmsAfter": 0.03229408545895658,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "garden-theme-space-v1.wild.json",
+        "wav": "garden-theme-space-v1.wav",
+        "listen": "garden-theme-space-v1-listen.wav",
+        "midi": "garden-theme-space-v1.mid",
+        "image": "garden-theme-space-v1.svg"
+      }
+    },
+    {
+      "id": "actual-ui-complete",
+      "description": "Real UI: selected water theme, custom compound route, one-note duration edit, manual two-bar continuation; saved native contains drafts, route, private notes and confirmed04 footprint.",
+      "mode": "ensemble",
+      "backgroundPolicy": {
+        "originalTempo": 100,
+        "originalLength": 15360,
+        "offsetTicks": 0,
+        "repeatPolicy": "stop",
+        "playbackTempo": 96
+      },
+      "tempoBpm": 96,
+      "lengthTicks": 23040,
+      "notes": 15,
+      "duration": 15,
+      "peak": 0.13763383030891418,
+      "rms": 0.025518710042972136,
+      "previewMatch": {
+        "rmsBefore": 0.025518710042972136,
+        "gain": 1.3715426814702578,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "actual-ui-complete.wild.json",
+        "wav": "actual-ui-complete.wav",
+        "listen": "actual-ui-complete-listen.wav",
+        "midi": "actual-ui-complete.mid",
+        "image": "actual-ui-complete.svg",
+        "environment": "actual-ui-complete-environment.json",
+        "backing": "actual-ui-complete-backing.wild.json"
+      }
+    },
+    {
+      "id": "background-shifted-once",
+      "description": "Melody exact; backing begins at original bar2 then stops instead of inventing continuation.",
+      "mode": "ensemble",
+      "backgroundPolicy": {
+        "originalTempo": 100,
+        "originalLength": 15360,
+        "offsetTicks": 3840,
+        "repeatPolicy": "stop",
+        "playbackTempo": 100
+      },
+      "tempoBpm": 100,
+      "lengthTicks": 7680,
+      "notes": 7,
+      "duration": 5.036258503401361,
+      "peak": 0.15130367875099182,
+      "rms": 0.035828307444616604,
+      "previewMatch": {
+        "rmsBefore": 0.035828307444616604,
+        "gain": 0.9768812008243203,
+        "estimatedRmsAfter": 0.035,
+        "policy": "bounded RMS approximation, not perceptual loudness certification"
+      },
+      "files": {
+        "wmf": "background-shifted-once.wild.json",
+        "wav": "background-shifted-once.wav",
+        "listen": "background-shifted-once-listen.wav",
+        "midi": "background-shifted-once.mid",
+        "image": "background-shifted-once.svg",
+        "environment": "background-shifted-once-environment.json",
+        "backing": "background-shifted-once-backing.wild.json"
+      }
+    }
+  ]
+}

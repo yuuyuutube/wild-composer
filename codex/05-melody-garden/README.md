@@ -19,9 +19,17 @@
 
 禁止下一個音、三個音的宇宙、半成品花園、旋律接龍、手工突變，加上「先在心裡聽見」及「換條路」。沒有答案、分數或歌曲辨識。三音限制可以擴充至五音或解除；保護條件也可由本人明確解除。
 
+## 再把喜歡的一句養深一點
+
+自由花園按「深入培育」；Wizard 第六步也能選用一句話工作台。先選前半／後半／最後一小節，聽原句，再比較時間、排列或和聲的新說法。候選可直接親手改；不用先採用。跨界長音預設保護，想拆開再明確選擇。
+
+「查看家族圖與世代比較」能把不同代放在一起聽、固定音色比較，並下載標本 SVG／PNG。草稿櫃保留未採用候選。自己的技法可串成一至三步、保存成方法。共生雜交可調第二個聲部的進場、音域及音量。
+
+Gym 可自訂三至五音、接句長度及只改一個特質，限制可以自己解除。私人選擇觀察預設關閉，開啟後只描述自己的收藏；不評分。素材共二十七顆，新增三個手工四小節主題。
+
 ## 保存與帶走
 
-- 自動保存與「保存」寫入此網站來源下獨立的本機花園櫃。換電腦或清除瀏覽器前，下載完整 `.garden.json`。
+- 自動保存與「保存」寫入此網站來源下獨立的本機花園櫃。換電腦或清除瀏覽器前，下載完整 `.garden.json`。備份包含草稿、私人方法、相關收藏／筆記及送出足跡；還原會另存副本，保留現有花園。
 - WMF 保存實際旋律、曲線與音色 fallback；背景 WMF、節奏 WRF 分開匯出。原始來源另有不改資料的輸出。
 - MIDI 近似微分音／滑音，無法攜帶本網站的完整音色；鼓 MIDI 使用 channel 10。
 - WAV 可獨奏／合奏、精確片段／自然尾音。監聽音量與試聽 RMS 匹配不改原始作品與 WAV。
@@ -31,6 +39,6 @@
 
 ## 驗證與限制
 
-`node --test tests/*.test.mjs`、`node scripts/evaluate-garden.mjs`、`node scripts/verify-garden.mjs`、`node scripts/build.mjs`。
+`node --test tests/*.test.mjs`、`node scripts/evaluate-garden.mjs`、`node scripts/verify-garden.mjs`、`node scripts/verify-garden-complete.mjs`、`node scripts/build.mjs`。
 
-規格逐項驗收與實測證據：[REPORT.md](../evaluation/05-melody-garden/REPORT.md)。29 組聽測：[標本館](../evaluation/05-melody-garden/index.html)。本期固定 4/4、單速度；每花園 256 revisions、DAG 深度 64、最多 64 小節，候選單次最多 512 音。大量作品可先在 01／04 取一小句。P2 不包含於本次發布；沒有聲音輸入或裝置連接。未宣稱真人聽感或學習成效已驗證。
+規格逐項驗收與實測證據：[REPORT.md](../evaluation/05-melody-garden/REPORT.md)。46 組比較、94 WAV（原始與匹配預覽分列）：[標本館](../evaluation/05-melody-garden/index.html)。本期固定 4/4、單速度；每花園 256 revisions、DAG 深度 64、最多 64 小節，候選單次最多 512 音。大量作品可先在 01／04 取一小句。[深入培育補完與實測](../evaluation/05-melody-garden/complete/REPORT.md)包含 P1 及有界的 P2 視覺、私人描述與使用紀錄；沒有聲音輸入或裝置連接。未宣稱真人聽感或學習成效已驗證。
