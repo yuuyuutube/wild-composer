@@ -1,13 +1,14 @@
 import {waveFrame} from './water.mjs';
+import {playbackTime} from './playback-time.mjs';
 import * as State from './state.mjs';
-import {STEPS,preview,song,duration,selection,C} from './composer.mjs';
+import {STEPS,preview,song,selection,C} from './composer.mjs';
 import {player,playable,render as renderAudio,wavBytes} from './sound.mjs';
 import {scene,icons,poster} from './art.mjs';
 import * as Store from './storage.mjs';
 
 const app=document.querySelector('#app'), saved=document.querySelector('#saved');
 const dialog=document.querySelector('#dialog'), body=document.querySelector('#dialog-body');
-let drawnRoute=null;
+let drawnRoute=null,finishedTick=0;
 let p=null,schema,focused=null,playingId=null,playingName='',mode='excerpt',busy=false,noticeTimer,saveQueue=Promise.resolve();
 const audio=player(state=>updateAudio(state));audio.setVolume(.8);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -16,7 +17,7 @@ function button(text,fn,className=''){const n=el('button',text,className);n.type
 function withIcon(btn,icon){const span=el('span');span.innerHTML=icons[icon];btn.prepend(span);return btn;}
 function notify(text){const n=document.querySelector('#notice');clearTimeout(noticeTimer);n.textContent=text;n.hidden=false;noticeTimer=setTimeout(()=>n.hidden=true,4500);}
 async function run(fn){try{await fn();}catch(e){if(e.name!=='AbortError')notify(e.message||'這一步沒有完成，請再試一次。');}}
-function modal(title,content){audio.stop();document.querySelector('#dialog-title').textContent=title;body.replaceChildren();content(body);if(!dialog.open)dialog.showModal();}
+function modal(title,content){stop();document.querySelector('#dialog-title').textContent=title;body.replaceChildren();content(body);if(!dialog.open)dialog.showModal();}
 document.querySelector('#close').onclick=()=>dialog.close();
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 async function persist(){
@@ -45,11 +46,21 @@ async function adopt(c=focusedCard()){
 }
 async function roll(){stop();await commit(State.reroll(p));focused=p.choices[p.step]?.id??null;draw();}
 function updateAudio(state=''){
+  if(state==='播放結束'&&playingId==='full')finishedTick=audio.end;
+  else if(state==='已停止'||state==='正在準備聲音…'||state==='播放中')finishedTick=0;
+  updatePlaybackTime();
   const n=document.querySelector('#play-state');if(n)n.textContent=state==='播放中'?playingName:state==='正在準備聲音…'?'正在準備這段聲音…':state==='播放結束'?'這段聽完了':state||'點一張卡，聽聽看';
   for(const card of document.querySelectorAll('.choice')){const selected=card.dataset.id===focused;card.classList.toggle('selected',selected);card.classList.toggle('stopped',!audio.playing);card.querySelector('.card-audition')?.setAttribute('aria-pressed',String(selected));}
   for(const b of document.querySelectorAll('[data-choice-id]'))b.setAttribute('aria-pressed',String(b.dataset.choiceId===focused));
   const next=document.querySelector('#next');if(next&&p?.step<6)next.disabled=!focusedCard();
   const full=document.querySelector('#full-play');if(full)full.innerHTML=(audio.playing?icons.stop:icons.play)+(audio.playing?'先停一下':'從頭聽完整首');
+}
+function updatePlaybackTime(){
+  const display=document.querySelector('#playback-time');if(!display)return;
+  const tick=audio.playing&&playingId==='full'?audio.position():finishedTick;
+  const time=playbackTime(tick,+display.dataset.ticks,+display.dataset.tempo);
+  if(display.textContent!==time.label)display.textContent=time.label;
+  const compact=document.querySelector('.deck-time');if(compact&&compact.textContent!==time.label)compact.textContent=time.label;
 }
 async function listen(c){
   focused=c.id;playingId=c.id;playingName=c.label;updateAudio('正在準備聲音…');
@@ -59,7 +70,7 @@ async function listen(c){
   await audio.play(playable(project,true),{from,to,loop:c.step<=2});
 }
 async function listenFull(from=0,to=null){
-  if(audio.playing&&from===0){stop();return;}
+  if(audio.playing&&from===0&&to===null){stop();return;}
   await audio.unlock();playingId='full';playingName=p.title;const project=song(p);await audio.play(playable(project,false),{from,to:to??C.length(project),loop:false});
 }
 function notesFor(c){if(c.data.asset)return c.data.asset.notes;if(c.data.rhythm)return c.data.rhythm.hits.map(h=>({startTick:h.tick,durationTicks:120,pitch:60+h.velocity*12}));return C.renderPlan(c.data.project).notes.filter(n=>c.data.project.tracks.find(t=>t.id===n.note.trackId)?.role==='melody').map(n=>n.note);}
@@ -85,6 +96,7 @@ function deck(finished=false){
   const footer=el('footer','','deck'),progress=el('div','','progress');progress.append(el('i'));footer.append(progress);const row=el('div','','deck-inner');
   row.append(button(finished?'回去換個選擇':'上一步',()=>finished?chooseStep():p.step===0?(stop(),hash('#start'),draw()):navigate(p.step-1),'back'));
   const status=el('div','','audition-status');const statusText=el('span','點一張卡，聽聽看');statusText.id='play-state';statusText.setAttribute('role','status');const stopButton=withIcon(button('',stop,'stop'),'stop');stopButton.setAttribute('aria-label','停止試聽');status.append(stopButton,statusText);row.append(status);
+  if(finished){const time=el('span','','deck-time');time.setAttribute('aria-hidden','true');status.append(time);}
   const volume=el('label','音量','volume'),slider=el('input');slider.type='range';slider.min='0';slider.max='1';slider.step='.01';slider.value=audio.volume;slider.setAttribute('aria-label','聆聽音量');slider.oninput=()=>audio.setVolume(+slider.value);volume.append(slider);row.append(volume);
   if(!finished){const secondary=el('div','','deck-secondary');secondary.append(withIcon(button('再抽三個',roll,'pill'),'dice'),button('幫我選',()=>adopt(p.batch[Math.floor(Math.random()*p.batch.length)]),'text-button'));row.append(secondary);const next=button(p.step===5?'完成我的作品':'就用這個，下一步',()=>adopt(),'primary next');next.id='next';next.disabled=!focusedCard();row.append(next);}
   else row.append(button('保存這首作品',async()=>{p.finished=true;await persist();notify('已保存。也可以下載備份，換裝置時帶著走。');},'primary next'));
@@ -101,8 +113,9 @@ function wizard(){
 function finish(){
   const project=song(p),main=el('section','','finish');main.append(stepper());const q=el('div','','question');q.append(el('p','MADE OF YOUR LITTLE CHOICES','eyebrow'),el('h1','這首，是你的。'));main.append(q);const grid=el('div','','finished-grid');
   const record=el('div','','record'),art=el('div');art.innerHTML=scene({hero:true,seed:p.seed,shape:p.choices[0].shape,color:p.choices[0].color,notes:selection(p,2).asset.notes});record.append(art.firstChild);const label=el('div','','record-label');label.append(el('p','WILD COMPOSER · LITE'));const title=el('h2',p.title);title.id='record-title';label.append(title);record.append(label);grid.append(record);
-  const copy=el('div','','finish-copy');copy.append(el('p','七個選擇，長成完整的風景。'));const meta=el('p',`${Math.floor(duration(project)/60)} 分 ${Math.round(duration(project)%60)} 秒 · ${project.sections.length} 個段落`,'finish-duration');copy.append(meta);
+  const copy=el('div','','finish-copy');copy.append(el('p','七個選擇，長成完整的風景。'));const total=playbackTime(0,C.length(project),project.tempoBpm).total;const meta=el('p',`${Math.floor(total/60)} 分 ${total%60} 秒 · ${project.sections.length} 個段落`,'finish-duration');copy.append(meta);
   const play=withIcon(button('從頭聽完整首',()=>listenFull(),'primary coral'),'play');play.id='full-play';const listenActions=el('div','','finish-listen');listenActions.append(play,button('讓旋律更合拍',repairMusic,'secondary'));copy.append(listenActions);
+  const clock=el('output','','playback-time');clock.id='playback-time';clock.dataset.ticks=C.length(project);clock.dataset.tempo=project.tempoBpm;clock.setAttribute('role','timer');clock.setAttribute('aria-live','off');copy.append(clock);
   const timeline=el('div','','storyline');timeline.setAttribute('aria-label','點段落可從這裡試聽');for(const s of C.sections(project)){const b=button(s.title,()=>listenFull(s.startTick,s.endTick));b.title='聽：'+s.title;b.dataset.start=s.startTick;b.dataset.end=s.endTick;timeline.append(b);}copy.append(timeline);
   const name=el('label','替它取個名字','name-label'),input=el('input');input.value=p.title;input.maxLength=80;input.placeholder='例如：今天的浪，剛剛好';input.oninput=()=>{p.title=input.value||'還沒命名的海';document.querySelector('#record-title').textContent=p.title;run(persist);};name.append(input);copy.append(name);
   const downloads=el('div','','download-actions');downloads.append(button('下載這首音樂',exportWav,'primary'),button('下載作品備份',()=>download(JSON.stringify(p,null,2),'.lite.json','application/json'),'secondary'));copy.append(downloads);
@@ -143,7 +156,7 @@ window.addEventListener('hashchange',()=>run(async()=>{
 window.addEventListener('pagehide',()=>{stop();});
 const waterStates=new WeakMap();
 let lastFrame=0;function animate(time){
-  if(time-lastFrame>55){lastFrame=time;const playing=audio.playing,tick=playing?audio.position():0,progress=document.querySelector('.progress i');if(progress)progress.style.width=playing?((tick-audio.start)/(audio.end-audio.start)*100)+'%':'0%';
+  if(time-lastFrame>55){lastFrame=time;updatePlaybackTime();const playing=audio.playing,tick=playing?audio.position():0,progress=document.querySelector('.progress i');if(progress)progress.style.width=playing?((tick-audio.start)/(audio.end-audio.start)*100)+'%':'0%';
     if(!reduced.matches){const beat=(tick%960)/960,amount=playing?-Math.sin(beat*Math.PI)*7:0;for(const c of document.querySelectorAll('.choice.selected .rider,.record .rider')){c.style.setProperty('--bounce',amount+'px');c.style.setProperty('--tilt',(playing?Math.sin(beat*Math.PI*2)*5:0)+'deg');}}
     for(const svg of document.querySelectorAll('.sea-art')){
       const active=Boolean(playing&&(svg.closest('.record')||svg.closest('.choice.selected'))),idle=time*3840/10000;
