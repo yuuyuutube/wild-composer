@@ -1,5 +1,5 @@
-import {CATALOG} from './catalog.mjs?v=1.3.0-47991b8e1036';
-import {FIT_VERSION} from './harmony-fit.mjs?v=1.3.0-47991b8e1036';
+import {CATALOG} from './catalog.mjs?v=1.3.1-75724c199c3f';
+import {FIT_VERSION} from './harmony-fit.mjs?v=1.3.1-75724c199c3f';
 // Authored style profiles; existing works without a genre keep the original generator.
 export const GENRE_VERSION='genre-3';
 export const GENRES=[

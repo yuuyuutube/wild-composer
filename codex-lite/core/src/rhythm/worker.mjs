@@ -1,1 +1,1 @@
-import {renderRhythm} from './render.mjs?v=1.3.0-47991b8e1036';self.onmessage=({data})=>{try{const out=renderRhythm(data.project,data.options);self.postMessage(out,[out.samples.buffer]);}catch(e){self.postMessage({error:e.message});}};
+import {renderRhythm} from './render.mjs?v=1.3.1-75724c199c3f';self.onmessage=({data})=>{try{const out=renderRhythm(data.project,data.options);self.postMessage(out,[out.samples.buffer]);}catch(e){self.postMessage({error:e.message});}};

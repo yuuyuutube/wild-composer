@@ -1,4 +1,4 @@
-import {waveFrame} from './water.mjs?v=1.3.0-47991b8e1036';
+import {waveFrame} from './water.mjs?v=1.3.1-75724c199c3f';
 export const themeFor=genre=>genre==='jazz'?'wine':genre==='anime'?'arcane':'ocean';
 export function sceneFrame(theme,W,H,shift=0,tick=0,strength=1){
  if(!Number.isFinite(W)||!Number.isFinite(H)||W<=0||H<=0)throw Error('Invalid scene dimensions');

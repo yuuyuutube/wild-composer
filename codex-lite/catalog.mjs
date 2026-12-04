@@ -1,8 +1,8 @@
-import {rockCatalog} from './rock-materials.mjs?v=1.3.0-47991b8e1036';
-import {rockHarmony} from './rock.mjs?v=1.3.0-47991b8e1036';
+import {rockCatalog} from './rock-materials.mjs?v=1.3.1-75724c199c3f';
+import {rockHarmony} from './rock.mjs?v=1.3.1-75724c199c3f';
 // Vol.02: authored compositional vocabulary. No recordings or song melodies.
-import {parseChord,connectVoices,connectBass,bake,templateProject} from './core/02-chord-palette/blueprints.mjs?v=1.3.0-47991b8e1036';
-import {allPresets,clone} from './core/src/domain.mjs?v=1.3.0-47991b8e1036';
+import {parseChord,connectVoices,connectBass,bake,templateProject} from './core/02-chord-palette/blueprints.mjs?v=1.3.1-75724c199c3f';
+import {allPresets,clone} from './core/src/domain.mjs?v=1.3.1-75724c199c3f';
 export const CATALOG_VERSION=2;
 const BAR=3840;
 const harmonicPlans={

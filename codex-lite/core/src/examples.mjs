@@ -1,4 +1,4 @@
-import {blank,uid} from './domain.mjs?v=1.3.0-47991b8e1036';
+import {blank,uid} from './domain.mjs?v=1.3.1-75724c199c3f';
 export function examples(){
  const one=blank('窗邊的留白');one.tracks[0].patchId='codex-amber';
  one.notes=[[480,480,60,.62],[1080,720,64,.7],[2280,900,67,.58],[4680,480,60,.6],[5280,720,64,.68],[6480,1440,62,.5],[10080,480,67,.5],[10800,1440,64,.45]].map(([s,d,p,v])=>({id:uid(),trackId:'lead',startTick:s,durationTicks:d,pitch:p,velocity:v}));

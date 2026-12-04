@@ -1,4 +1,4 @@
-import {GENRES} from '../../genres.mjs?v=1.3.0-47991b8e1036';import * as S from '../../state.mjs?v=1.3.0-47991b8e1036';import {STEPS,preview,BAR} from '../../composer.mjs?v=1.3.0-47991b8e1036';import {player,playable,render,wavBytes} from '../../sound.mjs?v=1.3.0-47991b8e1036';
+import {GENRES} from '../../genres.mjs?v=1.3.1-75724c199c3f';import * as S from '../../state.mjs?v=1.3.1-75724c199c3f';import {STEPS,preview,BAR} from '../../composer.mjs?v=1.3.1-75724c199c3f';import {player,playable,render,wavBytes} from '../../sound.mjs?v=1.3.1-75724c199c3f';
 const status=document.querySelector('#status'),host=document.querySelector('#materials');let genre='jazz',step=0,playing='',audio=player(state=>status.textContent=state==='播放中'?playing:state),exporting=false;
 audio.setVolume(.8);
 function el(tag,text='',cls=''){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;}

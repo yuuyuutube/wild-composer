@@ -1,1 +1,1 @@
-import {renderGarden} from './render.mjs?v=1.3.0-47991b8e1036';self.onmessage=({data})=>{try{const out=renderGarden(data.asset,data.environment,data.options);self.postMessage(out,[out.samples.buffer]);}catch(e){self.postMessage({error:e.message});}};
+import {renderGarden} from './render.mjs?v=1.3.1-75724c199c3f';self.onmessage=({data})=>{try{const out=renderGarden(data.asset,data.environment,data.options);self.postMessage(out,[out.samples.buffer]);}catch(e){self.postMessage({error:e.message});}};

@@ -1,9 +1,9 @@
-import {blank,clone,random,allPresets as presets} from './domain.mjs?v=1.3.0-47991b8e1036';
-import {allLibrary as library,templateProject} from '../02-chord-palette/blueprints.mjs?v=1.3.0-47991b8e1036';
-import {allWorlds as worlds,worldCandidate} from '../02-chord-palette/blueprint-model.mjs?v=1.3.0-47991b8e1036';
-import {compose} from '../02-chord-palette/harmony.mjs?v=1.3.0-47991b8e1036';
-import {attachBackdrop} from './harmony-context.mjs?v=1.3.0-47991b8e1036';
-import {candidate,acceptCandidate} from './creative.mjs?v=1.3.0-47991b8e1036';
+import {blank,clone,random,allPresets as presets} from './domain.mjs?v=1.3.1-75724c199c3f';
+import {allLibrary as library,templateProject} from '../02-chord-palette/blueprints.mjs?v=1.3.1-75724c199c3f';
+import {allWorlds as worlds,worldCandidate} from '../02-chord-palette/blueprint-model.mjs?v=1.3.1-75724c199c3f';
+import {compose} from '../02-chord-palette/harmony.mjs?v=1.3.1-75724c199c3f';
+import {attachBackdrop} from './harmony-context.mjs?v=1.3.1-75724c199c3f';
+import {candidate,acceptCandidate} from './creative.mjs?v=1.3.1-75724c199c3f';
 export function quickComposition(seed,{melody=true}={}){
  if(!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error('骰子種子不正確');
  const rng=random(seed),pick=xs=>xs[Math.floor(rng()*xs.length)],recipe=pick(library),world=pick(worlds);

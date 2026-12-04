@@ -1,4 +1,4 @@
-import {clone,uid} from '../domain.mjs?v=1.3.0-47991b8e1036';
+import {clone,uid} from '../domain.mjs?v=1.3.1-75724c199c3f';
 export function collectRevision(p,id,now=Date.now()){const next=clone(p),r=next.revisions.find(r=>r.id===id);if(!r)throw Error('找不到要收藏的旋律');r.collected=true;r.collectedAt??=now;return next;}
 export function openedRevision(p,id,now=Date.now()){const next=clone(p),r=next.revisions.find(r=>r.id===id);if(!r)throw Error('找不到這個分枝');next.selectedId=id;r.lastOpenedAt=now;return next;}
 export function rememberDrafts(p,drafts,now=Date.now()){if(!drafts.length||drafts.length>8)throw Error('一次保存1到8個候選草稿');const next=clone(p);next.scratch??=[];if(next.scratch.length>=12)throw Error('草稿櫃已滿，請先移出一批或下載備份');next.scratch.push({id:uid('draft-batch'),name:'未採用的 '+drafts.length+' 種可能',createdAt:now,drafts:clone(drafts)});return next;}

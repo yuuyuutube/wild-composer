@@ -1,7 +1,7 @@
-import {newStrategies,newSketches,strategyPattern} from './library/melodies.mjs?v=1.3.0-47991b8e1036';
-import {allStamps as stamps,allCharacters as characters,characterShapes,characterRhythms,allSketches as sketches} from './creative.mjs?v=1.3.0-47991b8e1036';
-import {allGrooves as grooves} from './groove.mjs?v=1.3.0-47991b8e1036';
-import {allPresets as presets} from './domain.mjs?v=1.3.0-47991b8e1036';
+import {newStrategies,newSketches,strategyPattern} from './library/melodies.mjs?v=1.3.1-75724c199c3f';
+import {allStamps as stamps,allCharacters as characters,characterShapes,characterRhythms,allSketches as sketches} from './creative.mjs?v=1.3.1-75724c199c3f';
+import {allGrooves as grooves} from './groove.mjs?v=1.3.1-75724c199c3f';
+import {allPresets as presets} from './domain.mjs?v=1.3.1-75724c199c3f';
 const svg=body=>`<svg viewBox="0 0 144 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 const line=(x,y,w,opacity=1)=>`<path d="M${x.toFixed(2)} ${y.toFixed(2)}h${Math.max(1,w).toFixed(2)}" opacity="${opacity}"/>`;
 const grid=()=>[16,32,48].map(y=>`<path class="art-guide" d="M8 ${y}h128"/>`).join('');
