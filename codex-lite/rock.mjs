@@ -26,7 +26,7 @@ function guitarNotes(pitches,start,end,pulse,prefix,role){
  });
 }
 export function rockHarmony(entry,g,{tempo,seed,prefix}){
- const p=templateProject('P01',{tempo,performance:'held',seed,prefix});p.title=entry.name;p.source.lengthTicks=4*BAR;p.blueprint.template={id:entry.id,version:2};
+ const p=templateProject('P01',{tempo,performance:'held',seed,prefix});p.title=entry.name;p.source.lengthTicks=4*BAR;p.blueprint.center=entry.plan.split(' ')[0];p.blueprint.template={id:entry.id,version:2};
  p.regions=entry.plan.split(' ').map((symbol,i)=>{
   const c=parseChord(symbol),root=40+pc(c.root-4),pitches=[root,root+7,root+(c.quality==='minor'?15:16)],startTick=i*BAR;
   const r=bake({id:prefix+'-'+i,name:entry.name,color:g.color,startTick,durationTicks:BAR,pitches,settings:{performance:'held',spread:'close',density:'original',inversion:0,bassOn:true,bassPitch:root-12,patchId:instruments.guitar.id,gain:.3,bassGain:.26,velocity:.6},patchSnapshot:{upper:rockPatch('guitar'),bass:rockPatch('bass')},seed,theory:c,template:{id:entry.id,version:2}});
@@ -55,7 +55,9 @@ export function rockBacking(asset,rhythm){
  }return a;
 }
 export function rockMelody(asset,entry,harmony){
- const a=clone(asset),trackId=a.tracks[0].id;a.notes=[];
+ const a=clone(asset),trackId=a.tracks[0].id,root=harmony.regions[0].theory.root;
+ // Export the actual harmonic palette (including modal mixture) instead of C-major hints.
+ a.assistance={...a.assistance,rootPitchClass:root,scaleIntervals:[...new Set(harmony.regions.flatMap(r=>r.theory.intervals.map(i=>pc(r.theory.root+i-root))))].sort((x,y)=>x-y)};a.notes=[];
  for(let bar=0;bar<4;bar++){
   const r=harmony.regions[bar],tones=r.theory.intervals.slice(0,3).map(n=>pc(r.theory.root+n)),floor=Math.max(67,Math.min(79,Math.max(...r.pitches)+3));
   const palette=Array.from({length:22},(_,i)=>67+i).filter(n=>n>=floor&&tones.includes(pc(n)));

@@ -19,7 +19,7 @@ test('bass locks to every kick and short power attacks contrast with complete ch
 });
 test('all nine themes on every harmony stay monophonic, chord-aware and above the guitar',()=>{
  const p=S.quick(713,'rock');for(let h=0;h<9;h++){const q=material(p,0,h);let withBeat=S.adopt(q,q.batch[0]);const regions=withBeat.choices[0].data.project.regions;
-  for(let r=0;r<3;r++)for(const c of generate(withBeat,2,r)){const notes=c.data.asset.notes.toSorted((a,b)=>a.startTick-b.startTick);for(let i=0;i<notes.length;i++){const n=notes[i],chord=regions.find(r=>n.startTick>=r.startTick&&n.startTick<r.startTick+r.durationTicks);assert.ok(chord.pitches.map(p=>p%12).includes(n.pitch%12));assert.ok(n.pitch>Math.max(...chord.pitches));assert.ok(Number.isInteger(n.pitch)&&Number.isInteger(n.durationTicks));assert.ok(n.startTick+n.durationTicks<=(notes[i+1]?.startTick??4*BAR));}}
+  for(let r=0;r<3;r++)for(const c of generate(withBeat,2,r)){const asset=c.data.asset,root=regions[0].theory.root;assert.equal(asset.assistance.rootPitchClass,root);assert.ok(asset.notes.every(n=>asset.assistance.scaleIntervals.includes((n.pitch-root+120)%12)));const notes=asset.notes.toSorted((a,b)=>a.startTick-b.startTick);for(let i=0;i<notes.length;i++){const n=notes[i],chord=regions.find(r=>n.startTick>=r.startTick&&n.startTick<r.startTick+r.durationTicks);assert.ok(chord.pitches.map(p=>p%12).includes(n.pitch%12));assert.ok(n.pitch>Math.max(...chord.pitches));assert.ok(Number.isInteger(n.pitch)&&Number.isInteger(n.durationTicks));assert.ok(n.startTick+n.durationTicks<=(notes[i+1]?.startTick??4*BAR));}}
  }
 });
 test('a held-chord ending sustains the guitar and adds a single final crash',()=>{
