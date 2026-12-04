@@ -15,9 +15,9 @@ test('every style and mood completes all six decisions with four-bar sources and
 });
 test('style material actually differs in harmony, timing, instruments and arrangement energy',()=>{
  const works=GENRES.map(g=>S.quick(713,g.id));
- assert.equal(new Set(works.map(p=>p.choices[0].data.asset.patches.map(x=>x.id).join())).size,3);
- assert.equal(new Set(works.map(p=>musicalKey(p.choices[2]))).size,3);
- assert.equal(new Set(works.map(p=>JSON.stringify(p.choices[4].data.project.sections.map(s=>s.gain)))).size,3);
+ assert.equal(new Set(works.map(p=>p.choices[0].data.asset.patches.map(x=>x.id).join())).size,GENRES.length);
+ assert.equal(new Set(works.map(p=>musicalKey(p.choices[2]))).size,GENRES.length);
+ assert.equal(new Set(works.map(p=>JSON.stringify(p.choices[4].data.project.sections.map(s=>s.gain)))).size,GENRES.length);
  for(const [i,g]of GENRES.entries()){const p=works[i];assert.ok(g.grooves.includes(p.choices[1].data.rhythm.extensions['codex.rhythmSource'].grooveId));assert.equal(p.choices[2].data.asset.patches[0].extensions['codex.liteLead'].sourceId,g.lead);}
 });
 test('rerolls and forks stay in their chosen style; a cross-style card or invalid style is rejected',()=>{
@@ -27,6 +27,6 @@ test('rerolls and forks stay in their chosen style; a cross-style card or invali
 test('saved legacy songs retain exact music and do not silently acquire a style',async()=>{
  const legacy=JSON.parse(await readFile(new URL('../evaluation/ui-guided.lite.json',import.meta.url)));S.validate(legacy,schema);assert.deepEqual(S.prepare(legacy),legacy);assert.equal(S.prepare(legacy).genre,undefined);
 });
-test('all three styled songs render finite, audible, unclipped sound',()=>{
+test('all styled songs render finite, audible, unclipped sound',()=>{
  for(const g of GENRES){const out=renderCollage(song(S.quick(713,g.id)),{rate:11025});assert.ok(out.samples.every(Number.isFinite));assert.ok(out.peak>.005&&out.peak<.99);assert.ok(out.rms>.001);}
 });

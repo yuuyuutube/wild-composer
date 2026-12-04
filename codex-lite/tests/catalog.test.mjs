@@ -3,7 +3,7 @@ import {CATALOG,materialAt} from '../catalog.mjs';import {GENRES,profileFor} fro
 const schema=JSON.parse(await readFile(new URL('../../codex/contracts/wmf-melody-v0.1.schema.json',import.meta.url)));
 function cardsFor(p,step){let q=S.back(p,step),all=[];for(let round=0;round<3;round++){all.push(...q.batch);if(round<2)q=S.reroll(q);}return all;}
 function adoptMaterial(p,step,id){let q=S.back(p,step);for(let round=0;round<3;round++){const c=q.batch.find(c=>c.materialId===id);if(c)return S.adopt(q,c);q=S.reroll(q);}throw Error('Missing material '+id);}
-test('all 162 catalog entries are authored, identified and reachable in three batches of three',()=>{
+test('all genre catalog entries are authored, identified and reachable in three batches of three',()=>{
  for(const g of GENRES){assert.deepEqual(Object.values(CATALOG[g.id]).map(xs=>xs.length),[9,9,9,9,9,9]);for(const seed of [713,29,210]){const p=S.quick(seed,g.id);for(let step=0;step<6;step++){const cards=cardsFor(p,step);assert.equal(cards.length,9);assert.equal(new Set(cards.map(c=>c.materialId)).size,9);assert.equal(new Set(cards.map(musicalKey)).size,9,'Actual music must differ: '+g.id+' step '+step);for(const c of cards){C.validateProject(preview(p,c),schema);assert.equal(c.genreId,g.id);}}}}
 });
 test('explicit generation round selects its matching catalog batch without mutating saved work',()=>{

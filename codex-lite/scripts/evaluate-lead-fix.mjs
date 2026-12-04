@@ -1,7 +1,7 @@
 import {mkdir,writeFile} from 'node:fs/promises';import {execFileSync} from 'node:child_process';
 import {GENRES} from '../genres.mjs';import * as S from '../state.mjs';import {song,BAR} from '../composer.mjs';import {renderCollage,wavBytes} from '../../codex/04-music-collage/render.mjs';import {matchPreview} from '../../codex/src/library/preview.mjs';
 const dir=new URL('../evaluation/lead-fix/',import.meta.url);await mkdir(dir,{recursive:true});const manifest=[];
-for(const g of GENRES){
+for(const g of GENRES.filter(g=>['jazz','city-pop','anime'].includes(g.id))){
  const before=JSON.parse(execFileSync('git',['show','0617b63:codex-lite/evaluation/genres/'+g.id+'.lite.json'],{encoding:'utf8',maxBuffer:16*1024*1024})),after=S.repair(before),files={};
  for(const [tag,p]of [['before',before],['after',after]]){const name=g.id+'-'+tag,raw=renderCollage(song(p),{startTick:4*BAR,endTick:12*BAR}),matched=matchPreview(raw,{maxBoost:2});await writeFile(new URL(name+'.wav',dir),wavBytes(matched));await writeFile(new URL(name+'.lite.json',dir),JSON.stringify(p,null,2));files[tag]={wav:name+'.wav',backup:name+'.lite.json',seconds:raw.duration,peak:raw.peak,rms:raw.rms,previewMatch:matched.previewMatch};}
  manifest.push({scene:g.scene,seed:713,sourceCommit:'0617b63',fixedVersion:3,comparison:'same backing, drums, note timings and structure; only melodic register, voicing-aware pitch and lead spectrum/release corrected',humanListening:'NOT TESTED',files});

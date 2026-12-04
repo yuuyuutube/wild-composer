@@ -38,7 +38,7 @@ function chooseGenre(instant=false){
   modal('今晚，想去哪裡？',host=>{
     const cards=el('div','','genre-cards');
     for(const g of GENRES){
-      const card=el('article','','genre-card'),art=el('div');card.dataset.genreId=g.id;art.innerHTML=scene({seed:GENRES.indexOf(g)+81,shape:g.shape,color:g.color,genre:g.id});
+      const card=el('article','','genre-card'),art=el('div');card.dataset.genreId=g.id;art.innerHTML=scene({seed:(g.id==='rock'?1:GENRES.indexOf(g))+81,shape:g.shape,color:g.color,genre:g.id});
       card.append(art.firstChild,el('h3',g.scene));
       card.append(withIcon(button('試聽',async()=>{
         await audio.unlock();if(!genreDemos.has(g.id))genreDemos.set(g.id,State.quick(713,g.id));
