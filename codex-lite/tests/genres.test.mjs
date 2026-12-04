@@ -18,7 +18,7 @@ test('style material actually differs in harmony, timing, instruments and arrang
  assert.equal(new Set(works.map(p=>p.choices[0].data.asset.patches.map(x=>x.id).join())).size,3);
  assert.equal(new Set(works.map(p=>musicalKey(p.choices[2]))).size,3);
  assert.equal(new Set(works.map(p=>JSON.stringify(p.choices[4].data.project.sections.map(s=>s.gain)))).size,3);
- for(const [i,g]of GENRES.entries()){const p=works[i];assert.ok(g.grooves.includes(p.choices[1].data.rhythm.extensions['codex.rhythmSource'].grooveId));assert.equal(p.choices[2].data.asset.tracks[0].patchId,g.lead);}
+ for(const [i,g]of GENRES.entries()){const p=works[i];assert.ok(g.grooves.includes(p.choices[1].data.rhythm.extensions['codex.rhythmSource'].grooveId));assert.equal(p.choices[2].data.asset.patches[0].extensions['codex.liteLead'].sourceId,g.lead);}
 });
 test('rerolls and forks stay in their chosen style; a cross-style card or invalid style is rejected',()=>{
  for(const g of GENRES){let p=S.quick(43,g.id),original=JSON.stringify(p);p=S.back(p,1);for(let i=0;i<4;i++){p=S.reroll(p);assert.ok(p.batch.every(c=>c.genreId===g.id));}p=S.adopt(p,p.batch[0]);assert.equal(p.genre,g.id);assert.notEqual(p.id,JSON.parse(original).id);assert.equal(JSON.stringify(S.quick(1,g.id)).includes('undefined'),false);S.validate(p,schema);}

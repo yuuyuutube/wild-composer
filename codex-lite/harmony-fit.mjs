@@ -1,21 +1,23 @@
+import {clearLeadTracks} from './lead-tone.mjs';
 // Lite's friendly default: concert-pitch melody, chord-aware landings and one clear voice.
 // The original 01–05 engines and stored revisions remain expressive and untouched.
 import {clone,sliceNote} from '../codex/src/domain.mjs';
-export const FIT_VERSION=2;
+export const FIT_VERSION=3;
 const pc=x=>((Math.round(x)%12)+12)%12;
 const signature=ns=>JSON.stringify([...ns].sort((a,b)=>a.id.localeCompare(b.id)).map(n=>[n.id,n.trackId,n.startTick,n.durationTicks,n.pitch,n.velocity,n.pitchCurve]));
 export function harmonyRegions(source,reference=null){
-  if(source.regions?.[0]?.pitches)return source.regions.map(r=>({start:r.startTick,end:r.startTick+r.durationTicks,tones:[...new Set(r.pitches.map(pc))],stable:r.theory?.intervals?.slice(0,3).map(n=>pc(r.theory.root+n))??[...new Set(r.pitches.map(pc))]}));
+  if(source.regions?.[0]?.pitches)return source.regions.map(r=>({start:r.startTick,end:r.startTick+r.durationTicks,tones:[...new Set(r.pitches.map(pc))],voiced:r.pitches,stable:r.theory?.intervals?.slice(0,3).map(n=>pc(r.theory.root+n))??[...new Set(r.pitches.map(pc))]}));
   const regions=source.extensions?.['codex.harmonyContext']?.regions??[];
   return regions.filter(r=>r.confidence==='known'&&r.corePitchClasses.length).map(r=>{
     const track=source.tracks.find(t=>r.sourceTrackIds.includes(t.id)),id=track?.extensions?.['codex.harmony']?.regionId;
     const original=reference?.regions.find(r=>r.id===id||r.id+'-landing'===id);
     const tones=[...new Set(r.corePitchClasses)],stable=original?.theory?.intervals?.slice(0,3).map(n=>pc(original.theory.root+n)).filter(n=>tones.includes(n));
-    return {start:r.startTick,end:r.endTick,tones,stable:stable?.length?stable:tones};
+    const voiced=source.notes.filter(n=>r.sourceTrackIds.includes(n.trackId)&&source.tracks.find(t=>t.id===n.trackId)?.extensions?.['codex.harmony']?.role==='upper'&&n.startTick<r.endTick&&n.startTick+n.durationTicks>r.startTick).map(n=>n.pitch);
+    return {start:r.startTick,end:r.endTick,tones,voiced,stable:stable?.length?stable:tones};
   });
 }
 export function fitMelody(asset,harmony,{trackIds=asset.tracks.map(t=>t.id),previousPitch=null,reference=null}={}){
-  const out=clone(asset),regions=harmonyRegions(harmony,reference),selected=new Set(trackIds),result=asset.notes.filter(n=>!selected.has(n.trackId)).map(clone);
+  const out=clearLeadTracks(asset,trackIds),regions=harmonyRegions(harmony,reference),selected=new Set(trackIds),result=asset.notes.filter(n=>!selected.has(n.trackId)).map(clone);
   for(const trackId of trackIds){
     const notes=asset.notes.filter(n=>n.trackId===trackId).sort((a,b)=>a.startTick-b.startTick||a.id.localeCompare(b.id));let previous=previousPitch;
     notes.forEach((note,index)=>{
@@ -29,9 +31,13 @@ export function fitMelody(asset,harmony,{trackIds=asset.tracks.map(t=>t.id),prev
         if(r){
           const strong=start%960<240||n.durationTicks>=720||index===notes.length-1;
           const tones=strong?r.stable:r.tones;
-          let allowed=Array.from({length:27},(_,k)=>55+k).filter(p=>tones.includes(pc(p)));
+          let allowed=Array.from({length:34},(_,k)=>55+k).filter(p=>tones.includes(pc(p)));
+          const floor=Math.max(67,Math.min(79,Math.max(60,...(r.voiced??[]))+3));
+          const above=allowed.filter(p=>p>=floor);if(above.length)allowed=above;
+          const clashes=p=>(r.voiced??[]).filter(v=>[1,13].includes(Math.abs(p-v))).length;
+          const least=Math.min(...allowed.map(clashes));allowed=allowed.filter(p=>clashes(p)===least);
           if(previous!==null){const nearby=allowed.filter(p=>Math.abs(p-previous)<=7);if(nearby.length)allowed=nearby;}
-          if(allowed.length)n.pitch=allowed.sort((a,b)=>(Math.abs(a-note.pitch)+(previous===null?0:.35*Math.abs(a-previous)))-(Math.abs(b-note.pitch)+(previous===null?0:.35*Math.abs(b-previous)))||a-b)[0];
+          if(allowed.length)n.pitch=allowed.sort((a,b)=>(Math.abs(a-(note.pitch<floor?note.pitch+12:note.pitch))+(previous===null?0:.35*Math.abs(a-previous)))-(Math.abs(b-(note.pitch<floor?note.pitch+12:note.pitch))+(previous===null?0:.35*Math.abs(b-previous)))||a-b)[0];
         }else n.pitch=Math.round(note.pitch); // no guessed harmony; only remove accidental fractional pitch
         previous=n.pitch;result.push(n);
       }

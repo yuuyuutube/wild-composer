@@ -1,3 +1,4 @@
+import {clearLeadPatch} from './lead-tone.mjs';
 import {fitMelody,FIT_VERSION} from './harmony-fit.mjs';
 import {blank, clone, random, uid, allPresets} from '../codex/src/domain.mjs';
 import {GENRES,genreById,GENRE_VERSION,phraseStyle,stampGenre} from './genres.mjs';
@@ -65,7 +66,7 @@ function melodyChoices(p,seed) {
   return [8,4,0].map((character,i)=>{
     let base=attachBackdrop(blank(),h.asset,h.asset.tracks.map(t=>t.id),{newWork:true});
     base.assistance={...base.assistance,mode:'greenhouse',pitchSnap:'scale',timeSnapTicks:120,rootPitchClass:0,scaleIntervals:[0,2,4,5,7,9,11]};
-    const lead=base.tracks.at(-1), patch=allPresets.find(x=>x.id===(g?g.lead:h.mood==='cloud'?'codex-glass':'codex-wood'));
+    const lead=base.tracks.at(-1), patch=clearLeadPatch(allPresets.find(x=>x.id===(g?g.lead:h.mood==='cloud'?'codex-glass':'codex-wood')));
     base.patches.push(clone(patch));lead.patchId=patch.id;lead.gain=.66;
     const anchor=choose([64,67,69],rng);
     for(let bar=0;bar<4;bar++){

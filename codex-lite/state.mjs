@@ -1,3 +1,4 @@
+import {sameLead} from './lead-tone.mjs';
 import {genreById,generationFor} from './genres.mjs';
 import {fitMelody,repairArrangement,FIT_VERSION,sameNotes} from './harmony-fit.mjs';
 import {clone,uid,random} from '../codex/src/domain.mjs';
@@ -70,8 +71,8 @@ export function parse(raw,schema) {
 
 export function repair(p){
  const out=clone(p),h=out.choices[0]?.data.project;if(!h)throw Error('先選一種喜歡的氣氛。');let changed=false;
- for(const i of [2,3])if(out.choices[i]){const old=out.choices[i].data.asset,next=fitMelody(old,h,{previousPitch:i===3?[...out.choices[2].data.asset.notes].sort((a,b)=>a.startTick-b.startTick).at(-1)?.pitch??null:null});if(!sameNotes(old,next))changed=true;out.choices[i].data.asset=next;}
+ for(const i of [2,3])if(out.choices[i]){const old=out.choices[i].data.asset,next=fitMelody(old,h,{previousPitch:i===3?[...out.choices[2].data.asset.notes].sort((a,b)=>a.startTick-b.startTick).at(-1)?.pitch??null:null});if(!sameLead(old,next))changed=true;out.choices[i].data.asset=next;}
  const firstResponse=p.choices[3]?.data.asset.notes.toSorted((a,b)=>a.startTick-b.startTick)[0]?.id,previousByNoteId=firstResponse?{[firstResponse]:out.choices[2].data.asset.notes.toSorted((a,b)=>a.startTick-b.startTick).at(-1)?.pitch}:{};
- for(const i of [4,5])if(out.choices[i]){const old=out.choices[i].data.project,next=repairArrangement(old,h,{previousByNoteId});if(old.assets.some((a,j)=>!sameNotes(a.sourceSnapshot,next.assets[j].sourceSnapshot)))changed=true;out.choices[i].data.project=next;}
+ for(const i of [4,5])if(out.choices[i]){const old=out.choices[i].data.project,next=repairArrangement(old,h,{previousByNoteId});if(old.assets.some((a,j)=>!sameLead(a.sourceSnapshot,next.assets[j].sourceSnapshot)))changed=true;out.choices[i].data.project=next;}
  if(!changed)return clone(p);out.parentId=p.id;out.id=uid('lite-tuned');out.title=(p.title+'・合拍版').slice(0,80);out.createdAt=out.updatedAt=Date.now();out.repairedWith=FIT_VERSION;out.batch=[];return prepare(out);
 }
