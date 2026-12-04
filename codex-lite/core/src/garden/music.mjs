@@ -1,4 +1,4 @@
-import {clone,uid,curveAt,sliceNote} from '../domain.mjs?v=1.3.1-75724c199c3f';
+import {clone,uid,curveAt,sliceNote} from '../domain.mjs?v=1.3.2-6114aaafbe80';
 export const BAR=3840,ALGORITHM='garden-1.1';
 export const ordered=a=>[...a.notes].sort((a,b)=>a.startTick-b.startTick||a.id.localeCompare(b.id));
 export const span=n=>[n.pitch,...(n.pitchCurve??[]).map(p=>n.pitch+p.semitones)];

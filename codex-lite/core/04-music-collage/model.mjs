@@ -1,7 +1,7 @@
-import {ROLES} from '../src/rhythm/contract.mjs?v=1.3.1-75724c199c3f';
-import {blank,clone,uid,sliceNote,ticksToSeconds,presets} from '../src/domain.mjs?v=1.3.1-75724c199c3f';
-import {validateAsset,importWild} from '../src/validation.mjs?v=1.3.1-75724c199c3f';
-import {grooveHits} from '../src/groove.mjs?v=1.3.1-75724c199c3f';
+import {ROLES} from '../src/rhythm/contract.mjs?v=1.3.2-6114aaafbe80';
+import {blank,clone,uid,sliceNote,ticksToSeconds,presets} from '../src/domain.mjs?v=1.3.2-6114aaafbe80';
+import {validateAsset,importWild} from '../src/validation.mjs?v=1.3.2-6114aaafbe80';
+import {grooveHits} from '../src/groove.mjs?v=1.3.2-6114aaafbe80';
 
 export const BAR=3840, MAX_SECONDS=240;
 export function cutNote(n,start,end,id=n.id){return start<=n.startTick&&end>=n.startTick+n.durationTicks?{...clone(n),id}:sliceNote(n,start,end,id);}

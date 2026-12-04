@@ -1,5 +1,5 @@
-import {mixGroove,drum} from './groove.mjs?v=1.3.1-75724c199c3f';
-import {ticksToSeconds,pitchToHz,curveAt,clamp,sliceNote,clone} from './domain.mjs?v=1.3.1-75724c199c3f';
+import {mixGroove,drum} from './groove.mjs?v=1.3.2-6114aaafbe80';
+import {ticksToSeconds,pitchToHz,curveAt,clamp,sliceNote,clone} from './domain.mjs?v=1.3.2-6114aaafbe80';
 export const SAMPLE_RATE=44100, MASTER=.28;
 export function envelope(t,d,p) {
  const a=Math.max(.002,p.attackSec),de=p.decaySec;
@@ -53,7 +53,7 @@ export function wavBytes({samples,channelData=null,rate=SAMPLE_RATE}) {
 function renderedBuffer(ctx,out){const channels=out.channelData??[out.samples],b=ctx.createBuffer(channels.length,out.samples.length,out.rate);channels.forEach((c,i)=>b.copyToChannel(c,i));return b;}
 export function renderAsync(asset,options={},signal) {
  return new Promise((resolve,reject)=>{
-  const worker=new Worker(new URL('./render-worker.mjs?v=1.3.1-75724c199c3f',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./render-worker.mjs?v=1.3.2-6114aaafbe80',import.meta.url),{type:'module'});
   const abort=()=>{worker.terminate();reject(new DOMException('已取消渲染','AbortError'));};
   const cleanup=()=>{worker.terminate();signal?.removeEventListener('abort',abort);};
   if(signal?.aborted){abort();return;}signal?.addEventListener('abort',abort,{once:true});

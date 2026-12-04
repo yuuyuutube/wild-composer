@@ -1,5 +1,5 @@
-import {CATALOG} from './catalog.mjs?v=1.3.1-75724c199c3f';
-import {FIT_VERSION} from './harmony-fit.mjs?v=1.3.1-75724c199c3f';
+import {CATALOG} from './catalog.mjs?v=1.3.2-6114aaafbe80';
+import {FIT_VERSION} from './harmony-fit.mjs?v=1.3.2-6114aaafbe80';
 // Authored style profiles; existing works without a genre keep the original generator.
 export const GENRE_VERSION='genre-3';
 export const GENRES=[
@@ -11,6 +11,8 @@ export const GENRES=[
 for(const g of GENRES){const c=CATALOG[g.id];g.recipes=[0,1,2].map(i=>c.harmonies.slice(i*3,i*3+3).map(x=>x.id));g.grooves=c.grooves.map(x=>x.id);g.directions=c.developments.map(x=>x.operation);g.layouts=c.arrangements.map(x=>x.id);g.grid=240;}
 export function profileFor(p){const g=genreById(p.genre);if(!g)return null;const feel=p.choices[1]?.data.rhythm.extensions?.['codex.liteMaterial'];return {...g,swing:feel?.swing??g.swing};}
 export const genreById=id=>GENRES.find(g=>g.id===id)??null;
+// UI visibility/order is separate from the stable music catalog and its seeded IDs.
+export const DESTINATIONS=['jazz','rock','anime'].map(genreById);
 export const generationFor=p=>p.genre?GENRE_VERSION:FIT_VERSION;
 export function stampGenre(asset,id){if(id)(asset.extensions??={})['codex.liteGenre']={id,version:1};return asset;}
 // Preserve contour while shaping rhythm; harmonic fitting follows this operation.

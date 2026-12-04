@@ -1,5 +1,5 @@
-import {clone} from '../domain.mjs?v=1.3.1-75724c199c3f';
-import {ordered,span,difference,pitchBounds} from './music.mjs?v=1.3.1-75724c199c3f';
+import {clone} from '../domain.mjs?v=1.3.2-6114aaafbe80';
+import {ordered,span,difference,pitchBounds} from './music.mjs?v=1.3.2-6114aaafbe80';
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const musicRows=(a,fields)=>a.notes.map(n=>fields(n)).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
 export function describeMusic(a){const audible=a.notes.filter(n=>n.velocity>0&&a.tracks.find(t=>t.id===n.trackId)?.gain>0),intervals=audible.map(n=>[n.startTick,n.startTick+n.durationTicks]).sort((a,b)=>a[0]-b[0]);let covered=0,end=0;for(const [start,to]of intervals){covered+=Math.max(0,to-Math.max(start,end));end=Math.max(end,to);}const pitches=pitchBounds(audible),steps=[];for(const t of a.tracks){const ns=ordered(a).filter(n=>n.trackId===t.id&&n.velocity>0);for(let i=1;i<ns.length;i++)steps.push(ns[i].pitch-ns[i-1].pitch);}return {notes:a.notes.length,bars:a.lengthTicks/3840,tempoBpm:a.tempoBpm,pitchRange:pitches,restFraction:1-covered/a.lengthTicks,offGrid:a.notes.filter(n=>n.startTick%240!==0).length,curved:a.notes.filter(n=>n.pitchCurve?.length).length,meanVelocity:audible.length?audible.reduce((sum,n)=>sum+n.velocity,0)/audible.length:0,smallSteps:steps.filter(x=>Math.abs(x)<=3).length,leaps:steps.filter(x=>Math.abs(x)>5).length,intervalCount:steps.length};}

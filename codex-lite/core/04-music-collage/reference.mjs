@@ -1,5 +1,5 @@
-import {clone} from '../src/domain.mjs?v=1.3.1-75724c199c3f';
-import {createProject,importBlock} from './model.mjs?v=1.3.1-75724c199c3f';
+import {clone} from '../src/domain.mjs?v=1.3.2-6114aaafbe80';
+import {createProject,importBlock} from './model.mjs?v=1.3.2-6114aaafbe80';
 export function referenceBlocks(){
  const patch={id:'reference-soft',name:'Reference Soft',portable:{partials:[{ratio:1,amplitude:.75},{ratio:2,amplitude:.18},{ratio:3,amplitude:.07}],attackSec:.012,decaySec:.28,sustain:.35,releaseSec:.35,gain:.7}};
  return ['A','A1','A2'].map((name,variant)=>{const a={format:'wild-music',version:'0.1.0',kind:'melody',id:'collage-reference-'+name,title:'共同素材 '+name,ppq:960,tempoBpm:100,meter:[4,4],lengthTicks:15360,patches:[clone(patch)],tracks:[{id:'lead',name:'主旋律',patchId:patch.id,gain:.72},{id:'harmony',name:'和聲',patchId:patch.id,gain:.55},{id:'bass',name:'低音',patchId:patch.id,gain:.65}],notes:[],strokes:[],assistance:{mode:'zero-gravity',pitchSnap:'off',timeSnapTicks:0,rootPitchClass:0,scaleIntervals:[0,1,2,3,4,5,6,7,8,9,10,11]},extensions:{'codex.collageReference':{version:1,notUserWork:true}}};

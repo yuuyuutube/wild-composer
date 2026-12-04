@@ -1,7 +1,7 @@
-import {clone,uid} from './domain.mjs?v=1.3.1-75724c199c3f';
-import {settings,locked,KEY} from './harmony-context.mjs?v=1.3.1-75724c199c3f';
-import {routes,revision,begin,reconcile,phraseRange,phraseNotes,editableTrack,backdropChoices,openingChoices,answerChoices,extendForAnswer,refineChoices,grooveChoices,toneChoices,readyTrack,fresh,adopt,backup,restoreBackup,validateSession} from './melody-guide.mjs?v=1.3.1-75724c199c3f';
-import {openGuideStore,guideRecord} from './melody-guide-storage.mjs?v=1.3.1-75724c199c3f';
+import {clone,uid} from './domain.mjs?v=1.3.2-6114aaafbe80';
+import {settings,locked,KEY} from './harmony-context.mjs?v=1.3.2-6114aaafbe80';
+import {routes,revision,begin,reconcile,phraseRange,phraseNotes,editableTrack,backdropChoices,openingChoices,answerChoices,extendForAnswer,refineChoices,grooveChoices,toneChoices,readyTrack,fresh,adopt,backup,restoreBackup,validateSession} from './melody-guide.mjs?v=1.3.2-6114aaafbe80';
+import {openGuideStore,guideRecord} from './melody-guide-storage.mjs?v=1.3.2-6114aaafbe80';
 
 export async function installMelodyGuide(api){
  const {get,key,commit,replace,persist,engine,schema,message,canvas}=api;

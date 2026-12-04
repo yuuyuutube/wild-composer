@@ -1,3 +1,3 @@
-import {clone,sliceNote,uid} from './domain.mjs?v=1.3.1-75724c199c3f';
+import {clone,sliceNote,uid} from './domain.mjs?v=1.3.2-6114aaafbe80';
 // Selection is an explicit new material, with full original music left in its source project.
 export function selectedAsset(asset,start,end){if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end<=start||end>asset.lengthTicks)throw Error('匯出範圍不正確');const out=clone(asset);out.id=uid('selection');out.title+='・選段';out.lengthTicks=end-start;out.notes=asset.notes.map(n=>sliceNote(n,start,end)).filter(Boolean).map(n=>{n.startTick-=start;delete n.sourceStrokeId;return n;});out.strokes=[];for(const key of ['codex.harmonyGuide','codex.harmonyContext'])delete out.extensions?.[key];(out.extensions??={})['codex.selection']={version:1,sourceId:asset.id,startTick:start,endTick:end,warning:'另存選段；未知 metadata 保留但不承諾其局部引用。完整來源仍在原專案。'};return out;}

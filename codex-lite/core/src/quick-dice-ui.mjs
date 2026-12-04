@@ -1,4 +1,4 @@
-import {quickComposition} from './quick-composer.mjs?v=1.3.1-75724c199c3f';
+import {quickComposition} from './quick-composer.mjs?v=1.3.2-6114aaafbe80';
 export function installQuickDice({melody,anchor,preview,stop,adopt,beforeOpen=()=>{},beforeAdopt=()=>{},notify=()=>{},validate}){
  const button=document.createElement('button');button.id='quick-dice-open';button.type='button';button.textContent='快速骰子';button.className='dark quick-dice-launch';document.querySelector(anchor).after(button);
  const dialog=document.createElement('dialog');dialog.className='quick-dice';dialog.setAttribute('aria-labelledby','quick-dice-title');dialog.innerHTML='<h2 id="quick-dice-title">先聽一段，再決定</h2><p>和聲、演奏、音色與律動一次骰好。留下時另存新作品。</p><div class="qd-picture" aria-hidden="true"></div><h3></h3><p class="qd-summary"></p><div class="qd-actions"><button data-action="listen">再聽一次</button><button data-action="roll">再骰一段</button><button data-action="adopt" class="dark">喜歡，留下新作品</button></div><p class="qd-status" role="status" aria-live="polite"></p><button data-action="close">先不留，回去</button>';document.body.append(dialog);

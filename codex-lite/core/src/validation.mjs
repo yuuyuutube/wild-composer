@@ -1,4 +1,4 @@
-import {clone} from './domain.mjs?v=1.3.1-75724c199c3f';
+import {clone} from './domain.mjs?v=1.3.2-6114aaafbe80';
 // Implements every JSON Schema keyword used by the unmodified Draft 2020-12 WMF contract.
 export function validateSchema(v,s,path='$') {
  const fail=m=>{throw Error(`${path}：${m}`);};

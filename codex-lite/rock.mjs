@@ -1,6 +1,6 @@
-import {clone} from './core/src/domain.mjs?v=1.3.1-75724c199c3f';
-import {blankRhythm} from './core/src/rhythm/contract.mjs?v=1.3.1-75724c199c3f';
-import {parseChord,bake,templateProject} from './core/02-chord-palette/blueprints.mjs?v=1.3.1-75724c199c3f';
+import {clone} from './core/src/domain.mjs?v=1.3.2-6114aaafbe80';
+import {blankRhythm} from './core/src/rhythm/contract.mjs?v=1.3.2-6114aaafbe80';
+import {parseChord,bake,templateProject} from './core/02-chord-palette/blueprints.mjs?v=1.3.2-6114aaafbe80';
 const BAR=3840,pc=n=>((n%12)+12)%12;
 // Portable additive instruments, reusing the existing renderer. Harmonic partials only;
 // this is a guitar-inspired synthesizer, not an amp model or sampled guitar recording.
