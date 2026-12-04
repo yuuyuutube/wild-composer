@@ -1,7 +1,7 @@
-import {AudioEngine,wavBytes} from './core/src/audio.mjs?v=1.2.1-7474ef950232';
-import {duration,C} from './composer.mjs?v=1.2.1-7474ef950232';
+import {AudioEngine,wavBytes} from './core/src/audio.mjs?v=1.3.0-47991b8e1036';
+import {duration,C} from './composer.mjs?v=1.3.0-47991b8e1036';
 export function render(project,options={},signal,match=false){return new Promise((resolve,reject)=>{
-  const worker=new Worker(new URL('./render-worker.mjs?v=1.2.1-7474ef950232',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./render-worker.mjs?v=1.3.0-47991b8e1036',import.meta.url),{type:'module'});
   const clean=()=>{worker.terminate();signal?.removeEventListener('abort',abort);};
   const abort=()=>{clean();reject(new DOMException('已停止準備聲音','AbortError'));};
   if(signal?.aborted)return abort();signal?.addEventListener('abort',abort,{once:true});

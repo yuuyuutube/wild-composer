@@ -1,13 +1,13 @@
-import {AudioEngine,renderAsync} from '../audio.mjs?v=1.2.1-7474ef950232';
-import {clone,random} from '../domain.mjs?v=1.2.1-7474ef950232';
-import {exportWild,validateAsset} from '../validation.mjs?v=1.2.1-7474ef950232';
-import {sendAsset} from '../exchange.mjs?v=1.2.1-7474ef950232';
-import {catalog,types,queryCatalog,entryAsset,inventory} from './catalog.mjs?v=1.2.1-7474ef950232';
-import {marks,emptyPreferences,readPreferences,writePreferences,setPreference,mergePreferences} from './preferences.mjs?v=1.2.1-7474ef950232';
-import {matchPreview} from './preview.mjs?v=1.2.1-7474ef950232';
+import {AudioEngine,renderAsync} from '../audio.mjs?v=1.3.0-47991b8e1036';
+import {clone,random} from '../domain.mjs?v=1.3.0-47991b8e1036';
+import {exportWild,validateAsset} from '../validation.mjs?v=1.3.0-47991b8e1036';
+import {sendAsset} from '../exchange.mjs?v=1.3.0-47991b8e1036';
+import {catalog,types,queryCatalog,entryAsset,inventory} from './catalog.mjs?v=1.3.0-47991b8e1036';
+import {marks,emptyPreferences,readPreferences,writePreferences,setPreference,mergePreferences} from './preferences.mjs?v=1.3.0-47991b8e1036';
+import {matchPreview} from './preview.mjs?v=1.3.0-47991b8e1036';
 export function installCurator(api){
  const e=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
- const css=e('link');css.rel='stylesheet';css.href=new URL('./curator.css?v=1.2.1-7474ef950232',import.meta.url);document.head.append(css);
+ const css=e('link');css.rel='stylesheet';css.href=new URL('./curator.css?v=1.3.0-47991b8e1036',import.meta.url);document.head.append(css);
  const modal=e('dialog','curator-dialog');modal.setAttribute('aria-labelledby','curator-title');document.body.append(modal);
  const head=e('header','curator-head'),title=e('h2',null,'私人策展 · 聽見下一種可能');title.id='curator-title';const body=e('div','curator-body'),status=e('p','curator-status');status.setAttribute('role','status');const stage=e('section','curator-stage'),filters=e('section','curator-filters'),list=e('div','curator-grid');modal.append(head,body,status);head.append(title);body.append(stage,filters,list);
  let prefs=emptyPreferences(),filter={type:api.defaultType??'stamp',newOnly:true},selected=null,blind=false,comparison='solo',limit=12,pins=[],continuous=false,previewToken=0,lastMatch=null,hashBefore='',seed=713,persistable=true;

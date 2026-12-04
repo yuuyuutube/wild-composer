@@ -1,5 +1,5 @@
 // Lite-only, embedded portable lead snapshots. Shared 01–05 presets stay unchanged.
-import {clone} from './core/src/domain.mjs?v=1.2.1-7474ef950232';
+import {clone} from './core/src/domain.mjs?v=1.3.0-47991b8e1036';
 export const LEAD_VERSION=1;
 export function clearLeadPatch(patch){
  if(patch.extensions?.['codex.liteLead']?.version===LEAD_VERSION)return clone(patch);

@@ -24,3 +24,10 @@ dialog{background:var(--foam);color:var(--ink);border:0;border-radius:16px;width
 
 /* Keep each scene complete in square thumbnails and responsive record covers. */
 .scene-wine{background:#f5e2d9}.scene-arcane{background:#17162f}
+
+/* Four destinations fit in one row; tablets use two pairs. */
+.genre-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+dialog:has(.genre-cards){width:min(1080px,calc(100vw - 30px))}
+@media(min-width:701px) and (max-width:900px){.genre-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.genre-cards{grid-template-columns:1fr}}
+@media(max-width:700px){.genre-card{grid-template-columns:68px 1fr;padding:10px;gap:6px 10px}.genre-card .sea-art{width:68px;height:68px}.genre-card button{min-height:40px;padding:8px 12px}}

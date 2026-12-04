@@ -1,11 +1,12 @@
-import {CATALOG} from './catalog.mjs?v=1.2.1-7474ef950232';
-import {FIT_VERSION} from './harmony-fit.mjs?v=1.2.1-7474ef950232';
+import {CATALOG} from './catalog.mjs?v=1.3.0-47991b8e1036';
+import {FIT_VERSION} from './harmony-fit.mjs?v=1.3.0-47991b8e1036';
 // Authored style profiles; existing works without a genre keep the original generator.
 export const GENRE_VERSION='genre-3';
 export const GENRES=[
  {id:'jazz',name:'輕柔 Jazz',scene:'餐酒館',color:'#4b9790',shape:'disc',bpm:[88,84,80],performances:['l01-late-comp','alternate','space'],kit:'paper',upper:'l01-felt-keys',bass:'l01-round-bass',lead:'l01-soft-reed',grid:320,swing:true,energy:[.68,.78,.86,.9,.72,.84,.95,.65]},
  {id:'city-pop',name:'夜晚 City Pop',scene:'海岸公路',color:'#e5533d',shape:'square',bpm:[104,100,96],performances:['l01-sidewalk','cut','l01-anticipation'],kit:'velvet',upper:'l01-wire-keys',bass:'l01-round-bass',lead:'l01-round-lead',grid:240,swing:false,energy:[.6,.82,.92,1,.72,.88,1,.65]},
- {id:'anime',name:'明亮動漫流行',scene:'異世界',color:'#f0b43c',shape:'tri',bpm:[120,116,112],performances:['flow','ripple','l01-upper-sparks'],kit:'velvet',upper:'l01-felt-keys',bass:'l01-reed-bass',lead:'l01-prism-pluck',grid:240,swing:false,energy:[.55,.75,.88,1,.7,.87,1,.6]}
+ {id:'anime',name:'明亮動漫流行',scene:'異世界',color:'#f0b43c',shape:'tri',bpm:[120,116,112],performances:['flow','ripple','l01-upper-sparks'],kit:'velvet',upper:'l01-felt-keys',bass:'l01-reed-bass',lead:'l01-prism-pluck',grid:240,swing:false,energy:[.55,.75,.88,1,.7,.87,1,.6]},
+ {id:'rock',name:'Festival Rock',scene:'音樂祭',color:'#e5533d',shape:'square',bpm:[124,120,116],performances:['held','ripple','flow'],kit:'paper',upper:'lite-rock-guitar-v1',bass:'lite-rock-bass-v1',lead:'lite-rock-lead-v1',grid:240,swing:false,energy:[.72,.86,.95,1,.72,.9,1,.82]}
 ];
 for(const g of GENRES){const c=CATALOG[g.id];g.recipes=[0,1,2].map(i=>c.harmonies.slice(i*3,i*3+3).map(x=>x.id));g.grooves=c.grooves.map(x=>x.id);g.directions=c.developments.map(x=>x.operation);g.layouts=c.arrangements.map(x=>x.id);g.grid=240;}
 export function profileFor(p){const g=genreById(p.genre);if(!g)return null;const feel=p.choices[1]?.data.rhythm.extensions?.['codex.liteMaterial'];return {...g,swing:feel?.swing??g.swing};}

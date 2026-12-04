@@ -1,6 +1,8 @@
+import {rockCatalog} from './rock-materials.mjs?v=1.3.0-47991b8e1036';
+import {rockHarmony} from './rock.mjs?v=1.3.0-47991b8e1036';
 // Vol.02: authored compositional vocabulary. No recordings or song melodies.
-import {parseChord,connectVoices,connectBass,bake,templateProject} from './core/02-chord-palette/blueprints.mjs?v=1.2.1-7474ef950232';
-import {allPresets,clone} from './core/src/domain.mjs?v=1.2.1-7474ef950232';
+import {parseChord,connectVoices,connectBass,bake,templateProject} from './core/02-chord-palette/blueprints.mjs?v=1.3.0-47991b8e1036';
+import {allPresets,clone} from './core/src/domain.mjs?v=1.3.0-47991b8e1036';
 export const CATALOG_VERSION=2;
 const BAR=3840;
 const harmonicPlans={
@@ -71,8 +73,10 @@ export const CATALOG=Object.fromEntries(Object.keys(harmonicPlans).map(genre=>[g
  arrangements:arrangementRows.map(([name,order,gains],i)=>({id:`lite-${genre}-a${i+1}`,name,order,gains})),
  endings:endings.map(([name,operation],i)=>({id:`lite-${genre}-e${i+1}`,name,operation}))
 }]));
+CATALOG.rock=rockCatalog;
 export function materialAt(p,step,slot){const key=['harmonies','grooves','melodies','developments','arrangements','endings'][step];return CATALOG[p.genre]?.[key][((p.rounds[step]??0)*3+slot)%9]??null;}
 export function catalogHarmony(entry,g,{tempo,performance,seed,prefix}){
+ if(g.id==='rock')return rockHarmony(entry,g,{tempo,performance,seed,prefix});
  const project=templateProject('P19',{tempo,performance,seed,prefix});let at=0;
  const chords=entry.plan.split(' ').map(s=>{const [symbol,d='1']=s.split(':'),durationTicks=Math.round(+d*BAR),c={...parseChord(symbol),startTick:at,durationTicks};at+=durationTicks;return c;});if(at!==4*BAR)throw Error('素材需完整四小節');
  const voices=connectVoices(chords),bass=connectBass(chords);project.title=entry.name;project.source.lengthTicks=at;project.blueprint.template={id:entry.id,version:CATALOG_VERSION};

@@ -1,19 +1,20 @@
-import {CATALOG,materialAt,catalogHarmony,developPhrase,applyBassFeel,CATALOG_VERSION} from './catalog.mjs?v=1.2.1-7474ef950232';
-import {clearLeadPatch} from './lead-tone.mjs?v=1.2.1-7474ef950232';
-import {fitMelody,FIT_VERSION} from './harmony-fit.mjs?v=1.2.1-7474ef950232';
-import {blank, clone, random, uid, allPresets} from './core/src/domain.mjs?v=1.2.1-7474ef950232';
-import {GENRES,genreById,GENRE_VERSION,profileFor,phraseStyle,stampGenre} from './genres.mjs?v=1.2.1-7474ef950232';
-import {templateProject} from './core/02-chord-palette/blueprints.mjs?v=1.2.1-7474ef950232';
-import {compose, moveRegion} from './core/02-chord-palette/harmony.mjs?v=1.2.1-7474ef950232';
-import {attachBackdrop, melodyOnly} from './core/src/harmony-context.mjs?v=1.2.1-7474ef950232';
-import {candidate, acceptCandidate} from './core/src/creative.mjs?v=1.2.1-7474ef950232';
-import {allGrooves, fromGroove, candidate as rhythmVariation} from './core/src/rhythm/model.mjs?v=1.2.1-7474ef950232';
-import {rhythmWmf} from './core/src/rhythm/adapters.mjs?v=1.2.1-7474ef950232';
-import {importedEnvironment} from './core/src/garden/environment.mjs?v=1.2.1-7474ef950232';
-import {grow, evolve} from './core/src/garden/variation.mjs?v=1.2.1-7474ef950232';
-import {cutAsset} from './core/src/garden/music.mjs?v=1.2.1-7474ef950232';
-import * as C from './core/04-music-collage/model.mjs?v=1.2.1-7474ef950232';
-import {layoutProject, transitionChoice} from './core/04-music-collage/arrangement.mjs?v=1.2.1-7474ef950232';
+import {rockPatch,rockRhythm,rockBacking,rockMelody,rockDevelopment,rockOrchestration,rockEnding} from './rock.mjs?v=1.3.0-47991b8e1036';
+import {CATALOG,materialAt,catalogHarmony,developPhrase,applyBassFeel,CATALOG_VERSION} from './catalog.mjs?v=1.3.0-47991b8e1036';
+import {clearLeadPatch} from './lead-tone.mjs?v=1.3.0-47991b8e1036';
+import {fitMelody,FIT_VERSION} from './harmony-fit.mjs?v=1.3.0-47991b8e1036';
+import {blank, clone, random, uid, allPresets} from './core/src/domain.mjs?v=1.3.0-47991b8e1036';
+import {GENRES,genreById,GENRE_VERSION,profileFor,phraseStyle,stampGenre} from './genres.mjs?v=1.3.0-47991b8e1036';
+import {templateProject} from './core/02-chord-palette/blueprints.mjs?v=1.3.0-47991b8e1036';
+import {compose, moveRegion} from './core/02-chord-palette/harmony.mjs?v=1.3.0-47991b8e1036';
+import {attachBackdrop, melodyOnly} from './core/src/harmony-context.mjs?v=1.3.0-47991b8e1036';
+import {candidate, acceptCandidate} from './core/src/creative.mjs?v=1.3.0-47991b8e1036';
+import {allGrooves, fromGroove, candidate as rhythmVariation} from './core/src/rhythm/model.mjs?v=1.3.0-47991b8e1036';
+import {rhythmWmf} from './core/src/rhythm/adapters.mjs?v=1.3.0-47991b8e1036';
+import {importedEnvironment} from './core/src/garden/environment.mjs?v=1.3.0-47991b8e1036';
+import {grow, evolve} from './core/src/garden/variation.mjs?v=1.3.0-47991b8e1036';
+import {cutAsset} from './core/src/garden/music.mjs?v=1.3.0-47991b8e1036';
+import * as C from './core/04-music-collage/model.mjs?v=1.3.0-47991b8e1036';
+import {layoutProject, transitionChoice} from './core/04-music-collage/arrangement.mjs?v=1.3.0-47991b8e1036';
 
 export const BAR = 3840;
 export const STEPS = [
@@ -43,20 +44,20 @@ function harmonyChoices(p, seed) {
     const project=entry?catalogHarmony(entry,g,options):templateProject(recipe,options);
     const asset=stampGenre(compose(project,{harmonyOnly:true}),p.genre);
     if(asset.lengthTicks!==4*BAR)throw Error('這張氣氛卡長度不一致');
-    return wrap(0,seed,i,entry?.name??m.label,m.hint,{mood:m.id,project,asset},{shape:m.shape,color:m.color});
+    return wrap(0,seed,i,entry?.name??m.label,entry?.hint??m.hint,{mood:m.id,project,asset},{shape:m.shape,color:m.color});
   });
 }
 function rhythmChoices(p,seed) {
   const h=selection(p,0), rng=random(seed), g=genreById(p.genre),pools=[[1,3,6,8,22],[0,5,11,16,27],[2,7,9,10,21]];
   return pools.map((pool,i)=>{
     const entry=materialAt(p,1,i),groove=entry??allGrooves[choose(pool,rng)];
-    let rhythm=fromGroove(groove,4,h.asset.tempoBpm);
+    let rhythm=entry?.rock?rockRhythm(entry,h.asset.tempoBpm):fromGroove(groove,4,h.asset.tempoBpm);
     if(i===0&&!entry)rhythm=rhythmVariation(rhythm,'sparse');
     if(g&&(p.rounds[1]??0)>=3)rhythm=rhythmVariation(rhythm,['accent','soft','response'][Math.floor(p.rounds[1]/3)%3]);
     rhythm.extensions['codex.rhythmKit']={id:g?g.kit:h.mood==='cloud'?'glass':'velvet'};
-    if(entry)rhythm.extensions['codex.liteMaterial']={id:entry.id,version:CATALOG_VERSION,swing:entry.swingFeel,bassFeel:entry.bassFeel};
-    stampGenre(rhythm,p.genre);for(const v of rhythm.voices)v.gain*=.52;
-    return wrap(1,seed,i,entry?.name??['輕輕搖','穩穩走','有點跳'][i],['空氣多一點，輕輕跟上。','讓每一步，都有落腳的地方。','加一點切分，腳尖也想動。'][i],{rhythm});
+    if(entry)rhythm.extensions['codex.liteMaterial']={id:entry.id,version:CATALOG_VERSION,swing:entry.swingFeel,bassFeel:entry.bassFeel,...(entry.rock?{rockPulse:entry.pulse,rockFeel:entry.feel}:{})};
+    stampGenre(rhythm,p.genre);for(const v of rhythm.voices)v.gain*=g?.id==='rock'?.68:.52;
+    return wrap(1,seed,i,entry?.name??['輕輕搖','穩穩走','有點跳'][i],entry?.hint??['空氣多一點，輕輕跟上。','讓每一步，都有落腳的地方。','加一點切分，腳尖也想動。'][i],{rhythm});
   });
 }
 function melodyChoices(p,seed) {
@@ -64,15 +65,15 @@ function melodyChoices(p,seed) {
   return [8,4,0].map((character,i)=>{
     const entry=materialAt(p,2,i);let base=attachBackdrop(blank(),h.asset,h.asset.tracks.map(t=>t.id),{newWork:true});
     base.assistance={...base.assistance,mode:'greenhouse',pitchSnap:'scale',timeSnapTicks:120,rootPitchClass:0,scaleIntervals:[0,2,4,5,7,9,11]};
-    const lead=base.tracks.at(-1), patch=clearLeadPatch(allPresets.find(x=>x.id===(g?g.lead:h.mood==='cloud'?'codex-glass':'codex-wood')));
+    const lead=base.tracks.at(-1), patch=clearLeadPatch(g?.id==='rock'?rockPatch('lead'):allPresets.find(x=>x.id===(g?g.lead:h.mood==='cloud'?'codex-glass':'codex-wood')));
     base.patches.push(clone(patch));lead.patchId=patch.id;lead.gain=.66;
     const anchor=choose([64,67,69],rng);
-    for(let bar=0;bar<4;bar++){
+    for(let bar=0;g?.id!=='rock'&&bar<4;bar++){
       const c=candidate(base,{...(entry?{stamp:bar===3?{...entry,pitches:[entry.pitches[0],1,0],times:[0,1440,2880]}:entry}:{}),seed:(seed+i*1009+(bar===2?0:bar*13))>>>0,character:bar===3?8:character,anchor:anchor+(bar===1?2:0),trackId:lead.id,startTick:bar*BAR,lengthTicks:BAR,velocity:.95,harmony:true});
       base=acceptCandidate(base,c);
     }
-    const asset=fitMelody(phraseStyle(melodyOnly(base),g,i),h.project);asset.id=`lite-theme-${seed}-${i}`;asset.notes.forEach((n,j)=>n.id=asset.id+'-note-'+j);asset.title='我的第一句';
-    return wrap(2,seed,i,entry?.name??['少少的，就很好','像水一樣流動','有一點小跳步'][i],['幾個音，也能留下記憶。','高低起伏，輕輕連成一條線。','短短的動機，回來打個招呼。'][i],{asset});
+    const asset=fitMelody(phraseStyle(entry?.rock?rockMelody(melodyOnly(base),entry,h.project):melodyOnly(base),g,i),h.project);asset.id=`lite-theme-${seed}-${i}`;asset.notes.forEach((n,j)=>n.id=asset.id+'-note-'+j);asset.title='我的第一句';
+    return wrap(2,seed,i,entry?.name??['少少的，就很好','像水一樣流動','有一點小跳步'][i],entry?.hint??['幾個音，也能留下記憶。','高低起伏，輕輕連成一條線。','短短的動機，回來打個招呼。'][i],{asset});
   });
 }
 function nextChoices(p,seed) {
@@ -81,10 +82,10 @@ function nextChoices(p,seed) {
     const entry=materialAt(p,3,i),direction=entry&&['restate','answer','turn'].includes(entry.operation)?entry.operation:fallback;
     let source=a;
     // Distinct bounded mutations change only the new phrase; A remains exact.
-    if((seed+i)%3)source=evolve(a,i===1?'quiet':i===2?'dance':'sing',{seed:seed+i,amount:'sister',environment:env}).asset;
-    const full=grow(source,direction,{lengthTicks:4*BAR,environment:env,guide:'flow'});
-    const asset=fitMelody(phraseStyle(developPhrase(cutAsset(full,4*BAR,8*BAR),entry?.operation),g,i),h.project,{previousPitch:[...a.notes].sort((x,y)=>x.startTick-y.startTick).at(-1).pitch});asset.id=`lite-second-${seed}-${i}`;asset.title='我的另一句';
-    return wrap(3,seed,i,entry?.name??['再靠近一點','像有人輕輕回答','轉個彎，再往前'][i],['留住熟悉的輪廓，換一點呼吸。','另一句回話，讓主題有了陪伴。','保留你的主題，找一個新方向。'][i],{asset,direction});
+    if(!entry?.rock&&(seed+i)%3)source=evolve(a,i===1?'quiet':i===2?'dance':'sing',{seed:seed+i,amount:'sister',environment:env}).asset;
+    const full=entry?.rock?null:grow(source,direction,{lengthTicks:4*BAR,environment:env,guide:'flow'});
+    const asset=fitMelody(phraseStyle(entry?.rock?rockDevelopment(a,entry.operation):developPhrase(cutAsset(full,4*BAR,8*BAR),entry?.operation),g,i),h.project,{previousPitch:[...a.notes].sort((x,y)=>x.startTick-y.startTick).at(-1).pitch});asset.id=`lite-second-${seed}-${i}`;asset.title='我的另一句';
+    return wrap(3,seed,i,entry?.name??['再靠近一點','像有人輕輕回答','轉個彎，再往前'][i],entry?.hint??['留住熟悉的輪廓，換一點呼吸。','另一句回話，讓主題有了陪伴。','保留你的主題，找一個新方向。'][i],{asset,direction});
   });
 }
 export function combined(p, melody=null, {cadence=false}={}) {
@@ -96,7 +97,7 @@ export function combined(p, melody=null, {cadence=false}={}) {
     first.notes=first.notes.filter(n=>n.startTick<first.startTick-delta+BAR).map(n=>({...n,id:n.id+'-landing',startTick:n.startTick+delta,durationTicks:Math.min(n.durationTicks,lastStart+BAR-(n.startTick+delta))}));
     hp.regions.push(first);harmony=compose(hp,{harmonyOnly:true});
   }
-  const a=applyBassFeel(clone(harmony),selection(p,1)?.rhythm);a.id=uid('lite-mix');a.title='我的音樂片段';
+  const a=p.genre==='rock'?rockBacking(harmony,selection(p,1)?.rhythm):applyBassFeel(clone(harmony),selection(p,1)?.rhythm);a.id=uid('lite-mix');a.title='我的音樂片段';
   if(melody){const m=clone(melody);a.tracks.push(...m.tracks.map(t=>({...t,extensions:{...t.extensions,'codex.collage':{role:'melody'}}})));a.patches.push(...m.patches);a.notes.push(...m.notes);}
   const r=selection(p,1)?.rhythm;if(r)a.extensions={...a.extensions,...rhythmWmf(r).extensions};
   return a;
@@ -117,9 +118,10 @@ function storyChoices(p,seed) {
     const names=i===0?['遠遠的光','走近','熟悉的主題','打開','另一片海','回應','再見到你','慢慢靠岸']:i===1?['起浪','向前','退後','再靠近','熟悉的光','新的浪','回來','岸邊']:['開場','第一句','抬頭','展開','再走一次','轉彎','最亮的地方','尾聲'];
     project.sections.forEach((s,j)=>{s.title=names[j];s.gain=entry?entry.gains[j]*(g?.energy[j]??1):[.65,.82,.9,1,.73,.9,1,.68][j];});
     // A quiet entrance and a real, audible pause before the final return.
-    for(const clip of project.clips){const role=project.tracks.find(t=>t.id===clip.trackId).role,index=project.sections.findIndex(s=>s.id===clip.sectionId);if(index===0&&['rhythm','melody'].includes(role))clip.muted=true;if(index===4&&role==='rhythm')clip.gates=[{start:0,end:BAR}];}
+    for(const clip of entry?.rock?[]:project.clips){const role=project.tracks.find(t=>t.id===clip.trackId).role,index=project.sections.findIndex(s=>s.id===clip.sectionId);if(index===0&&['rhythm','melody'].includes(role))clip.muted=true;if(index===4&&role==='rhythm')clip.gates=[{start:0,end:BAR}];}
+    if(entry?.rock)project=rockOrchestration(project,entry);
     project=transitionChoice(project,project.sections[6].id,'hush',g?.id==='anime'?240:480).next;
-    return wrap(4,seed,i,entry?.name??['慢慢長大','像海浪，來來回回','出發，再回到喜歡的地方'][i],['從遠處的和聲，走到整片風景。','主題交替出現，有靠近，也有退後。','讓熟悉的一句，成為每一次重逢。'][i],{project,layout:entry?.id??layout});
+    return wrap(4,seed,i,entry?.name??['慢慢長大','像海浪，來來回回','出發，再回到喜歡的地方'][i],entry?.hint??['從遠處的和聲，走到整片風景。','主題交替出現，有靠近，也有退後。','讓熟悉的一句，成為每一次重逢。'][i],{project,layout:entry?.id??layout});
   });
 }
 function endingChoices(p,seed) {
@@ -145,7 +147,8 @@ function endingChoices(p,seed) {
     if(operation==='breath')for(const clip of project.clips.filter(c=>c.sectionId===last.id))clip.gates.push({start:2*BAR,end:3*BAR});
     project.sections.at(-1).gain=i===2?.9:i===1?[.6,.66,.72][variant]:.72;
     if(i===1){project.transitions.push({id:uid('fade'),rightId:last.id,operation:'fade-out',durationTicks:[BAR,2*BAR,3*BAR][variant],trackIds:project.tracks.map(t=>t.id),atEnd:true});}
-    return wrap(5,seed,slot,entry?.name??['輕輕落在岸上','像浪一樣，慢慢退去','最後，一起停下來'][i],['旋律與和聲，一起找到落腳處。','一位一位告別，讓聲音漸漸遠去。','最後一次相遇，再留下一點安靜。'][i],{project});
+    if(entry?.rock)project=rockEnding(project,operation);
+    return wrap(5,seed,slot,entry?.name??['輕輕落在岸上','像浪一樣，慢慢退去','最後，一起停下來'][i],entry?.hint??['旋律與和聲，一起找到落腳處。','一位一位告別，讓聲音漸漸遠去。','最後一次相遇，再留下一點安靜。'][i],{project});
   });
 }
 export function generate(p,step=p.step,round=p.rounds[step]??0) {

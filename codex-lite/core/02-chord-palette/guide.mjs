@@ -1,7 +1,7 @@
-import {clone,blank,uid} from '../src/domain.mjs?v=1.2.1-7474ef950232';
-import {compose,validateProject} from './harmony.mjs?v=1.2.1-7474ef950232';
-import {importWild,validateAsset} from '../src/validation.mjs?v=1.2.1-7474ef950232';
-import {stepNames,routes,sections,beginGuide,prepare,selectOption,restOption,projectWithOption,acceptOption,nextStep,backStep,editSection,reroll,validateGuide,finishedProject} from './guide-model.mjs?v=1.2.1-7474ef950232';
+import {clone,blank,uid} from '../src/domain.mjs?v=1.3.0-47991b8e1036';
+import {compose,validateProject} from './harmony.mjs?v=1.3.0-47991b8e1036';
+import {importWild,validateAsset} from '../src/validation.mjs?v=1.3.0-47991b8e1036';
+import {stepNames,routes,sections,beginGuide,prepare,selectOption,restOption,projectWithOption,acceptOption,nextStep,backStep,editSection,reroll,validateGuide,finishedProject} from './guide-model.mjs?v=1.3.0-47991b8e1036';
 
 // The guided surface owns a separate draft. Only the final bridge can adopt it into the studio.
 export function installGuide({schema,getProject,preview,stop,pauseStudio,readDraft,writeDraft,adopt,openExport,download,art,blueprint}){

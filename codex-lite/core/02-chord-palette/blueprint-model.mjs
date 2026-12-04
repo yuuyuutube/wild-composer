@@ -1,8 +1,8 @@
-import {newWorlds,newAlchemy,alchemyChange} from '../src/library/harmonies.mjs?v=1.2.1-7474ef950232';
-import {clone,uid,random,sliceNote} from '../src/domain.mjs?v=1.2.1-7474ef950232';
-import {allGrooves as grooves} from '../src/groove.mjs?v=1.2.1-7474ef950232';
-import {compose,fingerprint,replaceRegions,validateProject} from './harmony.mjs?v=1.2.1-7474ef950232';
-import {allLibrary as library,instantiate,templateProject,bake,pc,qualities,connectVoices,musicalSignature,voiceDistance,GENERATOR,capturePatch} from './blueprints.mjs?v=1.2.1-7474ef950232';
+import {newWorlds,newAlchemy,alchemyChange} from '../src/library/harmonies.mjs?v=1.3.0-47991b8e1036';
+import {clone,uid,random,sliceNote} from '../src/domain.mjs?v=1.3.0-47991b8e1036';
+import {allGrooves as grooves} from '../src/groove.mjs?v=1.3.0-47991b8e1036';
+import {compose,fingerprint,replaceRegions,validateProject} from './harmony.mjs?v=1.3.0-47991b8e1036';
+import {allLibrary as library,instantiate,templateProject,bake,pc,qualities,connectVoices,musicalSignature,voiceDistance,GENERATOR,capturePatch} from './blueprints.mjs?v=1.3.0-47991b8e1036';
 export const alchemyTools=['濃淡','透明化','柔化','異色','重心移動','迂迴','懸念','反轉','釋放','野生變異'];
 export const surpriseNames=['明亮的悲傷','假裝要回家','什麼都不做','陌生的訪客','只換一個音','地面消失了','影子跟著走','故意慢半拍','留下一扇窗','熟悉的陌生人'];
 export const worlds=[{id:'bar',name:'深夜酒吧',patch:'codex-amber',performance:'ripple',groove:1,swing:.16},{id:'velvet',name:'絲絨律動',patch:'codex-amber',performance:'cut',groove:0,swing:.08},{id:'dream',name:'夢境深處',patch:'codex-mist',performance:'breath',groove:-1,swing:0},{id:'dance',name:'奇怪的舞會',patch:'codex-glass',performance:'space',groove:2,swing:0}];

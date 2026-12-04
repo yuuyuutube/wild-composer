@@ -1,4 +1,4 @@
-import {clone} from '../domain.mjs?v=1.2.1-7474ef950232';import {constraints,span,pitchBounds} from './music.mjs?v=1.2.1-7474ef950232';
+import {clone} from '../domain.mjs?v=1.3.0-47991b8e1036';import {constraints,span,pitchBounds} from './music.mjs?v=1.3.0-47991b8e1036';
 const music=n=>n&&[n.trackId,n.startTick,n.durationTicks,n.pitch,n.velocity,n.pitchCurve??null];
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function editorBounds(a,pitches=[]){const bounds=pitchBounds(a.notes);let low=bounds?.[0]??36,high=bounds?.[1]??84;for(const p of pitches){low=Math.min(low,p);high=Math.max(high,p);}return [Math.max(0,Math.min(36,low)-2),Math.min(127,Math.max(84,high)+2)];}

@@ -1,11 +1,11 @@
-import {GENRES,genreById} from './genres.mjs?v=1.2.1-7474ef950232';
-import {sceneFrame} from './scene-themes.mjs?v=1.2.1-7474ef950232';
-import {playbackTime} from './playback-time.mjs?v=1.2.1-7474ef950232';
-import * as State from './state.mjs?v=1.2.1-7474ef950232';
-import {STEPS,preview,song,selection,C} from './composer.mjs?v=1.2.1-7474ef950232';
-import {player,playable,render as renderAudio,wavBytes} from './sound.mjs?v=1.2.1-7474ef950232';
-import {scene,icons,poster} from './art.mjs?v=1.2.1-7474ef950232';
-import * as Store from './storage.mjs?v=1.2.1-7474ef950232';
+import {GENRES,genreById} from './genres.mjs?v=1.3.0-47991b8e1036';
+import {sceneFrame} from './scene-themes.mjs?v=1.3.0-47991b8e1036';
+import {playbackTime} from './playback-time.mjs?v=1.3.0-47991b8e1036';
+import * as State from './state.mjs?v=1.3.0-47991b8e1036';
+import {STEPS,preview,song,selection,C} from './composer.mjs?v=1.3.0-47991b8e1036';
+import {player,playable,render as renderAudio,wavBytes} from './sound.mjs?v=1.3.0-47991b8e1036';
+import {scene,icons,poster} from './art.mjs?v=1.3.0-47991b8e1036';
+import * as Store from './storage.mjs?v=1.3.0-47991b8e1036';
 
 const app=document.querySelector('#app'), saved=document.querySelector('#saved');
 const dialog=document.querySelector('#dialog'), body=document.querySelector('#dialog-body');
@@ -38,7 +38,7 @@ function chooseGenre(instant=false){
   modal('今晚，想去哪裡？',host=>{
     const cards=el('div','','genre-cards');
     for(const g of GENRES){
-      const card=el('article','','genre-card'),art=el('div');card.dataset.genreId=g.id;art.innerHTML=scene({seed:GENRES.indexOf(g)+81,shape:g.shape,color:g.color,genre:g.id});
+      const card=el('article','','genre-card'),art=el('div');card.dataset.genreId=g.id;art.innerHTML=scene({seed:(g.id==='rock'?1:GENRES.indexOf(g))+81,shape:g.shape,color:g.color,genre:g.id});
       card.append(art.firstChild,el('h3',g.scene));
       card.append(withIcon(button('試聽',async()=>{
         await audio.unlock();if(!genreDemos.has(g.id))genreDemos.set(g.id,State.quick(713,g.id));

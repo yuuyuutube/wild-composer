@@ -1,4 +1,4 @@
-import {clone} from '../src/domain.mjs?v=1.2.1-7474ef950232';
+import {clone} from '../src/domain.mjs?v=1.3.0-47991b8e1036';
 export const DATABASE='wild-composer-codex-harmony-v1';
 export async function openHarmonyStore(){
  if(!globalThis.indexedDB)throw Error('無法使用本機儲存，請立即下載專案備份');
