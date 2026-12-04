@@ -1,8 +1,8 @@
-import {blank,clone,uid,presets,sliceNote,clamp,curveAt} from './domain.mjs?v=1.2.0-30304371e095';
-import {candidate as inspiration,acceptCandidate as acceptInspiration,allStamps as stamps} from './creative.mjs?v=1.2.0-30304371e095';
-import {settings,locked,guidePitch,cardAsset,attachBackdrop,KEY,recordedNotes} from './harmony-context.mjs?v=1.2.0-30304371e095';
-import {grooves} from './groove.mjs?v=1.2.0-30304371e095';
-import {validateAsset} from './validation.mjs?v=1.2.0-30304371e095';
+import {blank,clone,uid,presets,sliceNote,clamp,curveAt} from './domain.mjs?v=1.2.1-7474ef950232';
+import {candidate as inspiration,acceptCandidate as acceptInspiration,allStamps as stamps} from './creative.mjs?v=1.2.1-7474ef950232';
+import {settings,locked,guidePitch,cardAsset,attachBackdrop,KEY,recordedNotes} from './harmony-context.mjs?v=1.2.1-7474ef950232';
+import {grooves} from './groove.mjs?v=1.2.1-7474ef950232';
+import {validateAsset} from './validation.mjs?v=1.2.1-7474ef950232';
 
 export const routes={harmony:{name:'跟著喜歡的和聲畫',hint:'先聽一個底色，親手畫出自己的句子。',steps:['聽一個起點','畫出第一句','讓它有下一句','找到步伐','改得更像自己','留下這段音樂']},line:{name:'從一條線開始',hint:'先自由畫一句，再聽它想往哪裡走。',steps:['畫出第一句','聽見它的底色','讓它有下一句','找到步伐','改得更像自己','留下這段音樂']}};
 export const revision=a=>JSON.stringify(a);

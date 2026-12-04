@@ -1,6 +1,6 @@
 // Vol.02: authored compositional vocabulary. No recordings or song melodies.
-import {parseChord,connectVoices,connectBass,bake,templateProject} from './core/02-chord-palette/blueprints.mjs?v=1.2.0-30304371e095';
-import {allPresets,clone} from './core/src/domain.mjs?v=1.2.0-30304371e095';
+import {parseChord,connectVoices,connectBass,bake,templateProject} from './core/02-chord-palette/blueprints.mjs?v=1.2.1-7474ef950232';
+import {allPresets,clone} from './core/src/domain.mjs?v=1.2.1-7474ef950232';
 export const CATALOG_VERSION=2;
 const BAR=3840;
 const harmonicPlans={
