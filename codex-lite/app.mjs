@@ -1,5 +1,5 @@
 import {GENRES,genreById} from './genres.mjs';
-import {waveFrame} from './water.mjs';
+import {sceneFrame} from './scene-themes.mjs';
 import {playbackTime} from './playback-time.mjs';
 import * as State from './state.mjs';
 import {STEPS,preview,song,selection,C} from './composer.mjs';
@@ -38,7 +38,7 @@ function chooseGenre(instant=false){
   modal('今晚，想去哪裡？',host=>{
     const cards=el('div','','genre-cards');
     for(const g of GENRES){
-      const card=el('article','','genre-card'),art=el('div');art.innerHTML=scene({seed:GENRES.indexOf(g)+81,shape:g.shape,color:g.color});
+      const card=el('article','','genre-card'),art=el('div');card.dataset.genreId=g.id;art.innerHTML=scene({seed:GENRES.indexOf(g)+81,shape:g.shape,color:g.color,genre:g.id});
       card.append(art.firstChild,el('h3',g.scene));
       card.append(withIcon(button('試聽',async()=>{
         await audio.unlock();if(!genreDemos.has(g.id))genreDemos.set(g.id,State.quick(713,g.id));
@@ -114,7 +114,7 @@ function welcome(){
 function drawCard(c){
   const card=el('article','','choice');card.dataset.id=c.id;
   const play=button('',()=>listen(c),'card-audition');play.setAttribute('aria-label','試聽：'+c.label);play.setAttribute('aria-pressed',String(focused===c.id));
-  const art=el('div');art.innerHTML=scene({...c,notes:notesFor(c),sections:c.data.project?.sections});play.append(art.firstChild);
+  const art=el('div');art.innerHTML=scene({...c,genre:p.genre,notes:notesFor(c),sections:c.data.project?.sections});play.append(art.firstChild);
   const copy=el('div','','card-copy');copy.append(el('h2',c.label),el('p',c.hint));const label=el('span','','card-play');label.innerHTML=icons.play;label.append(document.createTextNode(c.step===4?(mode==='full'?'聽完整故事':'聽故事片段'):c.step===5?'聽最後一段':'點一下，聽聽看'));copy.append(label);play.append(copy);card.append(play);
   const held=p.pins[p.step].some(x=>x.id===c.id),pin=button(held?'留著了':'留著',async()=>{await commit(State.pin(p,c));draw();},'pin');pin.setAttribute('aria-pressed',String(held));pin.setAttribute('aria-label',(held?'取消保留：':'留著：')+c.label);card.append(pin);return card;
 }
@@ -138,7 +138,7 @@ function wizard(){
 }
 function finish(){
   const project=song(p),main=el('section','','finish');main.append(stepper());const q=el('div','','question');q.append(el('h1','這首，是你的。'));main.append(q);const grid=el('div','','finished-grid');
-  const record=el('div','','record'),art=el('div');art.innerHTML=scene({hero:true,seed:p.seed,shape:p.choices[0].shape,color:p.choices[0].color,notes:selection(p,2).asset.notes});record.append(art.firstChild);const label=el('div','','record-label');const title=el('h2',p.title);title.id='record-title';label.append(title);record.append(label);grid.append(record);
+  const record=el('div','','record'),art=el('div');art.innerHTML=scene({hero:true,genre:p.genre,seed:p.seed,shape:p.choices[0].shape,color:p.choices[0].color,notes:selection(p,2).asset.notes});record.append(art.firstChild);const label=el('div','','record-label');const title=el('h2',p.title);title.id='record-title';label.append(title);record.append(label);grid.append(record);
   const copy=el('div','','finish-copy');const total=playbackTime(0,C.length(project),project.tempoBpm).total;const meta=el('p',`${Math.floor(total/60)} 分 ${total%60} 秒 · ${project.sections.length} 個段落`,'finish-duration');copy.append(meta);
   const play=withIcon(button('從頭聽完整首',()=>listenFull(),'primary coral'),'play');play.id='full-play';const listenActions=el('div','','finish-listen');listenActions.append(play,button('修復主旋律',repairMusic,'secondary'));copy.append(listenActions);
   const clock=el('output','','playback-time');clock.id='playback-time';clock.dataset.ticks=C.length(project);clock.dataset.tempo=project.tempoBpm;clock.setAttribute('role','timer');clock.setAttribute('aria-live','off');copy.append(clock);
@@ -186,14 +186,15 @@ let lastFrame=0;function animate(time){
   if(time-lastFrame>55){lastFrame=time;updatePlaybackTime();const playing=audio.playing,tick=playing?audio.position():0,progress=document.querySelector('.progress i');if(progress)progress.style.width=playing?((tick-audio.start)/(audio.end-audio.start)*100)+'%':'0%';
     if(!reduced.matches){const beat=(tick%960)/960,amount=playing?-Math.sin(beat*Math.PI)*7:0;for(const c of document.querySelectorAll('.choice.selected .rider,.record .rider')){c.style.setProperty('--bounce',amount+'px');c.style.setProperty('--tilt',(playing?Math.sin(beat*Math.PI*2)*5:0)+'deg');}}
     for(const svg of document.querySelectorAll('.sea-art')){
-      const active=Boolean(playing&&(svg.closest('.record')||svg.closest('.choice.selected'))),idle=time*3840/10000;
+      const active=Boolean(playing&&(svg.closest('.record')||svg.closest('.choice.selected')||playingId==='genre-'+svg.closest('.genre-card')?.dataset.genreId)),idle=time*3840/10000;
       const water=waterStates.get(svg)??{strength:0,tick:idle,offset:0,active:false};
       if(water.active&&!active)water.offset=water.tick-idle;
       const target=reduced.matches?0:active?1:svg.closest('.welcome')?.22:.1;water.strength=reduced.matches?0:water.strength+(target-water.strength)*.22;
       water.tick=active?tick:idle+water.offset;water.active=active;waterStates.set(svg,water);
-      const frame=waveFrame(+svg.dataset.waveWidth,+svg.dataset.waveHeight,+svg.dataset.waveShift,water.tick,water.strength);
+      const frame=sceneFrame(svg.dataset.theme??'ocean',+svg.dataset.waveWidth,+svg.dataset.waveHeight,+svg.dataset.waveShift,water.tick,water.strength);
       svg.dataset.motion=reduced.matches?'still':active?'music':'drift';
       for(const path of svg.querySelectorAll('.wave-layer')){const d=frame.layers[+path.dataset.layer];if(path.getAttribute('d')!==d)path.setAttribute('d',d);}
+      for(const motion of svg.querySelectorAll('.scene-motion')){const transform=frame.transforms?.[motion.dataset.motion];if(transform&&motion.getAttribute('transform')!==transform)motion.setAttribute('transform',transform);}
       const foam=svg.querySelector('.wave-foam');if(foam&&foam.getAttribute('d')!==frame.foam)foam.setAttribute('d',frame.foam);
     }
     for(const b of document.querySelectorAll('.storyline button'))b.setAttribute('aria-current',String(playing&&tick>=+b.dataset.start&&tick<+b.dataset.end));
