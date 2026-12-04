@@ -1,7 +1,11 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
-import * as S from '../state.mjs';import {preview,BAR,musicalKey,generate} from '../composer.mjs';import {scene} from '../art.mjs';import {CATALOG} from '../catalog.mjs';
+import * as S from '../state.mjs';import {preview,BAR,musicalKey,generate} from '../composer.mjs';import {scene} from '../art.mjs';import {CATALOG} from '../catalog.mjs';import {DESTINATIONS,genreById} from '../genres.mjs';
 function material(p,step,index){let q=S.back(p,step);for(let i=0;i<Math.floor(index/3);i++)q=S.reroll(q);return S.adopt(q,q.batch[index%3]);}
-test('music festival uses precisely the coastal visual template',()=>{assert.equal(scene({genre:'rock',seed:429,hero:true}),scene({genre:'city-pop',seed:429,hero:true}));});
+test('festival retains coastal wave geometry with an orange sunset; hidden coastal works stay valid',()=>{
+ const festival=scene({genre:'rock',seed:429,hero:true}),coast=scene({genre:'city-pop',seed:429,hero:true});
+ const waves=s=>[...s.matchAll(/class="wave-layer"[^>]+/g)].map(m=>m[0]);assert.deepEqual(waves(festival),waves(coast));assert.ok(festival.includes('scene-sunset')&&festival.includes('#e99455'));assert.ok(!coast.includes('scene-sunset'));
+ assert.deepEqual(DESTINATIONS.map(g=>g.id),['jazz','rock','anime']);assert.ok(genreById('city-pop'));assert.equal(S.quick(713,'city-pop').genre,'city-pop');
+});
 test('new festival materials do not change any of the original 162 musical results',()=>{
  const values={};for(const id of ['jazz','city-pop','anime']){const p=S.quick(713,id);for(let step=0;step<6;step++){let q=S.back(p,step);for(let r=0;r<3;r++){for(const c of q.batch)values[c.materialId]=createHash('sha256').update(musicalKey(c)).digest('hex');if(r<2)q=S.reroll(q);}}}
  assert.equal(createHash('sha256').update(JSON.stringify(Object.entries(values).sort())).digest('hex'),'0105cd46dc2755f203466c62e0f97b628c355936ca911eec58be15a90b62e911');

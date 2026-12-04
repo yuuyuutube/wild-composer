@@ -1,4 +1,4 @@
-import {GENRES,genreById} from './genres.mjs';
+import {GENRES,DESTINATIONS,genreById} from './genres.mjs';
 import {sceneFrame} from './scene-themes.mjs';
 import {playbackTime} from './playback-time.mjs';
 import * as State from './state.mjs';
@@ -37,7 +37,7 @@ const genreDemos=new Map();
 function chooseGenre(instant=false){
   modal('今晚，想去哪裡？',host=>{
     const cards=el('div','','genre-cards');
-    for(const g of GENRES){
+    for(const g of DESTINATIONS){
       const card=el('article','','genre-card'),art=el('div');card.dataset.genreId=g.id;art.innerHTML=scene({seed:(g.id==='rock'?1:GENRES.indexOf(g))+81,shape:g.shape,color:g.color,genre:g.id});
       card.append(art.firstChild,el('h3',g.scene));
       card.append(withIcon(button('試聽',async()=>{
