@@ -1,17 +1,18 @@
-import {fitMelody,FIT_VERSION} from './harmony-fit.mjs?v=1.1.0-0617b6332b65';
-import {blank, clone, random, uid, allPresets} from './core/src/domain.mjs?v=1.1.0-0617b6332b65';
-import {GENRES,genreById,GENRE_VERSION,phraseStyle,stampGenre} from './genres.mjs?v=1.1.0-0617b6332b65';
-import {bake,templateProject} from './core/02-chord-palette/blueprints.mjs?v=1.1.0-0617b6332b65';
-import {compose, moveRegion} from './core/02-chord-palette/harmony.mjs?v=1.1.0-0617b6332b65';
-import {attachBackdrop, melodyOnly} from './core/src/harmony-context.mjs?v=1.1.0-0617b6332b65';
-import {candidate, acceptCandidate} from './core/src/creative.mjs?v=1.1.0-0617b6332b65';
-import {allGrooves, fromGroove, candidate as rhythmVariation} from './core/src/rhythm/model.mjs?v=1.1.0-0617b6332b65';
-import {rhythmWmf} from './core/src/rhythm/adapters.mjs?v=1.1.0-0617b6332b65';
-import {importedEnvironment} from './core/src/garden/environment.mjs?v=1.1.0-0617b6332b65';
-import {grow, evolve} from './core/src/garden/variation.mjs?v=1.1.0-0617b6332b65';
-import {cutAsset} from './core/src/garden/music.mjs?v=1.1.0-0617b6332b65';
-import * as C from './core/04-music-collage/model.mjs?v=1.1.0-0617b6332b65';
-import {layoutProject, transitionChoice} from './core/04-music-collage/arrangement.mjs?v=1.1.0-0617b6332b65';
+import {clearLeadPatch} from './lead-tone.mjs?v=1.1.1-a710e72bb480';
+import {fitMelody,FIT_VERSION} from './harmony-fit.mjs?v=1.1.1-a710e72bb480';
+import {blank, clone, random, uid, allPresets} from './core/src/domain.mjs?v=1.1.1-a710e72bb480';
+import {GENRES,genreById,GENRE_VERSION,phraseStyle,stampGenre} from './genres.mjs?v=1.1.1-a710e72bb480';
+import {bake,templateProject} from './core/02-chord-palette/blueprints.mjs?v=1.1.1-a710e72bb480';
+import {compose, moveRegion} from './core/02-chord-palette/harmony.mjs?v=1.1.1-a710e72bb480';
+import {attachBackdrop, melodyOnly} from './core/src/harmony-context.mjs?v=1.1.1-a710e72bb480';
+import {candidate, acceptCandidate} from './core/src/creative.mjs?v=1.1.1-a710e72bb480';
+import {allGrooves, fromGroove, candidate as rhythmVariation} from './core/src/rhythm/model.mjs?v=1.1.1-a710e72bb480';
+import {rhythmWmf} from './core/src/rhythm/adapters.mjs?v=1.1.1-a710e72bb480';
+import {importedEnvironment} from './core/src/garden/environment.mjs?v=1.1.1-a710e72bb480';
+import {grow, evolve} from './core/src/garden/variation.mjs?v=1.1.1-a710e72bb480';
+import {cutAsset} from './core/src/garden/music.mjs?v=1.1.1-a710e72bb480';
+import * as C from './core/04-music-collage/model.mjs?v=1.1.1-a710e72bb480';
+import {layoutProject, transitionChoice} from './core/04-music-collage/arrangement.mjs?v=1.1.1-a710e72bb480';
 
 export const BAR = 3840;
 export const STEPS = [
@@ -65,7 +66,7 @@ function melodyChoices(p,seed) {
   return [8,4,0].map((character,i)=>{
     let base=attachBackdrop(blank(),h.asset,h.asset.tracks.map(t=>t.id),{newWork:true});
     base.assistance={...base.assistance,mode:'greenhouse',pitchSnap:'scale',timeSnapTicks:120,rootPitchClass:0,scaleIntervals:[0,2,4,5,7,9,11]};
-    const lead=base.tracks.at(-1), patch=allPresets.find(x=>x.id===(g?g.lead:h.mood==='cloud'?'codex-glass':'codex-wood'));
+    const lead=base.tracks.at(-1), patch=clearLeadPatch(allPresets.find(x=>x.id===(g?g.lead:h.mood==='cloud'?'codex-glass':'codex-wood')));
     base.patches.push(clone(patch));lead.patchId=patch.id;lead.gain=.66;
     const anchor=choose([64,67,69],rng);
     for(let bar=0;bar<4;bar++){

@@ -1,7 +1,7 @@
-import {validateRhythm} from './rhythm/contract.mjs?v=1.1.0-0617b6332b65';
-import {rhythmDrum} from './rhythm/sound.mjs?v=1.1.0-0617b6332b65';
-import {newGrooves} from './library/sound.mjs?v=1.1.0-0617b6332b65';
-import {random,ticksToSeconds} from './domain.mjs?v=1.1.0-0617b6332b65';
+import {validateRhythm} from './rhythm/contract.mjs?v=1.1.1-a710e72bb480';
+import {rhythmDrum} from './rhythm/sound.mjs?v=1.1.1-a710e72bb480';
+import {newGrooves} from './library/sound.mjs?v=1.1.1-a710e72bb480';
+import {random,ticksToSeconds} from './domain.mjs?v=1.1.1-a710e72bb480';
 const patterns=[
  ['Velvet Groove',[0,1680,2640],[1000,2940],[0,480,960,1560,1920,2400,2880,3480]],
  ['Midnight Jazz',[0,1920],[960,2880],[0,640,960,1600,1920,2560,2880,3520]],

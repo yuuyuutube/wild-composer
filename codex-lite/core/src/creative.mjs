@@ -1,6 +1,6 @@
-import {newStamps,newStrategies,newSketches,strategyPattern} from './library/melodies.mjs?v=1.1.0-0617b6332b65';
-import {guidePitch,settings as harmonySettings,contextAt} from './harmony-context.mjs?v=1.1.0-0617b6332b65';
-import {clone,clamp,snapPitch,random,eraseRange,allPresets as presets} from './domain.mjs?v=1.1.0-0617b6332b65';
+import {newStamps,newStrategies,newSketches,strategyPattern} from './library/melodies.mjs?v=1.1.1-a710e72bb480';
+import {guidePitch,settings as harmonySettings,contextAt} from './harmony-context.mjs?v=1.1.1-a710e72bb480';
+import {clone,clamp,snapPitch,random,eraseRange,allPresets as presets} from './domain.mjs?v=1.1.1-a710e72bb480';
 export const VERSION='1.1.0';
 export const characters=['小跳步','嘆息','仰望','徘徊','水波','猶豫','奔跑','墜落','呼吸','未完待續'];
 const contours=[[0,1,0,2,1,3],[3,2,1,0],[0,1,3,4],[0,1,0,-1,0],[0,2,3,2,0,-1],[0,1,0,2],[0,1,2,1,3,4,3,5],[4,3,0,-2],[0,1,0],[0,2,1,3]];

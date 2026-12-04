@@ -1,10 +1,11 @@
-import {genreById,generationFor} from './genres.mjs?v=1.1.0-0617b6332b65';
-import {fitMelody,repairArrangement,FIT_VERSION,sameNotes} from './harmony-fit.mjs?v=1.1.0-0617b6332b65';
-import {clone,uid,random} from './core/src/domain.mjs?v=1.1.0-0617b6332b65';
-import {validateAsset} from './core/src/validation.mjs?v=1.1.0-0617b6332b65';
-import {validateRhythm} from './core/src/rhythm/contract.mjs?v=1.1.0-0617b6332b65';
-import {validateProject as validateHarmony} from './core/02-chord-palette/harmony.mjs?v=1.1.0-0617b6332b65';
-import {generate,musicalKey,C} from './composer.mjs?v=1.1.0-0617b6332b65';
+import {sameLead} from './lead-tone.mjs?v=1.1.1-a710e72bb480';
+import {genreById,generationFor} from './genres.mjs?v=1.1.1-a710e72bb480';
+import {fitMelody,repairArrangement,FIT_VERSION,sameNotes} from './harmony-fit.mjs?v=1.1.1-a710e72bb480';
+import {clone,uid,random} from './core/src/domain.mjs?v=1.1.1-a710e72bb480';
+import {validateAsset} from './core/src/validation.mjs?v=1.1.1-a710e72bb480';
+import {validateRhythm} from './core/src/rhythm/contract.mjs?v=1.1.1-a710e72bb480';
+import {validateProject as validateHarmony} from './core/02-chord-palette/harmony.mjs?v=1.1.1-a710e72bb480';
+import {generate,musicalKey,C} from './composer.mjs?v=1.1.1-a710e72bb480';
 export const FORMAT='wild-composer-codex-lite';
 export function create(seed=Math.floor(Math.random()*4294967296),genre=null) {
   if(genre!==null&&!genreById(genre))throw Error('找不到這種曲風');
@@ -70,8 +71,8 @@ export function parse(raw,schema) {
 
 export function repair(p){
  const out=clone(p),h=out.choices[0]?.data.project;if(!h)throw Error('先選一種喜歡的氣氛。');let changed=false;
- for(const i of [2,3])if(out.choices[i]){const old=out.choices[i].data.asset,next=fitMelody(old,h,{previousPitch:i===3?[...out.choices[2].data.asset.notes].sort((a,b)=>a.startTick-b.startTick).at(-1)?.pitch??null:null});if(!sameNotes(old,next))changed=true;out.choices[i].data.asset=next;}
+ for(const i of [2,3])if(out.choices[i]){const old=out.choices[i].data.asset,next=fitMelody(old,h,{previousPitch:i===3?[...out.choices[2].data.asset.notes].sort((a,b)=>a.startTick-b.startTick).at(-1)?.pitch??null:null});if(!sameLead(old,next))changed=true;out.choices[i].data.asset=next;}
  const firstResponse=p.choices[3]?.data.asset.notes.toSorted((a,b)=>a.startTick-b.startTick)[0]?.id,previousByNoteId=firstResponse?{[firstResponse]:out.choices[2].data.asset.notes.toSorted((a,b)=>a.startTick-b.startTick).at(-1)?.pitch}:{};
- for(const i of [4,5])if(out.choices[i]){const old=out.choices[i].data.project,next=repairArrangement(old,h,{previousByNoteId});if(old.assets.some((a,j)=>!sameNotes(a.sourceSnapshot,next.assets[j].sourceSnapshot)))changed=true;out.choices[i].data.project=next;}
+ for(const i of [4,5])if(out.choices[i]){const old=out.choices[i].data.project,next=repairArrangement(old,h,{previousByNoteId});if(old.assets.some((a,j)=>!sameLead(a.sourceSnapshot,next.assets[j].sourceSnapshot)))changed=true;out.choices[i].data.project=next;}
  if(!changed)return clone(p);out.parentId=p.id;out.id=uid('lite-tuned');out.title=(p.title+'・合拍版').slice(0,80);out.createdAt=out.updatedAt=Date.now();out.repairedWith=FIT_VERSION;out.batch=[];return prepare(out);
 }

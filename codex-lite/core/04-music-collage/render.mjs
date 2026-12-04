@@ -1,10 +1,10 @@
-import {rhythmDrum} from '../src/rhythm/sound.mjs?v=1.1.0-0617b6332b65';
-import {ROLES} from '../src/rhythm/contract.mjs?v=1.1.0-0617b6332b65';
-import {curveValue} from './advanced.mjs?v=1.1.0-0617b6332b65';
-import {renderNote,wavBytes} from '../src/audio.mjs?v=1.1.0-0617b6332b65';
-import {drum} from '../src/groove.mjs?v=1.1.0-0617b6332b65';
-import {ticksToSeconds,sliceNote} from '../src/domain.mjs?v=1.1.0-0617b6332b65';
-import {renderPlan,MAX_SECONDS,cutNote} from './model.mjs?v=1.1.0-0617b6332b65';
+import {rhythmDrum} from '../src/rhythm/sound.mjs?v=1.1.1-a710e72bb480';
+import {ROLES} from '../src/rhythm/contract.mjs?v=1.1.1-a710e72bb480';
+import {curveValue} from './advanced.mjs?v=1.1.1-a710e72bb480';
+import {renderNote,wavBytes} from '../src/audio.mjs?v=1.1.1-a710e72bb480';
+import {drum} from '../src/groove.mjs?v=1.1.1-a710e72bb480';
+import {ticksToSeconds,sliceNote} from '../src/domain.mjs?v=1.1.1-a710e72bb480';
+import {renderPlan,MAX_SECONDS,cutNote} from './model.mjs?v=1.1.1-a710e72bb480';
 export {wavBytes};
 function renderMono(project,{rate=44100,startTick=0,endTick=null,exact=false,stem=null}={}){
  const plan=renderPlan(project),end=endTick??plan.lengthTicks,bpm=plan.tempoBpm;
@@ -22,7 +22,7 @@ function renderMono(project,{rate=44100,startTick=0,endTick=null,exact=false,ste
  let peak=0,rms=0,limited=0;for(let i=0;i<samples.length;i++){const x=samples[i];if(!Number.isFinite(x))throw Error('音訊出現無效數值，原作保留');if(!stem&&Math.abs(x)>.85){samples[i]=Math.sign(x)*(.85+.14*Math.tanh((Math.abs(x)-.85)/.14));limited++;}peak=Math.max(peak,Math.abs(samples[i]));rms+=samples[i]*samples[i];}
  if(stem&&peak>=1)throw Error('此分軌超過數位滿幅，請先降低該樂手音量再輸出');return {samples,rate,peak,rms:Math.sqrt(rms/samples.length),limited,duration:samples.length/rate,musicDuration:seconds};
 }
-export function renderAsync(project,options={},signal){return new Promise((resolve,reject)=>{const worker=new Worker(new URL('./render-worker.mjs?v=1.1.0-0617b6332b65',import.meta.url),{type:'module'});const abort=()=>{worker.terminate();reject(new DOMException('已取消渲染','AbortError'));};const clean=()=>{worker.terminate();signal?.removeEventListener('abort',abort);};if(signal?.aborted){abort();return;}signal?.addEventListener('abort',abort,{once:true});worker.onmessage=({data})=>{clean();data.error?reject(Error(data.error)):resolve(data);};worker.onerror=e=>{clean();reject(Error(e.message||'無法準備聲音'));};worker.postMessage({project,options});});}
+export function renderAsync(project,options={},signal){return new Promise((resolve,reject)=>{const worker=new Worker(new URL('./render-worker.mjs?v=1.1.1-a710e72bb480',import.meta.url),{type:'module'});const abort=()=>{worker.terminate();reject(new DOMException('已取消渲染','AbortError'));};const clean=()=>{worker.terminate();signal?.removeEventListener('abort',abort);};if(signal?.aborted){abort();return;}signal?.addEventListener('abort',abort,{once:true});worker.onmessage=({data})=>{clean();data.error?reject(Error(data.error)):resolve(data);};worker.onerror=e=>{clean();reject(Error(e.message||'無法準備聲音'));};worker.postMessage({project,options});});}
 
 export function renderCollage(project,options={}){
  const spatial=(project.space??0)>0||project.tracks.some(t=>(t.pan??0)!==0||(t.send??0)>0)||project.expression?.curves.pan?.length;

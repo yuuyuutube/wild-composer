@@ -1,4 +1,4 @@
-import {clone,uid} from '../domain.mjs?v=1.1.0-0617b6332b65';import {BAR,ALGORITHM,ordered,span,protectedNote,stripLink,constraints,checkMusic,difference,technique,cutAsset} from './music.mjs?v=1.1.0-0617b6332b65';
+import {clone,uid} from '../domain.mjs?v=1.1.1-a710e72bb480';import {BAR,ALGORITHM,ordered,span,protectedNote,stripLink,constraints,checkMusic,difference,technique,cutAsset} from './music.mjs?v=1.1.1-a710e72bb480';
 export const directions=[['sing','像在唱歌'],['dance','更有舞步'],['soar','飛得更高'],['quiet','安靜一點'],['suspense','更有懸念'],['power','更有力量'],['retell','換個說法'],['mutant','意外的突變'],['bass','長成低音'],['ending','換個結尾']];
 export const growthDirections=[['repeat','再說一次'],['restate','換句話說'],['continue','繼續說'],['answer','有人回答'],['hesitate','欲言又止'],['ancestor','回到從前'],['finish','說完了'],['turn','突然轉折'],['rise','越說越激動'],['calm','慢慢平靜']];
 const musicKey=a=>JSON.stringify({length:a.lengthTicks,notes:a.notes.map(n=>{const x=clone(n);delete x.sourceStrokeId;return x;})});
