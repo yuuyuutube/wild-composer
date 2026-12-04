@@ -1,0 +1,1099 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "harmony-mx8zqvpd-3-ensemble",
+  "title": "轉個彎",
+  "ppq": 960,
+  "tempoBpm": 88,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "lite-h-616291716-0-0-upper",
+      "name": "轉個彎 · 1・上方",
+      "patchId": "lite-h-616291716-0-0-upper-patch",
+      "gain": 0.24,
+      "extensions": {
+        "codex.harmony": {
+          "role": "upper",
+          "regionId": "lite-h-616291716-0-0"
+        }
+      }
+    },
+    {
+      "id": "lite-h-616291716-0-0-bass",
+      "name": "轉個彎 · 1・底色",
+      "patchId": "lite-h-616291716-0-0-bass-patch",
+      "gain": 0.2,
+      "extensions": {
+        "codex.harmony": {
+          "role": "bass",
+          "regionId": "lite-h-616291716-0-0"
+        }
+      }
+    },
+    {
+      "id": "lite-h-616291716-0-1-upper",
+      "name": "轉個彎 · 2・上方",
+      "patchId": "lite-h-616291716-0-1-upper-patch",
+      "gain": 0.24,
+      "extensions": {
+        "codex.harmony": {
+          "role": "upper",
+          "regionId": "lite-h-616291716-0-1"
+        }
+      }
+    },
+    {
+      "id": "lite-h-616291716-0-1-bass",
+      "name": "轉個彎 · 2・底色",
+      "patchId": "lite-h-616291716-0-1-bass-patch",
+      "gain": 0.2,
+      "extensions": {
+        "codex.harmony": {
+          "role": "bass",
+          "regionId": "lite-h-616291716-0-1"
+        }
+      }
+    },
+    {
+      "id": "lite-h-616291716-0-2-upper",
+      "name": "轉個彎 · 3・上方",
+      "patchId": "lite-h-616291716-0-2-upper-patch",
+      "gain": 0.24,
+      "extensions": {
+        "codex.harmony": {
+          "role": "upper",
+          "regionId": "lite-h-616291716-0-2"
+        }
+      }
+    },
+    {
+      "id": "lite-h-616291716-0-2-bass",
+      "name": "轉個彎 · 3・底色",
+      "patchId": "lite-h-616291716-0-2-bass-patch",
+      "gain": 0.2,
+      "extensions": {
+        "codex.harmony": {
+          "role": "bass",
+          "regionId": "lite-h-616291716-0-2"
+        }
+      }
+    },
+    {
+      "id": "lite-h-616291716-0-3-upper",
+      "name": "轉個彎 · 4・上方",
+      "patchId": "lite-h-616291716-0-3-upper-patch",
+      "gain": 0.24,
+      "extensions": {
+        "codex.harmony": {
+          "role": "upper",
+          "regionId": "lite-h-616291716-0-3"
+        }
+      }
+    },
+    {
+      "id": "lite-h-616291716-0-3-bass",
+      "name": "轉個彎 · 4・底色",
+      "patchId": "lite-h-616291716-0-3-bass-patch",
+      "gain": 0.2,
+      "extensions": {
+        "codex.harmony": {
+          "role": "bass",
+          "regionId": "lite-h-616291716-0-3"
+        }
+      }
+    }
+  ],
+  "patches": [
+    {
+      "id": "lite-h-616291716-0-0-upper-patch",
+      "name": "絨面琴鍵",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.67
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.18
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.08
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.045
+          },
+          {
+            "ratio": 6,
+            "amplitude": 0.025
+          }
+        ],
+        "attackSec": 0.009,
+        "decaySec": 0.8,
+        "sustain": 0.13,
+        "releaseSec": 0.42,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "琴鍵的原創合成音色；清楚起音、泛音逐漸收回"
+        },
+        "codex.library": {
+          "version": 1,
+          "batch": 1,
+          "family": "琴鍵",
+          "style": "合成器樂",
+          "use": "音色",
+          "moods": [
+            "清楚"
+          ],
+          "range": [
+            48,
+            88
+          ],
+          "tempoRange": [
+            50,
+            150
+          ],
+          "expression": "linear velocity amplitude; fixed authored spectrum and ADSR; portable synthetic instrument",
+          "variantOf": null,
+          "license": "CC0-1.0",
+          "origin": "original synthesis design; no external recordings"
+        }
+      }
+    },
+    {
+      "id": "lite-h-616291716-0-0-bass-patch",
+      "name": "圓石低音",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.8
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.14
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.014,
+        "decaySec": 0.23,
+        "sustain": 0.62,
+        "releaseSec": 0.16,
+        "gain": 0.75
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "低音的原創合成音色；短促起音與清楚停頓"
+        },
+        "codex.library": {
+          "version": 1,
+          "batch": 1,
+          "family": "低音",
+          "style": "合成器樂",
+          "use": "低音線",
+          "moods": [
+            "清楚"
+          ],
+          "range": [
+            28,
+            55
+          ],
+          "tempoRange": [
+            50,
+            150
+          ],
+          "expression": "linear velocity amplitude; fixed authored spectrum and ADSR; portable synthetic instrument",
+          "variantOf": null,
+          "license": "CC0-1.0",
+          "origin": "original synthesis design; no external recordings"
+        }
+      }
+    },
+    {
+      "id": "lite-h-616291716-0-1-upper-patch",
+      "name": "絨面琴鍵",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.67
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.18
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.08
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.045
+          },
+          {
+            "ratio": 6,
+            "amplitude": 0.025
+          }
+        ],
+        "attackSec": 0.009,
+        "decaySec": 0.8,
+        "sustain": 0.13,
+        "releaseSec": 0.42,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "琴鍵的原創合成音色；清楚起音、泛音逐漸收回"
+        },
+        "codex.library": {
+          "version": 1,
+          "batch": 1,
+          "family": "琴鍵",
+          "style": "合成器樂",
+          "use": "音色",
+          "moods": [
+            "清楚"
+          ],
+          "range": [
+            48,
+            88
+          ],
+          "tempoRange": [
+            50,
+            150
+          ],
+          "expression": "linear velocity amplitude; fixed authored spectrum and ADSR; portable synthetic instrument",
+          "variantOf": null,
+          "license": "CC0-1.0",
+          "origin": "original synthesis design; no external recordings"
+        }
+      }
+    },
+    {
+      "id": "lite-h-616291716-0-1-bass-patch",
+      "name": "圓石低音",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.8
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.14
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.014,
+        "decaySec": 0.23,
+        "sustain": 0.62,
+        "releaseSec": 0.16,
+        "gain": 0.75
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "低音的原創合成音色；短促起音與清楚停頓"
+        },
+        "codex.library": {
+          "version": 1,
+          "batch": 1,
+          "family": "低音",
+          "style": "合成器樂",
+          "use": "低音線",
+          "moods": [
+            "清楚"
+          ],
+          "range": [
+            28,
+            55
+          ],
+          "tempoRange": [
+            50,
+            150
+          ],
+          "expression": "linear velocity amplitude; fixed authored spectrum and ADSR; portable synthetic instrument",
+          "variantOf": null,
+          "license": "CC0-1.0",
+          "origin": "original synthesis design; no external recordings"
+        }
+      }
+    },
+    {
+      "id": "lite-h-616291716-0-2-upper-patch",
+      "name": "絨面琴鍵",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.67
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.18
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.08
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.045
+          },
+          {
+            "ratio": 6,
+            "amplitude": 0.025
+          }
+        ],
+        "attackSec": 0.009,
+        "decaySec": 0.8,
+        "sustain": 0.13,
+        "releaseSec": 0.42,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "琴鍵的原創合成音色；清楚起音、泛音逐漸收回"
+        },
+        "codex.library": {
+          "version": 1,
+          "batch": 1,
+          "family": "琴鍵",
+          "style": "合成器樂",
+          "use": "音色",
+          "moods": [
+            "清楚"
+          ],
+          "range": [
+            48,
+            88
+          ],
+          "tempoRange": [
+            50,
+            150
+          ],
+          "expression": "linear velocity amplitude; fixed authored spectrum and ADSR; portable synthetic instrument",
+          "variantOf": null,
+          "license": "CC0-1.0",
+          "origin": "original synthesis design; no external recordings"
+        }
+      }
+    },
+    {
+      "id": "lite-h-616291716-0-2-bass-patch",
+      "name": "圓石低音",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.8
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.14
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.014,
+        "decaySec": 0.23,
+        "sustain": 0.62,
+        "releaseSec": 0.16,
+        "gain": 0.75
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "低音的原創合成音色；短促起音與清楚停頓"
+        },
+        "codex.library": {
+          "version": 1,
+          "batch": 1,
+          "family": "低音",
+          "style": "合成器樂",
+          "use": "低音線",
+          "moods": [
+            "清楚"
+          ],
+          "range": [
+            28,
+            55
+          ],
+          "tempoRange": [
+            50,
+            150
+          ],
+          "expression": "linear velocity amplitude; fixed authored spectrum and ADSR; portable synthetic instrument",
+          "variantOf": null,
+          "license": "CC0-1.0",
+          "origin": "original synthesis design; no external recordings"
+        }
+      }
+    },
+    {
+      "id": "lite-h-616291716-0-3-upper-patch",
+      "name": "絨面琴鍵",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.67
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.18
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.08
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.045
+          },
+          {
+            "ratio": 6,
+            "amplitude": 0.025
+          }
+        ],
+        "attackSec": 0.009,
+        "decaySec": 0.8,
+        "sustain": 0.13,
+        "releaseSec": 0.42,
+        "gain": 0.72
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "琴鍵的原創合成音色；清楚起音、泛音逐漸收回"
+        },
+        "codex.library": {
+          "version": 1,
+          "batch": 1,
+          "family": "琴鍵",
+          "style": "合成器樂",
+          "use": "音色",
+          "moods": [
+            "清楚"
+          ],
+          "range": [
+            48,
+            88
+          ],
+          "tempoRange": [
+            50,
+            150
+          ],
+          "expression": "linear velocity amplitude; fixed authored spectrum and ADSR; portable synthetic instrument",
+          "variantOf": null,
+          "license": "CC0-1.0",
+          "origin": "original synthesis design; no external recordings"
+        }
+      }
+    },
+    {
+      "id": "lite-h-616291716-0-3-bass-patch",
+      "name": "圓石低音",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.8
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.14
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.014,
+        "decaySec": 0.23,
+        "sustain": 0.62,
+        "releaseSec": 0.16,
+        "gain": 0.75
+      },
+      "extensions": {
+        "codex.paint": {
+          "description": "低音的原創合成音色；短促起音與清楚停頓"
+        },
+        "codex.library": {
+          "version": 1,
+          "batch": 1,
+          "family": "低音",
+          "style": "合成器樂",
+          "use": "低音線",
+          "moods": [
+            "清楚"
+          ],
+          "range": [
+            28,
+            55
+          ],
+          "tempoRange": [
+            50,
+            150
+          ],
+          "expression": "linear velocity amplitude; fixed authored spectrum and ADSR; portable synthetic instrument",
+          "variantOf": null,
+          "license": "CC0-1.0",
+          "origin": "original synthesis design; no external recordings"
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "lite-h-616291716-0-0-n0",
+      "startTick": 58,
+      "durationTicks": 672,
+      "pitch": 59,
+      "velocity": 0.3598162347643586,
+      "trackId": "lite-h-616291716-0-0-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-0-n1",
+      "startTick": 58,
+      "durationTicks": 672,
+      "pitch": 60,
+      "velocity": 0.3667063328768676,
+      "trackId": "lite-h-616291716-0-0-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-0-n2",
+      "startTick": 58,
+      "durationTicks": 672,
+      "pitch": 64,
+      "velocity": 0.3735964309893766,
+      "trackId": "lite-h-616291716-0-0-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-0-n3",
+      "startTick": 58,
+      "durationTicks": 672,
+      "pitch": 67,
+      "velocity": 0.38048652910188563,
+      "trackId": "lite-h-616291716-0-0-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-0-n4",
+      "startTick": 1498,
+      "durationTicks": 480,
+      "pitch": 59,
+      "velocity": 0.29631925215888355,
+      "trackId": "lite-h-616291716-0-0-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-0-n5",
+      "startTick": 1498,
+      "durationTicks": 480,
+      "pitch": 60,
+      "velocity": 0.3019934506044792,
+      "trackId": "lite-h-616291716-0-0-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-0-n6",
+      "startTick": 1498,
+      "durationTicks": 480,
+      "pitch": 64,
+      "velocity": 0.3076676490500748,
+      "trackId": "lite-h-616291716-0-0-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-0-n7",
+      "startTick": 1498,
+      "durationTicks": 480,
+      "pitch": 67,
+      "velocity": 0.31334184749567046,
+      "trackId": "lite-h-616291716-0-0-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-0-n8",
+      "startTick": 2938,
+      "durationTicks": 624,
+      "pitch": 59,
+      "velocity": 0.3809818956328503,
+      "trackId": "lite-h-616291716-0-0-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-0-n9",
+      "startTick": 2938,
+      "durationTicks": 624,
+      "pitch": 60,
+      "velocity": 0.3882772936343304,
+      "trackId": "lite-h-616291716-0-0-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-0-n10",
+      "startTick": 2938,
+      "durationTicks": 624,
+      "pitch": 64,
+      "velocity": 0.39557269163581055,
+      "trackId": "lite-h-616291716-0-0-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-0-n11",
+      "startTick": 2938,
+      "durationTicks": 624,
+      "pitch": 67,
+      "velocity": 0.40286808963729065,
+      "trackId": "lite-h-616291716-0-0-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-0-n12",
+      "startTick": 0,
+      "durationTicks": 3149,
+      "pitch": 48,
+      "velocity": 0.31748491302737525,
+      "trackId": "lite-h-616291716-0-0-bass"
+    },
+    {
+      "id": "lite-h-616291716-0-1-n0",
+      "startTick": 3898,
+      "durationTicks": 672,
+      "pitch": 57,
+      "velocity": 0.3722714121215864,
+      "trackId": "lite-h-616291716-0-1-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-1-n1",
+      "startTick": 3898,
+      "durationTicks": 672,
+      "pitch": 60,
+      "velocity": 0.37940001363029763,
+      "trackId": "lite-h-616291716-0-1-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-1-n2",
+      "startTick": 3898,
+      "durationTicks": 672,
+      "pitch": 64,
+      "velocity": 0.3865286151390089,
+      "trackId": "lite-h-616291716-0-1-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-1-n3",
+      "startTick": 3898,
+      "durationTicks": 672,
+      "pitch": 67,
+      "velocity": 0.3936572166477201,
+      "trackId": "lite-h-616291716-0-1-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-1-n4",
+      "startTick": 5338,
+      "durationTicks": 480,
+      "pitch": 57,
+      "velocity": 0.3065764570413064,
+      "trackId": "lite-h-616291716-0-1-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-1-n5",
+      "startTick": 5338,
+      "durationTicks": 480,
+      "pitch": 60,
+      "velocity": 0.3124470700484804,
+      "trackId": "lite-h-616291716-0-1-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-1-n6",
+      "startTick": 5338,
+      "durationTicks": 480,
+      "pitch": 64,
+      "velocity": 0.31831768305565433,
+      "trackId": "lite-h-616291716-0-1-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-1-n7",
+      "startTick": 5338,
+      "durationTicks": 480,
+      "pitch": 67,
+      "velocity": 0.3241882960628283,
+      "trackId": "lite-h-616291716-0-1-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-1-n8",
+      "startTick": 6778,
+      "durationTicks": 624,
+      "pitch": 57,
+      "velocity": 0.39416973048167975,
+      "trackId": "lite-h-616291716-0-1-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-1-n9",
+      "startTick": 6778,
+      "durationTicks": 624,
+      "pitch": 60,
+      "velocity": 0.40171766149090343,
+      "trackId": "lite-h-616291716-0-1-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-1-n10",
+      "startTick": 6778,
+      "durationTicks": 624,
+      "pitch": 64,
+      "velocity": 0.40926559250012706,
+      "trackId": "lite-h-616291716-0-1-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-1-n11",
+      "startTick": 6778,
+      "durationTicks": 624,
+      "pitch": 67,
+      "velocity": 0.41681352350935075,
+      "trackId": "lite-h-616291716-0-1-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-1-n12",
+      "startTick": 3840,
+      "durationTicks": 3149,
+      "pitch": 45,
+      "velocity": 0.3284747754013998,
+      "trackId": "lite-h-616291716-0-1-bass"
+    },
+    {
+      "id": "lite-h-616291716-0-2-n0",
+      "startTick": 7738,
+      "durationTicks": 672,
+      "pitch": 60,
+      "velocity": 0.3847265894788142,
+      "trackId": "lite-h-616291716-0-2-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-2-n1",
+      "startTick": 7738,
+      "durationTicks": 672,
+      "pitch": 62,
+      "velocity": 0.3920936943837277,
+      "trackId": "lite-h-616291716-0-2-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-2-n2",
+      "startTick": 7738,
+      "durationTicks": 672,
+      "pitch": 65,
+      "velocity": 0.39946079928864114,
+      "trackId": "lite-h-616291716-0-2-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-2-n3",
+      "startTick": 7738,
+      "durationTicks": 672,
+      "pitch": 69,
+      "velocity": 0.40682790419355463,
+      "trackId": "lite-h-616291716-0-2-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-2-n4",
+      "startTick": 9178,
+      "durationTicks": 480,
+      "pitch": 60,
+      "velocity": 0.3168336619237293,
+      "trackId": "lite-h-616291716-0-2-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-2-n5",
+      "startTick": 9178,
+      "durationTicks": 480,
+      "pitch": 62,
+      "velocity": 0.3229006894924816,
+      "trackId": "lite-h-616291716-0-2-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-2-n6",
+      "startTick": 9178,
+      "durationTicks": 480,
+      "pitch": 65,
+      "velocity": 0.32896771706123384,
+      "trackId": "lite-h-616291716-0-2-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-2-n7",
+      "startTick": 9178,
+      "durationTicks": 480,
+      "pitch": 69,
+      "velocity": 0.3350347446299861,
+      "trackId": "lite-h-616291716-0-2-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-2-n8",
+      "startTick": 10618,
+      "durationTicks": 624,
+      "pitch": 60,
+      "velocity": 0.40735756533050915,
+      "trackId": "lite-h-616291716-0-2-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-2-n9",
+      "startTick": 10618,
+      "durationTicks": 624,
+      "pitch": 62,
+      "velocity": 0.41515802934747636,
+      "trackId": "lite-h-616291716-0-2-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-2-n10",
+      "startTick": 10618,
+      "durationTicks": 624,
+      "pitch": 65,
+      "velocity": 0.4229584933644436,
+      "trackId": "lite-h-616291716-0-2-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-2-n11",
+      "startTick": 10618,
+      "durationTicks": 624,
+      "pitch": 69,
+      "velocity": 0.4307589573814108,
+      "trackId": "lite-h-616291716-0-2-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-2-n12",
+      "startTick": 7680,
+      "durationTicks": 3149,
+      "pitch": 50,
+      "velocity": 0.3394646377754243,
+      "trackId": "lite-h-616291716-0-2-bass"
+    },
+    {
+      "id": "lite-h-616291716-0-3-n0",
+      "startTick": 11578,
+      "durationTicks": 672,
+      "pitch": 59,
+      "velocity": 0.3598162347643586,
+      "trackId": "lite-h-616291716-0-3-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-3-n1",
+      "startTick": 11578,
+      "durationTicks": 672,
+      "pitch": 62,
+      "velocity": 0.3667063328768676,
+      "trackId": "lite-h-616291716-0-3-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-3-n2",
+      "startTick": 11578,
+      "durationTicks": 672,
+      "pitch": 65,
+      "velocity": 0.3735964309893766,
+      "trackId": "lite-h-616291716-0-3-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-3-n3",
+      "startTick": 11578,
+      "durationTicks": 672,
+      "pitch": 67,
+      "velocity": 0.38048652910188563,
+      "trackId": "lite-h-616291716-0-3-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-3-n4",
+      "startTick": 13018,
+      "durationTicks": 480,
+      "pitch": 59,
+      "velocity": 0.29631925215888355,
+      "trackId": "lite-h-616291716-0-3-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-3-n5",
+      "startTick": 13018,
+      "durationTicks": 480,
+      "pitch": 62,
+      "velocity": 0.3019934506044792,
+      "trackId": "lite-h-616291716-0-3-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-3-n6",
+      "startTick": 13018,
+      "durationTicks": 480,
+      "pitch": 65,
+      "velocity": 0.3076676490500748,
+      "trackId": "lite-h-616291716-0-3-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-3-n7",
+      "startTick": 13018,
+      "durationTicks": 480,
+      "pitch": 67,
+      "velocity": 0.31334184749567046,
+      "trackId": "lite-h-616291716-0-3-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-3-n8",
+      "startTick": 14458,
+      "durationTicks": 624,
+      "pitch": 59,
+      "velocity": 0.3809818956328503,
+      "trackId": "lite-h-616291716-0-3-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-3-n9",
+      "startTick": 14458,
+      "durationTicks": 624,
+      "pitch": 62,
+      "velocity": 0.3882772936343304,
+      "trackId": "lite-h-616291716-0-3-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-3-n10",
+      "startTick": 14458,
+      "durationTicks": 624,
+      "pitch": 65,
+      "velocity": 0.39557269163581055,
+      "trackId": "lite-h-616291716-0-3-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-3-n11",
+      "startTick": 14458,
+      "durationTicks": 624,
+      "pitch": 67,
+      "velocity": 0.40286808963729065,
+      "trackId": "lite-h-616291716-0-3-upper"
+    },
+    {
+      "id": "lite-h-616291716-0-3-n12",
+      "startTick": 11520,
+      "durationTicks": 3149,
+      "pitch": 43,
+      "velocity": 0.31748491302737525,
+      "trackId": "lite-h-616291716-0-3-bass"
+    }
+  ],
+  "assistance": {
+    "mode": "zero-gravity",
+    "pitchSnap": "off",
+    "timeSnapTicks": 0,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "extensions": {
+    "codex.harmonyContext": {
+      "version": 1,
+      "owner": "codex",
+      "trackIds": [
+        "lite-h-616291716-0-0-upper",
+        "lite-h-616291716-0-0-bass",
+        "lite-h-616291716-0-1-upper",
+        "lite-h-616291716-0-1-bass",
+        "lite-h-616291716-0-2-upper",
+        "lite-h-616291716-0-2-bass",
+        "lite-h-616291716-0-3-upper",
+        "lite-h-616291716-0-3-bass"
+      ],
+      "digest": "cced0a83",
+      "regions": [
+        {
+          "startTick": 0,
+          "endTick": 3840,
+          "label": "轉個彎 · 1",
+          "color": "#c9b590",
+          "source": "local-02",
+          "confidence": "known",
+          "corePitchClasses": [
+            11,
+            0,
+            4,
+            7
+          ],
+          "bassPitchClass": 0,
+          "sourceTrackIds": [
+            "lite-h-616291716-0-0-upper",
+            "lite-h-616291716-0-0-bass"
+          ]
+        },
+        {
+          "startTick": 3840,
+          "endTick": 7680,
+          "label": "轉個彎 · 2",
+          "color": "#c9b590",
+          "source": "local-02",
+          "confidence": "known",
+          "corePitchClasses": [
+            9,
+            0,
+            4,
+            7
+          ],
+          "bassPitchClass": 9,
+          "sourceTrackIds": [
+            "lite-h-616291716-0-1-upper",
+            "lite-h-616291716-0-1-bass"
+          ]
+        },
+        {
+          "startTick": 7680,
+          "endTick": 11520,
+          "label": "轉個彎 · 3",
+          "color": "#c9b590",
+          "source": "local-02",
+          "confidence": "known",
+          "corePitchClasses": [
+            0,
+            2,
+            5,
+            9
+          ],
+          "bassPitchClass": 2,
+          "sourceTrackIds": [
+            "lite-h-616291716-0-2-upper",
+            "lite-h-616291716-0-2-bass"
+          ]
+        },
+        {
+          "startTick": 11520,
+          "endTick": 15360,
+          "label": "轉個彎 · 4",
+          "color": "#c9b590",
+          "source": "local-02",
+          "confidence": "known",
+          "corePitchClasses": [
+            11,
+            2,
+            5,
+            7
+          ],
+          "bassPitchClass": 7,
+          "sourceTrackIds": [
+            "lite-h-616291716-0-3-upper",
+            "lite-h-616291716-0-3-bass"
+          ]
+        }
+      ]
+    },
+    "codex.liteGenre": {
+      "id": "jazz",
+      "version": 1
+    }
+  }
+}

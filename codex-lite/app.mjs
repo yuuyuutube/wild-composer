@@ -1,3 +1,4 @@
+import {GENRES,genreById} from './genres.mjs';
 import {waveFrame} from './water.mjs';
 import {playbackTime} from './playback-time.mjs';
 import * as State from './state.mjs';
@@ -18,7 +19,8 @@ function withIcon(btn,icon){const span=el('span');span.innerHTML=icons[icon];btn
 function notify(text){const n=document.querySelector('#notice');clearTimeout(noticeTimer);n.textContent=text;n.hidden=false;noticeTimer=setTimeout(()=>n.hidden=true,4500);}
 async function run(fn){try{await fn();}catch(e){if(e.name!=='AbortError')notify(e.message||'這一步沒有完成，請再試一次。');}}
 function modal(title,content){stop();document.querySelector('#dialog-title').textContent=title;body.replaceChildren();content(body);if(!dialog.open)dialog.showModal();}
-document.querySelector('#close').onclick=()=>dialog.close();
+document.querySelector('#close').onclick=()=>{stop();dialog.close();};
+dialog.addEventListener('close',()=>{if(playingId?.startsWith('genre-'))stop();});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 async function persist(){
   if(!p)return;
@@ -31,9 +33,29 @@ function hash(value){history.pushState(null,'',value);}
 function stop(){audio.stop();playingId=null;updateAudio('已停止');}
 function stepRoute(){return '#step/'+(p.step+1);}
 async function commit(next){State.validate(next,schema);p=next;await persist();}
-async function start(instant=false){
+const genreDemos=new Map();
+function chooseGenre(instant=false){
+  modal('想從哪一種音樂開始？',host=>{
+    host.append(el('p','先聽一聽。選好後，後面的每一步都會維持這個曲風。'));
+    const cards=el('div','','genre-cards');
+    for(const g of GENRES){
+      const card=el('article','','genre-card'),art=el('div');art.innerHTML=scene({seed:GENRES.indexOf(g)+81,shape:g.shape,color:g.color});
+      card.append(art.firstChild,el('h3',g.name),el('p',g.hint));
+      card.append(withIcon(button('試聽',async()=>{
+        await audio.unlock();if(!genreDemos.has(g.id))genreDemos.set(g.id,State.quick(713,g.id));
+        const demo=song(genreDemos.get(g.id));playingId='genre-'+g.id;playingName=g.name;
+        const status=host.querySelector('.genre-status');status.textContent='正在準備 '+g.name+'…';
+        await audio.play(playable(demo,true),{from:4*3840,to:8*3840,loop:false});status.textContent='正在試聽 '+g.name;
+      },'secondary'),'play'),button('就選這個',()=>{dialog.close();return start(instant,g.id);},'primary'));
+      card.querySelector('.secondary').setAttribute('aria-label','試聽 '+g.name);card.querySelector('.primary').setAttribute('aria-label','選擇 '+g.name);cards.append(card);
+    }
+    host.append(cards);const status=el('p','三種皆為原創器樂。','genre-status');status.setAttribute('role','status');host.append(status);
+  });
+}
+async function start(instant=false,genre=null){
+  if(!genre){chooseGenre(instant);return;}
   if(busy)return;busy=true;stop();
-  try{await persist();p=instant?State.quick(Math.floor(Math.random()*4294967296)):State.prepare(State.create());await persist();focused=null;hash(stepRoute());draw();if(instant)notify('已替你走完七步。先聽，再換掉不喜歡的地方。');}
+  try{await persist();p=instant?State.quick(Math.floor(Math.random()*4294967296),genre):State.prepare(State.create(undefined,genre));await persist();focused=null;hash(stepRoute());draw();if(instant)notify('已替你走完七步。先聽，再換掉不喜歡的地方。');}
   finally{busy=false;}
 }
 async function navigate(step){stop();await commit(State.back(p,step));focused=p.choices[step]?.id??null;mode='excerpt';hash(stepRoute());draw();}
@@ -46,6 +68,7 @@ async function adopt(c=focusedCard()){
 }
 async function roll(){stop();await commit(State.reroll(p));focused=p.choices[p.step]?.id??null;draw();}
 function updateAudio(state=''){
+  const genreStatus=document.querySelector('.genre-status');if(genreStatus&&playingId?.startsWith('genre-'))genreStatus.textContent=state==='播放結束'?'試聽結束，選擇喜歡的曲風就能開始。':state==='播放中'?'正在試聽 '+playingName:state==='正在準備聲音…'?'正在準備 '+playingName+'…':genreStatus.textContent;
   if(state==='播放結束'&&playingId==='full')finishedTick=audio.end;
   else if(state==='已停止'||state==='正在準備聲音…'||state==='播放中')finishedTick=0;
   updatePlaybackTime();
@@ -80,7 +103,7 @@ async function listenFull(from=0,to=null){
 function notesFor(c){if(c.data.asset)return c.data.asset.notes;if(c.data.rhythm)return c.data.rhythm.hits.map(h=>({startTick:h.tick,durationTicks:120,pitch:60+h.velocity*12}));return C.renderPlan(c.data.project).notes.filter(n=>c.data.project.tracks.find(t=>t.id===n.note.trackId)?.role==='melody').map(n=>n.note);}
 function stepper(){
   const nav=el('nav','','steps');nav.setAttribute('aria-label','創作進度');const count=p.choices.filter(Boolean).length;
-  STEPS.forEach((s,i)=>{if(i)nav.append(el('span','','step-line'));const b=button('',()=>navigate(i),'step'+(i<count?' done':''));b.append(el('i'),el('span',s.name));b.setAttribute('aria-label','第'+(i+1)+'步：'+s.name);b.disabled=i>count;if(i===p.step)b.setAttribute('aria-current','step');nav.append(b);});return nav;
+  STEPS.forEach((s,i)=>{if(i)nav.append(el('span','','step-line'));const b=button('',()=>navigate(i),'step'+(i<count?' done':''));b.append(el('i'),el('span',s.name));b.setAttribute('aria-label','第'+(i+1)+'步：'+s.name);b.disabled=i>count;if(i===p.step)b.setAttribute('aria-current','step');nav.append(b);});if(p.genre){nav.setAttribute('aria-description',genreById(p.genre).name);const badge=el('span',genreById(p.genre).name,'genre-badge');nav.append(badge);}return nav;
 }
 function welcome(){
   const main=el('section','','welcome'),copy=el('div','','welcome-copy');
