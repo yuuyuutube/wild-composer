@@ -1,4 +1,4 @@
-import {clone,uid} from '../domain.mjs?v=1.1.1-a710e72bb480';
+import {clone,uid} from '../domain.mjs?v=1.2.0-30304371e095';
 export const BAR=3840,ROLES=['kick','snare','closed-hat','open-hat','clap','rim','low-tom','high-tom','crash','ride','shaker','tambourine','cowbell','woodblock','hand-drum','fx'];
 export const NAMES=['低鼓','軍鼓','短鈸','開鈸','手掌','鼓框','低通鼓','高通鼓','碎鈸','叮叮鈸','沙鈴','鈴鼓','牛鈴','木塊','手鼓','星塵'];
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v),finite=(v,a,b)=>Number.isFinite(v)&&v>=a&&v<=b,nonempty=v=>typeof v==='string'&&v.trim().length>0;

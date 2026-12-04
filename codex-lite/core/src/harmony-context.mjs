@@ -1,6 +1,6 @@
-import {readContext,CONTEXT_KEY} from './harmony-bridge.mjs?v=1.1.1-a710e72bb480';
-import {clone,uid,blank,presets,snapPitch,compileStroke,clamp,sliceNote,curveAt} from './domain.mjs?v=1.1.1-a710e72bb480';
-import {regionFromSwatch,compose,newProject} from '../02-chord-palette/harmony.mjs?v=1.1.1-a710e72bb480';
+import {readContext,CONTEXT_KEY} from './harmony-bridge.mjs?v=1.2.0-30304371e095';
+import {clone,uid,blank,presets,snapPitch,compileStroke,clamp,sliceNote,curveAt} from './domain.mjs?v=1.2.0-30304371e095';
+import {regionFromSwatch,compose,newProject} from '../02-chord-palette/harmony.mjs?v=1.2.0-30304371e095';
 export const KEY='codex.harmonyGuide';
 const pc=p=>((Math.round(p)%12)+12)%12;
 export const backdropCards=[['pop-loop','開窗',[[48,0],[55,0],[57,1],[53,0]]],['nostalgic','舊照片',[[48,0],[57,1],[53,0],[55,0]]],['minor-start','獨行',[[57,1],[53,0],[48,0],[55,0]]],['canon-variant','小小旅程',[[48,0],[55,0],[57,1],[52,1],[53,0],[48,0],[50,1],[55,0]]],['royal','青春的陰影',[[53,2],[55,3],[52,4],[57,4]]],['city-night','深夜散步',[[53,2],[52,3],[57,4],[48,3]]],['return-home','回家的路',[[50,4],[55,3],[48,2],[48,2]]]];

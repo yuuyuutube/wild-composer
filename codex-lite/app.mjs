@@ -1,11 +1,11 @@
-import {GENRES,genreById} from './genres.mjs?v=1.1.1-a710e72bb480';
-import {waveFrame} from './water.mjs?v=1.1.1-a710e72bb480';
-import {playbackTime} from './playback-time.mjs?v=1.1.1-a710e72bb480';
-import * as State from './state.mjs?v=1.1.1-a710e72bb480';
-import {STEPS,preview,song,selection,C} from './composer.mjs?v=1.1.1-a710e72bb480';
-import {player,playable,render as renderAudio,wavBytes} from './sound.mjs?v=1.1.1-a710e72bb480';
-import {scene,icons,poster} from './art.mjs?v=1.1.1-a710e72bb480';
-import * as Store from './storage.mjs?v=1.1.1-a710e72bb480';
+import {GENRES,genreById} from './genres.mjs?v=1.2.0-30304371e095';
+import {waveFrame} from './water.mjs?v=1.2.0-30304371e095';
+import {playbackTime} from './playback-time.mjs?v=1.2.0-30304371e095';
+import * as State from './state.mjs?v=1.2.0-30304371e095';
+import {STEPS,preview,song,selection,C} from './composer.mjs?v=1.2.0-30304371e095';
+import {player,playable,render as renderAudio,wavBytes} from './sound.mjs?v=1.2.0-30304371e095';
+import {scene,icons,poster} from './art.mjs?v=1.2.0-30304371e095';
+import * as Store from './storage.mjs?v=1.2.0-30304371e095';
 
 const app=document.querySelector('#app'), saved=document.querySelector('#saved');
 const dialog=document.querySelector('#dialog'), body=document.querySelector('#dialog-body');

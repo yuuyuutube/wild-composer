@@ -1,9 +1,9 @@
-import {newSwatches} from '../src/library/harmonies.mjs?v=1.1.1-a710e72bb480';
-import {performancePrograms,performProgram} from '../src/library/sound.mjs?v=1.1.1-a710e72bb480';
-import {validateBlueprintState} from './blueprint-validation.mjs?v=1.1.1-a710e72bb480';
-import {writeContext,CONTEXT_KEY} from '../src/harmony-bridge.mjs?v=1.1.1-a710e72bb480';
-import {blank,clone,uid,clamp,random,curveAt,allPresets as presets,sliceNote} from '../src/domain.mjs?v=1.1.1-a710e72bb480';
-import {validateAsset} from '../src/validation.mjs?v=1.1.1-a710e72bb480';
+import {newSwatches} from '../src/library/harmonies.mjs?v=1.2.0-30304371e095';
+import {performancePrograms,performProgram} from '../src/library/sound.mjs?v=1.2.0-30304371e095';
+import {validateBlueprintState} from './blueprint-validation.mjs?v=1.2.0-30304371e095';
+import {writeContext,CONTEXT_KEY} from '../src/harmony-bridge.mjs?v=1.2.0-30304371e095';
+import {blank,clone,uid,clamp,random,curveAt,allPresets as presets,sliceNote} from '../src/domain.mjs?v=1.2.0-30304371e095';
+import {validateAsset} from '../src/validation.mjs?v=1.2.0-30304371e095';
 
 export const groups=['精選','光與空氣','溫柔與記憶','夢境與曖昧','張力與異色','安定與留白','私人收藏'];
 const recipes=[

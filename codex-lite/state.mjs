@@ -1,11 +1,11 @@
-import {sameLead} from './lead-tone.mjs?v=1.1.1-a710e72bb480';
-import {genreById,generationFor} from './genres.mjs?v=1.1.1-a710e72bb480';
-import {fitMelody,repairArrangement,FIT_VERSION,sameNotes} from './harmony-fit.mjs?v=1.1.1-a710e72bb480';
-import {clone,uid,random} from './core/src/domain.mjs?v=1.1.1-a710e72bb480';
-import {validateAsset} from './core/src/validation.mjs?v=1.1.1-a710e72bb480';
-import {validateRhythm} from './core/src/rhythm/contract.mjs?v=1.1.1-a710e72bb480';
-import {validateProject as validateHarmony} from './core/02-chord-palette/harmony.mjs?v=1.1.1-a710e72bb480';
-import {generate,musicalKey,C} from './composer.mjs?v=1.1.1-a710e72bb480';
+import {sameLead} from './lead-tone.mjs?v=1.2.0-30304371e095';
+import {genreById,generationFor} from './genres.mjs?v=1.2.0-30304371e095';
+import {fitMelody,repairArrangement,FIT_VERSION,sameNotes} from './harmony-fit.mjs?v=1.2.0-30304371e095';
+import {clone,uid,random} from './core/src/domain.mjs?v=1.2.0-30304371e095';
+import {validateAsset} from './core/src/validation.mjs?v=1.2.0-30304371e095';
+import {validateRhythm} from './core/src/rhythm/contract.mjs?v=1.2.0-30304371e095';
+import {validateProject as validateHarmony} from './core/02-chord-palette/harmony.mjs?v=1.2.0-30304371e095';
+import {generate,musicalKey,C} from './composer.mjs?v=1.2.0-30304371e095';
 export const FORMAT='wild-composer-codex-lite';
 export function create(seed=Math.floor(Math.random()*4294967296),genre=null) {
   if(genre!==null&&!genreById(genre))throw Error('找不到這種曲風');
