@@ -1,7 +1,7 @@
-import {clone} from '../src/domain.mjs?v=1.0.4-f975533780c4';
-import {grooves} from '../src/groove.mjs?v=1.0.4-f975533780c4';
-import {validateAsset} from '../src/validation.mjs?v=1.0.4-f975533780c4';
-import {newProject,swatches,regionFromSwatch,candidates,materialize,replaceRegions,validateProject} from './harmony.mjs?v=1.0.4-f975533780c4';
+import {clone} from '../src/domain.mjs?v=1.1.0-0617b6332b65';
+import {grooves} from '../src/groove.mjs?v=1.1.0-0617b6332b65';
+import {validateAsset} from '../src/validation.mjs?v=1.1.0-0617b6332b65';
+import {newProject,swatches,regionFromSwatch,candidates,materialize,replaceRegions,validateProject} from './harmony.mjs?v=1.1.0-0617b6332b65';
 
 export const GUIDE_KEY='_guided-session';
 export const stepNames=['選起點','找聲音','接成一段','讓它流動','試試節奏','留下作品'];

@@ -1,4 +1,4 @@
-import {optionArt,optionDescription,illustratedIds,segmentedIds} from './option-art.mjs?v=1.0.4-f975533780c4';
+import {optionArt,optionDescription,illustratedIds,segmentedIds} from './option-art.mjs?v=1.1.0-0617b6332b65';
 // Native selects remain hidden data adapters; the entire visible picker is authored HTML/SVG.
 export function installChoiceControls({preview,stopPreview}={}){
  const controls=new Map();let serial=0,opened=null,previewActive=false;

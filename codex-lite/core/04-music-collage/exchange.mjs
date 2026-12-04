@@ -1,6 +1,6 @@
-import {clone,uid} from '../src/domain.mjs?v=1.0.4-f975533780c4';
-import {validateAsset} from '../src/validation.mjs?v=1.0.4-f975533780c4';
-import {sections,flatten,revision,makeBlock,addBlock,inferRoles} from './model.mjs?v=1.0.4-f975533780c4';
+import {clone,uid} from '../src/domain.mjs?v=1.1.0-0617b6332b65';
+import {validateAsset} from '../src/validation.mjs?v=1.1.0-0617b6332b65';
+import {sections,flatten,revision,makeBlock,addBlock,inferRoles} from './model.mjs?v=1.1.0-0617b6332b65';
 export const RETURN_KEY='codex.collageReturn';
 export function prepareHandoff(p,sectionId,tool){const s=sections(p).find(s=>s.id===sectionId);if(!s)throw Error('先選一段要帶出去的音樂');const chosen=tool==='melody'?p.tracks.filter(t=>['harmony','bass','unknown'].includes(t.role)).map(t=>t.id):null;const a=flatten(p,{start:s.startTick,end:s.endTick,trackIds:chosen});a.title=(p.title+'・'+s.title).slice(0,200);if(tool==='melody')a.assistance={mode:'greenhouse',pitchSnap:'scale',timeSnapTicks:240,rootPitchClass:0,scaleIntervals:[0,2,4,5,7,9,11]};a.extensions[RETURN_KEY]={version:1,ticket:uid('return'),projectId:p.id,sectionId,sourceRevision:revision(p),lengthTicks:s.lengthTicks,tempoBpm:p.tempoBpm,tool,baselineTrackIds:a.tracks.map(t=>t.id),baselineNoteIds:a.notes.map(n=>n.id)};return a;}
 export function returnInfo(a){const direct=a.extensions?.[RETURN_KEY],nested=a.extensions?.['codex.harmonyGuide']?.source?.extensions?.[RETURN_KEY];const m=direct??nested;if(m?.version!==1||typeof m.ticket!=='string'||!Array.isArray(m.baselineTrackIds)||!Array.isArray(m.baselineNoteIds))return null;return clone(m);}

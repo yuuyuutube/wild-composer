@@ -1,4 +1,4 @@
-import {clamp} from './domain.mjs?v=1.0.4-f975533780c4';
+import {clamp} from './domain.mjs?v=1.1.0-0617b6332b65';
 const vlq=n=>{let bytes=[n&127];while(n>>=7)bytes.unshift((n&127)|128);return bytes;};
 const str=s=>[...s].flatMap(c=>c.charCodeAt(0));
 const uint32=n=>[n>>>24&255,n>>>16&255,n>>>8&255,n&255];

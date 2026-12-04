@@ -1,16 +1,18 @@
-import {fitMelody,repairArrangement,FIT_VERSION,sameNotes} from './harmony-fit.mjs?v=1.0.4-f975533780c4';
-import {clone,uid,random} from './core/src/domain.mjs?v=1.0.4-f975533780c4';
-import {validateAsset} from './core/src/validation.mjs?v=1.0.4-f975533780c4';
-import {validateRhythm} from './core/src/rhythm/contract.mjs?v=1.0.4-f975533780c4';
-import {validateProject as validateHarmony} from './core/02-chord-palette/harmony.mjs?v=1.0.4-f975533780c4';
-import {generate,musicalKey,C} from './composer.mjs?v=1.0.4-f975533780c4';
+import {genreById,generationFor} from './genres.mjs?v=1.1.0-0617b6332b65';
+import {fitMelody,repairArrangement,FIT_VERSION,sameNotes} from './harmony-fit.mjs?v=1.1.0-0617b6332b65';
+import {clone,uid,random} from './core/src/domain.mjs?v=1.1.0-0617b6332b65';
+import {validateAsset} from './core/src/validation.mjs?v=1.1.0-0617b6332b65';
+import {validateRhythm} from './core/src/rhythm/contract.mjs?v=1.1.0-0617b6332b65';
+import {validateProject as validateHarmony} from './core/02-chord-palette/harmony.mjs?v=1.1.0-0617b6332b65';
+import {generate,musicalKey,C} from './composer.mjs?v=1.1.0-0617b6332b65';
 export const FORMAT='wild-composer-codex-lite';
-export function create(seed=Math.floor(Math.random()*4294967296)) {
-  return {format:FORMAT,version:1,id:uid('lite'),title:'還沒命名的海',seed:seed>>>0,step:0,choices:Array(6).fill(null),rounds:Array(6).fill(0),pins:Array.from({length:6},()=>[]),batch:[],batchStep:0,createdAt:Date.now(),updatedAt:Date.now(),finished:false};
+export function create(seed=Math.floor(Math.random()*4294967296),genre=null) {
+  if(genre!==null&&!genreById(genre))throw Error('找不到這種曲風');
+  return {format:FORMAT,version:1,id:uid('lite'),title:'還沒命名的海',...(genre?{genre}:{}),seed:seed>>>0,step:0,choices:Array(6).fill(null),rounds:Array(6).fill(0),pins:Array.from({length:6},()=>[]),batch:[],batchStep:0,createdAt:Date.now(),updatedAt:Date.now(),finished:false};
 }
 export function prepare(p) {
   const out=clone(p);
-  if(out.step<6&&(out.batchStep!==out.step||!out.batch.length||out.batch.some(c=>c.generationVersion!==FIT_VERSION))){out.batch=generate(out);out.batchStep=out.step;}
+  if(out.step<6&&(out.batchStep!==out.step||!out.batch.length||out.batch.some(c=>c.generationVersion!==generationFor(out)))){out.batch=generate(out);out.batchStep=out.step;}
   return out;
 }
 export function adopt(p,c) {
@@ -37,8 +39,8 @@ export function back(p,step=Math.max(0,p.step-1)) {
   if(!Number.isInteger(step)||step<0||step>limit)throw Error('先完成前面的一小步');
   const out=clone(p);out.step=step;out.batch=[];return prepare(out);
 }
-export function quick(seed) {
-  let p=create(seed);const rng=random(seed^0x58d893a1);
+export function quick(seed,genre=null) {
+  let p=create(seed,genre);const rng=random(seed^0x58d893a1);
   for(let i=0;i<6;i++){p=prepare(p);p=adopt(p,p.batch[Math.floor(rng()*p.batch.length)]);}
   p.finished=true;return p;
 }
@@ -47,6 +49,8 @@ const text=(x,n)=>typeof x==='string'&&x.length<=n;
 export function validate(p,schema) {
   if(!object(p)||p.format!==FORMAT||p.version!==1||!text(p.id,160)||!p.id||!text(p.title,120)||!Number.isInteger(p.seed)||p.seed<0||p.seed>4294967295||!Number.isInteger(p.step)||p.step<0||p.step>6||typeof p.finished!=='boolean'||!Number.isFinite(p.createdAt)||!Number.isFinite(p.updatedAt))throw Error('這不是可用的 Lite 作品備份');
   if(!Array.isArray(p.choices)||p.choices.length!==6||!Array.isArray(p.rounds)||p.rounds.length!==6||p.rounds.some(n=>!Number.isInteger(n)||n<0||n>1000000)||!Array.isArray(p.pins)||p.pins.length!==6||p.pins.some(xs=>!Array.isArray(xs)||xs.length>2)||!Array.isArray(p.batch)||p.batch.length>3||!Number.isInteger(p.batchStep)||p.batchStep<0||p.batchStep>6)throw Error('作品進度或候選資料無效');
+  if(p.genre!==undefined&&!genreById(p.genre))throw Error('作品曲風無效');
+  if(p.genre&&[...p.choices.filter(Boolean),...p.pins.flat(),...p.batch].some(c=>c.genreId!==p.genre))throw Error('素材曲風與作品不同');
   let gap=false;for(let i=0;i<6;i++){if(!p.choices[i])gap=true;else {if(gap)throw Error('作品有缺少的步驟');checkChoice(p.choices[i],i,schema);}for(const c of p.pins[i])checkChoice(c,i,schema);}
   const count=p.choices.filter(Boolean).length;if(p.step>count||p.finished&&count!==6||p.batch.length&&p.batchStep!==p.step)throw Error('作品進度不一致');
   for(const c of p.batch)checkChoice(c,p.batchStep,schema);

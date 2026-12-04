@@ -1,9 +1,9 @@
-import {clone,uid} from '../src/domain.mjs?v=1.0.4-f975533780c4';
-import {allGrooves as grooves} from '../src/groove.mjs?v=1.0.4-f975533780c4';
-import {compose,newProject,fingerprint,validateProject} from './harmony.mjs?v=1.0.4-f975533780c4';
-import {allLibrary as library,templateProject,musicalSignature} from './blueprints.mjs?v=1.0.4-f975533780c4';
-import {allAlchemyTools as alchemyTools,alchemyCandidates,drawRecipes,placeTemplate,adopt,state,snapshot,allWorlds as worlds,worldCandidate,surpriseNames,surprise,breed,fuse,makeSection,journey,validateCollection,partialCandidate,resizeSection} from './blueprint-model.mjs?v=1.0.4-f975533780c4';
-import {sendAsset} from '../src/exchange.mjs?v=1.0.4-f975533780c4';
+import {clone,uid} from '../src/domain.mjs?v=1.1.0-0617b6332b65';
+import {allGrooves as grooves} from '../src/groove.mjs?v=1.1.0-0617b6332b65';
+import {compose,newProject,fingerprint,validateProject} from './harmony.mjs?v=1.1.0-0617b6332b65';
+import {allLibrary as library,templateProject,musicalSignature} from './blueprints.mjs?v=1.1.0-0617b6332b65';
+import {allAlchemyTools as alchemyTools,alchemyCandidates,drawRecipes,placeTemplate,adopt,state,snapshot,allWorlds as worlds,worldCandidate,surpriseNames,surprise,breed,fuse,makeSection,journey,validateCollection,partialCandidate,resizeSection} from './blueprint-model.mjs?v=1.1.0-0617b6332b65';
+import {sendAsset} from '../src/exchange.mjs?v=1.1.0-0617b6332b65';
 export const COLLECTION_KEY='_blueprint-library',WIZARD_KEY='_blueprint-wizard';
 export async function installBlueprint(api){
  const {get,commit,range,select,preview,stop,download,dialog,schema,toast,readCollection,writeCollection,readWizard,writeWizard,saveOld,openExport}=api;
