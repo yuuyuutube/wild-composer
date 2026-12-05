@@ -1,0 +1,576 @@
+:root {
+  color-scheme: light;
+  --sand: #f1e6d2;
+  --foam: #fbf3e3;
+  --ink: #1f2b2c;
+  --sea: #1d5a62;
+  --sand-mid: #eadcc4;
+  --teal: #4b9790;
+  --coral: #e5533d;
+  --sun: #f0b43c;
+  --line: #1d5a6230;
+  --muted: #506769;
+  --accent: #b73b2d;
+  --card: var(--foam);
+  --paper: var(--foam);
+  --sage: var(--sand-mid);
+  --radius: 12px;
+  --studio-font: "Avenir Next", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  --card-shadow: 0 5px 0 #1d5a620d;
+  --coastal-art:
+    radial-gradient(circle at 83% 31%, #f0b43c80 0 23px, transparent 24px),
+    radial-gradient(ellipse 53% 65% at 91% 121%, #1d5a62 99%, transparent 100%),
+    radial-gradient(ellipse 58% 63% at 100% 109%, #b49a73 99%, transparent 100%),
+    radial-gradient(ellipse 56% 67% at 92% 100%, var(--sand-mid) 99%, transparent 100%);
+}
+
+body.coastal-studio,
+body.listening-room {
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--studio-font);
+  accent-color: var(--sea);
+}
+
+::selection { background: var(--sand-mid); color: var(--ink); }
+
+.coastal-studio > header {
+  background: transparent;
+  border-color: var(--line);
+}
+
+.coastal-studio :is(h1, h2, h3),
+.listening-room :is(h1, h2, h3) {
+  font-weight: 550;
+}
+
+.coastal-studio h1 {
+  color: var(--ink);
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  line-height: 1.18;
+}
+
+.coastal-studio :is(.section-label, .step-label, .step-number, .eyebrow) {
+  color: var(--sea);
+  letter-spacing: .12em;
+}
+
+.coastal-studio :is(button, a, input, select, textarea, summary, canvas, [tabindex]):focus-visible,
+.listening-room :is(button, a, input, select, summary):focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+
+:where(.coastal-studio, .listening-room) button {
+  box-sizing: border-box;
+  border-radius: 10px;
+  padding: 8px 12px;
+  line-height: 1.4;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+:where(.coastal-studio, .listening-room) button:not(:has(svg)):not([aria-label]) {
+  overflow-wrap: anywhere;
+}
+
+.coastal-studio :is(.site-actions button, button.dark, button.primary, button.guide-next) {
+  border-radius: 24px;
+  padding: 9px 15px;
+}
+
+.coastal-studio :is(button, a, summary):focus-visible {
+  scroll-margin-block: 8px;
+}
+
+.coastal-studio :is(button.dark, button.primary, button.play, .guide-next, header #exports, header #export, #transport #play),
+.listening-room button.dark {
+  background: var(--sea);
+  border-color: var(--sea);
+  color: var(--foam);
+}
+
+.coastal-studio :is(button.dark, button.primary, button.play, .guide-next, header #exports, header #export, #transport #play):hover {
+  background: #17434a;
+  color: var(--foam);
+}
+
+.coastal-studio button:is([aria-pressed="true"], [aria-checked="true"]) {
+  outline: 1px solid var(--sea);
+  outline-offset: -1px;
+}
+
+.coastal-studio button:is([aria-pressed="true"], [aria-checked="true"]):focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.coastal-studio :is(.heading, .intro) {
+  background-color: var(--foam);
+  background-image: var(--coastal-art);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(20px, 4vw, 44px);
+}
+
+.paint-studio .heading h1 span,
+.chords-studio .intro h1 span {
+  color: var(--accent);
+}
+
+.coastal-studio :is(.workspace, .panel, .paper, .specimen, .mg-card, .blueprint-card, .guide-card, .illustrated-choice, .choice-tile) {
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}
+
+.coastal-studio :is(.paper, .specimen, .mg-card, .blueprint-card, .guide-card, .choice-tile) {
+  background-color: var(--foam);
+  border-color: var(--line);
+}
+
+.coastal-studio :is(.guide-invitation, .melody-guide-invitation, .collage-return-dock) {
+  background: var(--sand-mid);
+  border-color: var(--line);
+  border-radius: var(--radius);
+}
+
+.coastal-studio :is(.transport, #transport, .guide-bottom, .guide-navigation, .mg-navigation),
+.listening-room :is(.transport, #transport) {
+  background: #fbf3e3f5;
+  border-color: var(--line);
+}
+
+.coastal-studio dialog,
+.listening-room dialog {
+  background: var(--foam);
+  color: var(--ink);
+  border-color: var(--line);
+  border-radius: 16px;
+  box-shadow: 0 25px 100px #14323830;
+}
+
+.coastal-studio dialog::backdrop,
+.coastal-studio #guide-dialog[data-focused="true"]::backdrop,
+.listening-room dialog::backdrop {
+  background: #14323866;
+  backdrop-filter: blur(6px);
+}
+
+@media (max-width: 740px) {
+  .coastal-studio :is(.heading, .intro) {
+    background-image: none;
+    border-bottom: 4px solid var(--sand-mid);
+  }
+}
+
+.coastal-studio :is(#journey, #guide, #content) > h1,
+.coastal-studio :is(#journey, #guide, #content) > section > h1 {
+  max-width: 23ch;
+}
+
+.coastal-studio :is(#work-head, .work) {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  padding: 14px clamp(12px, 2vw, 24px);
+  background-color: var(--foam);
+}
+
+.coastal-studio :is(.mg-progress .active, .guide-progress .active) {
+  border-color: var(--coral);
+  color: var(--accent);
+}
+
+.listening-room h1 {
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.listening-room a {
+  color: var(--sea);
+  text-underline-offset: .2em;
+}
+
+.listening-room audio {
+  max-width: 100%;
+}
+
+.coastal-studio :is(button.mg-route, button.guide-route, button.illustrated-choice, button.swatch, button.pad, button.choice-option) {
+  border-radius: var(--radius);
+}
+
+.coastal-studio :is(button.mg-route, button.guide-route, button.illustrated-choice) {
+  background: var(--foam);
+  border-color: var(--line);
+  box-shadow: var(--card-shadow);
+}
+
+.coastal-studio :is(button.mg-route, button.guide-route, button.illustrated-choice):hover {
+  background: var(--sand-mid);
+}
+
+.coastal-studio .lead,
+.coastal-studio .muted {
+  color: var(--muted);
+}
+
+@media (min-width: 741px) {
+  .paint-studio .heading,
+  .chords-studio .intro {
+    background-size: 100% 66%;
+    background-repeat: no-repeat;
+    background-position: bottom;
+  }
+
+  .paint-studio .heading .quiet {
+    background: var(--foam);
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 740px) {
+  .paint-studio .heading {
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .paint-studio .heading > div {
+    flex-basis: 100%;
+  }
+
+  .paint-studio .heading button {
+    padding: 8px 12px;
+  }
+
+  .chords-studio .guide-route-list > button.guide-route:not(:has(svg)) {
+    display: flex;
+    align-items: flex-start;
+    min-height: 64px;
+  }
+}
+
+.coastal-studio > .site-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0 clamp(16px, 4vw, 58px);
+  max-width: none;
+}
+
+.site-header-row,
+.studio-controls,
+.site-actions,
+#transfer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.site-header-row {
+  justify-content: space-between;
+  padding-block: 14px;
+  gap: 10px 24px;
+}
+
+.coastal-studio > .site-header .site-brand {
+  color: var(--sea);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.site-brand small {
+  display: block;
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: .1em;
+  margin-top: 3px;
+}
+
+.coastal-studio > .site-header .studio-nav {
+  order: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px 8px;
+  width: auto;
+  margin: 0;
+  padding-block: 6px;
+  border-block: 1px solid var(--line);
+}
+
+.studio-nav .studio-number {
+  font-size: .8em;
+  opacity: .75;
+}
+
+.coastal-studio > .site-header .studio-nav a,
+.coastal-studio > .site-header .studio-modes a,
+.studio-sequence a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: 50px;
+  padding: 7px 13px;
+  color: var(--sea);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.coastal-studio > .site-header .studio-nav a[aria-current="page"] {
+  color: var(--foam);
+  background: var(--sea);
+}
+
+.coastal-studio > .site-header .studio-modes a[aria-current] {
+  background: var(--sand-mid);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.coastal-studio > .site-header :is(.studio-nav, .studio-modes) a:not([aria-current]):hover,
+.studio-sequence a:hover {
+  background: var(--foam);
+  border-color: var(--line);
+}
+
+.studio-controls {
+  padding-block: 9px;
+}
+
+.coastal-studio > .site-header .studio-modes {
+  order: 0;
+  display: flex;
+  width: auto;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+.coastal-studio > .site-header .site-actions button,
+.studio-transfers summary {
+  min-height: 40px;
+  padding: 8px 13px;
+  font-size: 13px;
+}
+
+.studio-transfers {
+  position: relative;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
+.studio-transfers summary {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  color: var(--sea);
+}
+
+.studio-transfers[open] {
+  flex: 1 1 100%;
+}
+
+.studio-transfers[open] summary {
+  width: fit-content;
+  margin-bottom: 8px;
+}
+
+#transfer-actions {
+  padding: 10px;
+  background: var(--foam);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.paint-studio .studio-controls .workname {
+  order: 0;
+  width: auto;
+  margin: 0;
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+}
+
+.paint-studio .studio-controls .workname input {
+  min-width: 0;
+  max-width: 240px;
+}
+
+.paint-studio.paint-guided:not(.mg-show-tools) .site-header .studio-nav {
+  display: flex;
+}
+
+.paint-studio.paint-guided:not(.mg-show-tools) .site-header :is(.site-actions, .studio-controls) {
+  display: none;
+}
+
+.coastal-studio .site-footer {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.coastal-studio .studio-sequence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.studio-sequence a {
+  background: var(--foam);
+  border-color: var(--line);
+}
+
+.studio-sequence a small {
+  margin: 0;
+  display: inline;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.studio-sequence .studio-next {
+  margin-inline-start: auto;
+  background: var(--sea);
+  color: var(--foam);
+}
+
+.studio-sequence .studio-next small {
+  color: inherit;
+}
+
+.studio-sequence .studio-next:hover {
+  background: #17434a;
+  color: var(--foam);
+}
+
+.footer-resources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.footer-resources a {
+  color: var(--sea);
+  padding-block: 8px;
+  text-underline-offset: 4px;
+}
+
+.footer-resources p {
+  margin: 0;
+}
+
+@media (max-width: 740px) {
+  .coastal-studio > .site-header .studio-nav {
+    gap: 4px;
+  }
+
+  .coastal-studio > .site-header :is(.studio-nav, .studio-modes) a {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+
+  .studio-sequence a {
+    padding-inline: 10px;
+  }
+}
+
+.listening-room .listening-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 auto 12px;
+  padding: 12px 0;
+  width: min(100%, 1180px);
+}
+
+.listening-room .listening-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: 14px;
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  background: var(--foam);
+  text-decoration: none;
+}
+
+.listening-room .listening-nav a:first-child {
+  background: var(--sea);
+  color: var(--foam);
+}
+
+.listening-room .listening-nav a:hover {
+  text-decoration: underline;
+}
+
+.file-preview-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  padding: 12px clamp(16px, 4vw, 48px);
+  background: var(--foam);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.file-preview-notice a {
+  color: var(--sea);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+.coastal-studio .melody-guide-invitation {
+  flex-wrap: wrap;
+}
+
+.coastal-studio .melody-guide-invitation p {
+  flex: 1 1 175px;
+  min-width: 0;
+}
+
+.coastal-studio .melody-guide-invitation button {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  white-space: normal;
+}
+
+.coastal-studio .dialog-close {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+}
+
+.coastal-studio :is(h1, h2, h3)[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.garden-studio .garden-start-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.garden-studio .garden-start-options button {
+  padding: 10px 14px;
+}
