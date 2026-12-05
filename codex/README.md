@@ -11,7 +11,7 @@ cd /Users/yoyohuang/dev/yuuyuutube/wild-composer/codex
 node scripts/serve.mjs
 ```
 
-開啟 <http://127.0.0.1:4273>。請用 HTTP 啟動，勿直接雙擊 HTML；ES modules、Worker 與 schema 讀取需要同源 HTTP。伺服器只綁定 127.0.0.1。
+開啟 <http://127.0.0.1:4273>。ES modules、Worker 與 schema 讀取需要同源 HTTP。若直接開啟 HTML，「開啟本機網站預覽」會連到預設的 4273 埠並保留目前頁面與錨點。伺服器只綁定 127.0.0.1。
 
 ```sh
 node --test tests/*.test.mjs

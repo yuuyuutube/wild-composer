@@ -5,7 +5,6 @@ await import('./build.mjs');
 await rm('_site',{recursive:true,force:true});
 await mkdir('_site/codex',{recursive:true});
 await cp('dist','_site/codex',{recursive:true});
-await cp('evaluation','_site/codex/evaluation',{recursive:true});
 await writeFile('_site/.nojekyll','');
 await writeFile('_site/index.html','<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="refresh" content="0;url=./codex/"><title>WILD COMPOSER</title><a href="./codex/">開啟 MELODY PAINT 旋律畫布</a></html>\n');
 console.log('GitHub Pages artifact ready: _site/codex/ (including evaluation/)');

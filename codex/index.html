@@ -1,7 +1,20 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3f0e7"><title>MELODY PAINT｜野生作曲家</title><meta name="description" content="畫下線條，親手創作旋律。可離線運作、保留自由音高的音樂畫布。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23d75c3f' d='M4 20Q10 0 20 20T36 20V33H4Z'/%3E%3C/svg%3E"><link rel="stylesheet" href="./style.css"><meta property="og:type" content="website"><meta property="og:title" content="MELODY PAINT"><meta property="og:url" content="https://yuuyuutube.github.io/wild-composer/codex/"><meta property="og:image" content="https://yuuyuutube.github.io/wild-composer/codex/assets/melody-paint-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yuuyuutube.github.io/wild-composer/codex/assets/melody-paint-og.png"><link rel="stylesheet" href="./src/quick-dice.css"></head>
-<body>
-<header class="topbar"><a class="brand" href="./" aria-label="野生作曲家首頁"><svg viewBox="0 0 38 28" aria-hidden="true"><path d="M2 22 9 5l8 18 8-18 10 17"/></svg><span>WILD COMPOSER<small>野生作曲家</small></span></a><div class="workname"><input id="title" aria-label="作品名稱" value="未命名的旋律" maxlength="200"><span id="save-state" role="status">準備本機儲存…</span></div><nav><button id="library" class="quiet">作品庫</button><button id="export" class="dark">帶走旋律 <span aria-hidden="true">↗</span></button></nav></header>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f1e6d2"><title>MELODY PAINT｜野生作曲家</title><meta name="description" content="畫下線條，親手創作旋律。可離線運作、保留自由音高的音樂畫布。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23d75c3f' d='M4 20Q10 0 20 20T36 20V33H4Z'/%3E%3C/svg%3E"><link rel="stylesheet" href="./style.css"><meta property="og:type" content="website"><meta property="og:title" content="MELODY PAINT"><meta property="og:url" content="https://yuuyuutube.github.io/wild-composer/codex/"><meta property="og:image" content="https://yuuyuutube.github.io/wild-composer/codex/assets/melody-paint-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yuuyuutube.github.io/wild-composer/codex/assets/melody-paint-og.png"><link rel="stylesheet" href="./src/quick-dice.css"><link rel="stylesheet" href="./assets/coastal.css"><script defer src="./assets/file-preview.js"></script></head>
+<body class="coastal-studio paint-studio">
+<header class="site-header topbar">
+  <div class="site-header-row">
+    <a class="site-brand" href="./index.html" aria-label="野生作曲家首頁">WILD COMPOSER<small>野生作曲家</small></a>
+    <div class="site-actions"><button id="library" class="quiet">作品庫</button> <button id="export" class="dark">帶走旋律 <span aria-hidden="true">↗</span></button></div>
+  </div>
+  <nav class="studio-nav" aria-label="創作工作室">
+    <a href="./index.html" aria-current="page"><span class="studio-number">01</span> 旋律畫布</a>
+    <a href="./02-chord-palette/index.html"><span class="studio-number">02</span> 和聲調色盤</a>
+    <a href="./03-rhythm-stamp/index.html"><span class="studio-number">03</span> 節奏印章</a>
+    <a href="./04-music-collage/index.html"><span class="studio-number">04</span> 音樂拼貼</a>
+    <a href="./05-melody-garden/index.html"><span class="studio-number">05</span> 旋律花園</a>
+  </nav>
+  <div class="studio-controls"><div class="workname"><input id="title" aria-label="作品名稱" value="未命名的旋律" maxlength="200"><span id="save-state" role="status">準備本機儲存…</span></div><details class="studio-transfers"><summary>跨工作室工具</summary><div id="transfer-actions"></div></details></div>
+</header>
 <main>
 <div class="heading"><div><h1>MELODY PAINT<span>旋律畫布</span></h1><p>由左向右畫，讓線條發聲。留白，就是呼吸。</p></div><button id="melody-guide-open" class="dark">旋律引導創作 · Wizard</button><button id="help" class="quiet">操作說明 <span aria-hidden="true">?</span></button></div>
 <section class="workspace" aria-label="旋律工作室">
@@ -20,7 +33,10 @@
 <section class="underbar"><div><strong id="note-count">0 個聲音</strong><span>Space 播放 · ⌘Z 復原 · Esc 停止</span></div><button id="enable-audio" class="quiet">啟用聲音</button><button id="examples" class="quiet">打開一份靈感素材 ↗</button></section>
 <section id="editor" class="panel editor" hidden><div class="editor-heading"><h2>只改這一點</h2><span id="selection-summary"></span><button id="deselect">取消選取</button></div><div class="settings-grid"><label>選取聲音<select id="note-list" aria-label="音符列表"></select></label><label>開始（拍）<input id="note-start" type="number" step=".01" min="0"></label><label>長度（拍）<input id="note-duration" type="number" step=".01" min=".001"></label><label>高低<input id="note-pitch" type="number" step=".01" min="0" max="127"></label><label>力道<input id="note-velocity" type="range" min="0" max="100"></label><button id="apply-note">更新這個音</button><button id="listen-note">試聽</button><button id="delete-note">刪除選取</button><button id="all-track">選取此圖層全部</button><button id="copy-notes">複製選取到後方</button><button id="variation">比較局部變化</button></div><p class="caption">拖曳音符可移動；選取後用方向鍵微調。數值編輯提供鍵盤替代，滑音會跟著整體移調。</p></section>
 <div id="message" role="status" aria-live="polite"></div>
-<footer><span>聲音是顏料，選擇在你。 <a href="./02-chord-palette/">前往和聲調色盤 ↗</a> · <a href="./#guide">旋律引導 ↗</a> · <a href="./02-chord-palette/#guide">和聲引導 ↗</a> · <a href="./03-rhythm-stamp/#guide">03 節奏印章 ↗</a> · <a href="./04-music-collage/#guide">04 音樂拼貼 ↗</a> · <a href="./05-melody-garden/#guide">05 旋律花園 ↗</a> · <a href="./#curator">私人素材策展 ↗</a></span><span>僅儲存在這個瀏覽器 · 記得下載 WMF 備份</span></footer>
+<footer class="site-footer">
+  <nav class="studio-sequence" aria-label="上一步與下一步工作室"><a class="studio-next" href="./02-chord-palette/index.html"><small>下一站</small>和聲調色盤 <span aria-hidden="true">→</span></a></nav>
+  <div class="footer-resources"><a href="./evaluation/index.html">旋律試聽室</a> <a href="#curator">私人素材策展</a><p>作品儲存在這個瀏覽器。可下載 WMF 備份。</p></div>
+</footer>
 </main>
 <dialog id="dialog"><div id="dialog-content"></div><button id="close-dialog" class="dialog-close" aria-label="關閉對話框">×</button></dialog><input id="file-input" type="file" accept=".json,.wild.json,application/json" hidden>
 <script type="module" src="./src/app.mjs"></script>
