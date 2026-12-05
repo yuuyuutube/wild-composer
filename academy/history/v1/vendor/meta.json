@@ -1,0 +1,175 @@
+{
+  "inputs": {
+    "../claude/01-melody-paint/src/domain/rng.ts": {
+      "bytes": 1028,
+      "imports": [],
+      "format": "esm"
+    },
+    "../claude/01-melody-paint/src/domain/types.ts": {
+      "bytes": 2417,
+      "imports": [],
+      "format": "esm"
+    },
+    "../claude/01-melody-paint/src/domain/music.ts": {
+      "bytes": 2805,
+      "imports": [
+        {
+          "path": "../claude/01-melody-paint/src/domain/types.ts",
+          "kind": "import-statement",
+          "original": "./types"
+        }
+      ],
+      "format": "esm"
+    },
+    "../claude/01-melody-paint/src/audio/recipe.ts": {
+      "bytes": 2886,
+      "imports": [],
+      "format": "esm"
+    },
+    "../claude/01-melody-paint/src/library/meta.ts": {
+      "bytes": 8589,
+      "imports": [],
+      "format": "esm"
+    },
+    "../claude/01-melody-paint/src/library/timbres-lib01.ts": {
+      "bytes": 49753,
+      "imports": [
+        {
+          "path": "../claude/01-melody-paint/src/audio/recipe.ts",
+          "kind": "import-statement",
+          "original": "../audio/recipe"
+        },
+        {
+          "path": "../claude/01-melody-paint/src/library/meta.ts",
+          "kind": "import-statement",
+          "original": "./meta"
+        }
+      ],
+      "format": "esm"
+    },
+    "../claude/01-melody-paint/src/audio/patches.ts": {
+      "bytes": 13705,
+      "imports": [
+        {
+          "path": "../claude/01-melody-paint/src/domain/types.ts",
+          "kind": "import-statement",
+          "original": "../domain/types"
+        },
+        {
+          "path": "../claude/01-melody-paint/src/audio/recipe.ts",
+          "kind": "import-statement",
+          "original": "./recipe"
+        },
+        {
+          "path": "../claude/01-melody-paint/src/library/timbres-lib01.ts",
+          "kind": "import-statement",
+          "original": "../library/timbres-lib01"
+        }
+      ],
+      "format": "esm"
+    },
+    "../claude/01-melody-paint/src/audio/schedule.ts": {
+      "bytes": 3561,
+      "imports": [
+        {
+          "path": "../claude/01-melody-paint/src/domain/music.ts",
+          "kind": "import-statement",
+          "original": "../domain/music"
+        },
+        {
+          "path": "../claude/01-melody-paint/src/domain/types.ts",
+          "kind": "import-statement",
+          "original": "../domain/types"
+        }
+      ],
+      "format": "esm"
+    },
+    "../claude/01-melody-paint/src/audio/voice.ts": {
+      "bytes": 19358,
+      "imports": [
+        {
+          "path": "../claude/01-melody-paint/src/domain/rng.ts",
+          "kind": "import-statement",
+          "original": "../domain/rng"
+        },
+        {
+          "path": "../claude/01-melody-paint/src/domain/music.ts",
+          "kind": "import-statement",
+          "original": "../domain/music"
+        },
+        {
+          "path": "../claude/01-melody-paint/src/audio/patches.ts",
+          "kind": "import-statement",
+          "original": "./patches"
+        },
+        {
+          "path": "../claude/01-melody-paint/src/audio/schedule.ts",
+          "kind": "import-statement",
+          "original": "./schedule"
+        }
+      ],
+      "format": "esm"
+    },
+    "scripts/vendor-entry.ts": {
+      "bytes": 262,
+      "imports": [
+        {
+          "path": "../claude/01-melody-paint/src/audio/voice.ts",
+          "kind": "import-statement",
+          "original": "../../claude/01-melody-paint/src/audio/voice"
+        },
+        {
+          "path": "../claude/01-melody-paint/src/audio/patches.ts",
+          "kind": "import-statement",
+          "original": "../../claude/01-melody-paint/src/audio/patches"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "vendor/claude-audio.mjs": {
+      "imports": [],
+      "exports": [
+        "buildVoice",
+        "createGraph",
+        "patchFromTimbre",
+        "timbreById"
+      ],
+      "entryPoint": "scripts/vendor-entry.ts",
+      "inputs": {
+        "../claude/01-melody-paint/src/domain/rng.ts": {
+          "bytesInOutput": 591
+        },
+        "../claude/01-melody-paint/src/domain/types.ts": {
+          "bytesInOutput": 78
+        },
+        "../claude/01-melody-paint/src/domain/music.ts": {
+          "bytesInOutput": 59
+        },
+        "../claude/01-melody-paint/src/audio/recipe.ts": {
+          "bytesInOutput": 38
+        },
+        "../claude/01-melody-paint/src/library/meta.ts": {
+          "bytesInOutput": 27
+        },
+        "../claude/01-melody-paint/src/library/timbres-lib01.ts": {
+          "bytesInOutput": 52306
+        },
+        "../claude/01-melody-paint/src/audio/patches.ts": {
+          "bytesInOutput": 13445
+        },
+        "../claude/01-melody-paint/src/audio/schedule.ts": {
+          "bytesInOutput": 287
+        },
+        "../claude/01-melody-paint/src/audio/voice.ts": {
+          "bytesInOutput": 15830
+        },
+        "scripts/vendor-entry.ts": {
+          "bytesInOutput": 0
+        }
+      },
+      "bytes": 83192
+    }
+  }
+}

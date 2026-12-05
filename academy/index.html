@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeae2">
+  <meta name="description" content="野生作曲學院第一堂｜從一個音、一句旋律，到整首歌的分工與組織。">
+  <title>第一堂課 · WILD COMPOSER ACADEMY</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到教材</a>
+  <div id="app"></div>
+  <dialog id="resource-dialog" aria-labelledby="dialog-title">
+    <header class="dialog-head"><h2 id="dialog-title">課程資源</h2><button class="icon-btn" id="close-dialog" aria-label="關閉視窗"></button></header>
+    <div class="resource-tabs" id="resource-tabs"></div>
+    <label class="search-field" id="search-label"><span id="search-icon"></span><input id="search" type="search" placeholder="搜尋目前的內容" autocomplete="off" aria-label="搜尋目前的內容"></label>
+    <div id="resource-body"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>

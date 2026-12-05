@@ -1,0 +1,12 @@
+{
+  "name": "wild-composer-academy",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/map.mjs && node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check src/app.mjs && node --check src/audio.mjs && node --check src/course.mjs"
+  }
+}
