@@ -1,3 +1,5 @@
+import { MyRhythmSection } from '@core/ui/myRhythmSection';
+import { editRhythmIn03 } from '../app/handoff';
 /** Play / stop, what to hear, tempo, length, groove and layer volumes. */
 import { useState } from 'preact/hooks';
 import { engine } from '@core/audio/engine';
@@ -5,7 +7,7 @@ import { IconButton, Panel, Segmented, Slider, Switch } from '@core/ui/controls'
 import { Icon } from '@core/ui/icons';
 import { GrooveGlyph, MetroGlyph, BarsGlyph } from '@core/ui/artGlyphs';
 import { GROOVES, grooveById, METRONOME_SOUNDS } from '@core/domain/grooves';
-import { BAR_CHOICES, usePalette, type Hear } from '../app/palette';
+import { BAR_CHOICES, download, usePalette, type Hear } from '../app/palette';
 import { HARMONY_TIMBRE_CHOICES, BASS_TIMBRE_CHOICES } from '../app/ops';
 import { HearGlyph } from './glyphs';
 import { TimbreGlyph } from '@core/ui/artGlyphs';
@@ -61,6 +63,11 @@ function GroovePanel({ open, onClose }: { open: boolean; onClose: () => void }) 
       </div>
       <Segmented label="變化" value={Math.min(c.variant, preset.variants.length - 1)} onChange={(v) => s.setGroove({ variant: v })} options={preset.variants.map((v, i) => ({ value: i, label: v.name }))} />
       <Slider label="鼓的音量" value={c.volume} min={0} max={1} step={0.01} onInput={(v) => s.setGroove({ volume: v })} />
+      <MyRhythmSection rhythm={c.rhythm} presetName={preset.name}
+        onImport={(text, name) => s.importRhythmText(text, name)}
+        onEdit03={() => void editRhythmIn03(s)}
+        onExport={() => { const f = s.exportRhythmFile(); if (f) { download(f.name, f.blob); s.say(`已匯出 ${f.name}`); } else s.say('目前沒有鼓點可以匯出', 'warn'); }}
+        onClear={() => { s.setRhythm(null, '改回風格鼓點'); s.say(`改回「${preset.name}」（可復原）`); }} />
       <Switch checked={!!st.metronome} label="節拍器" hint="只在試聽時出現，不會匯出。" onChange={(v) => s.setMetronome({ on: v })} />
       <Segmented label="節拍器聲音" class="seg-art seg-stack" value={(st.metronomeSound as string) ?? 'wood'} onChange={(v) => s.setMetronome({ sound: v as never, on: true })} options={METRONOME_SOUNDS.map((m) => ({ value: m.id, label: m.name, art: <MetroGlyph sound={m.id} /> }))} />
     </Panel>

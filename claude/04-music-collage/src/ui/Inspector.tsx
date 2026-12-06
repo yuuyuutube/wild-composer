@@ -2,11 +2,11 @@
 import { useEffect, useState } from 'preact/hooks';
 import { Slider, Switch } from '@core/ui/controls';
 import { TIMBRES } from '@core/audio/patches';
-import { appendSong, collage, useCollage, type Candidate } from '../app/store';
+import { appendSong, collage, download, useCollage, type Candidate } from '../app/store';
 import { applySculpt } from '../model/sculpt';
 import { canGrow, GROW_LOCKS, GROWS } from '../model/grow';
 import { blockOf, setTempo, spanOf, transitionAfter } from '../model/song';
-import { MAX_TO_01, type Block } from '../model/types';
+import { GROOVE_PART, MAX_TO_01, type Block } from '../model/types';
 import { IBtn, Icon } from './icons';
 import { barsText, blockColor, BlockThumb, RoleDot } from './util';
 import { seamName } from './Storyboard';
@@ -403,6 +403,13 @@ function SectionBox({ onSend }: { onSend: (tool: '01' | '02') => void }) {
           <BlockThumb b={b} w={200} h={26} />
           <LiveSlider label="這個片段的音量" min={0} max={1.5} step={0.05} value={c.gain} text={(v) => `${Math.round(v * 100)}%`} onCommit={(v) => collage.setSelGain(v)} />
           <ScaleRow b={b} k={c.scale} songBpm={s.song.tempoBpm} />
+          {c.partId === GROOVE_PART && (
+            <div class="tool-acts">
+              <button type="button" class="btn btn-sm" data-act="send03" onClick={() => void collage.sendDrumsTo03(c.id).then((r) => {
+                if (r && !r.opened) { for (const f of r.files) download(f.name, f.blob); collage.say('已存成檔案：在 03 匯入 .wild-rhythm.json（和伴奏 .wild.json），做好後匯出節奏，回到這裡匯入', 'info', 9000); }
+              })}><Icon name="drum" size={16} /><span>在 03 編輯節奏</span></button>
+            </div>
+          )}
           <div class="tool-acts">
             <IBtn icon="left" label="前面裁掉一拍" size="sm" disabled={c.length <= 960} onClick={() => collage.trimSel(960, 0)} data="trim-front" />
             <IBtn icon="right" label="後面裁掉一拍" size="sm" disabled={c.length <= 960} onClick={() => collage.trimSel(0, 960)} data="trim-back" />

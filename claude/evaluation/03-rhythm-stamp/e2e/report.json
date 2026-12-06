@@ -1,0 +1,217 @@
+{
+  "when": "2026-12-06T07:11:03.101Z",
+  "pass": 30,
+  "total": 30,
+  "results": [
+    {
+      "id": "E01",
+      "covers": "R01",
+      "name": "blank work (no music) → 8 key presses during a 2-bar loop record → one take with raw times → Space plays those hits",
+      "ok": true,
+      "detail": "{\"r\":{\"hits\":8,\"takes\":1,\"raw\":8,\"recording\":false,\"len\":7680,\"acc\":false},\"playing\":{\"playing\":true,\"scheduledMine\":2}}"
+    },
+    {
+      "id": "E02",
+      "covers": "R02",
+      "name": "the 16 pads carry the 16 WRF roles in order; each mouse click and each key (1234/QWER/ASDF/ZXCV) = exactly one hit; a held key = one hit (touch: E27)",
+      "ok": true,
+      "detail": "{\"mouse\":16,\"keys\":17,\"lit\":16}"
+    },
+    {
+      "id": "E03",
+      "covers": "R03",
+      "name": "three loop passes (kick, hats, snare) = three takes, every hit keeps its raw time; removing take 2 (hats) leaves kick and snare exactly as they were",
+      "ok": true,
+      "detail": "{\"takes\":[{\"id\":\"take-pj4thzk88x\",\"label\":\"第 1 次錄音\",\"voices\":[\"kick\"],\"hits\":2},{\"id\":\"take-pj4thzlrs14\",\"label\":\"第 2 次錄音\",\"voices\":[\"closed-hat\"],\"hits\":4},{\"id\":\"take-pj4thznbb19\",\"label\":\"第 3 次錄音\",\"voices\":[\"snare\"],\"hits\":2}],\"after\":{\"takes\":2,\"left\":4}}"
+    },
+    {
+      "id": "E04",
+      "covers": "R04",
+      "name": "recording without quantize keeps off-grid times; switching the grid (1/8, 1/16, triplets, 1/32, free) never moves a hit",
+      "ok": true,
+      "detail": "{\"off\":8,\"same\":true,\"n\":8}"
+    },
+    {
+      "id": "E05",
+      "covers": "R05",
+      "name": "0 % = the original exactly; 100 % = every hit on the 1/16 grid; accepting changes the work; 「回到原本敲的時間」 restores the raw take",
+      "ok": true,
+      "detail": "{\"zeroSame\":true,\"full\":{\"onGrid\":true,\"workUnchanged\":\"p-kick@69:0.800,p-closed-hat@468:0.800,p-snare@970:0.800,p-closed-hat@1431:0.800,p-kick@1984:0.800,p-closed-hat@2394:0.800,p-snare@2834:0.800,p-closed-hat@3346:0.800\"},\"accepted\":true,\"restoredSame\":true}"
+    },
+    {
+      "id": "E06",
+      "covers": "R06",
+      "name": "swing 62 % moves every off-beat eighth by +115 ticks (audible long-short), applying it again gives the same result (never doubled), nothing leaves the bar, the locked kick never moves",
+      "ok": true,
+      "detail": "{\"off\":[0,595,960,1555,1920,2515,2880,3475],\"twiceSame\":true,\"kicksSame\":true,\"uiUnchanged\":true,\"again\":true}"
+    },
+    {
+      "id": "E07",
+      "covers": "R07",
+      "name": "previewing a stamp leaves the work byte-identical; 不要 restores it; 採用 = exactly the previewed events; Undo returns the earlier work, Redo the same events",
+      "ok": true,
+      "detail": "{\"preview\":true,\"refused\":true,\"accChanged\":true,\"sameAsCand\":true,\"undone\":true,\"redone\":true}"
+    },
+    {
+      "id": "E08",
+      "covers": "R08",
+      "name": "stamp 「四個腳步」 over a groove: overlay never doubles a hit on the same voice/time (no double volume, velocity ≤ 1); replace changes only the stamp's voices inside its range",
+      "ok": true,
+      "detail": "{\"doubled\":0,\"maxVel\":1,\"otherSame\":true,\"stampRoles\":[\"kick\"],\"pHits\":52,\"ovHits\":54,\"rpHits\":51}"
+    },
+    {
+      "id": "E09",
+      "covers": "R09",
+      "name": "muting / soloing / turning down the kick, soft vs accented hits and another kit all change the rendered sound (solo kick = the kick alone, reverb included; every voice muted = silence)",
+      "ok": true,
+      "detail": "{\"base\":0.0949711430020804,\"muted\":0.01916088589786582,\"solo\":0.09310630816433145,\"quiet\":0.029926804804477757,\"soloSameAsKickOnly\":true,\"soft\":0.014822512829536528,\"loud\":0.12367647053554327,\"kitRms\":0.03627649246483104,\"kitDiff\":true,\"allMuted\":0}"
+    },
+    {
+      "id": "E10",
+      "covers": "R10",
+      "name": "original / quiet / peak / fill / ending: all different events, quiet softer and peak louder than the original (rendered RMS), each a child of the original",
+      "ok": true,
+      "detail": "[{\"name\":\"原版\",\"role\":\"original\",\"parent\":true,\"hits\":52,\"rms\":0.095},{\"name\":\"安靜版\",\"role\":\"quiet\",\"parent\":true,\"hits\":35,\"rms\":0.0446},{\"name\":\"高潮版\",\"role\":\"peak\",\"parent\":true,\"hits\":72,\"rms\":0.1162},{\"name\":\"過門\",\"role\":\"fill\",\"parent\":true,\"hits\":51,\"rms\":0.0979},{\"name\":\"結尾\",\"role\":\"ending\",\"parent\":true,\"hits\":41,\"rms\":0.0794}]"
+    },
+    {
+      "id": "E12",
+      "covers": "R12",
+      "name": "play → seek bar 2 → stop → resume → 7 fast pattern switches → tempo change → stop: never a hit scheduled twice, and 1.4 s after Stop the output is silent (no stuck sound)",
+      "ok": true,
+      "detail": "{\"log\":[[\"play\",0],[\"seek\",0],[\"resume\",0],[\"switch\",0],[\"tempo\",0]],\"peak\":0,\"playing\":false}"
+    },
+    {
+      "id": "E26",
+      "covers": "R26",
+      "name": "a stamp preview plays, Stop silences it; 12 fast option switches schedule nothing twice; compared options stay within ±6 dB of each other",
+      "ok": true,
+      "detail": "{\"playingPreview\":true,\"afterStop\":0,\"dupes\":0,\"db\":[0,0,0,0],\"end\":0}"
+    },
+    {
+      "id": "E19",
+      "covers": "R19",
+      "name": "the shared fixture opened from a file and exported again: 13 hits, 3 voices, 7680 ticks with the empty tail (last hit 6730), the unknown extension kept, no semantic differences",
+      "ok": true,
+      "detail": "{\"title\":\"Reference groove\",\"diffs\":[],\"hits\":13,\"voices\":3,\"len\":7680,\"ext\":{\"preserveMe\":[\"raw\",7]},\"last\":6730}"
+    },
+    {
+      "id": "E20",
+      "covers": "R20",
+      "name": "9 broken files (bad JSON, version, kind, tick out of range, unknown voice, duplicate id, > 64 voices, > 10000 hits, 3/4) are each refused with a message and the open work is unchanged",
+      "ok": true,
+      "detail": "{\"not json\":\"ok: 檔案損毀：不是有效的 JSON\",\"version 0.2\":\"ok: 不能匯入節奏：不支援的 WRF 版本：0.2.0（這裡只讀 0.1.0）。\",\"kind melody\":\"ok: 不能匯入節奏：不支援的 kind：melody（應為 \\\"rhythm\\\"）。\",\"tick out of range\":\"ok: 不能匯入節奏：敲擊 x 的 tick 7680 超出 0–7679。\",\"unknown voice\":\"ok: 不能匯入節奏：敲擊 x 指向不存在的聲部「nope」。\",\"duplicate hit id\":\"ok: 不能匯入節奏：敲擊 id 重複：k1。\",\"too many voices\":\"ok: 不能匯入節奏：聲部太多：65 個（上限 64）。\",\"too many hits\":\"ok: 不能匯入節奏：敲擊太多：10001 個（上限 10000）。\",\"meter 3/4\":\"ok: 不能匯入節奏：meter 必須是 [4, 4]。\"}"
+    },
+    {
+      "id": "E21",
+      "covers": "R21",
+      "name": "a WRF from another tool (two kick voices, fx, private kit extensions, a muted hit) opens with role fallbacks you can hear, the downgrade is said, and exporting gives back the same data (extensions kept). The other track's real files were NOT available here: cross-track exchange is untested",
+      "ok": true,
+      "detail": "{\"said\":\"已開啟「From elsewhere」 這個檔案帶有別的工具的音色設定，這裡用相同角色的本地音色播放（節奏資料完整保留）。\",\"diffs\":[],\"rms\":0.055014363737832424,\"sounds\":[\"A:kick:kick\",\"D:cowbell:cowbell\",\"C:fx:triangle\",\"B:kick:kick\"]}"
+    },
+    {
+      "id": "E24",
+      "covers": "R24",
+      "name": "WAV length = the plan (2 loops + natural tail); drums-only vs drums+music vs music-only all sound and differ; metronome on and an open candidate leave the file unchanged (±2 LSB: Chrome offline rendering); no clipping",
+      "ok": true,
+      "detail": "{\"sec\":6.6,\"expect\":6.6,\"drums\":0.08055810513443348,\"mix\":0.09078844973801092,\"music\":0.02212626054791559,\"peakMix\":0.7795794010162354,\"peakDrums\":0.7650080323219299,\"sameAsPlan\":true,\"maxDiff\":1,\"notes\":4}"
+    },
+    {
+      "id": "E25",
+      "covers": "R25",
+      "name": "MIDI: channel 10 (index 9), kick 36 / snare 38 / closed hat 42, 100 BPM, PPQ 960, the off-grid snare at tick 978, velocities 1–127, the muted hit left out (12 notes), the file ends at 7680 (tail kept), limits explained",
+      "ok": true,
+      "detail": "{\"ppq\":960,\"bpm\":100,\"n\":12,\"ch\":[9],\"keys\":[36,38,42],\"s1\":978,\"minVel\":24,\"maxVel\":114,\"end\":7680,\"said\":\"MIDI 只記下時間、力度和鼓的種類：聲音會由播放的軟體決定（General MIDI 打擊樂），聲部音量、鈸的互相截斷和空間感不會寫進去。 靜音的敲擊不會寫進\"}"
+    },
+    {
+      "id": "E23",
+      "covers": "R23",
+      "name": "save → reload → the same work (patterns, raw take, voices, favourite stamps) ; backup → restore → the same patterns, takes and raw times; the stamp library is unchanged",
+      "ok": true,
+      "detail": "{\"reopenedSame\":true,\"favs\":[\"heart-four\"],\"restored\":{\"same\":true,\"patterns\":2,\"takes\":1,\"raw\":true,\"lib\":36}}"
+    },
+    {
+      "id": "E15",
+      "covers": "R15",
+      "name": "a WMF with pitch curves and an unknown extension becomes the accompaniment semantically identical (notes, timing, curves, extension), its source recorded, the tempo taken from the music",
+      "ok": true,
+      "detail": "{\"same\":true,\"curves\":2,\"ext\":{\"keep\":[1,\"two\",{\"three\":3}]},\"src\":{\"tool\":\"file\",\"fileName\":\"free-pitch.wild.json\"},\"tempo\":true,\"notes\":4}"
+    },
+    {
+      "id": "E13",
+      "covers": "R13",
+      "name": "the plan carries the music and the drums together, started from one audio-clock origin; 只聽鼓 mutes the music bus, 只聽音樂 the drums, 鼓＋音樂 brings both back",
+      "ok": true,
+      "detail": "{\"music\":{\"music\":0.8,\"drums\":-1},\"drumHits\":4,\"t0\":true,\"both0\":{\"music\":0.8,\"drums\":-1},\"drums\":{\"music\":0,\"drums\":-1},\"both\":{\"music\":0.8,\"drums\":-1},\"keys\":[\"bpm\",\"cycle\",\"drums\",\"music\",\"orig\"]}"
+    },
+    {
+      "id": "E14",
+      "covers": "R14",
+      "name": "the 7-step Wizard completes from blank, from a library groove and from imported music (each ends with an original + 4 family versions, then opens as an editable studio work)",
+      "ok": true,
+      "detail": "{\"a\":{\"steps\":[\"listen\",\"sounds\",\"skeleton\",\"layers\",\"compare\",\"family\",\"home\"],\"hits\":24,\"fam\":5,\"studio\":true,\"editable\":true,\"music\":false},\"b\":{\"steps\":[\"listen\",\"sounds\",\"skeleton\",\"layers\",\"compare\",\"family\",\"home\"],\"hits\":13,\"fam\":5,\"studio\":true,\"editable\":true,\"music\":false},\"c\":{\"steps\":[\"listen\",\"sounds\",\"skeleton\",\"layers\",\"compare\",\"family\",\"home\"],\"hits\":24,\"fam\":5,\"studio\":true,\"editable\":true,\"music\":true}}"
+    },
+    {
+      "id": "E16-01",
+      "covers": "R16",
+      "name": "01: the groove opens in 03 with one click (music as accompaniment, the groove as the pattern); after editing, 「帶回 01」 returns to the SAME work (melody untouched) and its engine plays exactly the new rhythm",
+      "ok": true,
+      "detail": "{\"in03\":{\"back\":\"01\",\"acc\":true,\"accNotes\":0,\"hits\":26,\"title\":\"未命名旋律\"},\"back\":{\"id\":\"melody-6rw9i02gb3\",\"notes\":0,\"on\":true,\"title\":\"原版\",\"same\":true,\"engineHas\":true,\"n\":29}}"
+    },
+    {
+      "id": "E16-02",
+      "covers": "R16",
+      "name": "02: the groove opens in 03 with one click (music as accompaniment, the groove as the pattern); after editing, 「帶回 02」 returns to the SAME work (melody untouched) and its engine plays exactly the new rhythm",
+      "ok": true,
+      "detail": "{\"in03\":{\"back\":\"02\",\"acc\":true,\"accNotes\":40,\"hits\":26,\"title\":\"深夜散步\"},\"back\":{\"id\":\"melody-acs8i03lej\",\"notes\":40,\"on\":true,\"title\":\"原版\",\"same\":true,\"engineHas\":true,\"n\":29}}"
+    },
+    {
+      "id": "E29",
+      "covers": "R29",
+      "name": "a 02 four-bar work + an original rhythm made in 03 (stamps, 4 bars) and its quiet / peak / fill versions → a 04 song: 前奏 (quiet) · A · B (peak, fill on its last bar) · A′ · rest, 30–60 s, each section audibly different",
+      "ok": true,
+      "detail": "{\"sec\":46.583333333333336,\"perSec\":[{\"title\":\"前奏\",\"bars\":4,\"rms\":0.0665,\"drums\":46},{\"title\":\"A\",\"bars\":4,\"rms\":0.0752,\"drums\":64},{\"title\":\"B\",\"bars\":4,\"rms\":0.0789,\"drums\":126},{\"title\":\"A′\",\"bars\":4,\"rms\":0.0752,\"drums\":64},{\"title\":\"留白\",\"bars\":1,\"rms\":0.0089,\"drums\":0}],\"drumBlocks\":[{\"sec\":0,\"block\":\"quiet\"},{\"sec\":1,\"block\":\"original\"},{\"sec\":2,\"block\":\"peak\"},{\"sec\":3,\"block\":\"original\"},{\"sec\":2,\"block\":\"fill\"}]}"
+    },
+    {
+      "id": "E17",
+      "covers": "R17",
+      "name": "in 04 each imported WRF is a rhythm block (its own hits) placed per section; muting and repeating a drum clip in section A touch nothing in the other sections",
+      "ok": true,
+      "detail": "{\"isRhythmBlock\":true,\"src\":\"file\",\"muted\":true,\"repeated\":true,\"otherSame\":true}"
+    },
+    {
+      "id": "E18",
+      "covers": "R18",
+      "name": "「在 03 編輯節奏」 opens the 04 drum clip in 03 (its section's music as accompaniment); 「帶回 04」 shows a preview (swap / layer …) with the song unchanged; accepting swaps ONLY that clip, the original block stays in the library",
+      "ok": true,
+      "detail": "{\"in03\":{\"back\":\"04\",\"acc\":true,\"hits\":64},\"preview\":{\"opts\":[\"swap\",\"all\",\"layer\"],\"unchanged\":true,\"libKept\":true},\"after\":{\"sameSong\":true,\"changed\":[\"clip-pox3i05xks\"],\"onlyThat\":true,\"newBlock\":true,\"assetKept\":true}}"
+    },
+    {
+      "id": "E27",
+      "covers": "R27",
+      "name": "phone (touch): one tap = 1 hit (no ghost mouse hit), two fingers at once = 2 hits, swiping on the pads does not scroll (touch-action none); leaving the page releases held pads and stops the transport; no sideways page scroll",
+      "ok": true,
+      "detail": "{\"tap1\":1,\"two\":2,\"scroll\":[0,0],\"ta\":\"none\",\"rel\":{\"held\":true,\"freed\":true,\"playingAfterHidden\":false},\"overflow\":false}"
+    },
+    {
+      "id": "E22",
+      "covers": "R22",
+      "name": "git: the WMF v0.1 schema and its fixtures (01-melody-paint/src/contracts) have no changes; the 01 / 02 / 04 regression runs are recorded in TEST-REPORT.md",
+      "ok": true,
+      "detail": "{\"diff\":\"\",\"lastSchemaCommit\":\"f5d4f1d feat(claude): add 01 MELODY PAINT (Claude track)\"}"
+    },
+    {
+      "id": "E11",
+      "covers": "R11",
+      "name": "100 BPM, 4 bars (9.6 s) looped 32 times on the real audio clock: every downbeat is scheduled at start + n × 9.6 s (no accumulated drift); measured from the scheduler's audio-clock times of the bar-1 kick",
+      "ok": true,
+      "detail": "{\"loops\":32,\"cycleSec\":9.6,\"maxAbsErrMs\":0,\"lastErrMs\":0,\"playheadCycle\":1499.7333333333372,\"playing\":true,\"bpm\":100,\"length\":15360}"
+    },
+    {
+      "id": "E28",
+      "covers": "R28",
+      "name": "no page errors during the whole run (every check above used real audio scheduling / rendering and real storage)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -17,12 +17,16 @@ export type HandoffIntent = 'free' | 'guide';
 
 export interface Handoff {
   id: string;
-  from: '01' | '02' | '04';
+  from: '01' | '02' | '03' | '04';
   at: number;
   title: string;
-  /** The work as WMF text. */
+  /** The work as WMF text ('' when only a rhythm travels). */
   wmf: string;
   intent: HandoffIntent;
+  /** A rhythm (WRF text), to or from 03 RHYTHM STAMP. */
+  wrf?: string;
+  /** Where the result should go back to (the tool, and which work / clip there). */
+  back?: { tool: '01' | '02' | '04'; key?: string; workId?: string; songId?: string; clipId?: string | null; sectionId?: string | null; title?: string };
 }
 
 /** Where the other app lives, if it can be reached with the same storage; null otherwise. */
@@ -45,8 +49,8 @@ export function siblingUrl(to: '01' | '02', href: string = typeof location !== '
   return u.toString();
 }
 
-export type Tool = '01' | '02' | '04';
-const SUB: Record<Exclude<Tool, '01'>, string> = { '02': '02-chord-palette/', '04': '04-music-collage/' };
+export type Tool = '01' | '02' | '03' | '04';
+const SUB: Record<Exclude<Tool, '01'>, string> = { '02': '02-chord-palette/', '03': '03-rhythm-stamp/', '04': '04-music-collage/' };
 
 /**
  * Where another tool lives on the deployed site (01 at …/claude/, the others in sub-folders of it),
@@ -61,7 +65,7 @@ export function toolUrl(to: Tool, href: string = typeof location !== 'undefined'
   const path = u.pathname.replace(/index\.html$/, '');
   if (!path.endsWith('/') || path === '/') return null;
   // the 01 folder: strip a known sub-folder, otherwise this page IS 01
-  const m = /^(.*\/)(02-chord-palette|04-music-collage)\/$/.exec(path);
+  const m = /^(.*\/)(02-chord-palette|03-rhythm-stamp|04-music-collage)\/$/.exec(path);
   const base = m ? m[1] : path;
   if (base === '/' && !m) return null;
   u.pathname = to === '01' ? base : `${base}${SUB[to]}`;

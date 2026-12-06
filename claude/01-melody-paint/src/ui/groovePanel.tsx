@@ -11,6 +11,9 @@ import { ListenGlyph, MetroGlyph } from './artGlyphs';
 import { useStudio } from './studio';
 import { PARTNER_KINDS, type PartnerKind } from '../domain/partner';
 import { backingOf } from '../harmony/backings';
+import { MyRhythmSection } from './myRhythmSection';
+import { editRhythmIn03 } from './handoff';
+import { download } from './studio';
 
 /** Small picture of each companion: a held line, steps, or a soft stack. */
 function PartnerGlyph({ kind }: { kind: PartnerKind }) {
@@ -70,6 +73,11 @@ export function GroovePanel({ open, onClose }: { open: boolean; onClose: () => v
           )}
         </div>
       </section>
+      <MyRhythmSection rhythm={c.rhythm} presetName={preset.name}
+        onImport={(text, name) => s.importRhythmText(text, name)}
+        onEdit03={() => void editRhythmIn03(s)}
+        onExport={() => { const f = s.exportRhythmFile(); if (f) { download(f.name, f.blob); s.say(`已匯出 ${f.name}`); } else s.say('目前沒有鼓點可以匯出', 'warn'); }}
+        onClear={() => { s.setRhythm(null, '改回風格鼓點'); s.say(`改回「${preset.name}」（可復原）`); }} />
       <section data-partner>
         <h3>伴奏夥伴</h3>
         <Switch checked={pc.on} label="伴奏夥伴" hint={hasBacking ? '跟著和聲底色每一段的根音走。' : '跟著色票的根音走，只用色票裡有的音。不會寫進作品。'} onChange={(v) => { s.setPartner({ on: v }); if (v && !s.playing) void s.togglePlay(); }} />

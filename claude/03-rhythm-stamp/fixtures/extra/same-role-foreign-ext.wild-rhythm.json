@@ -1,0 +1,83 @@
+{
+ "format": "wild-rhythm",
+ "version": "0.1.0",
+ "kind": "rhythm",
+ "id": "rhythm-same-role",
+ "title": "Two kicks, fx and a muted hit",
+ "ppq": 960,
+ "meter": [
+  4,
+  4
+ ],
+ "tempoBpm": 100,
+ "lengthTicks": 3840,
+ "voices": [
+  {
+   "id": "k1",
+   "name": "Kick A",
+   "role": "kick",
+   "gain": 0.9
+  },
+  {
+   "id": "k2",
+   "name": "Kick B",
+   "role": "kick",
+   "gain": 0.5,
+   "extensions": {
+    "other.kit": {
+     "sample": "deep-07"
+    }
+   }
+  },
+  {
+   "id": "fx",
+   "name": "Sparkle",
+   "role": "fx",
+   "gain": 0.6
+  }
+ ],
+ "hits": [
+  {
+   "id": "a",
+   "voiceId": "k1",
+   "tick": 0,
+   "velocity": 1
+  },
+  {
+   "id": "b",
+   "voiceId": "k2",
+   "tick": 0,
+   "velocity": 0.6
+  },
+  {
+   "id": "c",
+   "voiceId": "fx",
+   "tick": 1013,
+   "velocity": 0.5
+  },
+  {
+   "id": "d",
+   "voiceId": "k1",
+   "tick": 1920,
+   "velocity": 0.8
+  },
+  {
+   "id": "e",
+   "voiceId": "fx",
+   "tick": 3500,
+   "velocity": 0,
+   "extensions": {
+    "other.note": "ghost"
+   }
+  }
+ ],
+ "extensions": {
+  "other.track": {
+   "made": "elsewhere",
+   "v": [
+    1,
+    2
+   ]
+  }
+ }
+}

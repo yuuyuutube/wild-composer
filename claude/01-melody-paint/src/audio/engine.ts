@@ -6,7 +6,7 @@
  * on every tick and only commits notes ~0.12 s ahead, so edits are heard
  * within that window. A sounding note that was deleted or changed fades in 15 ms.
  */
-import { expandGroove, grooveById, hitsInRange, type GrooveSettings, type Hit, type MetronomeSound, DEFAULT_GROOVE } from '../domain/grooves';
+import { expandGroove, expandSettings, grooveById, hitsInRange, type GrooveSettings, type Hit, type MetronomeSound, DEFAULT_GROOVE } from '../domain/grooves';
 import { ticksToSec, secToTicks } from '../domain/music';
 import { newDrumState, playClick, playDrum, type DrumState } from './drums';
 import { adaptHit, melodyBusyness } from '../domain/adaptive';
@@ -362,8 +362,7 @@ export class AudioEngine {
   }
 
   private expandCurrent() {
-    const preset = grooveById(this.groove.preset) ?? grooveById('velvet')!;
-    return expandGroove(preset, this.groove);
+    return expandSettings(this.groove) ?? expandGroove(grooveById('velvet')!, this.groove);
   }
 
   /**
@@ -372,7 +371,8 @@ export class AudioEngine {
    * off is immediate. Returns the clip tick where it takes effect.
    */
   setGroove(on: boolean, settings?: Partial<GrooveSettings>): number | null {
-    if (settings) this.groove = { ...this.groove, ...settings };
+    // a rhythm of your own only stays when it is passed again (a preset change elsewhere never keeps a stale one)
+    if (settings) this.groove = { ...this.groove, rhythm: null, ...settings };
     this.grooveOn = on;
     const s = this.session;
     if (!s || !this.ctx) return null;

@@ -12,7 +12,7 @@
 import type { CurvePoint, Note, Patch } from '@core/domain/types';
 import { EXT } from '@core/domain/types';
 import { sliceNote } from '@core/domain/ops';
-import { expandGroove, grooveById, hitsInRange, type DrumVoice } from '@core/domain/grooves';
+import { expandSettings, hitsInRange, type DrumVoice } from '@core/domain/grooves';
 import { patchFromTimbre, timbreById } from '@core/audio/patches';
 import { BEAT, GROOVE_PART, type Clip, type Song } from './types';
 import { blockOf, clipSpan, laneAudible, layout, songLength, type SectionSpan } from './song';
@@ -144,9 +144,8 @@ export function clipNotes(s: Song, c: Clip, start: number): Array<Omit<PlanNote,
 function clipDrums(s: Song, c: Clip, start: number): Array<Omit<PlanDrum, 'laneId'>> {
   const b = blockOf(s, c.blockId);
   if (!b || c.partId !== GROOVE_PART || !b.groove) return [];
-  const preset = grooveById(b.groove.preset);
-  if (!preset) return [];
-  const exp = expandGroove(preset, b.groove);
+  const exp = expandSettings(b.groove);
+  if (!exp) return [];
   const out: Array<Omit<PlanDrum, 'laneId'>> = [];
   const lo = c.offset;
   const hi = c.offset + c.length;

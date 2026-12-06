@@ -10,6 +10,7 @@ import { download, type Studio } from './studio';
 import { beginFrom02 } from './wizard';
 import { openIn04, returnInfoOf } from '../storage/collageReturn';
 import { isLockedTrack } from '../harmony/backings';
+import { grooveWrfText, openIn03, rhythmFromHandoff } from '../storage/rhythmLink';
 
 const DEV = (import.meta as unknown as { env?: { DEV?: boolean } }).env?.DEV ?? false;
 
@@ -40,6 +41,8 @@ export async function receiveHandoff(s: Studio): Promise<boolean> {
   const r = s.readImport(h.wmf);
   if (!r.ok || !r.project) { s.say(`不能開啟：${r.errors.slice(0, 2).join('；')}`, 'error', 6000); return true; }
   const p = r.project;
+  if (h.from === '03' && !h.wrf) { await receiveMelodyFrom03(s, p); return true; }
+  if (h.from === '03') { await receiveRhythm(s, h, p); return true; }
   if (h.from === '04') {
     // everything 04 sent is the backing to draw over; the drawn melody is what goes back
     await s.importBacking(p, { backing: p.tracks.map((t) => t.id), melody: [] }, 'new');
@@ -61,4 +64,45 @@ export async function sendBackTo04(s: Studio) {
   if (openIn04('01', s.project.title, await f.blob.text(), DEV)) return;
   download(f.name, f.blob);
   s.say('已存成 .wild.json：在 04 按「匯入」打開它，會問你要放回哪裡', 'info', 7000);
+}
+
+/** 「在 03 編輯」: the work (unchanged) and what its groove plays now open in 03 RHYTHM STAMP. */
+export async function editRhythmIn03(s: Studio) {
+  await s.saveNow();
+  const f = s.exportWildFile('all');
+  const g = grooveWrfText(s.grooveCfg, s.project.tempoBpm, s.project.title);
+  const wmf = await f.blob.text();
+  if (openIn03({ from: '01', title: s.project.title, wmf, wrf: g?.text, intent: 'free', back: { tool: '01', key: s.settings.lastProjectKey, workId: s.project.id, title: s.project.title } }, DEV)) return;
+  download(f.name, f.blob);
+  if (g) download(g.name, new Blob([g.text], { type: 'application/json' }));
+  s.say('已存成檔案：在 03 按「匯入」打開 .wild.json（伴奏）和 .wild-rhythm.json（節奏）', 'info', 7000);
+}
+
+/**
+ * A rhythm made in 03 comes back. If the same work is still open here it only replaces the groove
+ * (one Undo step); otherwise the work opens as a NEW work with that rhythm (nothing is overwritten).
+ */
+async function receiveRhythm(s: Studio, h: import('../storage/handoff').Handoff, p: import('../domain/types').Project) {
+  const rr = rhythmFromHandoff(h, s.project.tempoBpm);
+  if (!rr || !rr.ok) { s.say(`節奏沒有帶回來：${rr && !rr.ok ? rr.errors[0] : '沒有節奏資料'}`, 'error', 6000); return; }
+  const same = h.back?.workId === s.project.id && (!h.back?.key || h.back.key === s.settings.lastProjectKey);
+  if (!same) await s.loadAsNew(p);
+  s.setRhythm(rr.rhythm, '換上 03 的節奏');
+  s.say(same ? `已換上 03 的「${rr.rhythm.title}」：旋律沒有改變，按復原可回到原本的鼓點` : `已用 03 的「${rr.rhythm.title}」開成一首新作品，原本那首還在`, 'info', 7000);
+}
+
+/**
+ * RHYTHM FIRST: 03 grew a melody from a rhythm. It opens as a NEW work: the music it came with
+ * (if any) is locked as the backing, the grown melody is the voice you keep drawing on, and the
+ * rhythm stays as the groove. Nothing already here changes.
+ */
+async function receiveMelodyFrom03(s: Studio, p: import('../domain/types').Project) {
+  const ext = p.extensions?.['claude.wild-composer.rhythm-first'] as { trackId?: string } | undefined;
+  const rfId = ext?.trackId && p.tracks.some((t) => t.id === ext.trackId) ? ext.trackId : p.tracks[p.tracks.length - 1]?.id;
+  const others = p.tracks.filter((t) => t.id !== rfId).map((t) => t.id);
+  if (rfId && others.length) await s.importBacking(p, { backing: others, melody: [rfId] }, 'new');
+  else await s.loadAsNew(p);
+  const t = s.project.tracks.find((x) => x.id === rfId) ?? s.project.tracks.find((x) => !isLockedTrack(s.project, x.id));
+  if (t) s.setActiveTrack(t.id);
+  s.say(others.length ? '從 03 帶來了：節奏長出的旋律可以繼續畫，音樂鎖成伴奏，鼓點也在' : '從 03 帶來了：節奏長出的旋律，接著畫下去', 'info', 7000);
 }

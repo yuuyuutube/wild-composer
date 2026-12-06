@@ -6,7 +6,9 @@
 import { EXT, type Project, type Track } from '@core/domain/types';
 import { harmonyOf } from '@core/harmony/model';
 import { backingTrackIds } from '@core/harmony/backings';
-import { grooveById, type GrooveSettings } from '@core/domain/grooves';
+import { grooveById, isCustomRhythm, type GrooveSettings } from '@core/domain/grooves';
+import { rhythmFromWrf } from '@core/storage/wrfBridge';
+import type { WrfDoc } from '@core/storage/wrf';
 import { newId } from '@core/domain/ids';
 import { BAR, GROOVE_PART, type Block, type BlockGroove, type Part, type Role, type SourceTool } from './types';
 
@@ -21,9 +23,12 @@ const ROLE_WORDS: Array<[RegExp, Role]> = [
 /** The groove a work played with (01 and 02 store it the same way), or null. */
 export function grooveOf(p: Project): BlockGroove | null {
   const g = (p.extensions?.[EXT] as { groove?: Partial<BlockGroove & { on: boolean }> } | undefined)?.groove;
-  if (!g || !g.on || typeof g.preset !== 'string' || !grooveById(g.preset)) return null;
+  if (!g || !g.on) return null;
+  const rhythm = isCustomRhythm(g.rhythm) ? g.rhythm : null;
+  if (!rhythm && (typeof g.preset !== 'string' || !grooveById(g.preset))) return null;
   return {
-    preset: g.preset,
+    preset: typeof g.preset === 'string' && grooveById(g.preset) ? g.preset : 'velvet',
+    ...(rhythm ? { rhythm } : {}),
     variant: typeof g.variant === 'number' ? g.variant : 0,
     swing: typeof g.swing === 'number' ? g.swing : null,
     density: typeof g.density === 'number' ? g.density : 1,
@@ -66,7 +71,7 @@ export function partsOf(p: Project, roles: Record<string, Role>, groove: BlockGr
   const parts: Part[] = p.tracks
     .filter((t) => (count.get(t.id) ?? 0) > 0)
     .map((t: Track) => ({ id: t.id, name: t.name || '聲部', role: roles[t.id] ?? 'unknown', noteCount: count.get(t.id) ?? 0 }));
-  if (groove) parts.push({ id: GROOVE_PART, name: `鼓：${grooveById(groove.preset)?.name ?? groove.preset}`, role: 'drums', noteCount: 0 });
+  if (groove) parts.push({ id: GROOVE_PART, name: `鼓：${groove.rhythm?.title ?? grooveById(groove.preset)?.name ?? groove.preset}`, role: 'drums', noteCount: 0 });
   return parts;
 }
 
@@ -113,6 +118,29 @@ export function blockFromGroove(presetId: string, bars: number, tempoBpm: number
     id, familyId: `groove-${presetId}`, parentIds: [], name: preset.name, createdAt: Date.now(),
     source: { tool: 'groove', title: preset.name }, snapshot, parts: partsOf(snapshot, {}, groove), groove,
     tempoBpm, lengthTicks, color: 7, tags: [], fav: false,
+  };
+}
+
+/**
+ * A drums-only block from a WRF rhythm (03 RHYTHM STAMP or a .wild-rhythm.json): played exactly as
+ * written by the shared drum engine; the WRF is kept inside so it can go back to 03.
+ */
+export function blockFromRhythm(doc: WrfDoc, source: Block['source'], volume = 0.6): Block {
+  const rhythm = rhythmFromWrf(doc, source.title);
+  const groove: BlockGroove = { preset: 'velvet', variant: 0, swing: null, density: 1, dynamics: 0.5, volume, rhythm };
+  const snapshot: Project = {
+    format: 'wild-music', version: '0.1.0', kind: 'melody', id: newId('rhy'), title: doc.title || '我的節奏', ppq: 960, tempoBpm: doc.tempoBpm, meter: [4, 4], lengthTicks: doc.lengthTicks,
+    tracks: [{ id: 'silent', name: '（只有鼓）', patchId: 'p0', gain: 0 }],
+    patches: [{ id: 'p0', name: '無', portable: { partials: [{ ratio: 1, amplitude: 0.1 }], attackSec: 0.01, decaySec: 0.1, sustain: 0.5, releaseSec: 0.1, gain: 0 } }],
+    notes: [],
+    assistance: { mode: 'greenhouse', pitchSnap: 'scale', timeSnapTicks: 240, rootPitchClass: 0, scaleIntervals: [0, 2, 4, 5, 7, 9, 11] },
+    extensions: { [EXT]: { groove: { on: true, ...groove } } },
+  };
+  const id = newId('blk');
+  return {
+    id, familyId: `rhythm-${doc.id}`, parentIds: [], name: doc.title || '我的節奏', createdAt: Date.now(),
+    source, snapshot, parts: partsOf(snapshot, {}, groove), groove,
+    tempoBpm: doc.tempoBpm, lengthTicks: doc.lengthTicks, color: 7, tags: ['節奏'], fav: false,
   };
 }
 

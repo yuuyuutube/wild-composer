@@ -49,3 +49,25 @@
 - Is one candidate at a time (plus 「留住」 cards) better than seeing three cards at once?
 - Does 「柔和搭配」 harmony help, or does it make stacks too polite? Compare with 「更多意外」.
 - Do background stamps on a 深海 voice sound too heavy under a bright lead? Maybe 月霧 should be the default.
+
+## 2026-12-06 — 03 RHYTHM STAMP P0 (play is creation)
+
+**The ask**: not more drum presets, but making rhythm by hand: play a 4×4 pad over your own 01/02/04 music, loop-record and overdub, stamp, sculpt, grow section versions, then take the groove back to finish a song.
+
+**Working hypothesis**: the pad is an instrument, not a step grid. So the pad and the canvas are separate (sound vs time), raw hit times are always kept, and every change (tidy timing, swing, stamps, family versions) is a candidate you hear A/B on the next bar and accept or refuse. The Wizard edits the same work as the studio, so leaving it never loses anything.
+
+**Contract**: there was no shared rhythm format, so WRF v0.1 is new; its validator lives in the core so all four tools read one implementation. 01/02/04 carry a custom rhythm inside the existing WMF extension, so WMF v0.1 is untouched.
+
+**Found while testing (engineering, not listening):**
+
+- Muting or soloing a voice left its reverb: the core drum voices send straight to the shared room. 03 now gives each voice its own reverb send.
+- The same export twice gave different files: the core noise offsets followed a page-wide hit counter. 03's WAV render now counts per render and per sound (opt-in; 01/02/04 unchanged).
+- Importing a WRF with another tempo silently kept the work's tempo. It now asks.
+- The peak version measured slightly quieter than the original (dynamics were pulled toward 0.8). The strong-beat kick/snare/clap now dig in.
+
+**Hypotheses for the next listening session (unverified):**
+
+- Does playing the pads feel like playing, or like filling in a form? Is the default velocity (medium, no pressure) right?
+- Are the 36 stamps named by function (心跳, 步伐, 對話, 句點…) easier to choose than genre names?
+- Do the quiet / peak / fill / ending versions sound like the same drummer in different moments, or like different songs?
+- In the same-music-different-drums set, does the music change character with the drums?

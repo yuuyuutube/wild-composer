@@ -1,0 +1,360 @@
+{
+  "track": "claude",
+  "tool": "03 RHYTHM STAMP",
+  "made": "2026-12-06T07:02:06.731Z",
+  "how": "scripts/listening-pack.mjs on the built 03 (offline render = the app's WAV export path); set 05 by scripts/e2e.mjs",
+  "listened": false,
+  "note": "只做客觀的渲染與資料檢查，Agent 沒有聽過、也不保證好聽。比較組做了響度對齊（同 RMS、峰值 ≤ −1 dBFS），每個檔案的增益記在下面。",
+  "sets": [
+    {
+      "set": "01-reference-groove",
+      "note": "共通 fixture（13 下、3 聲部、尾端留白），100 BPM、2 小節，紙鼓組的角色 fallback。只測事件與 fallback，不評藝術價值。",
+      "files": [
+        {
+          "name": "reference-groove.wild-rhythm.json"
+        },
+        {
+          "name": "reference-groove-exact-1loop.wav",
+          "seconds": 4.8,
+          "rmsDb": -26.3,
+          "peakDb": -4.2,
+          "what": "剛好一圈（4.8 秒，可循環）"
+        },
+        {
+          "name": "reference-groove-4loops.wav",
+          "seconds": 20.8,
+          "rmsDb": -25.6,
+          "peakDb": -3,
+          "what": "四圈 + 自然尾音"
+        }
+      ]
+    },
+    {
+      "set": "02-groove-family",
+      "note": "同一個 4 小節原版（03 的印章組成，96 BPM）和它的安靜版、高潮版、過門。響度對齊後比較功能差異。",
+      "files": [
+        {
+          "name": "01-original.wild-rhythm.json"
+        },
+        {
+          "name": "01-original.wav",
+          "gain": 0.4756,
+          "seconds": 21.6,
+          "rmsDb": -28.3,
+          "peakDb": -8.1,
+          "hits": 72,
+          "what": "原版",
+          "lineage": null
+        },
+        {
+          "name": "02-quiet.wild-rhythm.json"
+        },
+        {
+          "name": "02-quiet.wav",
+          "gain": 1,
+          "seconds": 21.6,
+          "rmsDb": -28.3,
+          "peakDb": -7.8,
+          "hits": 51,
+          "what": "安靜版",
+          "lineage": "少一點、輕一點、鈸退後"
+        },
+        {
+          "name": "03-peak.wild-rhythm.json"
+        },
+        {
+          "name": "03-peak.wav",
+          "gain": 0.3733,
+          "seconds": 21.6,
+          "rmsDb": -28.3,
+          "peakDb": -10,
+          "hits": 127,
+          "what": "高潮版",
+          "lineage": "多一點、站穩、加開放鈸與碎音鈸"
+        },
+        {
+          "name": "04-fill.wild-rhythm.json"
+        },
+        {
+          "name": "04-fill.wav",
+          "gain": 0.4678,
+          "seconds": 21.6,
+          "rmsDb": -28.3,
+          "peakDb": -8.4,
+          "hits": 73,
+          "what": "過門",
+          "lineage": "最後一拍變成過門"
+        }
+      ]
+    },
+    {
+      "set": "03-timing-study",
+      "note": "同一份「演奏」的四種時間處理。注意：原始版是程式以固定亂數種子模擬的人手時間（不是真人錄音）；在 app 裡用鼓墊錄的 take 走的是同一條整理流程。",
+      "files": [
+        {
+          "name": "01-raw.wild-rhythm.json"
+        },
+        {
+          "name": "01-raw.wav",
+          "gain": 0.9814,
+          "seconds": 12.035,
+          "rmsDb": -23.7,
+          "peakDb": -2.8,
+          "what": "原始（模擬的人手演奏，沒有對齊）",
+          "offGridHits": 27
+        },
+        {
+          "name": "02-light.wild-rhythm.json"
+        },
+        {
+          "name": "02-light.wav",
+          "gain": 0.9887,
+          "seconds": 12.035,
+          "rmsDb": -23.7,
+          "peakDb": -2.5,
+          "what": "輕微整理（往 1/16 靠 40%）",
+          "offGridHits": 27
+        },
+        {
+          "name": "03-tidy.wild-rhythm.json"
+        },
+        {
+          "name": "03-tidy.wav",
+          "gain": 0.9995,
+          "seconds": 12.035,
+          "rmsDb": -23.7,
+          "peakDb": -2.2,
+          "what": "整齊（100% 對齊 1/16）",
+          "offGridHits": 0
+        },
+        {
+          "name": "04-swing.wild-rhythm.json"
+        },
+        {
+          "name": "04-swing.wav",
+          "gain": 1,
+          "seconds": 12.035,
+          "rmsDb": -23.7,
+          "peakDb": -2.2,
+          "what": "整齊後加搖擺 62%",
+          "offGridHits": 12
+        }
+      ]
+    },
+    {
+      "set": "04-same-music-different-drums",
+      "note": "04 規格的共同素材 reference-A（100 BPM，和聲、旋律與音色固定），三種明顯不同的鼓。兩軌是否用同一份 reference-A 需要對照另一軌的檔案（這裡無法讀取），因此不聲稱是公平盲聽。",
+      "files": [
+        {
+          "name": "01-paper-steps.wild-rhythm.json"
+        },
+        {
+          "name": "01-paper-steps.wav",
+          "gain": 0.9504,
+          "seconds": 11.2,
+          "rmsDb": -18.1,
+          "peakDb": -1.8,
+          "what": "03 原創：紙上腳步（印章組成）"
+        },
+        {
+          "name": "02-velvet.wild-rhythm.json"
+        },
+        {
+          "name": "02-velvet.wav",
+          "gain": 0.9782,
+          "seconds": 11.2,
+          "rmsDb": -18.1,
+          "peakDb": -2.1,
+          "what": "素材庫 Velvet（01／02 共用鼓點）"
+        },
+        {
+          "name": "03-heartbeat.wild-rhythm.json"
+        },
+        {
+          "name": "03-heartbeat.wav",
+          "gain": 1,
+          "seconds": 11.2,
+          "rmsDb": -18.1,
+          "peakDb": -1.8,
+          "what": "只有心跳（大量留白）"
+        },
+        {
+          "name": "reference-A.wild.json"
+        }
+      ]
+    },
+    {
+      "set": "06-rhythm-to-melody",
+      "note": "同一段 2 小節原創節奏（100 BPM；木魚那一條 15 下，含切分）原樣和轉成旋律的版本：旋律的每個音都從木魚那一下開始（不對齊格子），鼓不變。02–04 做了響度對齊；05 是跟著 reference-A 和聲的版本（含伴奏，未對齊）。每個 .wild.json 都能在 01 匯入繼續畫。",
+      "files": [
+        {
+          "name": "01-rhythm.wild-rhythm.json"
+        },
+        {
+          "name": "01-rhythm-only.wav",
+          "gain": 1,
+          "seconds": 11.2,
+          "rmsDb": -24.1,
+          "peakDb": -1.7,
+          "what": "原本的節奏（只有鼓）"
+        },
+        {
+          "name": "02-melody-same.wild.json",
+          "notes": 15,
+          "keepsTiming": true
+        },
+        {
+          "name": "02-melody-same.wav",
+          "gain": 0.9627,
+          "seconds": 11.2,
+          "rmsDb": -17.2,
+          "peakDb": -1.4,
+          "what": "同一個音（只有節奏的形狀）"
+        },
+        {
+          "name": "03-melody-three.wild.json",
+          "notes": 15,
+          "keepsTiming": true
+        },
+        {
+          "name": "03-melody-three.wav",
+          "gain": 1,
+          "seconds": 11.2,
+          "rmsDb": -17.2,
+          "peakDb": -1,
+          "what": "三個音 Do Mi Sol"
+        },
+        {
+          "name": "04-melody-contour.wild.json",
+          "notes": 15,
+          "keepsTiming": true
+        },
+        {
+          "name": "04-melody-contour.wav",
+          "gain": 0.9812,
+          "seconds": 11.2,
+          "rmsDb": -17.2,
+          "peakDb": -1.7,
+          "what": "起伏（先上後下）"
+        },
+        {
+          "name": "05-melody-chord.wild.json",
+          "notes": 15,
+          "keepsTiming": true
+        },
+        {
+          "name": "05-melody-chord.wav",
+          "gain": 1,
+          "seconds": 20.8,
+          "rmsDb": -15.6,
+          "peakDb": -1,
+          "what": "跟著 reference-A 的和聲（含伴奏）"
+        }
+      ]
+    },
+    {
+      "set": "05-first-rhythm-song",
+      "note": "02 的四小節作品 + 在 03 用印章做的原創 4 小節鼓（原版、安靜版、高潮版、過門）→ 04 排成短曲：前奏（安靜版）· A · B（高潮版，最後一小節換成過門）· A′ · 一小節留白。由 scripts/e2e.mjs（R29）產生。",
+      "files": [
+        {
+          "name": "03-backup.json"
+        },
+        {
+          "name": "04-song-backup.json"
+        },
+        {
+          "name": "first-rhythm-song.wav"
+        },
+        {
+          "name": "first-rhythm-song.wild.json"
+        },
+        {
+          "name": "music-from-02.wild.json"
+        },
+        {
+          "name": "rhythm-fill.wild-rhythm.json"
+        },
+        {
+          "name": "rhythm-original.mid"
+        },
+        {
+          "name": "rhythm-original.wild-rhythm.json"
+        },
+        {
+          "name": "rhythm-peak.wild-rhythm.json"
+        },
+        {
+          "name": "rhythm-quiet.wild-rhythm.json"
+        },
+        {
+          "name": "song-summary.json"
+        }
+      ],
+      "summary": {
+        "patterns": [
+          "原版/original/4b/64",
+          "安靜版/quiet/4b/46",
+          "高潮版/peak/4b/114",
+          "過門/fill/4b/65"
+        ],
+        "tempo": 90,
+        "seconds": 46.583333333333336,
+        "sections": [
+          {
+            "title": "前奏",
+            "bars": 4,
+            "rms": 0.0665,
+            "drums": 46
+          },
+          {
+            "title": "A",
+            "bars": 4,
+            "rms": 0.0752,
+            "drums": 64
+          },
+          {
+            "title": "B",
+            "bars": 4,
+            "rms": 0.0789,
+            "drums": 126
+          },
+          {
+            "title": "A′",
+            "bars": 4,
+            "rms": 0.0752,
+            "drums": 64
+          },
+          {
+            "title": "留白",
+            "bars": 1,
+            "rms": 0.0089,
+            "drums": 0
+          }
+        ],
+        "drumBlocks": [
+          {
+            "sec": 0,
+            "block": "quiet"
+          },
+          {
+            "sec": 1,
+            "block": "original"
+          },
+          {
+            "sec": 2,
+            "block": "peak"
+          },
+          {
+            "sec": 3,
+            "block": "original"
+          },
+          {
+            "sec": 2,
+            "block": "fill"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

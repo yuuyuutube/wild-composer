@@ -100,7 +100,7 @@ export function App() {
           <IBtn icon="upload" label="匯入" showLabel onClick={() => file.current?.click()} data="import" />
           <IBtn icon="download" label="匯出" showLabel onClick={() => setDlg('export')} data="export" />
           <IBtn icon="compass" label="導覽" class={tour.seen ? '' : 'has-dot'} onClick={() => tour.start()} data="tour" />
-          <input ref={file} type="file" accept=".json,.wild.json,application/json" class="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => { const f = (e.currentTarget as HTMLInputElement).files?.[0]; if (f) void collage.importFile(f); (e.currentTarget as HTMLInputElement).value = ''; }} data-file />
+          <input ref={file} type="file" accept=".json,.wild.json,.wild-rhythm.json,application/json" class="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => { const f = (e.currentTarget as HTMLInputElement).files?.[0]; if (f) void collage.importFile(f); (e.currentTarget as HTMLInputElement).value = ''; }} data-file />
         </div>
       </header>
 

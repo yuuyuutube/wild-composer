@@ -162,6 +162,26 @@ export interface GrooveSettings {
   dynamics: number;
   /** P2 可選自適應節奏: give the melody room (see domain/adaptive.ts). */
   adaptive?: boolean;
+  /**
+   * A rhythm of your own (from 03 RHYTHM STAMP / a WRF file), played exactly as it is instead of
+   * the preset. `preset` stays as the fallback. Must be passed again on every engine.setGroove.
+   */
+  rhythm?: CustomRhythm | null;
+}
+
+export interface CustomRhythm {
+  title: string;
+  lengthTicks: number;
+  hits: Hit[];
+  /** The WRF document it came from (kept so 「匯出為 WRF」 gives it back exactly). */
+  wrf?: unknown;
+  /** Where it came from, in plain words. */
+  source?: string;
+}
+
+export function isCustomRhythm(x: unknown): x is CustomRhythm {
+  const r = x as CustomRhythm | null;
+  return !!r && typeof r === 'object' && Number.isInteger(r.lengthTicks) && r.lengthTicks > 0 && r.lengthTicks % 3840 === 0 && Array.isArray(r.hits);
 }
 
 export interface Hit { tick: number; voice: DrumVoice; vel: number }
@@ -248,6 +268,13 @@ export function hitsInRange(exp: { lengthTicks: number; hits: Hit[] }, a: number
     }
   }
   return out;
+}
+
+/** What a groove setting plays: your own rhythm exactly, or the preset expanded with its controls. */
+export function expandSettings(s: Pick<GrooveSettings, 'preset' | 'variant' | 'swing' | 'density' | 'dynamics' | 'rhythm'>): { lengthTicks: number; hits: Hit[] } | null {
+  if (s.rhythm && isCustomRhythm(s.rhythm)) return { lengthTicks: s.rhythm.lengthTicks, hits: s.rhythm.hits };
+  const preset = grooveById(s.preset);
+  return preset ? expandGroove(preset, s) : null;
 }
 
 export const DEFAULT_GROOVE: GrooveSettings = { preset: 'velvet', variant: 0, swing: null, density: 1, dynamics: 0.5 };

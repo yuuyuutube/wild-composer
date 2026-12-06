@@ -10,7 +10,8 @@ import { useEffect, useState } from 'preact/hooks';
 import { engine, type EngineStatus } from '@core/audio/engine';
 import { bufferChannels, renderProject, safetyScale } from '@core/audio/render';
 import { recipeOf, timbreById, timbreIdOf } from '@core/audio/patches';
-import { DEFAULT_GROOVE, grooveById, type GrooveSettings, type MetronomeSound } from '@core/domain/grooves';
+import { DEFAULT_GROOVE, grooveById, isCustomRhythm, type CustomRhythm, type GrooveSettings, type MetronomeSound } from '@core/domain/grooves';
+import { grooveWrfText, readRhythmText } from '@core/storage/rhythmLink';
 import { History } from '@core/domain/history';
 import { newId } from '@core/domain/ids';
 import { randomSeed } from '@core/domain/rng';
@@ -218,8 +219,8 @@ class Palette {
     this.scheduleSave();
     this.emit();
   }
-  undo() { const p = this.history.undo(this.project); if (p) { this.project = p; this.cancelCandidate(false); this.afterChange(); } }
-  redo() { const p = this.history.redo(this.project); if (p) { this.project = p; this.cancelCandidate(false); this.afterChange(); } }
+  undo() { const p = this.history.undo(this.project); if (p) { this.project = p; this.cancelCandidate(false); this.applyGrooveIfChanged(); this.afterChange(); } }
+  redo() { const p = this.history.redo(this.project); if (p) { this.project = p; this.cancelCandidate(false); this.applyGrooveIfChanged(); this.afterChange(); } }
 
   // ── saving ──
   private scheduleSave() {
@@ -1097,19 +1098,46 @@ class Palette {
   }
   /** Put the work's own drums back on the engine (after a Curator preview). */
   restoreGroove() { this.applyGroove(); }
+
+  /** Undo / Redo can bring back another rhythm of your own: the engine follows (only when it changed). */
+  private lastRhythm: unknown = undefined;
+  private applyGrooveIfChanged() {
+    const r = this.grooveCfg.rhythm ?? null;
+    if (r !== this.lastRhythm) { this.lastRhythm = r; this.applyGroove(); }
+  }
+  /** 我的節奏 (WRF, edited in 03): use it as the groove (null = back to the style). One Undo step. */
+  setRhythm(r: CustomRhythm | null, label: string) {
+    const next = { ...this.grooveCfg, rhythm: r, on: r ? true : this.grooveCfg.on };
+    this.commit(withExt(this.project, { groove: next }), label);
+    this.lastRhythm = r;
+    this.applyGroove();
+  }
+  importRhythmText(text: string, fileName: string): boolean {
+    const r = readRhythmText(text, fileName, this.project.tempoBpm);
+    if (!r.ok) { this.say(`不能使用這個節奏：${r.errors.slice(0, 2).join('；')}`, 'error'); return false; }
+    this.setRhythm(r.rhythm, '換上我的節奏');
+    this.say(['已換上「' + r.rhythm.title + '」（可復原）', ...r.notes].join(' '), 'info');
+    return true;
+  }
+  exportRhythmFile(): { name: string; blob: Blob } | null {
+    const f = grooveWrfText(this.grooveCfg, this.project.tempoBpm, this.project.title);
+    return f ? { name: f.name, blob: new Blob([f.text], { type: 'application/json' }) } : null;
+  }
   private applyGroove() {
     const c = this.grooveCfg;
-    engine.setGroove(c.on, { preset: c.preset, variant: c.variant, swing: c.swing, density: c.density, dynamics: c.dynamics });
+    engine.setGroove(c.on, { preset: c.preset, variant: c.variant, swing: c.swing, density: c.density, dynamics: c.dynamics, rhythm: isCustomRhythm(c.rhythm) ? c.rhythm : null });
     engine.setGrooveVolume(c.volume);
   }
   setGroove(patch: Partial<GrooveCfg>) {
     const next = { ...this.grooveCfg, ...patch };
     this.amend(withExt(this.project, { groove: next }));
-    engine.setGroove(next.on, { preset: next.preset, variant: next.variant, swing: next.swing, density: next.density, dynamics: next.dynamics });
+    engine.setGroove(next.on, { preset: next.preset, variant: next.variant, swing: next.swing, density: next.density, dynamics: next.dynamics, rhythm: isCustomRhythm(next.rhythm) ? next.rhythm : null });
     engine.setGrooveVolume(next.volume);
     this.emit();
   }
   async auditionGroove(preset: string) {
+    // a style card means hearing that style: your own rhythm steps aside (one Undo brings it back)
+    if (this.grooveCfg.rhythm) this.setRhythm(null, '改用風格鼓點');
     this.setGroove({ preset, on: true });
     if (!this.playing) await this.togglePlay();
   }
@@ -1204,7 +1232,7 @@ class Palette {
   }
   async exportWavFile(what: 'mix' | 'harmony' | 'melody', withGroove: boolean, onProgress: (f: number) => void) {
     const g = this.grooveCfg;
-    const groove = withGroove ? { settings: { preset: g.preset, variant: g.variant, swing: g.swing, density: g.density, dynamics: g.dynamics }, volume: g.volume } : null;
+    const groove = withGroove ? { settings: { preset: g.preset, variant: g.variant, swing: g.swing, density: g.density, dynamics: g.dynamics, rhythm: isCustomRhythm(g.rhythm) ? g.rhythm : null }, volume: g.volume } : null;
     const ids = new Set(this.layerTracks(what).filter((id) => !trackExt(this.project.tracks.find((t) => t.id === id)!).mute));
     const buf = await renderProject(this.project, { trackIds: ids, onProgress, groove });
     const chs = bufferChannels(buf);

@@ -8,6 +8,7 @@ import { harmonyOf } from '@core/harmony/model';
 import { download, type Palette } from './palette';
 import { melodyNotes } from './ops';
 import { openIn04, returnInfoOf } from '@core/storage/collageReturn';
+import { grooveWrfText, openIn03, rhythmFromHandoff } from '@core/storage/rhythmLink';
 
 const DEV = import.meta.env.DEV;
 
@@ -37,6 +38,16 @@ export async function receiveHandoff(pal: Palette): Promise<boolean> {
   if (!h) { pal.say('沒有收到作品（可能已經打開過了）。也可以用「匯入」。', 'warn'); return true; }
   const r = pal.inspectImport(h.wmf);
   if (!r.ok || !r.project) { pal.say(`不能開啟：${r.errors.slice(0, 2).join('；')}`, 'error'); return true; }
+  if (h.from === '03') {
+    // a rhythm made in 03: the same work still open → only the groove changes (one Undo); otherwise a new work
+    const rr = rhythmFromHandoff(h, pal.project.tempoBpm);
+    if (!rr || !rr.ok) { pal.say(`節奏沒有帶回來：${rr && !rr.ok ? rr.errors[0] : '沒有節奏資料'}`, 'error'); return true; }
+    const same = h.back?.workId === pal.project.id && (!h.back?.key || h.back.key === pal.localKey);
+    if (!same) await pal.openImported(r.project);
+    pal.setRhythm(rr.rhythm, '換上 03 的節奏');
+    pal.say(same ? `已換上 03 的「${rr.rhythm.title}」：和聲沒有改變，按復原可回到原本的鼓點` : `已用 03 的「${rr.rhythm.title}」開成一首新作品，原本那首還在`, 'info');
+    return true;
+  }
   await pal.openImported(r.project);
   const hasMel = melodyNotes(pal.project).length > 0;
   if (want.intent === 'guide' && hasMel) { await pal.startWizard('mymelody'); return true; }
@@ -59,4 +70,17 @@ export async function sendBackTo04(pal: Palette) {
   if (openIn04('02', pal.project.title, await f.blob.text(), DEV)) return;
   download(f.name, f.blob);
   pal.say('已存成 .wild.json：在 04 按「匯入」打開它，會問你要放回哪裡', 'info');
+}
+
+/** 「在 03 編輯」: the work (unchanged) and what its groove plays now open in 03 RHYTHM STAMP. */
+export async function editRhythmIn03(pal: Palette) {
+  pal.stop();
+  await pal.saveNow();
+  const f = pal.exportMerged();
+  const g = grooveWrfText(pal.grooveCfg, pal.project.tempoBpm, pal.project.title);
+  const wmf = await f.blob.text();
+  if (openIn03({ from: '02', title: pal.project.title, wmf, wrf: g?.text, intent: 'free', back: { tool: '02', key: pal.localKey, workId: pal.project.id, title: pal.project.title } }, DEV)) return;
+  download(f.name, f.blob);
+  if (g) download(g.name, new Blob([g.text], { type: 'application/json' }));
+  pal.say('已存成檔案：在 03 按「匯入」打開 .wild.json（伴奏）和 .wild-rhythm.json（節奏）', 'info');
 }

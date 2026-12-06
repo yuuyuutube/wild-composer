@@ -1,6 +1,6 @@
 import { ticksToSec } from '../domain/music';
 import { EXT, type Note, type Patch, type Project, type Track, type TrackExt } from '../domain/types';
-import { expandGroove, grooveById, hitsInRange, type GrooveSettings } from '../domain/grooves';
+import { expandSettings, hitsInRange, type GrooveSettings } from '../domain/grooves';
 import { newDrumState, playDrum } from './drums';
 import { adaptHit, melodyBusyness } from '../domain/adaptive';
 import { recipeOf } from './patches';
@@ -87,14 +87,14 @@ export async function renderProject(p: Project, opts: RenderOptions = {}): Promi
   const tracks = new Map(p.tracks.map((t) => [t.id, t]));
   const patches = new Map(p.patches.map((x) => [x.id, x]));
   if (opts.groove) {
-    const preset = grooveById(opts.groove.settings.preset);
-    if (preset) {
+    const exp = expandSettings(opts.groove.settings);
+    if (exp) {
       const bus = ctx.createGain();
       bus.gain.value = opts.groove.volume;
       bus.connect(g.input);
       const st = newDrumState();
       const busy = opts.groove.settings.adaptive ? melodyBusyness(p) : null;
-      for (const h of hitsInRange(expandGroove(preset, opts.groove.settings), 0, p.lengthTicks)) {
+      for (const h of hitsInRange(exp, 0, p.lengthTicks)) {
         const vel = busy ? adaptHit(h, h.at, busy) : h.vel;
         if (vel === null) continue;
         playDrum(g, h.voice, ticksToSec(h.at, p.tempoBpm), vel, bus, st);

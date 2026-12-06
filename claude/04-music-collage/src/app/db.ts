@@ -4,8 +4,8 @@
  * Upgrading 1 → 2 only adds the new store; songs, blocks and versions are not touched.
  * Settings in localStorage under its own key.
  *
- * Reading the other tools' works (01 / 02 today; 03 / 05 through the same adapter once they
- * exist — see SIBLING_SOURCES) is READ-ONLY and only works where the
+ * Reading the other tools' works (01 / 02 / 03 today; 05 through the same adapter once it
+ * exists — see SIBLING_SOURCES) is READ-ONLY and only works where the
  * apps share an origin (the deployed site). It never creates, upgrades or writes their
  * databases: if one does not exist the open is aborted, and the connection is closed
  * right after reading so their own upgrades are never blocked. Files are the guaranteed path.
@@ -109,8 +109,9 @@ export function saveSettings(s: Settings): void {
 export interface SiblingWork { tool: SiblingTool; key: string; title: string; updatedAt: number; project: Project }
 
 /**
- * Where the other Claude tools keep their works. 01 and 02 exist. 03 and 05 are not built yet:
- * their entries follow the same convention (database `wild-composer-claude-0N`, store
+ * Where the other Claude tools keep their works. 01, 02 and 03 exist (03 stores each rhythm work
+ * with a WMF snapshot: its accompaniment, or a silent work, carrying the rhythm as the groove
+ * extension). 05 is not built yet: its entry follows the same convention (database `wild-composer-claude-0N`, store
  * `projects`, records `{ key, title, updatedAt, project }` with a WMF project) and simply find
  * nothing until such a database exists. Their works are checked against the full WMF contract
  * (`strict`), because 04 has never seen what they write; anything that fails is skipped.

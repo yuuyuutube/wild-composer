@@ -10,6 +10,13 @@ export interface DrumState {
   openHat: { gain: GainNode; until: number } | null;
   /** Every node started, so Stop can silence them. */
   live: Array<{ stop: (t: number) => void; start: number; end: number }>;
+  /**
+   * Optional per-render hit counters (one per sound) for the noise offsets. Unset = the page-wide
+   * counter (live playing, and every tool that never set it, sounds exactly as before). A WAV
+   * render that sets it to an empty map comes out the same however many hits were played before
+   * it, and one sound's hits never shift another's.
+   */
+  seq?: Map<string, number>;
 }
 
 /** Drum voices added by Library Expansion Vol. 01 (the base voices never change). */
@@ -33,6 +40,12 @@ const SEND: Partial<Record<DrumVoice, number>> = {
 };
 
 let hitCounter = 0;
+const nextHit = (st: DrumState, voice: string): number => {
+  if (!st.seq) return hitCounter++;
+  const n = st.seq.get(voice) ?? 0;
+  st.seq.set(voice, n + 1);
+  return n;
+};
 
 function env(ctx: BaseAudioContext, t: number, peak: number, attack: number, decay: number): GainNode {
   const g = ctx.createGain();
@@ -67,7 +80,7 @@ export function playDrum(g: Graph, voice: DrumVoice, when: number, vel: number, 
     const n = ctx.createBufferSource();
     n.buffer = g.noise;
     n.loop = true;
-    (n as AudioBufferSourceNode & { __off?: number }).__off = ((hitCounter++ * 0.173) % 1.7);
+    (n as AudioBufferSourceNode & { __off?: number }).__off = ((nextHit(st, voice) * 0.173) % 1.7);
     nodes.push(n);
     return n;
   };

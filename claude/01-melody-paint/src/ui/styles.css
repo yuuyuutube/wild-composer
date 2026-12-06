@@ -626,3 +626,12 @@ h2, h3 { margin: 0; font-weight: 600; }
   .stage.has-livekeys .selbar { bottom: 150px; }
 }
 @media (prefers-reduced-motion: reduce) { .lk-pad { transition: none; } }
+
+/* 我的節奏 (WRF from 03), groove companion in 01 / 02 */
+.my-rhythm-card { display: flex; flex-direction: column; gap: 6px; background: var(--paper, #fbf8f1); border-radius: 10px; padding: 10px 12px; }
+.my-rhythm-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.my-rhythm-name { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.my-rhythm-head small { color: var(--ink-3, #8a8275); font-size: 12px; white-space: nowrap; }
+.my-rhythm-strip { display: block; max-width: 100%; color: var(--ink, #2b2620); }
+.my-rhythm-acts { flex-wrap: wrap; }
+.my-rhythm-acts .pill { display: inline-flex; align-items: center; gap: 6px; }

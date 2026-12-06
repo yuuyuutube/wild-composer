@@ -18,6 +18,9 @@ import { backingOf } from '@core/harmony/backings';
 import { harmonyOf } from '@core/harmony/model';
 import { putHandoff, toolUrl, takeHandoff, handoffFromHash, clearHandoffHash } from '@core/storage/handoff';
 import { returnInfoOf, withReturnInfo, type CollageReturn } from '@core/storage/collageReturn';
+import { parseWrf, serializeWrf } from '@core/storage/wrf';
+import { wrfFromGroove } from '@core/storage/wrfBridge';
+import type { Handoff } from '@core/storage/handoff';
 import { BAR, BEAT, GROOVE_PART, MAX_TO_01, type Block, type Clip, type Role, type Song, type TransitionKind } from '../model/types';
 import {
   addLane, addSection, blockOf, clipById, copyClipsTo, deleteClips, deleteSection, duplicateSection, layout, moveClips, moveSection,
@@ -25,7 +28,7 @@ import {
   setTransition, sliceClips, songLength, spanOf, splitSection, swapBlock, transitionAfter, trimClip, validateSong, withBlock, pruneBlocks,
   type ExtendMode,
 } from '../model/song';
-import { blockFromGroove, blockFromProject } from '../model/blocks';
+import { blockFromGroove, blockFromProject, blockFromRhythm } from '../model/blocks';
 import { materialize, windowPlan, type RenderPlan } from '../model/materialize';
 import { planSeconds, player, renderPlan } from '../audio/player';
 import { referenceProject, REF_NAMES } from '../model/reference';
@@ -427,6 +430,7 @@ export class Collage {
     try { head = JSON.parse(text.slice(0, 200).includes('"format"') ? text : '{}') as { format?: unknown }; } catch { head = null; }
     if (head && head.format === BP_FORMAT) { await this.importBlueprintText(text); return; }
     if (head && typeof head.format === 'string' && head.format.startsWith('claude.wild-composer.collage')) { await this.restoreBackup(text); return; }
+    if (head && head.format === 'wild-rhythm') { await this.importRhythm(text, fileName); return; }
     if (text.length > 10 * 1024 * 1024) { this.say('WMF 檔案超過 10 MB，無法匯入（共通格式的上限）', 'error'); return; }
     const r = parseWild(text);
     if (!r.ok || !r.project) { this.say(`不能匯入：${r.errors.slice(0, 2).join('；') || '格式不對'}`, 'error', 7000); return; }
@@ -460,8 +464,92 @@ export class Collage {
     clearHandoffHash();
     const h = takeHandoff(want.id);
     if (!h) { this.say('沒有收到作品（可能已經打開過了）。也可以用「匯入」打開檔案。', 'warn', 6000); return true; }
+    if (h.from === '03' && h.wrf) { await this.receiveRhythm(h); return true; }
     await this.importText(h.wmf, '');
     return true;
+  }
+
+  // ── rhythms (WRF, 03 RHYTHM STAMP) ──
+  /** A .wild-rhythm.json becomes a drums block in the library (played exactly as written). */
+  async importRhythm(text: string, fileName = '') {
+    const r = parseWrf(text);
+    if (!r.ok) { this.say(`不能匯入節奏：${r.errors.slice(0, 2).join('；')}`, 'error', 7000); return null; }
+    const b = blockFromRhythm(r.doc, { tool: 'file', title: r.doc.title, fileName });
+    await this.addToLibrary(b, true);
+    this.say(`節奏「${b.name}」放進素材庫了${r.warnings.length ? `。${r.warnings[0]}` : ''}`, r.warnings.length ? 'warn' : 'info', 6000);
+    return b;
+  }
+
+  /**
+   * 「在 03 編輯節奏」: the drum clip's rhythm (and, as accompaniment, the other music of its section)
+   * open in 03 RHYTHM STAMP. Nothing here changes; the result comes back as a preview.
+   */
+  async sendDrumsTo03(clipId: string): Promise<{ opened: boolean; files: Array<{ name: string; blob: Blob }> } | null> {
+    const c = clipById(this.song, clipId);
+    const b = c ? blockOf(this.song, c.blockId) : null;
+    if (!c || !b?.groove || c.partId !== GROOVE_PART) { this.say('先選一個鼓的片段', 'warn'); return null; }
+    const doc = wrfFromGroove(b.groove, this.song.tempoBpm, `clip-${c.id}`, b.groove.rhythm?.title ?? b.name);
+    if (!doc) { this.say('這段鼓沒有可以編輯的節奏', 'warn'); return null; }
+    await this.saveNow();
+    const sp = spanOf(this.song, c.sectionId);
+    const sec = this.song.sections.find((x) => x.id === c.sectionId);
+    const lanes = new Set(this.song.clips.filter((x) => x.sectionId === c.sectionId && x.partId !== GROOVE_PART).map((x) => x.laneId));
+    let wmf = '';
+    if (sp && lanes.size) {
+      const part = exportWmf(this.song, { range: { a: sp.start, b: sp.end }, laneIds: lanes }).parts[0];
+      if (part?.project.notes.length) wmf = exportWild({ ...part.project, title: `${this.song.title}・${sec?.title ?? ''}`.slice(0, 200) });
+    }
+    const wrf = serializeWrf(doc);
+    const back = { tool: '04' as const, key: this.key, songId: this.song.id, clipId: c.id, sectionId: c.sectionId, title: this.song.title };
+    this.stop();
+    const url = toolUrl('03');
+    if (url && !import.meta.env.DEV) {
+      try {
+        const h = putHandoff({ from: '04', title: `${this.song.title}・${sec?.title ?? ''}`, wmf, wrf, intent: 'free', back });
+        location.assign(`${url}#handoff=${h.id}`);
+        return { opened: true, files: [] };
+      } catch { /* storage full: files below */ }
+    }
+    const files = [{ name: safeFileName(b.name, '.wild-rhythm.json'), blob: new Blob([wrf], { type: 'application/json' }) }];
+    if (wmf) files.push({ name: safeFileName(`${this.song.title}-${sec?.title ?? ''}-伴奏`, '.wild.json'), blob: new Blob([wmf], { type: 'application/json' }) });
+    return { opened: false, files };
+  }
+
+  /** A rhythm came back from 03: into the library, then a preview of where it goes (never applied silently). */
+  async receiveRhythm(h: Handoff) {
+    const r = parseWrf(h.wrf ?? '');
+    if (!r.ok) { this.say(`節奏沒有帶回來：${r.errors[0]}`, 'error', 7000); return; }
+    const b = blockFromRhythm(r.doc, { tool: '03', title: r.doc.title });
+    await this.addToLibrary(b, true);
+    const back = h.back;
+    if (back?.key && back.key !== this.key) {
+      const s = await db.loadSong(back.key).catch(() => null);
+      if (s) { await this.saveNow(); this.loadSong(back.key, s); }
+    }
+    const clip = back?.clipId ? clipById(this.song, back.clipId) : null;
+    if (!clip || clip.partId !== GROOVE_PART || this.song.id !== back?.songId) {
+      this.say(`節奏「${b.name}」放進素材庫了，可以從那裡放進作品`, 'info', 7000);
+      return;
+    }
+    const base = this.song;
+    const sp = spanOf(base, clip.sectionId)!;
+    const a = sp.start + clip.at;
+    const len = Math.round(clip.length * clip.scale);
+    const same = base.clips.filter((x) => x.blockId === clip.blockId && x.partId === GROOVE_PART);
+    const notes: string[] = [];
+    if (r.doc.tempoBpm !== base.tempoBpm) notes.push(`節奏原本是 ${r.doc.tempoBpm} BPM，照拍點放進 ${base.tempoBpm} BPM 的歌裡`);
+    const opts: CandOption[] = [
+      { id: 'swap', label: '換掉這一段的鼓', note: '只換這個鼓片段，其他地方不動', song: swapBlock(base, [clip.id], b) },
+    ];
+    if (same.length > 1) opts.push({ id: 'all', label: `換掉用同一段鼓的 ${same.length} 個地方`, note: '整首裡用到原本那段鼓的片段一起換', song: swapBlock(base, same.map((x) => x.id), b) });
+    { const ln = addLane(base, 'drums', '新的鼓'); opts.push({ id: 'layer', label: '和原本的鼓疊在一起', note: '多一位鼓手，原本的鼓也留著', song: placeBlock(ln.song, b, clip.sectionId, clip.at, { length: Math.min(b.lengthTicks, clip.length), laneMap: { [GROOVE_PART]: ln.laneId }, parts: [GROOVE_PART] }).song }); }
+    this.sel = { sectionId: clip.sectionId, clipIds: [clip.id] };
+    this.setCandidate({
+      kind: 'return', title: '從 03 帶回節奏', index: 0, baseRev: this.rev, listen: 'B', seed: 1,
+      range: { a: Math.max(0, a - BAR), b: Math.min(songLength(base), a + len + BAR) },
+      options: opts.map((o) => ({ ...o, note: [o.note, ...notes].filter(Boolean).join('。') })),
+    });
+    this.say('節奏帶回來了：先聽聽看要怎麼放，不採用就不會改作品', 'info', 6000);
   }
 
   // ── placing blocks ──
