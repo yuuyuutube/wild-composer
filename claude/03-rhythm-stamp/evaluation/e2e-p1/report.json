@@ -1,0 +1,73 @@
+{
+  "when": "2026-12-06T07:12:38.928Z",
+  "pass": 11,
+  "total": 11,
+  "results": [
+    {
+      "id": "P01",
+      "name": "lookback: 1-bar window keeps only the current bar (4 kicks, not the earlier snare) at the exact transport phase they were played; 2 bars adds the snare; after stopping, the window is the last bars played (loop 1 only, loop 0 excluded); with a 1-bar pattern a 2-bar window folds two loops into one bar at each press's own phase; each keep is one take = one Undo",
+      "ok": true,
+      "detail": "{\"oneOk\":true,\"twoOk\":true,\"loop1Ok\":true,\"foldOk\":true,\"one\":[{\"role\":\"kick\",\"tick\":3848,\"raw\":3848},{\"role\":\"kick\",\"tick\":4800,\"raw\":4800},{\"role\":\"kick\",\"tick\":5763,\"raw\":5763},{\"role\":\"kick\",\"tick\":6725,\"raw\":6725}],\"fold\":[{\"role\":\"kick\",\"tick\":481},{\"role\":\"rim\",\"tick\":2408}]}"
+    },
+    {
+      "id": "P02",
+      "name": "calibration: 12 clicks, taps 45 ms late (±8 ms jitter) on the on-screen button → measured ≈ 45 ms with a small spread; 使用 turns compensation on with that value; a sloppy run (3 random taps) says it could not measure and changes nothing",
+      "ok": true,
+      "detail": "{\"taps\":12,\"res\":{\"offsetMs\":48,\"spreadMs\":4,\"used\":10,\"ignored\":2,\"ok\":true,\"why\":\"\"},\"st\":{\"ms\":48,\"on\":true},\"bad\":{\"r\":{\"offsetMs\":0,\"spreadMs\":0,\"used\":3,\"ignored\":0,\"ok\":false,\"why\":\"只有 3 下對得上拍子（至少要 4 下）\"},\"ms\":48}}"
+    },
+    {
+      "id": "P03",
+      "name": "compensated take: with compensation on, recorded hits land exactly latency-ticks earlier than played (the editing base), the take keeps the times as played and the amount; the take toggle switches the hits back to as-played and to compensated again (each one Undo)",
+      "ok": true,
+      "detail": "{\"lat\":92,\"at\":[960.0000000000068,1922.560000000003,2885.120000000006],\"comp\":[868,1831,2793],\"played\":[960,1923,2885],\"latencyTicks\":92,\"takeId\":\"take-fprhi7oi31h\",\"raws\":[868,1831,2793],\"asPlayed\":[960,1923,2885],\"again\":[868,1831,2793]}"
+    },
+    {
+      "id": "P04",
+      "name": "advanced: all 10 operations open as candidates (each changes the pattern, the pattern itself is untouched until 採用, length kept); 稍微靠後 at 60 moves hits later by at most 60 ticks; 心跳不變 keeps every kick; feels: 7 distinct options, all different from the source; 只有第 1 小節 leaves bar 2 exactly as it was; 採用 is one Undo",
+      "ok": true,
+      "detail": "{\"n\":26,\"ids\":[\"laid-back\",\"rush\",\"swing-bit\",\"breath\",\"one-more\",\"heart-same\",\"swap\",\"rotate\",\"small-var\",\"end-fill\"],\"per\":{\"laid-back\":{\"title\":\"稍微靠後\",\"n\":1,\"changed\":1,\"untouched\":true,\"lens\":true,\"shift\":{\"max\":60,\"moved\":3,\"allLate\":true}},\"rush\":{\"title\":\"急著往前\",\"n\":1,\"changed\":1,\"untouched\":true,\"lens\":true},\"swing-bit\":{\"title\":\"搖擺一下\",\"n\":1,\"changed\":1,\"untouched\":true,\"lens\":true},\"breath\":{\"title\":\"留一口氣\",\"n\":2,\"changed\":2,\"untouched\":true,\"lens\":true},\"one-more\":{\"title\":\"多說一句\",\"n\":1,\"changed\":1,\"untouched\":true,\"lens\":true},\"heart-same\":{\"title\":\"心跳不變\",\"n\":3,\"changed\":3,\"untouched\":true,\"lens\":true,\"kicksLocked\":true},\"swap\":{\"title\":\"交換角色\",\"n\":5,\"changed\":5,\"untouched\":true,\"lens\":true},\"rotate\":{\"title\":\"移動重心\",\"n\":3,\"changed\":3,\"untouched\":true,\"lens\":true},\"small-var\":{\"title\":\"小小變奏\",\"n\":3,\"changed\":3,\"untouched\":true,\"lens\":true},\"end-fill\":{\"title\":\"結尾過門\",\"n\":3,\"changed\":3,\"untouched\":true,\"lens\":true}},\"feels\":{\"names\":\"緊緻/慵懶/彈跳/輕盈/極簡/劇烈/奇異\",\"n\":7,\"distinct\":7,\"allChanged\":true,\"untouched\":true,\"barOnly\":null}}"
+    },
+    {
+      "id": "P05",
+      "name": "my stamps: a take, a selection (5 hits) and a whole bar become private stamps with their source recorded; they survive a reload (this device), show under 我的, stamp onto a new blank pattern hit-for-hit, and can be removed",
+      "ok": true,
+      "detail": "{\"made\":[{\"id\":\"my-fprhi7pia3q\",\"name\":\"原版 第 1 小節\",\"from\":\"bar\",\"n\":26,\"len\":3840},{\"id\":\"my-fprhi7pi93p\",\"name\":\"我選的那幾下\",\"from\":\"selection\",\"n\":5,\"len\":1920},{\"id\":\"my-fprhi7olp1i\",\"name\":\"第 1 次錄音（我的節奏）\",\"from\":\"take\",\"n\":3,\"len\":3840}],\"after\":3,\"cards\":3,\"use\":{\"want\":26,\"got\":26},\"left\":2}"
+    },
+    {
+      "id": "P06",
+      "name": "chain A → A → B (3 bars at 150 BPM, played on the real scheduler): in one pass every hit of the chain is scheduled exactly once (none doubled, none dropped, none foreign); 聽交界 plays exactly the last bar of A + the first bar of B; the chain WAV is exactly 3 bars long",
+      "ok": true,
+      "detail": "{\"expect\":40,\"scheduled\":40,\"doubled\":0,\"missing\":0,\"extra\":0,\"lens\":[3840,3840,3840],\"join\":{\"len\":7680,\"n\":27,\"inRange\":true},\"joinExpect\":27,\"wavSec\":4.800022675736962,\"wantSec\":4.800000000000001}"
+    },
+    {
+      "id": "P07",
+      "name": "RHYTHM FIRST (no music): the 13 clap onsets (off-grid ones included) become the melody's note starts exactly; per-note edits (↑↑, tie, rest) apply; the WMF is valid; one click opens it in 01 as a new work at 96 BPM with the same notes (start, length, pitch), the grown voice active and unlocked, the drums as its groove; adding a note in 01 and exporting works",
+      "ok": true,
+      "detail": "{\"clapOnsets\":true,\"keeps\":true,\"valid\":true,\"errs\":[],\"sameNotes\":true,\"n03\":11,\"n01\":11,\"in01\":{\"title\":\"我的節奏・節奏長出的旋律\",\"tempo\":96,\"tracks\":1,\"active\":true,\"locked\":false,\"grooveOn\":true,\"grooveHits\":15,\"after\":12}}"
+    },
+    {
+      "id": "P07b",
+      "name": "RHYTHM FIRST with music (跟著和聲): the rim onsets keep their times, the WMF is valid; in 01 the music's voices arrive locked as the backing with every note untouched, the grown melody is the active unlocked voice with the same notes, at the music's tempo",
+      "ok": true,
+      "detail": "{\"in03\":{\"notes\":11,\"keeps\":true,\"valid\":true,\"accNotes\":4,\"accTracks\":[\"lead\",\"reply\"],\"tempo\":96},\"in01\":{\"notes\":11,\"backingNotes\":4,\"locked\":[\"lead\",\"reply\"],\"rfLocked\":false,\"active\":true,\"tempo\":96}}"
+    },
+    {
+      "id": "P08",
+      "name": "hardware (simulated Web MIDI + Gamepad API): the device is listed after 連接 (asked only on click); GM note 38 plays the snare once (note-off and velocity-0 note-on ignored); learning maps note 60 to the woodblock pad and it persists in settings; a MIDI kick during recording becomes a hit at its arrival time with velocity 127 → 1; gamepad button 2 plays pad 2 once per press",
+      "ok": true,
+      "detail": "{\"dev\":\"裝置：Test Pads。預設照 General MIDI 鼓的音符（大鼓 36、小鼓 38、閉合鈸 42…），力度照裝置送來的。\",\"midiHits\":1,\"lastSnare\":true,\"map\":{\"60\":13},\"learnedHit\":true,\"rec\":{\"at\":960,\"hits\":[{\"role\":\"kick\",\"tick\":960,\"vel\":1}]},\"gp\":{\"hits\":1,\"names\":[\"Test Gamepad\"]}}"
+    },
+    {
+      "id": "P09",
+      "name": "stems: the .zip holds one WAV per used voice + the music (kick, snare, closed hat, music), all valid RIFF files of the same length; summed, the stems match the full mix within the limiter difference stated in the dialog",
+      "ok": true,
+      "detail": "{\"name\":\"我的節奏-原版-分軌.zip\",\"files\":[{\"name\":\"01-大鼓.wav\",\"size\":882044,\"riff\":\"RIFF\"},{\"name\":\"02-小鼓.wav\",\"size\":882044,\"riff\":\"RIFF\"},{\"name\":\"03-閉合鈸.wav\",\"size\":882044,\"riff\":\"RIFF\"},{\"name\":\"04-音樂.wav\",\"size\":882044,\"riff\":\"RIFF\"}],\"stemCount\":4,\"sameLen\":true,\"relErr\":0.009488029496727968,\"voices\":[\"kick\",\"snare\",\"closed-hat\",\"music\"]}"
+    },
+    {
+      "id": "P10",
+      "name": "no page errors during the whole P1 run",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

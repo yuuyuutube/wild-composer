@@ -1,0 +1,64 @@
+{
+  "patterns": [
+    "原版/original/4b/64",
+    "安靜版/quiet/4b/46",
+    "高潮版/peak/4b/114",
+    "過門/fill/4b/65"
+  ],
+  "tempo": 90,
+  "seconds": 46.583333333333336,
+  "sections": [
+    {
+      "title": "前奏",
+      "bars": 4,
+      "rms": 0.0665,
+      "drums": 46
+    },
+    {
+      "title": "A",
+      "bars": 4,
+      "rms": 0.0752,
+      "drums": 64
+    },
+    {
+      "title": "B",
+      "bars": 4,
+      "rms": 0.0789,
+      "drums": 126
+    },
+    {
+      "title": "A′",
+      "bars": 4,
+      "rms": 0.0752,
+      "drums": 64
+    },
+    {
+      "title": "留白",
+      "bars": 1,
+      "rms": 0.0089,
+      "drums": 0
+    }
+  ],
+  "drumBlocks": [
+    {
+      "sec": 0,
+      "block": "quiet"
+    },
+    {
+      "sec": 1,
+      "block": "original"
+    },
+    {
+      "sec": 2,
+      "block": "peak"
+    },
+    {
+      "sec": 3,
+      "block": "original"
+    },
+    {
+      "sec": 2,
+      "block": "fill"
+    }
+  ]
+}

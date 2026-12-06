@@ -1,0 +1,252 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "melody-v0k5hukudii",
+  "title": "我的節奏・節奏長出的旋律",
+  "ppq": 960,
+  "tempoBpm": 100,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 7680,
+  "tracks": [
+    {
+      "id": "rhythm-first",
+      "name": "節奏長出的旋律",
+      "patchId": "patch-v0k5hukudig",
+      "gain": 0.85
+    }
+  ],
+  "patches": [
+    {
+      "id": "patch-v0k5hukudig",
+      "name": "溫木",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.75
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.15
+          },
+          {
+            "ratio": 9.9,
+            "amplitude": 0.05
+          }
+        ],
+        "attackSec": 0.002,
+        "decaySec": 0.5,
+        "sustain": 0.02,
+        "releaseSec": 0.22,
+        "gain": 0.46
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "wood",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 12,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.85
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.22,
+                    "decay": 0.09
+                  },
+                  {
+                    "ratio": 9.9,
+                    "amplitude": 0.08,
+                    "decay": 0.03
+                  }
+                ],
+                "gain": 0.8
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 3,
+                "q": 2.2,
+                "gain": 0.22,
+                "decay": 0.018
+              }
+            ],
+            "env": {
+              "a": 0.002,
+              "d": 0.6,
+              "s": 0,
+              "r": 0.25
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 6,
+              "q": 0.7,
+              "env": 3,
+              "envDecay": 0.12,
+              "keytrack": 1
+            },
+            "velToBright": 0.5,
+            "space": 0.14,
+            "gain": 0.68
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "n-v0k5hukudij",
+      "trackId": "rhythm-first",
+      "startTick": 0,
+      "durationTicks": 460,
+      "pitch": 64,
+      "velocity": 0.878
+    },
+    {
+      "id": "n-v0k5hukudik",
+      "trackId": "rhythm-first",
+      "startTick": 480,
+      "durationTicks": 460,
+      "pitch": 64,
+      "velocity": 0.722
+    },
+    {
+      "id": "n-v0k5hukudil",
+      "trackId": "rhythm-first",
+      "startTick": 960,
+      "durationTicks": 460,
+      "pitch": 64,
+      "velocity": 0.878
+    },
+    {
+      "id": "n-v0k5hukudim",
+      "trackId": "rhythm-first",
+      "startTick": 1440,
+      "durationTicks": 226,
+      "pitch": 64,
+      "velocity": 0.722
+    },
+    {
+      "id": "n-v0k5hukudin",
+      "trackId": "rhythm-first",
+      "startTick": 1680,
+      "durationTicks": 700,
+      "pitch": 64,
+      "velocity": 0.722
+    },
+    {
+      "id": "n-v0k5hukudio",
+      "trackId": "rhythm-first",
+      "startTick": 2400,
+      "durationTicks": 460,
+      "pitch": 64,
+      "velocity": 0.722
+    },
+    {
+      "id": "n-v0k5hukudip",
+      "trackId": "rhythm-first",
+      "startTick": 2880,
+      "durationTicks": 940,
+      "pitch": 64,
+      "velocity": 0.878
+    },
+    {
+      "id": "n-v0k5hukudiq",
+      "trackId": "rhythm-first",
+      "startTick": 3840,
+      "durationTicks": 460,
+      "pitch": 64,
+      "velocity": 0.878
+    },
+    {
+      "id": "n-v0k5hukudir",
+      "trackId": "rhythm-first",
+      "startTick": 4320,
+      "durationTicks": 460,
+      "pitch": 64,
+      "velocity": 0.722
+    },
+    {
+      "id": "n-v0k5hukudis",
+      "trackId": "rhythm-first",
+      "startTick": 4800,
+      "durationTicks": 460,
+      "pitch": 64,
+      "velocity": 0.878
+    },
+    {
+      "id": "n-v0k5hukudit",
+      "trackId": "rhythm-first",
+      "startTick": 5280,
+      "durationTicks": 226,
+      "pitch": 64,
+      "velocity": 0.722
+    },
+    {
+      "id": "n-v0k5hukudiu",
+      "trackId": "rhythm-first",
+      "startTick": 5520,
+      "durationTicks": 700,
+      "pitch": 64,
+      "velocity": 0.722
+    },
+    {
+      "id": "n-v0k5hukudiv",
+      "trackId": "rhythm-first",
+      "startTick": 6240,
+      "durationTicks": 460,
+      "pitch": 64,
+      "velocity": 0.722
+    },
+    {
+      "id": "n-v0k5hukudiw",
+      "trackId": "rhythm-first",
+      "startTick": 6720,
+      "durationTicks": 460,
+      "pitch": 64,
+      "velocity": 0.878
+    },
+    {
+      "id": "n-v0k5hukudix",
+      "trackId": "rhythm-first",
+      "startTick": 7200,
+      "durationTicks": 460,
+      "pitch": 64,
+      "velocity": 0.722
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11
+    ]
+  },
+  "extensions": {
+    "claude.wild-composer.rhythm-first": {
+      "version": 1,
+      "trackId": "rhythm-first",
+      "fromPattern": "原版",
+      "patternId": "pat-v0k5hukm3h6",
+      "onsets": 15
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "not json": {
+    "refused": true,
+    "said": "檔案損毀：不是有效的 JSON",
+    "same": true
+  },
+  "version 0.2": {
+    "refused": true,
+    "said": "不能匯入節奏：不支援的 WRF 版本：0.2.0（這裡只讀 0.1.0）。",
+    "same": true
+  },
+  "kind melody": {
+    "refused": true,
+    "said": "不能匯入節奏：不支援的 kind：melody（應為 \"rhythm\"）。",
+    "same": true
+  },
+  "tick out of range": {
+    "refused": true,
+    "said": "不能匯入節奏：敲擊 x 的 tick 7680 超出 0–7679。",
+    "same": true
+  },
+  "unknown voice": {
+    "refused": true,
+    "said": "不能匯入節奏：敲擊 x 指向不存在的聲部「nope」。",
+    "same": true
+  },
+  "duplicate hit id": {
+    "refused": true,
+    "said": "不能匯入節奏：敲擊 id 重複：k1。",
+    "same": true
+  },
+  "too many voices": {
+    "refused": true,
+    "said": "不能匯入節奏：聲部太多：65 個（上限 64）。",
+    "same": true
+  },
+  "too many hits": {
+    "refused": true,
+    "said": "不能匯入節奏：敲擊太多：10001 個（上限 10000）。",
+    "same": true
+  },
+  "meter 3/4": {
+    "refused": true,
+    "said": "不能匯入節奏：meter 必須是 [4, 4]。",
+    "same": true
+  }
+}
