@@ -136,7 +136,7 @@ function RecordHint() {
   return (
     <div class="wiz-rec">
       <button type="button" class={`rec-btn${s.recording ? ' is-on' : ''}`} onClick={() => void s.toggleRecord()} data-act="wiz-record"><span class="rec-dot" /><span>{s.recording ? '停止錄音' : '我自己敲'}</span></button>
-      <small>用鼓墊或鍵盤 1234 / QWER / ASDF / ZXCV。每繞一圈存一次，按復原可拿掉。</small>
+      <small>先數 4 下才開始錄；鼓墊上方會顯示第幾圈、第幾小節。每繞一圈存一次，按復原可拿掉。</small>
     </div>
   );
 }

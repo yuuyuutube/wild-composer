@@ -8,7 +8,9 @@ import { ROLE_INK, ROLE_SHAPE } from '../model/kits';
 import { padVoice } from '../model/pattern';
 import { VELOCITY_OF, type PadVoice } from '../model/types';
 import { rhythm, useLight, useRhythm } from '../app/store';
-import { Mark } from './glyphs';
+import { Icon, Mark } from './glyphs';
+import { player } from '../audio/player';
+import { BAR, BEAT } from '../model/types';
 
 const rolls = new Map<number, ReturnType<typeof setInterval>>();
 export function stopRolls() { for (const t of rolls.values()) clearInterval(t); rolls.clear(); }
@@ -65,11 +67,62 @@ export function Pads() {
     return () => { window.removeEventListener('blur', release); document.removeEventListener('visibilitychange', vis); release(); };
   }, []);
   return (
+    <>
+    {s.recording && <RecStrip />}
     <div class="pads" role="group" aria-label="鼓墊">
       {Array.from({ length: 16 }, (_, i) => {
         const v = padVoice(s.work, i);
         return <Pad key={i} v={v} i={i} lit={!!v && (lit.get(v.id) ?? 0) > now} />;
       })}
+    </div>
+    </>
+  );
+}
+
+
+/**
+ * Where the recording is, right above the pads (on a phone the pads are all you see):
+ * count-in 4 3 2 1 → recording, pass N, bar b of B with a moving bar; a bell sounds at every pass start.
+ */
+function RecStrip() {
+  const s = useRhythm();
+  const [, frame] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const loop = () => { frame((n) => n + 1); raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  const pos = player.now();
+  const patLen = s.pattern.lengthTicks;
+  const bars = Math.max(1, Math.round(patLen / BAR));
+  const loop = s.work.settings.loopRecord;
+  const stop = <button type="button" class="recs-stop" onClick={() => void s.toggleRecord()} aria-label="停止錄音" data-act="recs-stop"><Icon name="stop" size={18} /><span>停止</span></button>;
+  if (!pos || pos.inCountIn) {
+    const beat = pos ? Math.min(3, Math.max(0, Math.floor((pos.cycle + BAR) / BEAT))) : 0;
+    return (
+      <div class="recs is-count" role="status" aria-live="polite" data-recs="count">
+        <span class="recs-big">{4 - beat}</span>
+        <span class="recs-text"><b>預備</b><small>數到 1 之後開始錄，一圈 {bars} 小節</small></span>
+        <span class="recs-dots" aria-hidden="true">{[0, 1, 2, 3].map((k) => <i class={k <= beat ? 'is-on' : ''} />)}</span>
+        {stop}
+      </div>
+    );
+  }
+  const reps = Math.max(1, Math.ceil(player.cycle / patLen));
+  const rep = Math.floor(pos.cycle / patLen);
+  const pass = pos.cycleIdx * reps + rep + 1;
+  const inPass = pos.cycle - rep * patLen;
+  const bar = Math.min(bars, Math.floor(inPass / BAR) + 1);
+  return (
+    <div class="recs is-rec" role="status" aria-live="polite" data-recs="rec" data-pass={pass}>
+      <span class="recs-dot" key={pass} aria-hidden="true" />
+      <span class="recs-text"><b>錄音中 · 第 {pass} 圈</b><small>第 {bar}／{bars} 小節 · {!loop ? '只錄這一圈，到尾巴自己停' : pass > 1 ? '上一圈會跟著播，可以再疊一層' : '響「叮」就是第 2 圈'}</small></span>
+      <span class="recs-track" aria-hidden="true">
+        {Array.from({ length: bars }, (_, b) => <i class={b + 1 < bar ? 'is-done' : b + 1 === bar ? 'is-now' : ''} />)}
+        <em style={{ left: `${(inPass / patLen) * 100}%` }} />
+      </span>
+      {stop}
     </div>
   );
 }

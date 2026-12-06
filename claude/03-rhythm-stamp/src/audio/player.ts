@@ -63,6 +63,8 @@ class RhythmPlayer {
   private liveState: DrumState = newDrumState();
   private voicesCfg: PadVoice[] = [];
   metronome: MetronomeSound | 'off' = 'wood';
+  /** While recording: the pattern length; a bell marks the start of every pass (also with the metronome off). */
+  recCueEvery = 0;
   listen: Listen = 'both';
   musicGain = 0.8;
   origGain = 0.55;
@@ -316,6 +318,17 @@ class RhythmPlayer {
         playClick(g, this.metronome === 'off' ? 'wood' : this.metronome, when(e), accent, this.metroBus!);
       }
     }
+    if (this.recCueEvery > 0) {
+      // pass starts in linear transport ticks: each cycle holds whole pattern repetitions from its start
+      const P = this.recCueEvery, C = s.plan.cycle;
+      const l0 = s.startPos + e0 - s.pre, l1 = s.startPos + e1 - s.pre;
+      for (let c = Math.max(0, Math.floor(l0 / C)); c * C < l1; c++) {
+        for (let r = 0; r * P < C; r++) {
+          const l = c * C + r * P;
+          if (l >= l0 && l < l1) passBell(g, when(l - s.startPos + s.pre), this.metroBus!);
+        }
+      }
+    }
     for (let i = 0; i < s.segs.length; i++) {
       const seg = s.segs[i];
       const a = Math.max(e0, seg.from);
@@ -381,3 +394,16 @@ class RhythmPlayer {
 export const player = new RhythmPlayer();
 if (typeof window !== 'undefined') (window as unknown as { __rplayer: RhythmPlayer }).__rplayer = player;
 export type { RhythmPlayer };
+
+/** A short two-note bell: "a new pass starts here" while recording (distinct from every metronome sound). */
+function passBell(g: { ctx: BaseAudioContext }, when: number, dest: AudioNode) {
+  const ctx = g.ctx, t = Math.max(when, ctx.currentTime);
+  for (const [f, peak, d] of [[1568, 0.32, 0.32], [2349, 0.16, 0.22], [3136, 0.06, 0.12]] as const) {
+    const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+    const e = ctx.createGain();
+    e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(peak, t + 0.003);
+    e.gain.exponentialRampToValueAtTime(1e-4, t + d); e.gain.linearRampToValueAtTime(0, t + d + 0.01);
+    o.connect(e).connect(dest); o.start(t); o.stop(t + d + 0.03);
+    o.onended = () => { try { e.disconnect(); } catch { /* */ } };
+  }
+}

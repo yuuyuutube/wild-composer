@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-06T07:12:38.928Z",
+  "when": "2026-12-06T07:39:52.407Z",
   "pass": 11,
   "total": 11,
   "results": [
@@ -7,19 +7,19 @@
       "id": "P01",
       "name": "lookback: 1-bar window keeps only the current bar (4 kicks, not the earlier snare) at the exact transport phase they were played; 2 bars adds the snare; after stopping, the window is the last bars played (loop 1 only, loop 0 excluded); with a 1-bar pattern a 2-bar window folds two loops into one bar at each press's own phase; each keep is one take = one Undo",
       "ok": true,
-      "detail": "{\"oneOk\":true,\"twoOk\":true,\"loop1Ok\":true,\"foldOk\":true,\"one\":[{\"role\":\"kick\",\"tick\":3848,\"raw\":3848},{\"role\":\"kick\",\"tick\":4800,\"raw\":4800},{\"role\":\"kick\",\"tick\":5763,\"raw\":5763},{\"role\":\"kick\",\"tick\":6725,\"raw\":6725}],\"fold\":[{\"role\":\"kick\",\"tick\":481},{\"role\":\"rim\",\"tick\":2408}]}"
+      "detail": "{\"oneOk\":true,\"twoOk\":true,\"loop1Ok\":true,\"foldOk\":true,\"one\":[{\"role\":\"kick\",\"tick\":3848,\"raw\":3848},{\"role\":\"kick\",\"tick\":4800,\"raw\":4800},{\"role\":\"kick\",\"tick\":5763,\"raw\":5763},{\"role\":\"kick\",\"tick\":6725,\"raw\":6725}],\"fold\":[{\"role\":\"kick\",\"tick\":481},{\"role\":\"rim\",\"tick\":2400}]}"
     },
     {
       "id": "P02",
       "name": "calibration: 12 clicks, taps 45 ms late (±8 ms jitter) on the on-screen button → measured ≈ 45 ms with a small spread; 使用 turns compensation on with that value; a sloppy run (3 random taps) says it could not measure and changes nothing",
       "ok": true,
-      "detail": "{\"taps\":12,\"res\":{\"offsetMs\":48,\"spreadMs\":4,\"used\":10,\"ignored\":2,\"ok\":true,\"why\":\"\"},\"st\":{\"ms\":48,\"on\":true},\"bad\":{\"r\":{\"offsetMs\":0,\"spreadMs\":0,\"used\":3,\"ignored\":0,\"ok\":false,\"why\":\"只有 3 下對得上拍子（至少要 4 下）\"},\"ms\":48}}"
+      "detail": "{\"taps\":12,\"res\":{\"offsetMs\":48,\"spreadMs\":8,\"used\":10,\"ignored\":2,\"ok\":true,\"why\":\"\"},\"st\":{\"ms\":48,\"on\":true},\"bad\":{\"r\":{\"offsetMs\":0,\"spreadMs\":0,\"used\":3,\"ignored\":0,\"ok\":false,\"why\":\"只有 3 下對得上拍子（至少要 4 下）\"},\"ms\":48}}"
     },
     {
       "id": "P03",
       "name": "compensated take: with compensation on, recorded hits land exactly latency-ticks earlier than played (the editing base), the take keeps the times as played and the amount; the take toggle switches the hits back to as-played and to compensated again (each one Undo)",
       "ok": true,
-      "detail": "{\"lat\":92,\"at\":[960.0000000000068,1922.560000000003,2885.120000000006],\"comp\":[868,1831,2793],\"played\":[960,1923,2885],\"latencyTicks\":92,\"takeId\":\"take-fprhi7oi31h\",\"raws\":[868,1831,2793],\"asPlayed\":[960,1923,2885],\"again\":[868,1831,2793]}"
+      "detail": "{\"lat\":92,\"at\":[960.0000000000068,1922.560000000003,2885.120000000006],\"comp\":[868,1831,2793],\"played\":[960,1923,2885],\"latencyTicks\":92,\"takeId\":\"take-aj73j6oz81h\",\"raws\":[868,1831,2793],\"asPlayed\":[960,1923,2885],\"again\":[868,1831,2793]}"
     },
     {
       "id": "P04",
@@ -31,7 +31,7 @@
       "id": "P05",
       "name": "my stamps: a take, a selection (5 hits) and a whole bar become private stamps with their source recorded; they survive a reload (this device), show under 我的, stamp onto a new blank pattern hit-for-hit, and can be removed",
       "ok": true,
-      "detail": "{\"made\":[{\"id\":\"my-fprhi7pia3q\",\"name\":\"原版 第 1 小節\",\"from\":\"bar\",\"n\":26,\"len\":3840},{\"id\":\"my-fprhi7pi93p\",\"name\":\"我選的那幾下\",\"from\":\"selection\",\"n\":5,\"len\":1920},{\"id\":\"my-fprhi7olp1i\",\"name\":\"第 1 次錄音（我的節奏）\",\"from\":\"take\",\"n\":3,\"len\":3840}],\"after\":3,\"cards\":3,\"use\":{\"want\":26,\"got\":26},\"left\":2}"
+      "detail": "{\"made\":[{\"id\":\"my-aj73j6px03q\",\"name\":\"原版 第 1 小節\",\"from\":\"bar\",\"n\":26,\"len\":3840},{\"id\":\"my-aj73j6px03p\",\"name\":\"我選的那幾下\",\"from\":\"selection\",\"n\":5,\"len\":1920},{\"id\":\"my-aj73j6p2d1i\",\"name\":\"第 1 次錄音（我的節奏）\",\"from\":\"take\",\"n\":3,\"len\":3840}],\"after\":3,\"cards\":3,\"use\":{\"want\":26,\"got\":26},\"left\":2}"
     },
     {
       "id": "P06",
@@ -61,7 +61,7 @@
       "id": "P09",
       "name": "stems: the .zip holds one WAV per used voice + the music (kick, snare, closed hat, music), all valid RIFF files of the same length; summed, the stems match the full mix within the limiter difference stated in the dialog",
       "ok": true,
-      "detail": "{\"name\":\"我的節奏-原版-分軌.zip\",\"files\":[{\"name\":\"01-大鼓.wav\",\"size\":882044,\"riff\":\"RIFF\"},{\"name\":\"02-小鼓.wav\",\"size\":882044,\"riff\":\"RIFF\"},{\"name\":\"03-閉合鈸.wav\",\"size\":882044,\"riff\":\"RIFF\"},{\"name\":\"04-音樂.wav\",\"size\":882044,\"riff\":\"RIFF\"}],\"stemCount\":4,\"sameLen\":true,\"relErr\":0.009488029496727968,\"voices\":[\"kick\",\"snare\",\"closed-hat\",\"music\"]}"
+      "detail": "{\"name\":\"我的節奏-原版-分軌.zip\",\"files\":[{\"name\":\"01-大鼓.wav\",\"size\":882044,\"riff\":\"RIFF\"},{\"name\":\"02-小鼓.wav\",\"size\":882044,\"riff\":\"RIFF\"},{\"name\":\"03-閉合鈸.wav\",\"size\":882044,\"riff\":\"RIFF\"},{\"name\":\"04-音樂.wav\",\"size\":882044,\"riff\":\"RIFF\"}],\"stemCount\":4,\"sameLen\":true,\"relErr\":0.009488029501712378,\"voices\":[\"kick\",\"snare\",\"closed-hat\",\"music\"]}"
     },
     {
       "id": "P10",

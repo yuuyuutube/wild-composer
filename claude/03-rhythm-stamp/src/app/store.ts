@@ -609,6 +609,7 @@ export class Rhythm {
     this.recReplace = replaceVoice;
     this.recReplaced = false;
     this.recording = true;
+    player.recCueEvery = this.pattern.lengthTicks;
     player.play(this.plan, 0, st.countIn, this.currentDrums(), false);
     this.say(st.countIn ? '先數一小節，然後開始錄。每繞一圈會存成一次（可以復原）' : '開始錄了：每繞一圈會存成一次（可以復原）', 'info', 3500);
     this.emit();
@@ -633,6 +634,7 @@ export class Rhythm {
     const rec = this.rec;
     this.rec = null;
     this.recording = false;
+    player.recCueEvery = 0;
     if (rec) { const last = rec.finish(); if (last) this.commitTake(last); }
     if (stopTransport && player.playing) player.stop();
     this.emit();
