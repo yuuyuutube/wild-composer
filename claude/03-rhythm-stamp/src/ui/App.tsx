@@ -1,4 +1,6 @@
 /** 03 RHYTHM STAMP — start page and studio (pads · canvas · tools), shared keyboard, notices. */
+import { Tour, TourInvite, useTour } from '@core/ui/tour';
+import { tour03Steps } from './tour03';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { TextField } from '@core/ui/controls';
 import { GROOVES } from '@core/domain/grooves';
@@ -19,6 +21,8 @@ function useKeyboard() {
       if (s.remapAt !== null && s.view === 'studio' && !typing(e.target)) { e.preventDefault(); if (!e.repeat) s.remapKey(e.code); return; }
       if (s.calib?.running && !typing(e.target)) { e.preventDefault(); if (!e.repeat) s.calibTap(); return; }
       if (s.view !== 'studio' || typing(e.target) || document.querySelector('.scrim')) return;
+      // while the tour is open only the pads answer (step 1 invites you to tap them); no record / undo / edits
+      if (document.querySelector('.tour')) { const k = s.keyCodes.indexOf(e.code); if (k >= 0 && s.work.settings.keys && !e.metaKey && !e.ctrlKey) { e.preventDefault(); if (!e.repeat && s.padDown(e.code)) s.pad(k); } return; }
       const mod = e.metaKey || e.ctrlKey;
       if (mod && e.code === 'KeyZ') { e.preventDefault(); if (e.shiftKey) s.redo(); else s.undo(); return; }
       if (mod && e.code === 'KeyY') { e.preventDefault(); s.redo(); return; }
@@ -97,12 +101,15 @@ function Studio() {
   const [works, setWorks] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const back = s.backTool;
+  const tour = useTour('03');
   return (
     <div class="rs-app" data-view="studio">
       <header class="rs-top">
         <button type="button" class="brand-btn" onClick={() => s.goStart()} title="回到開始" aria-label="回到開始"><span class="brand-ink">RHYTHM STAMP</span></button>
         <TextField class="title-field" value={s.work.title} label="作品名稱" maxLength={120} onCommit={(v) => s.rename(v)} />
+        <TourInvite tour={tour} text="第一次來？看看這裡能做什麼" hidden={!!s.work.wizard} />
         <span class="tb-grow" />
+        <IBtn icon="compass" label="導覽" class={tour.seen ? '' : 'has-dot'} onClick={() => { s.cancelCandidate(); tour.start(); }} data="tour" />
         {!s.work.wizard && <button type="button" class="btn btn-sm" onClick={() => s.amend({ ...s.work, wizard: { step: 'listen', chosen: [], start: null } })} data-act="wizard"><Icon name="wizard" size={16} /><span>精靈</span></button>}
         <IBtn icon="folder" label="我的作品" onClick={() => setWorks(true)} data="works" />
         <IBtn icon="upload" label="匯入節奏、音樂或備份" onClick={() => file.current?.click()} data="import" />
@@ -126,6 +133,7 @@ function Studio() {
       <ExportDialog open={exp} onClose={() => setExp(false)} />
       <WorksDialog open={works} onClose={() => setWorks(false)} />
       <CalibrationDialog />
+      <Tour tour={tour} steps={tour03Steps(s)} />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-06T07:39:52.407Z",
+  "when": "2026-12-06T07:58:12.569Z",
   "pass": 11,
   "total": 11,
   "results": [
@@ -19,7 +19,7 @@
       "id": "P03",
       "name": "compensated take: with compensation on, recorded hits land exactly latency-ticks earlier than played (the editing base), the take keeps the times as played and the amount; the take toggle switches the hits back to as-played and to compensated again (each one Undo)",
       "ok": true,
-      "detail": "{\"lat\":92,\"at\":[960.0000000000068,1922.560000000003,2885.120000000006],\"comp\":[868,1831,2793],\"played\":[960,1923,2885],\"latencyTicks\":92,\"takeId\":\"take-aj73j6oz81h\",\"raws\":[868,1831,2793],\"asPlayed\":[960,1923,2885],\"again\":[868,1831,2793]}"
+      "detail": "{\"lat\":92,\"at\":[960.0000000000068,1922.560000000003,2885.120000000006],\"comp\":[868,1831,2793],\"played\":[960,1923,2885],\"latencyTicks\":92,\"takeId\":\"take-2og4ju9p31h\",\"raws\":[868,1831,2793],\"asPlayed\":[960,1923,2885],\"again\":[868,1831,2793]}"
     },
     {
       "id": "P04",
@@ -31,7 +31,7 @@
       "id": "P05",
       "name": "my stamps: a take, a selection (5 hits) and a whole bar become private stamps with their source recorded; they survive a reload (this device), show under 我的, stamp onto a new blank pattern hit-for-hit, and can be removed",
       "ok": true,
-      "detail": "{\"made\":[{\"id\":\"my-aj73j6px03q\",\"name\":\"原版 第 1 小節\",\"from\":\"bar\",\"n\":26,\"len\":3840},{\"id\":\"my-aj73j6px03p\",\"name\":\"我選的那幾下\",\"from\":\"selection\",\"n\":5,\"len\":1920},{\"id\":\"my-aj73j6p2d1i\",\"name\":\"第 1 次錄音（我的節奏）\",\"from\":\"take\",\"n\":3,\"len\":3840}],\"after\":3,\"cards\":3,\"use\":{\"want\":26,\"got\":26},\"left\":2}"
+      "detail": "{\"made\":[{\"id\":\"my-2og4juaq13q\",\"name\":\"原版 第 1 小節\",\"from\":\"bar\",\"n\":26,\"len\":3840},{\"id\":\"my-2og4juaq13p\",\"name\":\"我選的那幾下\",\"from\":\"selection\",\"n\":5,\"len\":1920},{\"id\":\"my-2og4ju9s81i\",\"name\":\"第 1 次錄音（我的節奏）\",\"from\":\"take\",\"n\":3,\"len\":3840}],\"after\":3,\"cards\":3,\"use\":{\"want\":26,\"got\":26},\"left\":2}"
     },
     {
       "id": "P06",
@@ -61,7 +61,7 @@
       "id": "P09",
       "name": "stems: the .zip holds one WAV per used voice + the music (kick, snare, closed hat, music), all valid RIFF files of the same length; summed, the stems match the full mix within the limiter difference stated in the dialog",
       "ok": true,
-      "detail": "{\"name\":\"我的節奏-原版-分軌.zip\",\"files\":[{\"name\":\"01-大鼓.wav\",\"size\":882044,\"riff\":\"RIFF\"},{\"name\":\"02-小鼓.wav\",\"size\":882044,\"riff\":\"RIFF\"},{\"name\":\"03-閉合鈸.wav\",\"size\":882044,\"riff\":\"RIFF\"},{\"name\":\"04-音樂.wav\",\"size\":882044,\"riff\":\"RIFF\"}],\"stemCount\":4,\"sameLen\":true,\"relErr\":0.009488029501712378,\"voices\":[\"kick\",\"snare\",\"closed-hat\",\"music\"]}"
+      "detail": "{\"name\":\"我的節奏-原版-分軌.zip\",\"files\":[{\"name\":\"01-大鼓.wav\",\"size\":882044,\"riff\":\"RIFF\"},{\"name\":\"02-小鼓.wav\",\"size\":882044,\"riff\":\"RIFF\"},{\"name\":\"03-閉合鈸.wav\",\"size\":882044,\"riff\":\"RIFF\"},{\"name\":\"04-音樂.wav\",\"size\":882044,\"riff\":\"RIFF\"}],\"stemCount\":4,\"sameLen\":true,\"relErr\":0.009488029618658595,\"voices\":[\"kick\",\"snare\",\"closed-hat\",\"music\"]}"
     },
     {
       "id": "P10",

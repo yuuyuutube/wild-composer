@@ -19,6 +19,7 @@ const SITES = {
   '/claude/01-melody-paint/': join(claude, '01-melody-paint/dist'),
   '/claude/02-chord-palette/': join(claude, '02-chord-palette/dist'),
   '/claude/04-music-collage/': join(claude, '04-music-collage/dist'),
+  '/claude/03-rhythm-stamp/': join(claude, '03-rhythm-stamp/dist'),
 };
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
 const server = createServer((req, res) => {
@@ -36,7 +37,10 @@ const UNITS = [
   { id: '01', path: '/claude/01-melody-paint/', ready: () => window.__studio?.ready === true, work: () => JSON.stringify(window.__studio?.project?.notes ?? null) },
   { id: '02', path: '/claude/02-chord-palette/', ready: () => window.__palette?.ready === true, work: () => JSON.stringify(window.__palette.project) },
   { id: '04', path: '/claude/04-music-collage/', ready: () => !!window.__collage && !!document.querySelector('.mc-top'), work: () => JSON.stringify(window.__collage.song) },
+  // 03 opens on its start page; the tour lives in the studio (where the pads are): open a blank work first
+  { id: '03', path: '/claude/03-rhythm-stamp/', ready: () => window.__rstore?.ready === true, setup: async () => { const s = window.__rstore; if (s.view !== 'studio') await s.startBlank(2); }, work: () => JSON.stringify(window.__rstore.work.patterns.map((p) => p.hits)) },
 ];
+const setup = async (page, u) => { if (u.setup) { await page.evaluate(u.setup); await page.waitForTimeout(300); } };
 const results = [];
 const check = (id, name, ok, detail = '') => { results.push({ id, name, ok: !!ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${id}  ${name}${detail ? '  — ' + detail : ''}`); };
 const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
@@ -63,6 +67,7 @@ try {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(`${u.id}: ${m.text()}`); });
     await page.goto(ORIGIN + u.path);
     await page.waitForFunction(u.ready);
+    await setup(page, u);
     await page.waitForTimeout(400);
     const ownStart = await page.locator('.scrim').count();
     if (ownStart) await page.getByRole('button', { name: '先不要' }).click();
@@ -100,13 +105,14 @@ try {
       steps.length === 5 && steps.map((x) => x.lens).join() === '這裡能做出什麼,核心能力,會練到什麼,下一站,從這裡開始' && lit.length >= 4 && lit.every((x) => (!overlap(x.light, x.dlg) || big(x)) && inside(x.dlg, x.vw, x.vh)) && steps.every((x) => /tour-block/.test(x.outsideHit) || !x.light) && steps.at(-1).next === '開始玩',
       JSON.stringify(steps.map((x) => ({ s: x.step, lit: x.light ? `${Math.round(x.light.w)}×${Math.round(x.light.h)}` : null, beside: x.light ? !overlap(x.light, x.dlg) : null, out: String(x.outsideHit).slice(0, 20), tried: !!x.tried }))));
     // 01's 「給我一筆靈感」 leaves a preview candidate: still a preview, the work itself is unchanged
-    await page.evaluate(() => { window.__studio?.cancelCandidate?.(); window.__palette?.cancelCandidate?.(); window.__collage?.cancelCandidate?.(); window.__studio?.stop?.(); window.__palette?.stop?.(); window.__collage?.stop?.(); });
+    await page.evaluate(() => { window.__studio?.cancelCandidate?.(); window.__palette?.cancelCandidate?.(); window.__collage?.cancelCandidate?.(); window.__rstore?.cancelCandidate?.(); window.__rstore?.stop?.(); window.__studio?.stop?.(); window.__palette?.stop?.(); window.__collage?.stop?.(); });
     const afterCancel = await page.evaluate(u.work);
     check(`${u.id}-3`, `${u.id}: 「試一下」 only previews — the work is the same after the tour`, before === afterCancel && ownStartOk, before === after ? 'unchanged' : 'a preview was still open, cancelled');
 
     // reopen from 導覽, keyboard, Esc; after a reload the invitation stays away
     await page.reload();
     await page.waitForFunction(u.ready);
+    await setup(page, u);
     await page.waitForTimeout(300);
     const again = await page.evaluate(() => ({ invite: !!document.querySelector('[data-tour-invite]'), dot: !!document.querySelector('[aria-label="導覽"].has-dot') }));
     await page.locator('[aria-label="導覽"]').click();
@@ -151,6 +157,7 @@ try {
     mp.on('pageerror', (e) => em.push(`${u.id}: ${e}`));
     await mp.goto(ORIGIN + u.path);
     await mp.waitForFunction(u.ready);
+    await setup(mp, u);
     await mp.waitForTimeout(400);
     if (await mp.locator('.scrim').count()) await mp.getByRole('button', { name: '先不要' }).tap();
     const head = await mp.evaluate(() => ({ inviteShown: (() => { const el = document.querySelector('[data-tour-invite]'); return !!el && getComputedStyle(el).display !== 'none'; })(), dot: !!document.querySelector('[aria-label="導覽"].has-dot') }));
@@ -173,7 +180,7 @@ try {
     const lit = steps.filter((x) => x.light && x.light.w > 20 && x.light.h > 20);
     check(`${u.id}-P`, `${u.id} phone: the invitation folds into a dot; every step is a sheet inside the screen that does not cover the lit part; the right phone tab is shown; buttons ≥ 40 px; no sideways scroll`,
       !head.inviteShown && head.dot && steps.length === 5 && lit.length >= 4 && steps.every((x) => inside(x.dlg, x.vw, x.vh) && x.sw <= 390 && x.nextH >= 40) && lit.every((x) => !overlap(x.light, x.dlg) || x.light.h > x.vh * 0.5),
-      JSON.stringify(steps.map((x) => ({ s: x.step, lit: !!x.light, clear: x.light ? !overlap(x.light, x.dlg) : null, sheet: x.dlg ? `${Math.round(x.dlg.y)}+${Math.round(x.dlg.h)}` : null }))));
+      JSON.stringify(steps.map((x) => ({ s: x.step, lit: !!x.light, box: x.light ? `${Math.round(x.light.y)}+${Math.round(x.light.h)}` : null, clear: x.light ? !overlap(x.light, x.dlg) : null, sheet: x.dlg ? `${Math.round(x.dlg.y)}+${Math.round(x.dlg.h)}` : null }))));
     await mp.close();
   }
   check('RUN', 'no console errors (phone)', em.length === 0, em.slice(0, 3).join(' | '));

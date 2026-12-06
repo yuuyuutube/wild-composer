@@ -4,7 +4,7 @@
 |---|---|---|
 | 01 MELODY PAINT 旋律畫布 | [`01-melody-paint/`](01-melody-paint/README.md) | 1.0／1.1／1.2 與 P2 完成（含精靈） |
 | 02 CHORD PALETTE 和聲調色盤 | [`02-chord-palette/`](02-chord-palette/README.md) | 2.0 與 2.1 MUSICAL BLUEPRINT：P0、P1、P2 完成 |
-| 03 RHYTHM STAMP 節奏印章工作室 | [`03-rhythm-stamp/`](03-rhythm-stamp/README.md) | P0、P1 完成（含精靈）；P2 未做 |
+| 03 RHYTHM STAMP 節奏印章工作室 | [`03-rhythm-stamp/`](03-rhythm-stamp/README.md) | P0、P1 完成（含精靈、導覽）；P2 待辦（暫緩） |
 | 04 MUSIC COLLAGE LITE 音樂拼貼工作室 | [`04-music-collage/`](04-music-collage/README.md) | P0、P1、P2 完成 |
 
 共同規格：`../docs/wild-composer-kit/`（唯讀）。這個資料夾不讀取也不修改 `../codex/`。

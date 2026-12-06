@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-06T07:39:10.622Z",
+  "when": "2026-12-06T08:03:36.643Z",
   "pass": 30,
   "total": 30,
   "results": [
@@ -22,7 +22,7 @@
       "covers": "R03",
       "name": "three loop passes (kick, hats, snare) = three takes, every hit keeps its raw time; removing take 2 (hats) leaves kick and snare exactly as they were",
       "ok": true,
-      "detail": "{\"takes\":[{\"id\":\"take-md1qizqawx\",\"label\":\"第 1 次錄音\",\"voices\":[\"kick\"],\"hits\":2},{\"id\":\"take-md1qizruf14\",\"label\":\"第 2 次錄音\",\"voices\":[\"closed-hat\"],\"hits\":4},{\"id\":\"take-md1qiztdx19\",\"label\":\"第 3 次錄音\",\"voices\":[\"snare\"],\"hits\":2}],\"after\":{\"takes\":2,\"left\":4}}"
+      "detail": "{\"takes\":[{\"id\":\"take-6g36jv5i5x\",\"label\":\"第 1 次錄音\",\"voices\":[\"kick\"],\"hits\":2},{\"id\":\"take-6g36jv71p14\",\"label\":\"第 2 次錄音\",\"voices\":[\"closed-hat\"],\"hits\":4},{\"id\":\"take-6g36jv8la19\",\"label\":\"第 3 次錄音\",\"voices\":[\"snare\"],\"hits\":2}],\"after\":{\"takes\":2,\"left\":4}}"
     },
     {
       "id": "E04",
@@ -36,7 +36,7 @@
       "covers": "R05",
       "name": "0 % = the original exactly; 100 % = every hit on the 1/16 grid; accepting changes the work; 「回到原本敲的時間」 restores the raw take",
       "ok": true,
-      "detail": "{\"zeroSame\":true,\"full\":{\"onGrid\":true,\"workUnchanged\":\"p-kick@59:0.800,p-closed-hat@458:0.800,p-snare@960:0.800,p-closed-hat@1421:0.800,p-kick@1974:0.800,p-closed-hat@2383:0.800,p-snare@2824:0.800,p-closed-hat@3336:0.800\"},\"accepted\":true,\"restoredSame\":true}"
+      "detail": "{\"zeroSame\":true,\"full\":{\"onGrid\":true,\"workUnchanged\":\"p-kick@59:0.800,p-closed-hat@458:0.800,p-snare@960:0.800,p-closed-hat@1421:0.800,p-kick@1974:0.800,p-closed-hat@2383:0.800,p-snare@2824:0.800,p-closed-hat@3346:0.800\"},\"accepted\":true,\"restoredSame\":true}"
     },
     {
       "id": "E06",
@@ -64,7 +64,7 @@
       "covers": "R09",
       "name": "muting / soloing / turning down the kick, soft vs accented hits and another kit all change the rendered sound (solo kick = the kick alone, reverb included; every voice muted = silence)",
       "ok": true,
-      "detail": "{\"base\":0.09497114179783601,\"muted\":0.019160885909873426,\"solo\":0.09310630816433145,\"quiet\":0.029926804785788953,\"soloSameAsKickOnly\":true,\"soft\":0.014822512829465923,\"loud\":0.12367646994827576,\"kitRms\":0.03627649247162647,\"kitDiff\":true,\"allMuted\":0}"
+      "detail": "{\"base\":0.09497114300475765,\"muted\":0.019160885889639084,\"solo\":0.09310630816433145,\"quiet\":0.02992680477897045,\"soloSameAsKickOnly\":true,\"soft\":0.014822512833862718,\"loud\":0.12367647053236144,\"kitRms\":0.036276492459659915,\"kitDiff\":true,\"allMuted\":0}"
     },
     {
       "id": "E10",
@@ -106,14 +106,14 @@
       "covers": "R21",
       "name": "a WRF from another tool (two kick voices, fx, private kit extensions, a muted hit) opens with role fallbacks you can hear, the downgrade is said, and exporting gives back the same data (extensions kept). The other track's real files were NOT available here: cross-track exchange is untested",
       "ok": true,
-      "detail": "{\"said\":\"已開啟「From elsewhere」 這個檔案帶有別的工具的音色設定，這裡用相同角色的本地音色播放（節奏資料完整保留）。\",\"diffs\":[],\"rms\":0.055014363740290596,\"sounds\":[\"A:kick:kick\",\"D:cowbell:cowbell\",\"C:fx:triangle\",\"B:kick:kick\"]}"
+      "detail": "{\"said\":\"已開啟「From elsewhere」 這個檔案帶有別的工具的音色設定，這裡用相同角色的本地音色播放（節奏資料完整保留）。\",\"diffs\":[],\"rms\":0.055014363737850985,\"sounds\":[\"A:kick:kick\",\"D:cowbell:cowbell\",\"C:fx:triangle\",\"B:kick:kick\"]}"
     },
     {
       "id": "E24",
       "covers": "R24",
       "name": "WAV length = the plan (2 loops + natural tail); drums-only vs drums+music vs music-only all sound and differ; metronome on and an open candidate leave the file unchanged (±2 LSB: Chrome offline rendering); no clipping",
       "ok": true,
-      "detail": "{\"sec\":6.6,\"expect\":6.6,\"drums\":0.08055810513072191,\"mix\":0.09078844973895021,\"music\":0.022126260548946636,\"peakMix\":0.7795794010162354,\"peakDrums\":0.7650080323219299,\"sameAsPlan\":true,\"maxDiff\":0,\"notes\":4}"
+      "detail": "{\"sec\":6.6,\"expect\":6.6,\"drums\":0.08055810511330873,\"mix\":0.09078844966836676,\"music\":0.022126260547354566,\"peakMix\":0.7795794010162354,\"peakDrums\":0.7650080323219299,\"sameAsPlan\":true,\"maxDiff\":1,\"notes\":4}"
     },
     {
       "id": "E25",
@@ -155,14 +155,14 @@
       "covers": "R16",
       "name": "01: the groove opens in 03 with one click (music as accompaniment, the groove as the pattern); after editing, 「帶回 01」 returns to the SAME work (melody untouched) and its engine plays exactly the new rhythm",
       "ok": true,
-      "detail": "{\"in03\":{\"back\":\"01\",\"acc\":true,\"accNotes\":0,\"hits\":26,\"title\":\"未命名旋律\"},\"back\":{\"id\":\"melody-nd1pj08ig3\",\"notes\":0,\"on\":true,\"title\":\"原版\",\"same\":true,\"engineHas\":true,\"n\":29}}"
+      "detail": "{\"in03\":{\"back\":\"01\",\"acc\":true,\"accNotes\":0,\"hits\":26,\"title\":\"未命名旋律\"},\"back\":{\"id\":\"melody-q1xdjvnps3\",\"notes\":0,\"on\":true,\"title\":\"原版\",\"same\":true,\"engineHas\":true,\"n\":29}}"
     },
     {
       "id": "E16-02",
       "covers": "R16",
       "name": "02: the groove opens in 03 with one click (music as accompaniment, the groove as the pattern); after editing, 「帶回 02」 returns to the SAME work (melody untouched) and its engine plays exactly the new rhythm",
       "ok": true,
-      "detail": "{\"in03\":{\"back\":\"02\",\"acc\":true,\"accNotes\":40,\"hits\":26,\"title\":\"深夜散步\"},\"back\":{\"id\":\"melody-xgjoj09oij\",\"notes\":40,\"on\":true,\"title\":\"原版\",\"same\":true,\"engineHas\":true,\"n\":29}}"
+      "detail": "{\"in03\":{\"back\":\"02\",\"acc\":true,\"accNotes\":40,\"hits\":26,\"title\":\"深夜散步\"},\"back\":{\"id\":\"melody-gansjvovdj\",\"notes\":40,\"on\":true,\"title\":\"原版\",\"same\":true,\"engineHas\":true,\"n\":29}}"
     },
     {
       "id": "E29",
@@ -183,7 +183,7 @@
       "covers": "R18",
       "name": "「在 03 編輯節奏」 opens the 04 drum clip in 03 (its section's music as accompaniment); 「帶回 04」 shows a preview (swap / layer …) with the song unchanged; accepting swaps ONLY that clip, the original block stays in the library",
       "ok": true,
-      "detail": "{\"in03\":{\"back\":\"04\",\"acc\":true,\"hits\":64},\"preview\":{\"opts\":[\"swap\",\"all\",\"layer\"],\"unchanged\":true,\"libKept\":true},\"after\":{\"sameSong\":true,\"changed\":[\"clip-sflbj0c10s\"],\"onlyThat\":true,\"newBlock\":true,\"assetKept\":true}}"
+      "detail": "{\"in03\":{\"back\":\"04\",\"acc\":true,\"hits\":64},\"preview\":{\"opts\":[\"swap\",\"all\",\"layer\"],\"unchanged\":true,\"libKept\":true},\"after\":{\"sameSong\":true,\"changed\":[\"clip-23kgjvr7fs\"],\"onlyThat\":true,\"newBlock\":true,\"assetKept\":true}}"
     },
     {
       "id": "E27",
@@ -204,7 +204,7 @@
       "covers": "R11",
       "name": "100 BPM, 4 bars (9.6 s) looped 32 times on the real audio clock: every downbeat is scheduled at start + n × 9.6 s (no accumulated drift); measured from the scheduler's audio-clock times of the bar-1 kick",
       "ok": true,
-      "detail": "{\"loops\":32,\"cycleSec\":9.6,\"maxAbsErrMs\":0,\"lastErrMs\":0,\"playheadCycle\":1550.9333333333489,\"playing\":true,\"bpm\":100,\"length\":15360}"
+      "detail": "{\"loops\":32,\"cycleSec\":9.6,\"maxAbsErrMs\":0,\"lastErrMs\":0,\"playheadCycle\":1516.8000000000466,\"playing\":true,\"bpm\":100,\"length\":15360}"
     },
     {
       "id": "E28",
