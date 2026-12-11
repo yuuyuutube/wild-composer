@@ -22,7 +22,7 @@ import { Dialog, IconButton, Panel, Pill, Segmented, Slider, Switch, TextField }
 import { Icon } from './icons';
 import { BarsGlyph, ExportGlyph, PitchSnapGlyph, RangeGlyph, TimbreGlyph, TimeGridGlyph, ZoomGlyph } from './artGlyphs';
 import { download, studio, useStudio } from './studio';
-import { sendTo02 } from './handoff';
+import { sendTo02, sendTo05 } from './handoff';
 import { pigment } from './theme';
 
 /** Twelve-dot ring showing which pitch classes a palette allows. */
@@ -399,6 +399,9 @@ export function ExportDialog({ open, onClose }: { open: boolean; onClose: () => 
       </div>
       <button type="button" class="btn export-handoff" disabled={!!busy || !p.notes.length} onClick={() => void sendTo02(s)} data-send02>
         <Icon name="chords" size={18} /><span>帶去 02 配和聲</span><small>在和聲調色盤替這段旋律找和聲；這裡的作品不會變</small>
+      </button>
+      <button type="button" class="btn export-handoff" disabled={!!busy || !p.notes.length} onClick={() => void sendTo05(s)} data-send05>
+        <Icon name="vine" size={18} /><span>帶去 05 育種旋律</span><small>在旋律花園把這段旋律當種子，演化、生長、親手改；這裡的作品不會變</small>
       </button>
       {result && <p class="export-result" role="status">{result}</p>}
     </Dialog>

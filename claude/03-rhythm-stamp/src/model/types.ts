@@ -122,7 +122,7 @@ export interface Pattern {
 
 export interface Accompaniment {
   title: string;
-  source: { tool: '01' | '02' | '04' | 'file' | 'demo'; fileName?: string; workKey?: string };
+  source: { tool: '01' | '02' | '04' | '05' | 'file' | 'demo'; fileName?: string; workKey?: string };
   /** The music, kept exactly as received (a WMF v0.1 project). */
   wmf: Project;
   gain: number;

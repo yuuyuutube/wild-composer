@@ -7,7 +7,7 @@ import type { Project } from '@core/domain/types';
 import type { ImportResult } from '@core/storage/wmf';
 import { harmonyOf } from '@core/harmony/model';
 import { download, palette, usePalette } from '../app/palette';
-import { sendTo01 } from '../app/handoff';
+import { sendTo01, sendTo05 } from '../app/handoff';
 import { ChordGlyph } from './glyphs';
 
 export function ConfirmDialog() {
@@ -173,6 +173,7 @@ export function ExportDialog({ open, onClose }: { open: boolean; onClose: () => 
       <Switch checked={drums} onChange={setDrums} label="WAV 包含目前鼓點" hint="節拍器和還沒採用的預覽永遠不會匯出" />
       {losses.length > 0 && <div class="export-losses"><strong>MIDI 會失真的地方</strong><ul>{losses.slice(0, 4).map((l) => <li>{l}</li>)}</ul><p>.wild.json 會完整保留。</p></div>}
       <button type="button" class="wide-act" disabled={!hasHarmony} onClick={() => { onClose(); void sendTo01(s, 'free'); }} data-send01="export"><Icon name="arrowIn" size={18} /><span>帶去 01 畫旋律（這裡的作品不會變）</span></button>
+      <button type="button" class="wide-act" disabled={!hasHarmony} onClick={() => { onClose(); void sendTo05(s); }} data-send05="export"><Icon name="arrowIn" size={18} /><span>帶去 05 在這個和聲上育種旋律</span></button>
       <div class="export-more">
         <button type="button" class="pill" onClick={() => { const f = s.exportBackup(); download(f.name, f.blob); setResult('備份檔包含整個作品和你的色票，只有本工具能還原。'); }}><Icon name="save" size={16} /> 本工具備份</button>
         <button type="button" class="pill" disabled={!s.privates.length} onClick={() => { const f = palette.exportSwatchLibrary(); download(f.name, f.blob); setResult(`匯出了 ${s.privates.length} 張色票。`); }}><Icon name="library" size={16} /> 我的色票庫</button>

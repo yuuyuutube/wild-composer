@@ -1,0 +1,136 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "rev-irr8cw2dur",
+  "title": "變奏-dance",
+  "ppq": 960,
+  "tempoBpm": 100,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 7680,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "主旋律",
+      "patchId": "garden-ref",
+      "gain": 0.8
+    }
+  ],
+  "patches": [
+    {
+      "id": "garden-ref",
+      "name": "Garden Reference",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.7
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.2
+          }
+        ],
+        "attackSec": 0.02,
+        "decaySec": 0.1,
+        "sustain": 0.7,
+        "releaseSec": 0.15,
+        "gain": 0.65
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "g1",
+      "trackId": "lead",
+      "startTick": 240,
+      "durationTicks": 480,
+      "pitch": 60,
+      "velocity": 0.82
+    },
+    {
+      "id": "g2",
+      "trackId": "lead",
+      "startTick": 960,
+      "durationTicks": 324,
+      "pitch": 64,
+      "velocity": 0.76
+    },
+    {
+      "id": "g3",
+      "trackId": "lead",
+      "startTick": 1980,
+      "durationTicks": 360,
+      "pitch": 67,
+      "velocity": 0.75
+    },
+    {
+      "id": "g4",
+      "trackId": "lead",
+      "startTick": 2460,
+      "durationTicks": 270,
+      "pitch": 65,
+      "velocity": 0.84
+    },
+    {
+      "id": "g5",
+      "trackId": "lead",
+      "startTick": 3600,
+      "durationTicks": 460,
+      "pitch": 64,
+      "velocity": 0.88
+    },
+    {
+      "id": "g-irr8cw2duf",
+      "trackId": "lead",
+      "startTick": 4080,
+      "durationTicks": 480,
+      "pitch": 64,
+      "velocity": 0.624
+    },
+    {
+      "id": "g6",
+      "trackId": "lead",
+      "startTick": 4560,
+      "durationTicks": 720,
+      "pitch": 62,
+      "velocity": 0.78
+    },
+    {
+      "id": "g7",
+      "trackId": "lead",
+      "startTick": 5520,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.9
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "claude.wild-composer.melody-garden": {
+      "v": 1,
+      "revisionId": "rev-irr8cw2dur",
+      "parentIds": [
+        "rev-irr8cw27m3"
+      ],
+      "origin": "rule",
+      "op": "更有舞步"
+    }
+  }
+}

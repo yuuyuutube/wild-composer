@@ -46,7 +46,7 @@ export function WizardStart({ open, onClose }: { open: boolean; onClose: () => v
   );
 }
 
-export function WizardPanel({ onImport, onSend }: { onImport: () => void; onSend: (tool: '01' | '02') => void }) {
+export function WizardPanel({ onImport, onSend }: { onImport: () => void; onSend: (tool: '01' | '02' | '05') => void }) {
   const s = useCollage();
   const w = s.wiz;
   if (!w) return null;
@@ -209,7 +209,7 @@ function StepPlayers() {
 }
 
 // 5 ── your own melody ──
-function StepMelody({ onSend }: { onSend: (tool: '01' | '02') => void }) {
+function StepMelody({ onSend }: { onSend: (tool: '01' | '02' | '05') => void }) {
   const s = useCollage();
   return (
     <div class="wiz-step">

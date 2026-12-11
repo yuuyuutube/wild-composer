@@ -466,9 +466,9 @@ export class Rhythm {
     }
     if (h.back) {
       if (h.back.tool === '04') w = { ...w, return04: { songId: h.back.songId ?? '', clipId: h.back.clipId ?? null, sectionId: h.back.sectionId ?? null, title: h.back.title ?? h.title }, extensions: { ...(w.extensions ?? {}), back: h.back } };
-      else w = { ...w, returnTo: { tool: h.back.tool, title: h.back.title ?? h.title, workKey: h.back.key }, extensions: { ...(w.extensions ?? {}), back: h.back } };
+      else if (h.back.tool === '01' || h.back.tool === '02') w = { ...w, returnTo: { tool: h.back.tool, title: h.back.title ?? h.title, workKey: h.back.key }, extensions: { ...(w.extensions ?? {}), back: h.back } };
     }
-    const from = h.from === '04' ? '04 的鼓片段' : h.from === '01' ? '01 的作品' : h.from === '02' ? '02 的作品' : '帶來的節奏';
+    const from = h.from === '04' ? '04 的鼓片段' : h.from === '01' ? '01 的作品' : h.from === '02' ? '02 的作品' : h.from === '05' ? '05 旋律花園的旋律' : '帶來的節奏';
     await this.open(w, [`從${from}開始：${w.accompaniment ? '音樂當伴奏，' : ''}改好後按上方「帶回 ${h.back?.tool ?? h.from}」`, ...notes].join(' '));
   }
 

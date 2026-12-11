@@ -1491,18 +1491,18 @@ export class Collage {
   // ── round trip to 01 / 02 ──
 
   /** What a section would send: lanes by default for the tool (01: the accompaniment; 02: the melody). */
-  defaultSendLanes(tool: '01' | '02', sectionId: string): string[] {
+  defaultSendLanes(tool: '01' | '02' | '05', sectionId: string): string[] {
     const used = new Set(this.song.clips.filter((c) => c.sectionId === sectionId && c.partId !== GROOVE_PART).map((c) => c.laneId));
     const lanes = this.song.lanes.filter((l) => used.has(l.id) && l.role !== 'drums');
-    const pick = tool === '01' ? lanes.filter((l) => l.role !== 'melody' && l.role !== 'response') : lanes.filter((l) => l.role === 'melody');
+    const pick = tool === '05' ? lanes : tool === '01' ? lanes.filter((l) => l.role !== 'melody' && l.role !== 'response') : lanes.filter((l) => l.role === 'melody');
     return (pick.length ? pick : lanes).map((l) => l.id);
   }
 
   /** Send [a, b) of the song (inside one section) to 01 or 02, with a note telling it how to come back. */
-  async sendTo(tool: '01' | '02', sectionId: string, laneIds: string[], range: { a: number; b: number }) {
+  async sendTo(tool: '01' | '02' | '05', sectionId: string, laneIds: string[], range: { a: number; b: number }) {
     const sec = this.song.sections.find((x) => x.id === sectionId);
     if (!sec || !laneIds.length) return;
-    if (tool === '01' && range.b - range.a > MAX_TO_01) { this.say('01 一次最多 16 小節，請選一段 16 小節以內的範圍', 'warn'); return; }
+    if (tool !== '02' && range.b - range.a > MAX_TO_01) { this.say(`${tool} 一次最多 16 小節，請選一段 16 小節以內的範圍`, 'warn'); return; }
     await this.saveNow();
     const r = exportWmf(this.song, { range, laneIds: new Set(laneIds) });
     const part = r.parts[0];
@@ -1534,7 +1534,7 @@ export class Collage {
       if (s) { await this.saveNow(); this.loadSong(info.songKey, s); }
       else this.say(`找不到原本的作品「${info.songTitle}」，會放進目前這首`, 'warn', 6000);
     }
-    const fromTool: '01' | '02' = harmonyOf(p) && info.target === '02' ? '02' : info.target;
+    const fromTool: '01' | '02' | '05' = harmonyOf(p) && info.target === '02' ? '02' : info.target;
     // the voices to take back
     const sentLane = (id: string) => { const e = p.tracks.find((t) => t.id === id)?.extensions?.[COLLAGE_EXT] as { lane?: string } | undefined; return !!e?.lane; };
     let keep: string[];
@@ -1549,9 +1549,9 @@ export class Collage {
       keep = p.tracks.filter((t) => !backing.has(t.id) && !sentLane(t.id) && p.notes.some((n) => n.trackId === t.id)).map((t) => t.id);
       for (const id of keep) roles[id] = 'melody';
     }
-    if (!keep.length) { this.say(fromTool === '01' ? '帶回來的作品裡沒有新畫的旋律' : '帶回來的作品裡沒有和聲音符', 'warn', 6000); return; }
+    if (!keep.length) { this.say(fromTool !== '02' ? '帶回來的作品裡沒有新畫的旋律' : '帶回來的作品裡沒有和聲音符', 'warn', 6000); return; }
     const sub = onlyTracks(withReturnInfo(p, null), keep);
-    const b = blockFromProject(sub, { tool: fromTool, title: p.title }, { name: `${info.sectionTitle}・${fromTool === '01' ? '新旋律' : '新和聲'}`, roles });
+    const b = blockFromProject(sub, { tool: fromTool, title: p.title }, { name: `${info.sectionTitle}・${fromTool !== '02' ? '新旋律' : '新和聲'}`, roles });
     await this.addToLibrary(b, true);
 
     // where: the section it came from, or one the user picks
@@ -1573,7 +1573,7 @@ export class Collage {
     const a = sp.start + at;
     const opts: CandOption[] = [];
     const base = this.song;
-    if (fromTool === '01') {
+    if (fromTool !== '02') {
       // 新增一位旋律樂手
       { const r = addLane(base, 'melody', '新旋律'); opts.push({ id: 'newlane', label: '新增一位旋律樂手', note: '原本的主旋律不動，多一位樂手', song: placeBlock(r.song, b, sectionId, at, { length, laneMap: { [keep[0]]: r.laneId }, parts: [keep[0]] }).song }); }
       const mel = base.lanes.find((l) => l.role === 'melody' && !l.locked);
@@ -1596,7 +1596,7 @@ export class Collage {
     const seam = BAR;
     this.sel = { sectionId, clipIds: [] };
     this.setCandidate({
-      kind: 'return', title: fromTool === '01' ? '從 01 帶回旋律' : '從 02 帶回和聲', index: 0, baseRev: this.rev, listen: 'B', seed: 1,
+      kind: 'return', title: fromTool === '05' ? '從 05 帶回旋律' : fromTool === '01' ? '從 01 帶回旋律' : '從 02 帶回和聲', index: 0, baseRev: this.rev, listen: 'B', seed: 1,
       range: { a: Math.max(0, a - seam), b: Math.min(songLength(base), a + length + seam) },
       options: opts.map((o) => ({ ...o, note: [o.note, ...notes].filter(Boolean).join('。') })),
     });

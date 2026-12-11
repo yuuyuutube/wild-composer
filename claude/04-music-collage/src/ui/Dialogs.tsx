@@ -120,7 +120,7 @@ export function ExportDialog({ open, onClose }: { open: boolean; onClose: () => 
 }
 
 /** Choose the players (and for 01, an 8-bar window) to send; nothing in 04 changes. */
-export function SendDialog({ tool, onClose }: { tool: '01' | '02' | null; onClose: () => void }) {
+export function SendDialog({ tool, onClose }: { tool: '01' | '02' | '05' | null; onClose: () => void }) {
   const s = useCollage();
   const secId = s.sel.sectionId;
   const sp = secId ? spanOf(s.song, secId) : null;
@@ -130,7 +130,7 @@ export function SendDialog({ tool, onClose }: { tool: '01' | '02' | null; onClos
   if (!tool || !secId || !sp) return null;
   const sec = s.song.sections.find((x) => x.id === secId)!;
   const len = sp.end - sp.start;
-  const maxLen = tool === '01' ? MAX_TO_01 : len;
+  const maxLen = tool !== '02' ? MAX_TO_01 : len;
   const windows = Math.max(1, Math.ceil(len / maxLen));
   const a = sp.start + win * maxLen;
   const b = Math.min(sp.end, a + maxLen);
@@ -140,14 +140,14 @@ export function SendDialog({ tool, onClose }: { tool: '01' | '02' | null; onClos
     const r = await collage.sendTo(tool, secId, lanes, { a, b });
     if (r && !r.opened && r.file) {
       download(r.file.name, r.file.blob);
-      collage.say(`已存成 ${r.file.name}：在 ${tool} 匯入它，${tool === '01' ? '畫好旋律' : '換好和聲'}後按「帶回 04」，或匯出檔案再回到這裡匯入`, 'info', 9000);
+      collage.say(`已存成 ${r.file.name}：在 ${tool} 匯入它，${tool === '01' ? '畫好旋律' : tool === '05' ? '育種好旋律' : '換好和聲'}後按「帶回 04」，或匯出檔案再回到這裡匯入`, 'info', 9000);
     }
     onClose();
   };
   return (
-    <Dialog open title={tool === '01' ? `把「${sec.title}」帶去 01 畫旋律` : `把「${sec.title}」帶去 02 換和聲`} onClose={onClose}
+    <Dialog open title={tool === '01' ? `把「${sec.title}」帶去 01 畫旋律` : tool === '05' ? `把「${sec.title}」帶去 05 育種旋律` : `把「${sec.title}」帶去 02 換和聲`} onClose={onClose}
       actions={<><button type="button" class="btn" onClick={onClose}>取消</button><button type="button" class="btn btn-ink" disabled={!lanes.length} onClick={() => void go()} data-act="send-go"><Icon name="send" size={18} /><span>帶過去</span></button></>}>
-      <p class="dlg-text">{tool === '01' ? '帶過去的樂手會在 01 變成鎖住的伴奏，你在上面畫旋律。畫好按「帶回 04」，只有新畫的旋律會回來。' : '帶過去的旋律在 02 配上新的和聲。按「帶回 04」時，只會換掉這一段的和聲和低音。'}</p>
+      <p class="dlg-text">{tool === '05' ? '帶過去的旋律在 05 變成一顆種子，其他樂手變成它生長的世界。在 05 育種、親手改好後，按「帶去 04」就會問你要怎麼放回這一段。' : tool === '01' ? '帶過去的樂手會在 01 變成鎖住的伴奏，你在上面畫旋律。畫好按「帶回 04」，只有新畫的旋律會回來。' : '帶過去的旋律在 02 配上新的和聲。按「帶回 04」時，只會換掉這一段的和聲和低音。'}</p>
       <h3 class="tool-h">要帶哪些樂手</h3>
       <div class="send-lanes">
         {choices.map((l) => (

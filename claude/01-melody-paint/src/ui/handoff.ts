@@ -3,7 +3,7 @@
  * Sending saves the work first and never changes it; receiving always opens a
  * NEW work (the earlier one stays in 作品), so nothing finished is overwritten.
  */
-import { clearHandoffHash, handoffFromHash, putHandoff, siblingUrl, takeHandoff } from '../storage/handoff';
+import { clearHandoffHash, handoffFromHash, putHandoff, siblingUrl, takeHandoff, toolUrl } from '../storage/handoff';
 import { harmonyOf } from '../harmony/model';
 import { suggestRoles } from '../harmony/importBacking';
 import { download, type Studio } from './studio';
@@ -28,6 +28,22 @@ export async function sendTo02(s: Studio) {
   }
   download(f.name, f.blob);
   s.say('已存成 .wild.json：在 02 按「匯入」打開它', 'info', 6000);
+}
+
+/** 「帶去 05 育種旋律」: the work opens in 05 MELODY GARDEN (melody → a seed, the rest → its world). */
+export async function sendTo05(s: Studio) {
+  await s.saveNow();
+  const f = s.exportWildFile('all');
+  const url = DEV ? null : toolUrl('05');
+  if (url) {
+    try {
+      const h = putHandoff({ from: '01', title: s.project.title, wmf: await f.blob.text(), intent: 'free', back: { tool: '01', key: s.settings.lastProjectKey, workId: s.project.id, title: s.project.title } });
+      location.assign(`${url}#handoff=${h.id}`);
+      return;
+    } catch { /* storage full or blocked: fall back to the file */ }
+  }
+  download(f.name, f.blob);
+  s.say('已存成 .wild.json：在 05 旋律花園按「匯入」打開它', 'info', 6000);
 }
 
 /** Called once after start-up: opens what 02 handed over, if this page was opened for it. */

@@ -16,7 +16,7 @@ const TABS: Array<[ToolTab, string, string]> = [
   ['layout', '構圖', 'cards'], ['sculpt', '減法', 'eraser'], ['grow', '變奏', 'sprout'], ['seam', '轉場', 'seam'], ['band', '樂手', 'people'], ['lab', '實驗', 'curve'],
 ];
 
-export function Inspector({ tab, setTab, onSend }: { tab: ToolTab; setTab: (t: ToolTab) => void; onSend: (tool: '01' | '02') => void }) {
+export function Inspector({ tab, setTab, onSend }: { tab: ToolTab; setTab: (t: ToolTab) => void; onSend: (tool: '01' | '02' | '05') => void }) {
   return (
     <div class="insp">
       <div class="insp-tabs" role="tablist" aria-label="工具">
@@ -173,7 +173,7 @@ function SculptTool() {
 
 // ── grow ──
 
-function GrowTool({ onSend }: { onSend: (tool: '01' | '02') => void }) {
+function GrowTool({ onSend }: { onSend: (tool: '01' | '02' | '05') => void }) {
   const s = useCollage();
   const [mating, setMating] = useState(false);
   const c = s.selClips[0];
@@ -389,7 +389,7 @@ function ScaleRow({ b, k, songBpm }: { b: Block; k: number; songBpm: number }) {
 
 // ── the selected section: send to 01 / 02 ──
 
-function SectionBox({ onSend }: { onSend: (tool: '01' | '02') => void }) {
+function SectionBox({ onSend }: { onSend: (tool: '01' | '02' | '05') => void }) {
   const s = useCollage();
   const sec = s.sel.sectionId ? s.song.sections.find((x) => x.id === s.sel.sectionId) : null;
   if (!sec) return null;
@@ -420,6 +420,7 @@ function SectionBox({ onSend }: { onSend: (tool: '01' | '02') => void }) {
       <div class="tool-acts">
         <button type="button" class="btn btn-sm" onClick={() => onSend('01')} data-act="send01"><Icon name="send" size={16} /><span>帶去 01 畫旋律</span></button>
         <button type="button" class="btn btn-sm" onClick={() => onSend('02')} data-act="send02"><Icon name="chords" size={16} /><span>帶去 02 換和聲</span></button>
+        <button type="button" class="btn btn-sm" onClick={() => onSend('05')} data-act="send05"><Icon name="vine" size={16} /><span>帶去 05 育種旋律</span></button>
       </div>
       {sec.lengthTicks > MAX_TO_01 && <p class="tool-note">01 一次最多 16 小節：送過去時會請你選其中一段。</p>}
     </div>

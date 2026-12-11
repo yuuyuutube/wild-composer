@@ -1,0 +1,255 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "rev-irr8cw54er5",
+  "title": "三個音的宇宙（程式示範）",
+  "ppq": 960,
+  "tempoBpm": 100,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 7680,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "主旋律",
+      "patchId": "cw-amber",
+      "gain": 0.8
+    }
+  ],
+  "patches": [
+    {
+      "id": "cw-amber",
+      "name": "琥珀琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.6
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.22
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.08
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.04
+          }
+        ],
+        "attackSec": 0.005,
+        "decaySec": 1.2,
+        "sustain": 0.32,
+        "releaseSec": 0.4,
+        "gain": 0.36
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "amber",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 4,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.7
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.16
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.04
+                  }
+                ],
+                "gain": 0.55
+              },
+              {
+                "kind": "fm",
+                "ratio": 1,
+                "index": 2.4,
+                "indexSustain": 0.3,
+                "indexDecay": 0.8,
+                "gain": 0.38
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 7.02,
+                    "amplitude": 1,
+                    "decay": 0.09
+                  }
+                ],
+                "gain": 0.05
+              }
+            ],
+            "env": {
+              "a": 0.004,
+              "d": 1.6,
+              "s": 0.34,
+              "r": 0.45
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 7,
+              "q": 0.6,
+              "env": 2.2,
+              "envDecay": 0.45,
+              "keytrack": 1
+            },
+            "velToBright": 0.6,
+            "space": 0.18,
+            "gain": 0.57
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "s-hopscotch-1",
+      "trackId": "lead",
+      "startTick": 0,
+      "durationTicks": 240,
+      "pitch": 62,
+      "velocity": 0.8
+    },
+    {
+      "id": "s-hopscotch-2",
+      "trackId": "lead",
+      "startTick": 480,
+      "durationTicks": 240,
+      "pitch": 62,
+      "velocity": 0.6
+    },
+    {
+      "id": "s-hopscotch-3",
+      "trackId": "lead",
+      "startTick": 720,
+      "durationTicks": 480,
+      "pitch": 72,
+      "velocity": 0.76
+    },
+    {
+      "id": "s-hopscotch-4",
+      "trackId": "lead",
+      "startTick": 1440,
+      "durationTicks": 240,
+      "pitch": 72,
+      "velocity": 0.64
+    },
+    {
+      "id": "s-hopscotch-5",
+      "trackId": "lead",
+      "startTick": 1920,
+      "durationTicks": 480,
+      "pitch": 64,
+      "velocity": 0.7
+    },
+    {
+      "id": "s-hopscotch-6",
+      "trackId": "lead",
+      "startTick": 2640,
+      "durationTicks": 480,
+      "pitch": 64,
+      "velocity": 0.72
+    },
+    {
+      "id": "s-hopscotch-7",
+      "trackId": "lead",
+      "startTick": 3360,
+      "durationTicks": 480,
+      "pitch": 64,
+      "velocity": 0.6
+    },
+    {
+      "id": "s-hopscotch-1b",
+      "trackId": "lead",
+      "startTick": 3840,
+      "durationTicks": 240,
+      "pitch": 62,
+      "velocity": 0.8
+    },
+    {
+      "id": "s-hopscotch-2b",
+      "trackId": "lead",
+      "startTick": 4320,
+      "durationTicks": 240,
+      "pitch": 64,
+      "velocity": 0.6
+    },
+    {
+      "id": "s-hopscotch-3b",
+      "trackId": "lead",
+      "startTick": 4560,
+      "durationTicks": 480,
+      "pitch": 72,
+      "velocity": 0.76
+    },
+    {
+      "id": "s-hopscotch-4b",
+      "trackId": "lead",
+      "startTick": 5280,
+      "durationTicks": 240,
+      "pitch": 62,
+      "velocity": 0.64
+    },
+    {
+      "id": "s-hopscotch-5b",
+      "trackId": "lead",
+      "startTick": 5760,
+      "durationTicks": 480,
+      "pitch": 62,
+      "velocity": 0.7
+    },
+    {
+      "id": "s-hopscotch-6b",
+      "trackId": "lead",
+      "startTick": 6480,
+      "durationTicks": 480,
+      "pitch": 72,
+      "velocity": 0.72
+    },
+    {
+      "id": "s-hopscotch-7b",
+      "trackId": "lead",
+      "startTick": 7200,
+      "durationTicks": 480,
+      "pitch": 64,
+      "velocity": 0.6
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "claude.wild-composer.melody-garden": {
+      "v": 1,
+      "revisionId": "rev-irr8cw54er5",
+      "parentIds": [],
+      "origin": "gym",
+      "op": "三個音的宇宙"
+    }
+  }
+}

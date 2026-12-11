@@ -1,0 +1,240 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "rev-irr8cw2nw88",
+  "title": "生長-換句話說",
+  "ppq": 960,
+  "tempoBpm": 100,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 23040,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "主旋律",
+      "patchId": "garden-ref",
+      "gain": 0.8
+    }
+  ],
+  "patches": [
+    {
+      "id": "garden-ref",
+      "name": "Garden Reference",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.7
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.2
+          }
+        ],
+        "attackSec": 0.02,
+        "decaySec": 0.1,
+        "sustain": 0.7,
+        "releaseSec": 0.15,
+        "gain": 0.65
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "g1",
+      "trackId": "lead",
+      "startTick": 240,
+      "durationTicks": 480,
+      "pitch": 60,
+      "velocity": 0.72
+    },
+    {
+      "id": "g2",
+      "trackId": "lead",
+      "startTick": 960,
+      "durationTicks": 720,
+      "pitch": 64,
+      "velocity": 0.82
+    },
+    {
+      "id": "g3",
+      "trackId": "lead",
+      "startTick": 1980,
+      "durationTicks": 360,
+      "pitch": 67,
+      "velocity": 0.65
+    },
+    {
+      "id": "g4",
+      "trackId": "lead",
+      "startTick": 2460,
+      "durationTicks": 600,
+      "pitch": 65,
+      "velocity": 0.74
+    },
+    {
+      "id": "g5",
+      "trackId": "lead",
+      "startTick": 3840,
+      "durationTicks": 720,
+      "pitch": 64,
+      "velocity": 0.78
+    },
+    {
+      "id": "g6",
+      "trackId": "lead",
+      "startTick": 4800,
+      "durationTicks": 480,
+      "pitch": 62,
+      "velocity": 0.68
+    },
+    {
+      "id": "g7",
+      "trackId": "lead",
+      "startTick": 5520,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.8
+    },
+    {
+      "id": "g-irr8cw2nv1v",
+      "trackId": "lead",
+      "startTick": 7920,
+      "durationTicks": 480,
+      "pitch": 62,
+      "velocity": 0.72
+    },
+    {
+      "id": "g-irr8cw2nv1w",
+      "trackId": "lead",
+      "startTick": 8640,
+      "durationTicks": 720,
+      "pitch": 57,
+      "velocity": 0.82
+    },
+    {
+      "id": "g-irr8cw2nv1x",
+      "trackId": "lead",
+      "startTick": 9660,
+      "durationTicks": 360,
+      "pitch": 52,
+      "velocity": 0.65
+    },
+    {
+      "id": "g-irr8cw2nv1y",
+      "trackId": "lead",
+      "startTick": 10140,
+      "durationTicks": 600,
+      "pitch": 55,
+      "velocity": 0.74
+    },
+    {
+      "id": "g-irr8cw2nv1z",
+      "trackId": "lead",
+      "startTick": 11520,
+      "durationTicks": 720,
+      "pitch": 57,
+      "velocity": 0.78
+    },
+    {
+      "id": "g-irr8cw2nv20",
+      "trackId": "lead",
+      "startTick": 12480,
+      "durationTicks": 480,
+      "pitch": 60,
+      "velocity": 0.68
+    },
+    {
+      "id": "g-irr8cw2nv21",
+      "trackId": "lead",
+      "startTick": 13200,
+      "durationTicks": 960,
+      "pitch": 60,
+      "velocity": 0.8
+    },
+    {
+      "id": "g-irr8cw2nw6d",
+      "trackId": "lead",
+      "startTick": 15600,
+      "durationTicks": 480,
+      "pitch": 64,
+      "velocity": 0.72
+    },
+    {
+      "id": "g-irr8cw2nw6e",
+      "trackId": "lead",
+      "startTick": 16320,
+      "durationTicks": 720,
+      "pitch": 69,
+      "velocity": 0.82
+    },
+    {
+      "id": "g-irr8cw2nw6f",
+      "trackId": "lead",
+      "startTick": 17340,
+      "durationTicks": 360,
+      "pitch": 74,
+      "velocity": 0.65
+    },
+    {
+      "id": "g-irr8cw2nw6g",
+      "trackId": "lead",
+      "startTick": 17820,
+      "durationTicks": 600,
+      "pitch": 72,
+      "velocity": 0.74
+    },
+    {
+      "id": "g-irr8cw2nw6h",
+      "trackId": "lead",
+      "startTick": 19200,
+      "durationTicks": 720,
+      "pitch": 69,
+      "velocity": 0.78
+    },
+    {
+      "id": "g-irr8cw2nw6i",
+      "trackId": "lead",
+      "startTick": 20160,
+      "durationTicks": 480,
+      "pitch": 67,
+      "velocity": 0.68
+    },
+    {
+      "id": "g-irr8cw2nw6j",
+      "trackId": "lead",
+      "startTick": 20880,
+      "durationTicks": 960,
+      "pitch": 64,
+      "velocity": 0.8
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ]
+  },
+  "extensions": {
+    "claude.wild-composer.melody-garden": {
+      "v": 1,
+      "revisionId": "rev-irr8cw2nw88",
+      "parentIds": [
+        "rev-irr8cw2nw6b"
+      ],
+      "origin": "grow",
+      "op": "換句話說"
+    }
+  }
+}

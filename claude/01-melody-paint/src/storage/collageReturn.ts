@@ -25,8 +25,8 @@ export interface CollageReturn {
   tempoBpm: number;
   /** 04 players (lanes) that were sent along. */
   sentLaneIds: string[];
-  /** What the trip is for: draw a melody (01) or redo the harmony (02). */
-  target: '01' | '02';
+  /** What the trip is for: draw a melody (01), redo the harmony (02) or grow the melody (05). */
+  target: '01' | '02' | '05';
   /** The song's updatedAt when it was sent (to notice changes made meanwhile). */
   revision: number;
   sentAt: number;

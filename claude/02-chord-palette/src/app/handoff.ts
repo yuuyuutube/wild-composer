@@ -3,7 +3,7 @@
  * Sending saves first and never changes this work; receiving always opens a
  * NEW work, so the one you came from stays exactly as it was.
  */
-import { clearHandoffHash, handoffFromHash, putHandoff, siblingUrl, takeHandoff, type HandoffIntent } from '@core/storage/handoff';
+import { clearHandoffHash, handoffFromHash, putHandoff, siblingUrl, takeHandoff, toolUrl, type HandoffIntent } from '@core/storage/handoff';
 import { harmonyOf } from '@core/harmony/model';
 import { download, type Palette } from './palette';
 import { melodyNotes } from './ops';
@@ -27,6 +27,23 @@ export async function sendTo01(pal: Palette, intent: HandoffIntent = 'free') {
   }
   download(f.name, f.blob);
   pal.say('已存成 .wild.json：在 01 的「和聲底色 → 從 02 帶進來」打開它', 'info');
+}
+
+/** 「帶去 05 當伴奏寫旋律」: the harmony becomes a world in 05 MELODY GARDEN; this work does not change. */
+export async function sendTo05(pal: Palette) {
+  pal.stop();
+  await pal.saveNow();
+  const f = pal.exportMerged();
+  const url = DEV ? null : toolUrl('05');
+  if (url) {
+    try {
+      const h = putHandoff({ from: '02', title: pal.project.title, wmf: await f.blob.text(), intent: 'free' });
+      location.assign(`${url}#handoff=${h.id}`);
+      return;
+    } catch { /* storage full or blocked: fall back to the file */ }
+  }
+  download(f.name, f.blob);
+  pal.say('已存成 .wild.json：在 05 旋律花園按「匯入」打開它', 'info');
 }
 
 /** Called once after start-up: opens what 01 handed over, if this page was opened for it. */

@@ -19,7 +19,7 @@ type MobileTab = 'lib' | 'stage' | 'tools';
 export function App() {
   const s = useCollage();
   const [dlg, setDlg] = useState<null | 'works' | 'export' | 'wizard'>(null);
-  const [send, setSend] = useState<'01' | '02' | null>(null);
+  const [send, setSend] = useState<'01' | '02' | '05' | null>(null);
   const [tool, setTool] = useState<ToolTab>('layout');
   const [tab, setTab] = useState<MobileTab>('stage');
   const tour = useTour('04');
