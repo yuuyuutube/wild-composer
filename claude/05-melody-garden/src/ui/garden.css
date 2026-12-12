@@ -150,21 +150,18 @@ html { background: var(--page); }
 
 /* the plant */
 .plant { display: block; overflow: visible; }
-.plant .soil { stroke: var(--soil); stroke-width: 1.2; stroke-dasharray: 2 3; }
-.plant .root { stroke: var(--soil); stroke-width: 0.8; fill: none; opacity: 0.6; }
-.plant .stem { stroke: var(--plant); fill: none; stroke-linecap: round; }
-.plant .stem.is-rest { stroke: var(--plant-2); stroke-dasharray: 1 3; }
-.plant .spur { stroke: var(--plant); stroke-width: 1.2; stroke-linecap: round; }
-.plant .leaf { fill: var(--plant-2); stroke: var(--plant); stroke-width: 0.6; cursor: pointer; transition: fill 0.2s; }
-.plant .leaf.is-changed { fill: #e1b26a; stroke: #9a6a1c; }
-.plant .leaf.is-sel { fill: var(--bloom); stroke: #7a3d20; }
-.plant .bud { stroke: none; }
-.plant .petal { stroke: rgba(0, 0, 0, 0.15); stroke-width: 0.5; }
-.plant .flower.is-changed .petal { stroke: #9a6a1c; stroke-width: 1.2; }
-.plant .flower-heart { fill: #5e3a1f; }
-.plant .seedling-text { font-size: 11px; fill: var(--ink-3); }
-.plant .blind-veil { fill: var(--line-2); stroke: var(--line); stroke-dasharray: 4 4; }
-.plant .blind-text { font-size: 14px; fill: var(--ink-3); letter-spacing: 0.3em; }
+.plant.is-card { overflow: hidden; border-radius: 3px; box-shadow: 0 1px 2px rgba(30, 28, 26, 0.08), 0 8px 24px rgba(30, 28, 26, 0.08); }
+.plant .pl-paper { fill: #f7f1e6; }
+.plant .pl-ground { fill: rgba(54, 87, 68, 0.1); }
+.plant .pl-root { fill: none; stroke-linecap: round; opacity: 0.7; }
+.plant .pl-ink { isolation: isolate; }
+.plant .pl-ink > * , .plant .leaf > path, .plant .flower > * { mix-blend-mode: multiply; }
+.plant .pl-tendril { fill: none; stroke-linecap: round; }
+.plant .leaf { cursor: pointer; }
+.plant .pl-vein { stroke: #f7f1e6; stroke-width: 0.6; opacity: 0.75; mix-blend-mode: normal !important; }
+.plant .pl-stamen { fill: #3b2a22; }
+.plant .flower.is-changed > path { stroke: #f0a22e; stroke-width: 1; }
+.plant .blind-veil { fill: var(--line-2); }
 
 /* notes */
 .noteview { position: relative; background: var(--paper); border: 1px solid var(--line-2); border-radius: 8px; outline-offset: 2px; }
@@ -374,3 +371,7 @@ html { background: var(--page); }
 }
 .clip { overflow: hidden; }
 .g-transport .g-chip { white-space: nowrap; flex: none; }
+
+.postcards { display: grid; grid-template-columns: repeat(auto-fill, 220px); gap: 28px 24px; padding: 32px; justify-content: center; }
+.postcards figure { margin: 0; }
+.postcards figcaption { font-size: 12px; color: var(--ink-2); margin-top: 8px; letter-spacing: 0.04em; }

@@ -56,7 +56,7 @@ function Specimen({ r, open, onToggle }: { r: Revision; open: boolean; onToggle:
   return (
     <li class={`herb-card ${open ? 'is-open' : ''} ${r.archived ? 'is-archived' : ''}`}>
       <div class="herb-top">
-        <Plant mel={r.mel} seedKey={r.id} width={open ? 120 : 84} height={open ? 180 : 126} blind={!!s.settings.blind} label={r.name} />
+        <Plant card mel={r.mel} seedKey={r.id} width={open ? 120 : 84} height={open ? 180 : 126} blind={!!s.settings.blind} label={r.name} />
         <div class="herb-label">
           <b>{r.name}</b>
           <small>{barsText(r.mel.lengthTicks)}</small>

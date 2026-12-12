@@ -105,7 +105,7 @@ function SeedStep() {
     <div class="wz-seed">
       {chosen && (
         <div class="wz-chosen">
-          <Plant mel={chosen.mel} seedKey={chosen.id} small width={64} height={96} blind={!!s.settings.blind} />
+          <Plant card mel={chosen.mel} seedKey={chosen.id} small width={64} height={96} blind={!!s.settings.blind} />
           <b>{chosen.name}</b>
           <PlayBtn target={{ kind: 'rev', id: chosen.id }} label={chosen.name} text="再聽一次" sm />
         </div>

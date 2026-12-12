@@ -148,7 +148,7 @@ export function Specimen({ editable = true, compact }: { editable?: boolean; com
   return (
     <section class="specimen" aria-label={`標本：${r.name}`}>
       <div class="sp-plant">
-        <Plant mel={r.mel} seedKey={r.id} blind={blind} label={r.name} home={0} sel={s.noteSel} onLeaf={(id) => s.selectNote(id)} width={compact ? 120 : 150} height={compact ? 180 : 220} />
+        <Plant card mel={r.mel} seedKey={r.id} blind={blind} label={r.name} home={0} sel={s.noteSel} onLeaf={(id) => s.selectNote(id)} width={compact ? 120 : 150} height={compact ? 180 : 220} />
         <div class="sp-label">
           <input class="sp-name" value={r.name} aria-label="名字" onChange={(e) => s.renameRev(r.id, (e.target as HTMLInputElement).value)} />
           <small>{barsText(r.mel.lengthTicks)}</small>
@@ -221,10 +221,10 @@ function CandCard({ c, n, onKept }: { c: Candidate; n: number; onKept?: (id: str
         <span class="cand-n">B{n}</span>
       </div>
       <div class="cand-body">
-        <Plant mel={c.mel} seedKey={c.id} blind={blind} changed={c.changedIds} small width={70} height={104} />
+        <Plant card mel={c.mel} seedKey={c.id} blind={blind} changed={c.changedIds} small width={70} height={104} />
         <NoteView mel={c.mel} height={84} changed={c.changedIds} target={{ kind: 'cand', id: c.id }} label={`子代 ${n} 的音符`} />
       </div>
-      {!blind && <ul class="cand-sum">{c.summary.changed.slice(0, 3).map((x) => <li>{x}</li>)}{c.summary.kept.slice(0, 2).map((x) => <li class="kept">保留：{x}</li>)}</ul>}
+      {!blind && c.summary.changed[0] && <p class="cand-sum" title={[...c.summary.changed, ...c.summary.kept.map((x) => `保留：${x}`)].join('\n')}>{c.summary.changed[0]}</p>}
       <div class="cand-act">
         <input class="cand-name" placeholder="命名" value={name} onInput={(e) => setName((e.target as HTMLInputElement).value)} onClick={(e) => e.stopPropagation()} aria-label="幫它命名" />
         <Btn sm kind="leaf" icon="check" onClick={() => { const r = s.keep(c.id, name || undefined); if (r) onKept?.(r.id); }}>保留</Btn>

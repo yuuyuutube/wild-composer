@@ -58,52 +58,121 @@ export function PlayBtn({ target, label, sm, text }: { target: Target; label: st
 }
 
 // ── the plant ──
+// A botanical print in a few overprinted inks (multiply): every shape still comes from the notes.
 
-const GLYPH_COLORS = ['#b4583a', '#3d6f8e', '#8e6a2b', '#6c4f8e', '#3f7d5c', '#a8455f'];
+const INK = { stem: '#365744', leaf: '#8fb39a', leafDark: '#4f7d63', rest: '#b9c6b4', root: '#b8a58f' };
+/** Ending against home → ink: home = vermilion, fifth = sunflower, third = rose, anything else = an asking blue. */
+const BLOOM = (hue: number) => (hue === 42 ? '#e5482f' : hue === 120 ? '#f0a22e' : hue === 80 ? '#ec8a9c' : '#3e6fb3');
+const TINT: Record<string, string> = { '#e5482f': '#f5d6cb', '#f0a22e': '#f7e3bf', '#ec8a9c': '#f5dbe0', '#3e6fb3': '#d9e2ee' };
+const BERRY = ['#e5482f', '#3e6fb3', '#f0a22e', '#8a5fa8', '#2f8f83', '#ec8a9c'];
+let plantUid = 0;
 
-export function Plant(props: { mel: Mel; seedKey: string; width?: number; height?: number; changed?: string[]; blind?: boolean; home?: number; label?: string; small?: boolean; sel?: string | null; onLeaf?: (id: string) => void }) {
+function ribbon(pts: Array<[number, number]>, wAt: (y: number) => number): string {
+  if (pts.length < 2) return '';
+  const L: string[] = [], R: string[] = [];
+  for (let i = 0; i < pts.length; i++) {
+    const [x, y] = pts[i];
+    const [px, py] = pts[Math.max(0, i - 1)], [nx, ny] = pts[Math.min(pts.length - 1, i + 1)];
+    let tx = nx - px, ty = ny - py;
+    const m = Math.hypot(tx, ty) || 1; tx /= m; ty /= m;
+    const h = wAt(y) / 2;
+    L.push(`${(x - ty * h).toFixed(1)},${(y + tx * h).toFixed(1)}`);
+    R.push(`${(x + ty * h).toFixed(1)},${(y - tx * h).toFixed(1)}`);
+  }
+  return `M${L.join(' L')} L${R.reverse().join(' L')}Z`;
+}
+
+const leafPath = (len: number, w: number) => {
+  const h = w / 2;
+  return `M0,0 C${(h * 1.15).toFixed(1)},${(-len * 0.12).toFixed(1)} ${(h * 1.05).toFixed(1)},${(-len * 0.72).toFixed(1)} 0,${(-len).toFixed(1)} C${(-h * 1.05).toFixed(1)},${(-len * 0.72).toFixed(1)} ${(-h * 1.15).toFixed(1)},${(-len * 0.12).toFixed(1)} 0,0Z`;
+};
+const halfLeaf = (len: number, w: number) => {
+  const h = w / 2;
+  return `M0,0 C${(h * 1.15).toFixed(1)},${(-len * 0.12).toFixed(1)} ${(h * 1.05).toFixed(1)},${(-len * 0.72).toFixed(1)} 0,${(-len).toFixed(1)}Z`;
+};
+const petalPath = (r: number, wide: number) =>
+  `M0,0 C${(r * wide).toFixed(1)},${(-r * 0.25).toFixed(1)} ${(r * wide * 1.05).toFixed(1)},${(-r * 0.95).toFixed(1)} 0,${(-r * 1.08).toFixed(1)} C${(-r * wide * 1.05).toFixed(1)},${(-r * 0.95).toFixed(1)} ${(-r * wide).toFixed(1)},${(-r * 0.25).toFixed(1)} 0,0Z`;
+
+export function Plant(props: { mel: Mel; seedKey: string; width?: number; height?: number; changed?: string[]; blind?: boolean; home?: number; label?: string; small?: boolean; card?: boolean; sel?: string | null; onLeaf?: (id: string) => void }) {
   const W = props.width ?? 160, H = props.height ?? 240;
   const pl = useMemo(() => growPlant(props.mel, { width: W, height: H, seedKey: props.seedKey, home: props.home }), [props.mel, W, H, props.seedKey, props.home]);
+  const uid = useMemo(() => `pl${++plantUid}`, []);
   if (props.blind) {
     return (
       <svg class="plant is-blind" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label="盲聽：植物藏起來了">
-        <rect x="8" y="8" width={W - 16} height={H - 16} rx="10" class="blind-veil" />
-        <text x={W / 2} y={H / 2} text-anchor="middle" class="blind-text">盲聽</text>
+        <rect x="6" y="6" width={W - 12} height={H - 12} rx="4" class="blind-veil" />
       </svg>
     );
   }
   const changed = new Set(props.changed ?? []);
+  const sc = Math.min(1.25, Math.max(0.45, Math.min(W / 160, H / 240)));
+  const top = H * 0.15;
+  const span = Math.max(1, pl.ground - top);
+  const wAt = (y: number, rest: boolean) => (rest ? 0.5 : 1) * sc * (0.8 + 2.4 * Math.max(0, Math.min(1, (y - top) / span)));
+  const f = pl.flower;
+  const bloom = f ? BLOOM(f.hue) : '';
   return (
-    <svg class={`plant ${props.small ? 'is-small' : ''}`} viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={props.label ? `${props.label}：${pl.alt}` : pl.alt}>
-      <line x1="6" x2={W - 6} y1={pl.ground} y2={pl.ground} class="soil" />
-      {pl.roots.map((d) => <path d={d} class="root" />)}
-      {pl.stem.map((s) => <path d={s.d} class={`stem ${s.rest ? 'is-rest' : ''}`} stroke-width={s.width} />)}
-      {pl.spurs.map((s) => <path d={`M${s.x},${s.y} l${s.dir * s.size},${-s.size * 0.8}`} class="spur" />)}
-      {pl.leaves.map((l) => {
-        const rad = (l.angle * Math.PI) / 180;
-        const tipX = l.x + Math.sin(rad) * l.len, tipY = l.y - Math.cos(rad) * l.len;
-        const nx = Math.cos(rad) * l.width * 0.5, ny = Math.sin(rad) * l.width * 0.5;
-        const mx = (l.x + tipX) / 2, my = (l.y + tipY) / 2;
-        const d = `M${l.x},${l.y} Q${(mx + nx).toFixed(1)},${(my + ny).toFixed(1)} ${tipX.toFixed(1)},${tipY.toFixed(1)} Q${(mx - nx).toFixed(1)},${(my - ny).toFixed(1)} ${l.x},${l.y}Z`;
-        return (
-          <path d={d} class={`leaf ${changed.has(l.noteId) ? 'is-changed' : ''} ${props.sel === l.noteId ? 'is-sel' : ''}`} style={{ opacity: l.opacity }}
-            onClick={props.onLeaf ? () => props.onLeaf!(l.noteId) : undefined}>
-            <title>{pname(l.pitch)}</title>
-          </path>
-        );
-      })}
-      {pl.buds.map((b) => <circle cx={b.x} cy={b.y} r="2.6" class="bud" style={{ fill: GLYPH_COLORS[b.glyph % GLYPH_COLORS.length] }} />)}
-      {pl.flower && (
-        <g class={`flower ${changed.has(pl.flower.noteId) ? 'is-changed' : ''}`} transform={`translate(${pl.flower.x},${pl.flower.y})`}>
-          {Array.from({ length: pl.flower.petals }, (_, i) => {
-            const a = (i / pl.flower!.petals) * 360;
-            const r = pl.flower!.r;
-            return <ellipse cx="0" cy={-r * 0.55} rx={r * 0.32} ry={r * (0.45 + pl.flower!.open * 0.2)} transform={`rotate(${a})`} style={{ fill: `hsl(${pl.flower!.hue} 52% ${64 - pl.flower!.open * 12}%)` }} class="petal" />;
-          })}
-          <circle r={pl.flower.r * 0.22} class="flower-heart" />
-        </g>
+    <svg class={`plant ${props.small ? 'is-small' : ''} ${props.card ? 'is-card' : ''}`} viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={props.label ? `${props.label}：${pl.alt}` : pl.alt}>
+      {props.card && (
+        <>
+          <defs>
+            <filter id={`${uid}-grain`} x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n" />
+              <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0.09 0" />
+            </filter>
+          </defs>
+          <rect width={W} height={H} class="pl-paper" />
+          <rect width={W} height={H} filter={`url(#${uid}-grain)`} />
+        </>
       )}
-      {!props.mel.notes.length && <text x={W / 2} y={pl.ground - 14} text-anchor="middle" class="seedling-text">還沒有葉子</text>}
+      <ellipse cx={pl.stem[0]?.pts[0]?.[0] ?? W / 2} cy={pl.ground + 1.5} rx={W * 0.2} ry={2.2 * sc} class="pl-ground" />
+      {pl.roots.map((d) => <path d={d} class="pl-root" style={{ stroke: INK.root, strokeWidth: 0.55 * sc }} />)}
+      {props.card && f && (() => { const r = Math.min(f.r * sc * 2.8, W * 0.3); return <circle cx={Math.max(r + 6, Math.min(W - r - 6, f.x))} cy={Math.max(r + 6, f.y)} r={r} style={{ fill: TINT[bloom] }} />; })()}
+      <g class="pl-ink">
+        {pl.stem.map((p) => <path d={ribbon(p.pts, (y) => wAt(y, p.rest))} style={{ fill: INK.stem, opacity: p.rest ? 0.55 : 1 }} />)}
+        {pl.spurs.map((t) => {
+          const z = t.size * sc * 1.2, d = t.dir;
+          return <path d={`M${t.x},${t.y} c${d * z * 0.7},${-z * 0.1} ${d * z * 1.1},${-z * 0.8} ${d * z * 0.6},${-z * 1.15} c${-d * z * 0.35},${-z * 0.2} ${-d * z * 0.55},${z * 0.25} ${-d * z * 0.2},${z * 0.3}`} class="pl-tendril" style={{ stroke: INK.stem, strokeWidth: 0.8 * sc }} />;
+        })}
+        {pl.leaves.map((l) => {
+          const ch = changed.has(l.noteId), sel = props.sel === l.noteId;
+          const tone = ch ? '#f0a22e' : sel ? '#e5482f' : INK.leaf;
+          return (
+            <g class={`leaf ${ch ? 'is-changed' : ''} ${sel ? 'is-sel' : ''}`} transform={`translate(${l.x},${l.y}) rotate(${l.angle})`} onClick={props.onLeaf ? () => props.onLeaf!(l.noteId) : undefined}>
+              <title>{pname(l.pitch)}</title>
+              <path d={leafPath(l.len, l.width)} style={{ fill: tone, opacity: 0.55 + l.opacity * 0.45 }} />
+              <path d={halfLeaf(l.len, l.width)} transform={l.side < 0 ? 'scale(-1,1)' : undefined} style={{ fill: ch || sel ? tone : INK.leafDark, opacity: 0.35 + l.opacity * 0.35 }} />
+              {l.len * 1 > 9 && <path d={`M0,0 L0,${(-l.len * 0.82).toFixed(1)}`} class="pl-vein" />}
+            </g>
+          );
+        })}
+        {pl.buds.map((b, i) => {
+          const d = i % 2 ? 1 : -1, z = 5 * sc;
+          return (
+            <g>
+              <path d={`M${b.x},${b.y} q${d * z * 0.5},${-z * 0.2} ${d * z},${-z * 0.7}`} class="pl-tendril" style={{ stroke: INK.stem, strokeWidth: 0.6 * sc }} />
+              <circle cx={b.x + d * z} cy={b.y - z * 0.7} r={1.9 * sc} style={{ fill: BERRY[b.glyph % BERRY.length] }} />
+            </g>
+          );
+        })}
+        {f && (
+          <g class={`flower ${changed.has(f.noteId) ? 'is-changed' : ''}`} transform={`translate(${f.x},${f.y})`}>
+            <path d={leafPath(f.r * sc * 0.75, f.r * sc * 0.4)} transform={`translate(0,${(f.r * sc * 0.35).toFixed(1)}) rotate(130)`} style={{ fill: INK.leafDark }} />
+            <path d={leafPath(f.r * sc * 0.75, f.r * sc * 0.4)} transform={`translate(0,${(f.r * sc * 0.35).toFixed(1)}) rotate(-130)`} style={{ fill: INK.leafDark }} />
+            {Array.from({ length: f.petals }, (_, i) => (
+              <path d={petalPath(f.r * sc * 1.25, 0.42 + f.open * 0.12)} transform={`rotate(${(i / f.petals) * 360})`} style={{ fill: bloom, opacity: 0.78 }} />
+            ))}
+            {f.petals >= 5 && Array.from({ length: f.petals }, (_, i) => (
+              <path d={petalPath(f.r * sc * 0.7, 0.4)} transform={`rotate(${((i + 0.5) / f.petals) * 360})`} style={{ fill: bloom, opacity: 0.5 }} />
+            ))}
+            {Array.from({ length: 6 }, (_, i) => {
+              const a = (i / 6) * Math.PI * 2, rr = f.r * sc * 0.2;
+              return <circle cx={(Math.cos(a) * rr).toFixed(1)} cy={(Math.sin(a) * rr).toFixed(1)} r={0.75 * sc + 0.3} class="pl-stamen" />;
+            })}
+          </g>
+        )}
+      </g>
+      {!props.mel.notes.length && <circle cx={W / 2} cy={pl.ground - 3} r={2.5 * sc} style={{ fill: INK.stem }} />}
     </svg>
   );
 }

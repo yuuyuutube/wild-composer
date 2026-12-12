@@ -23,7 +23,7 @@ export interface Leaf { noteId: string; x: number; y: number; angle: number; len
 export interface Spur { x: number; y: number; dir: 1 | -1; size: number }
 export interface Bud { x: number; y: number; glyph: number; noteId: string }
 export interface Flower { x: number; y: number; r: number; petals: number; hue: number; open: number; noteId: string }
-export interface StemPiece { d: string; width: number; rest: boolean }
+export interface StemPiece { d: string; width: number; rest: boolean; /** smoothed centre line, base → tip */ pts: Array<[number, number]> }
 export interface Plant {
   width: number;
   height: number;
@@ -79,8 +79,8 @@ export function motifs(notes: Note[]): Map<string, number> {
 
 export function growPlant(mel: Mel, o: { width?: number; height?: number; seedKey?: string; home?: number } = {}): Plant {
   const W = o.width ?? 160, H = o.height ?? 240;
-  const ground = H - 22;
-  const top = 18;
+  const ground = r1(H * 0.885);
+  const top = r1(H * 0.15);
   const L = Math.max(1, mel.lengthTicks);
   const ns = sorted(mel).filter((n) => n.startTick < L);
   const yAt = (t: number) => r1(ground - (Math.max(0, Math.min(L, t)) / L) * (ground - top));
@@ -89,34 +89,52 @@ export function growPlant(mel: Mel, o: { width?: number; height?: number; seedKe
   if (!ns.length) { low = 60; high = 72; }
   const center = (low + high) / 2;
   const span = Math.max(12, high - low);
-  const kx = (W * 0.36) / (span / 2);
+  const kx = (W * 0.27) / (span / 2);
   const cx = W / 2;
   const xOf = (p: number) => r1(cx + (p - center) * kx);
   const rng = makeRng(hash(o.seedKey ?? 'plant'));
   const jit = () => (rng.next() - 0.5) * 2; // ±1 px
+  const sc = Math.min(1.25, Math.max(0.45, Math.min(W / 160, H / 240)));
 
-  // stem: sample every 60 ticks; the topmost sounding note wins where notes overlap
+  // stem: sample every 60 ticks; the topmost sounding note wins where notes overlap.
+  // The line is then eased (a short gaussian) so a step in pitch reads as a bend in the stem, not a stair.
   const STEP = 60;
   const stem: StemPiece[] = [];
+  const endT = ns.length ? Math.min(L, Math.max(...ns.map(noteEnd))) : L; // no bare stem above the flower
+  const raw: Array<{ t: number; x: number; rest: boolean; vel: number }> = [];
   let x = ns.length ? xOf(ns[0].pitch) : cx;
-  type Run = { pts: string[]; rest: boolean; vel: number };
-  let cur = null as Run | null;
-  const flush = () => { if (cur && cur.pts.length > 1) stem.push({ d: smooth(cur.pts), width: cur.rest ? 1.2 : r1(1.6 + cur.vel * 2.2), rest: cur.rest }); };
-  for (let t = 0; t <= L; t += STEP) {
+  for (let t = 0; t <= endT; t += STEP) {
     const on = ns.filter((n) => n.startTick <= t && noteEnd(n) > t);
-    const rest = on.length === 0;
     const top1 = on.reduce<Note | null>((a, n) => (!a || n.pitch > a.pitch ? n : a), null);
     if (top1) x = xOf(soundingPitch(top1, t));
-    const pt = `${r1(x)},${yAt(t)}`;
-    if (!cur || cur.rest !== rest) {
+    raw.push({ t, x, rest: !top1, vel: top1?.velocity ?? 0 });
+  }
+  if (raw[raw.length - 1].t < endT) raw.push({ ...raw[raw.length - 1], t: endT });
+  const SIG = 5; // samples (300 ticks)
+  const sm = raw.map((_, i) => {
+    let sw = 0, sx = 0;
+    for (let k = -3 * SIG; k <= 3 * SIG; k++) {
+      const j = Math.max(0, Math.min(raw.length - 1, i + k));
+      const w = Math.exp(-(k * k) / (2 * SIG * SIG));
+      sw += w; sx += raw[j].x * w;
+    }
+    return sx / sw;
+  });
+  const stemX = (t: number) => sm[Math.max(0, Math.min(sm.length - 1, Math.round(t / STEP)))];
+  type Run = { pts: string[]; rest: boolean; vel: number };
+  let cur = null as Run | null;
+  const flush = () => { if (cur && cur.pts.length > 1) stem.push({ d: smooth(cur.pts), width: cur.rest ? 1.2 : r1(1.6 + cur.vel * 2.2), rest: cur.rest, pts: centre(cur.pts) }); };
+  raw.forEach((r, i) => {
+    const pt = `${r1(sm[i])},${yAt(r.t)}`;
+    if (!cur || cur.rest !== r.rest) {
       const last: string | undefined = cur ? cur.pts[cur.pts.length - 1] : undefined;
       flush();
-      cur = { pts: last ? [last, pt] : [`${r1(x)},${ground}`, pt], rest, vel: top1?.velocity ?? 0 };
+      cur = { pts: last ? [last, pt] : [`${r1(sm[0])},${ground}`, pt], rest: r.rest, vel: r.vel };
     } else {
       cur.pts.push(pt);
-      if (top1) cur.vel = Math.max(cur.vel, top1.velocity);
+      cur.vel = Math.max(cur.vel, r.vel);
     }
-  }
+  });
   flush();
 
   const leaves: Leaf[] = [];
@@ -127,20 +145,21 @@ export function growPlant(mel: Mel, o: { width?: number; height?: number; seedKe
     const iv = prev ? n.pitch - prev.pitch : 0;
     const side: 1 | -1 = iv > 0.5 ? 1 : iv < -0.5 ? -1 : (alt = (alt === 1 ? -1 : 1));
     const y = yAt(n.startTick);
-    const lx = xOf(n.pitch);
+    const lx = stemX(n.startTick);
     const steep = Math.min(1, Math.abs(iv) / 12);
     leaves.push({
       noteId: n.id, x: r1(lx + jit()), y, side, pitch: n.pitch,
       angle: r1(side * (70 - steep * 45) + jit() * 2),
-      len: r1(8 + Math.sqrt(n.durationTicks / 240) * 9),
-      width: r1(2 + n.velocity * 6),
+      len: r1((8 + Math.sqrt(n.durationTicks / 240) * 8.5) * sc),
+      // a leaf keeps a botanical proportion (about 1 : 2.6–3.6); a louder note is a broader leaf
+      width: r1((8 + Math.sqrt(n.durationTicks / 240) * 8.5) * sc * (0.28 + n.velocity * 0.1)),
       opacity: Math.round((0.35 + n.velocity * 0.65) * 100) / 100,
     });
-    if (prev && Math.abs(iv) >= 5) spurs.push({ x: r1((xOf(prev.pitch) + lx) / 2), y, dir: iv > 0 ? 1 : -1, size: r1(3 + Math.min(12, Math.abs(iv)) * 0.6) });
+    if (prev && Math.abs(iv) >= 5) spurs.push({ x: r1(lx), y, dir: iv > 0 ? 1 : -1, size: r1(3 + Math.min(12, Math.abs(iv)) * 0.6) });
   });
 
   const mm = motifs(ns);
-  const buds: Bud[] = ns.filter((n) => mm.has(n.id)).map((n) => ({ x: xOf(n.pitch), y: yAt(n.startTick), glyph: mm.get(n.id)!, noteId: n.id }));
+  const buds: Bud[] = ns.filter((n) => mm.has(n.id)).map((n) => ({ x: stemX(n.startTick), y: yAt(n.startTick), glyph: mm.get(n.id)!, noteId: n.id }));
 
   let flower: Flower | null = null;
   if (ns.length) {
@@ -150,15 +169,20 @@ export function growPlant(mel: Mel, o: { width?: number; height?: number; seedKe
     const rel = ((((Math.round(last.pitch) - home) % 12) + 12) % 12);
     // home → warm gold, the fifth → green, anything else → cooler (an ending that still asks)
     const hue = rel === 0 ? 42 : rel === 7 ? 120 : rel === 4 || rel === 3 ? 80 : 200 + rel * 8;
-    flower = { x: xOf(soundingPitch(last, noteEnd(last) - 1)), y: yAt(noteEnd(last)), r: r1(5 + Math.sqrt(last.durationTicks / 240) * 3.2), petals: Math.max(3, Math.min(9, pcs)), hue, open: Math.round(last.velocity * 100) / 100, noteId: last.id };
+    flower = { x: r1(stemX(noteEnd(last))), y: yAt(noteEnd(last)), r: r1(5 + Math.sqrt(last.durationTicks / 240) * 3.2), petals: Math.max(3, Math.min(9, pcs)), hue, open: Math.round(last.velocity * 100) / 100, noteId: last.id };
   }
 
+  // roots: a fan of fine rootlets under the base, one pair per octave the line spans (plus the tap root)
   const octaves = Math.max(1, Math.ceil((high - low + 0.01) / 12));
   const roots: string[] = [];
-  for (let k = 0; k < octaves; k++) {
-    const dir = k % 2 ? -1 : 1;
-    const reach = (W * 0.12) + (span / 24) * W * 0.18 * (1 + k * 0.3);
-    roots.push(`M${cx},${ground} Q${r1(cx + dir * reach * 0.5)},${r1(ground + 8 + k * 2)} ${r1(cx + dir * reach)},${r1(ground + 14 + k * 3)}`);
+  const bx = sm[0];
+  const n = octaves * 2 + 1;
+  for (let k = 0; k < n; k++) {
+    const f = n === 1 ? 0 : (k / (n - 1)) * 2 - 1; // -1 … 1
+    const reach = H * (0.045 + (1 - Math.abs(f)) * 0.025);
+    const ex = bx + f * W * (0.05 + Math.min(1, span / 24) * 0.05);
+    const ey = ground + reach;
+    roots.push(`M${r1(bx)},${ground} C${r1(bx + f * 2)},${r1(ground + reach * 0.4)} ${r1(ex - f * 3)},${r1(ey - reach * 0.3)} ${r1(ex)},${r1(ey)}`);
   }
 
   const altText = ns.length
@@ -167,16 +191,36 @@ export function growPlant(mel: Mel, o: { width?: number; height?: number; seedKe
   return { width: W, height: H, ground, stem, leaves, spurs, buds, flower, roots, yAt, alt: altText };
 }
 
+/** The stem's centre line as smooth samples (corner-cutting), for a tapered, brush-like stem. */
+function centre(pts: string[]): Array<[number, number]> {
+  let P = corners(pts);
+  for (let k = 0; k < 3 && P.length > 2; k++) {
+    const Q: Array<[number, number]> = [P[0]];
+    for (let i = 0; i < P.length - 1; i++) {
+      const [a, b] = [P[i], P[i + 1]];
+      Q.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]);
+    }
+    Q.push(P[P.length - 1]);
+    P = Q;
+  }
+  return P.map(([x, y]) => [r1(x), r1(y)]);
+}
+
 /** A step line through the sample points, eased at each change (midpoint quadratic smoothing): a vine, not stairs. */
-function smooth(pts: string[]): string {
+/** Drop points in the middle of straight runs so a curve bends only where the pitch moves. */
+function corners(pts: string[]): Array<[number, number]> {
   const P = pts.map((t) => t.split(',').map(Number) as [number, number]);
-  // drop points in the middle of straight runs so the curve bends only where the pitch moves
   const K: Array<[number, number]> = [P[0]];
   for (let i = 1; i < P.length - 1; i++) {
     const [a, b, c] = [K[K.length - 1], P[i], P[i + 1]];
     if (Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) > 0.01) K.push(b);
   }
   K.push(P[P.length - 1]);
+  return K;
+}
+
+function smooth(pts: string[]): string {
+  const K = corners(pts);
   if (K.length < 3) return 'M' + K.map((p) => p.join(',')).join(' L');
   let d = `M${K[0].join(',')}`;
   for (let i = 1; i < K.length - 1; i++) {
