@@ -7,7 +7,7 @@ import { GROW_DIRS, type GrowDir } from '../engine/grow';
 import { CROSS_METHODS, COUNT_RULES, cutPoints, type CountRule, type CrossMethod } from '../engine/cross';
 import { describeLocks } from '../engine/locks';
 import { CATEGORIES, seedById, seedMel } from '../engine/seeds';
-import { childrenOf, revById } from '../engine/garden';
+import { revById } from '../engine/garden';
 import { ORIGIN_NAMES, BAR, type Mel, type Revision } from '../engine/types';
 import { Btn, HandTools, Ico, NoteView, Plant, PlayBtn, barsText } from './parts';
 import { JourneyStrip } from './Journey';
@@ -70,7 +70,7 @@ export function Nursery({ onPlanted, compact }: { onPlanted?: (r: Revision) => v
           return (
             <li class="seed-card">
               <PlayBtn target={{ kind: 'mel', key: `seed:${d.id}`, mel, label: d.name }} label={d.name} sm />
-              <div class="seed-txt"><b>{d.name}</b><small>{d.hint}・{d.bars} 小節・{mel.notes.length} 音</small></div>
+              <div class="seed-txt"><b>{d.name}</b><small>{d.bars} 小節</small></div>
               <Btn sm kind="leaf" icon="seed" onClick={() => plant(s.plantSeed(d))}>種下</Btn>
             </li>
           );
@@ -106,7 +106,7 @@ export function Family({ onPick }: { onPick?: (id: string) => void }) {
   const [showArchived, setShowArchived] = useState(false);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const roots = g.revisions.filter((r) => !r.parentIds.length || !g.revisions.some((x) => x.id === r.parentIds[0]));
-  if (!g.revisions.length) return <p class="empty">花園還是空的：到「育苗室」挑一顆種子，或畫幾個音。</p>;
+  if (!g.revisions.length) return <p class="empty" />;
   const node = (r: Revision, depth: number): preact.JSX.Element | null => {
     if (r.archived && !showArchived) return null;
     const kids = g.revisions.filter((x) => x.parentIds[0] === r.id);
@@ -142,19 +142,18 @@ export function Specimen({ editable = true, compact }: { editable?: boolean; com
   const s = useGarden();
   const r = s.current;
   const [protectMode, setProtectMode] = useState(false);
-  if (!r) return <section class="specimen is-empty"><Ico name="sprout" size={40} /><p>選一顆種子開始。也可以先什麼都不選，到育苗室聽聽看。</p></section>;
+  if (!r) return <section class="specimen is-empty"><Ico name="sprout" size={40} /></section>;
   const blind = !!s.settings.blind;
   const parents = r.parentIds.map((p) => revById(s.garden, p)).filter(Boolean) as Revision[];
-  const kids = childrenOf(s.garden, r.id).length;
   return (
     <section class="specimen" aria-label={`標本：${r.name}`}>
       <div class="sp-plant">
         <Plant mel={r.mel} seedKey={r.id} blind={blind} label={r.name} home={0} sel={s.noteSel} onLeaf={(id) => s.selectNote(id)} width={compact ? 120 : 150} height={compact ? 180 : 220} />
         <div class="sp-label">
           <input class="sp-name" value={r.name} aria-label="名字" onChange={(e) => s.renameRev(r.id, (e.target as HTMLInputElement).value)} />
-          <small>{ORIGIN_NAMES[r.origin]}・{r.op.label}・{barsText(r.mel.lengthTicks)}・{r.mel.notes.length} 音{kids ? `・${kids} 個後代` : ''}</small>
+          <small>{barsText(r.mel.lengthTicks)}</small>
           {parents.length > 0 && <small>來自 {parents.map((p) => <button type="button" class="link" onClick={() => s.select(p.id)}>{p.name}</button>)}</small>}
-          {r.summary && r.summary.changed.length > 0 && <small class="sp-sum">改了：{r.summary.changed.slice(0, 3).join('；')}</small>}
+          
         </div>
       </div>
       <div class="sp-main">
@@ -194,7 +193,7 @@ export function Candidates({ onKept, max }: { onKept?: (id: string) => void; max
   return (
     <section class="cands" aria-label={title}>
       <div class="cands-head">
-        <h3>{title}<small>{list.length} 個・都還沒有改變花園</small></h3>
+        <h3>{title}</h3>
         {parent && <PlayBtn target={{ kind: 'rev', id: parent.id }} label={`親代 ${parent.name}`} sm text="親代 A" />}
         <span class="grow-sp" />
         <Btn sm kind="ghost" icon="close" onClick={() => s.dismissBatch()}>都不要</Btn>
@@ -227,7 +226,7 @@ function CandCard({ c, n, onKept }: { c: Candidate; n: number; onKept?: (id: str
       </div>
       {!blind && <ul class="cand-sum">{c.summary.changed.slice(0, 3).map((x) => <li>{x}</li>)}{c.summary.kept.slice(0, 2).map((x) => <li class="kept">保留：{x}</li>)}</ul>}
       <div class="cand-act">
-        <input class="cand-name" placeholder="命名（可不填）" value={name} onInput={(e) => setName((e.target as HTMLInputElement).value)} onClick={(e) => e.stopPropagation()} aria-label="幫它命名" />
+        <input class="cand-name" placeholder="命名" value={name} onInput={(e) => setName((e.target as HTMLInputElement).value)} onClick={(e) => e.stopPropagation()} aria-label="幫它命名" />
         <Btn sm kind="leaf" icon="check" onClick={() => { const r = s.keep(c.id, name || undefined); if (r) onKept?.(r.id); }}>保留</Btn>
       </div>
     </li>
@@ -241,9 +240,8 @@ export function EvolvePanel({ simple }: { simple?: boolean }) {
   const toggle = (d: Direction) => { s.dirs = s.dirs.includes(d) ? s.dirs.filter((x) => x !== d) : [...s.dirs, d]; s.emit(); };
   return (
     <div class="panel-stack">
-      <p class="muted">每個方向是不同的作曲手法。不選就混合六種；選一種就給那個方向的幾種做法。</p>
       <div class="dir-grid">
-        {DIRECTIONS.map((d) => <button type="button" class={`dir ${s.dirs.includes(d.id) ? 'is-active' : ''}`} aria-pressed={s.dirs.includes(d.id)} onClick={() => toggle(d.id)} title={`${d.hint}（會動到：${d.touches}）`}><b>{d.name}</b><small>{d.touches}</small></button>)}
+        {DIRECTIONS.map((d) => <button type="button" class={`dir ${s.dirs.includes(d.id) ? 'is-active' : ''}`} aria-pressed={s.dirs.includes(d.id)} onClick={() => toggle(d.id)} title={`${d.hint}（會動到：${d.touches}）`}><b>{d.name}</b></button>)}
       </div>
       <div class="sub-h">幅度</div>
       <Segmented label="演化幅度" value={s.amp} onChange={(v) => { s.amp = v; s.emit(); }} options={AMPLITUDES.map((a) => ({ value: a.id, label: a.name, hint: a.hint }))} />
@@ -274,20 +272,18 @@ export function GenesPanel() {
   const r = s.current;
   return (
     <div class="panel-stack">
-      <p class="muted">鎖住喜歡的特質，其他的交給演化。每個鎖只有一種意思：</p>
       <Gene label="音高" value={l.pitch} onChange={(v) => s.setLocks({ pitch: v })} opts={[['free', '自由'], ['exact', '鎖住音高（含滑音）'], ['relative', '鎖住音和音的距離']]} />
       <Gene label="節奏" value={l.rhythm} onChange={(v) => s.setLocks({ rhythm: v })} opts={[['free', '自由'], ['exact', '鎖住每個起音'], ['ratio', '鎖住起音的比例']]} />
       <Gene label="時值與呼吸" value={l.duration} onChange={(v) => s.setLocks({ duration: v })} opts={[['free', '自由'], ['exact', '鎖住每個音長（休止也照舊）']]} />
       <Gene label="表情" value={l.expression} onChange={(v) => s.setLocks({ expression: v })} opts={[['free', '自由'], ['exact', '鎖住力度']]} />
       <Gene label="音域" value={l.range ? 'on' : 'off'} onChange={(v) => s.setLocks({ range: v === 'on' && r ? { low: Math.floor(Math.min(...r.mel.notes.map((n) => n.pitch), 60)) - 2, high: Math.ceil(Math.max(...r.mel.notes.map((n) => n.pitch), 72)) + 2 } : null })} opts={[['off', '不限'], ['on', '留在目前的音域附近']]} />
-      {l.range && <p class="muted">音域：{l.range.low}–{l.range.high}（新的或改過的音都在裡面）</p>}
+      {l.range && <p class="muted">{l.range.low}–{l.range.high}</p>}
       <div class="sub-h">保護</div>
       <div class="row-wrap">
         <Btn sm disabled={!r} onClick={() => s.setLocks({ protect: l.protect.length ? [] : [{ startTick: 0, endTick: BAR }] })} pressed={l.protect.length > 0}>{l.protect.length ? '解除第 1 小節保護' : '保護第 1 小節'}</Btn>
         <Btn sm disabled={!r} onClick={() => { const first = r ? [...r.mel.notes].sort((a, b) => a.startTick - b.startTick).slice(0, 3).map((n) => n.id) : []; s.setLocks({ protectIds: l.protectIds.length ? [] : first }); }} pressed={l.protectIds.length > 0}>{l.protectIds.length ? `解除 ${l.protectIds.length} 個保護的音` : '保護開頭的動機（前 3 音）'}</Btn>
       </div>
-      <p class="muted">也可以在音符上按「點音保護」逐個選。</p>
-      {describeLocks(l).length > 0 ? <ul class="lock-list">{describeLocks(l).map((x) => <li>{x}</li>)}</ul> : <p class="muted">目前沒有鎖。</p>}
+      {describeLocks(l).length > 0 ? <ul class="lock-list">{describeLocks(l).map((x) => <li>{x}</li>)}</ul> : null}
       <div class="row-wrap"><Btn sm kind="ghost" onClick={() => s.clearLocks()}>全部解開</Btn><Btn sm kind="ink" icon="sparkle" disabled={!r} onClick={() => s.evolve()}>帶著這些鎖演化</Btn></div>
     </div>
   );
@@ -311,16 +307,15 @@ export function GrowPanel({ dirs }: { dirs?: GrowDir[] }) {
   const list = GROW_DIRS.filter((d) => !dirs || dirs.includes(d.id));
   return (
     <div class="panel-stack">
-      <p class="muted">原句不會被改動。下一句接在它後面，先聽再決定。</p>
       <div class="dir-grid">
-        {list.map((d) => <button type="button" class={`dir ${dir === d.id ? 'is-active' : ''}`} aria-pressed={dir === d.id} onClick={() => setDir(d.id)} title={d.hint}><b>{d.name}</b><small>{d.hint}</small></button>)}
+        {list.map((d) => <button type="button" class={`dir ${dir === d.id ? 'is-active' : ''}`} aria-pressed={dir === d.id} onClick={() => setDir(d.id)} title={d.hint}><b>{d.name}</b></button>)}
       </div>
       <div class="sub-h">下一句多長</div>
       <Segmented label="下一句的長度" value={len} onChange={setLen} options={[{ value: 0, label: '和原句一樣' }, { value: BAR, label: '1 小節' }, { value: 2 * BAR, label: '2 小節' }, { value: 4 * BAR, label: '4 小節' }]} />
       <div class="sub-h">開始前先留白</div>
       <Segmented label="下一句前的留白" value={gap} onChange={setGap} options={[{ value: 0, label: '不留' }, { value: 480, label: '半拍' }, { value: 960, label: '一拍' }, { value: 1920, label: '兩拍' }]} />
       <Btn kind="ink" icon="grow" disabled={!r} onClick={() => s.grow(dir, add, { startOffset: gap })}>聽 {GROW_DIRS.find((d) => d.id === dir)?.name} 的幾種接法</Btn>
-      {r && <p class="muted">會變成 {barsText(r.mel.lengthTicks + add)}。也可以不聽候選：按「＋1 小節」在後面自己畫。</p>}
+      
     </div>
   );
 }
@@ -339,11 +334,11 @@ export function CrossPanel() {
   if (!a) return <p class="muted">先選一顆種子當 A。</p>;
   return (
     <div class="panel-stack">
-      <p class="muted">A＝目前這顆「{a.name}」。兩顆親代都原封不動留著。</p>
+      <p class="muted">A　{a.name}</p>
       <div class="sub-h">B</div>
-      {others.length ? <ul class="pick-list">{others.slice(-12).reverse().map((r) => <li><button type="button" class={`pick ${b?.id === r.id ? 'is-active' : ''}`} aria-pressed={b?.id === r.id} onClick={() => setB(r.id)}>{r.name}</button><PlayBtn target={{ kind: 'rev', id: r.id }} label={r.name} sm /></li>)}</ul> : <p class="muted">花園裡還要再一顆種子才能雜交。</p>}
+      {others.length ? <ul class="pick-list">{others.slice(-12).reverse().map((r) => <li><button type="button" class={`pick ${b?.id === r.id ? 'is-active' : ''}`} aria-pressed={b?.id === r.id} onClick={() => setB(r.id)}>{r.name}</button><PlayBtn target={{ kind: 'rev', id: r.id }} label={r.name} sm /></li>)}</ul> : null}
       <div class="sub-h">方法</div>
-      <div class="dir-grid">{CROSS_METHODS.map((m) => <button type="button" class={`dir ${method === m.id ? 'is-active' : ''}`} aria-pressed={method === m.id} onClick={() => setMethod(m.id)} title={m.hint}><b>{m.name}</b><small>{m.hint}</small></button>)}</div>
+      <div class="dir-grid">{CROSS_METHODS.map((m) => <button type="button" class={`dir ${method === m.id ? 'is-active' : ''}`} aria-pressed={method === m.id} onClick={() => setMethod(m.id)} title={m.hint}><b>{m.name}</b></button>)}</div>
       {method === 'rhythm' && b && sortedCount(a) !== sortedCount(b) && (
         <><div class="sub-h">音數不同（A {sortedCount(a)}、B {sortedCount(b)}）</div>
           <Segmented label="音數不同時" value={rule || 'auto'} onChange={(v) => setRule(v === 'auto' ? '' : (v as CountRule))} options={[{ value: 'auto', label: '三種都試' }, ...COUNT_RULES.map((c) => ({ value: c.id, label: c.name }))]} /></>
@@ -363,10 +358,9 @@ export function CraftPanel() {
   const s = useGarden();
   const r = s.current;
   const sel = s.noteSel ? [s.noteSel] : undefined;
-  const T = (k: Parameters<typeof s.tool>[0], label: string, hint: string) => <button type="button" class="craft" disabled={!r} onClick={() => s.tool(k, sel)} title={hint}><b>{label}</b><small>{hint}</small></button>;
+  const T = (k: Parameters<typeof s.tool>[0], label: string, hint: string) => <button type="button" class="craft" disabled={!r} onClick={() => s.tool(k, sel)} title={hint}><b>{label}</b></button>;
   return (
     <div class="panel-stack">
-      <p class="muted">本格的動機發展技法。每個結果都先給你聽，保留了才會長成新的一枝。{s.noteSel ? '目前只作用在選取的音。' : ''}</p>
       <div class="craft-grid">
         {T('repeat', '原樣再說一次', '整句重複，留白也照舊')}
         {T('seqUp', '模進・往上', '同一個動機，往上一級再說')}

@@ -23,7 +23,7 @@ export function Lab() {
       <nav class="lab-games" aria-label="小遊戲">
         {gym.GAMES.map((g) => (
           <button type="button" class={`lab-game ${game === g.id ? 'is-active' : ''}`} aria-pressed={game === g.id} onClick={() => { s.stop(); setGame(g.id); }}>
-            <b>{g.name}</b><small>{g.en}</small>
+            <b>{g.name}</b>
           </button>
         ))}
       </nav>
@@ -71,15 +71,14 @@ export function ThreeGame({ onKept }: { onKept?: (id: string) => void }) {
       <div class="three">
         {pitches.map((p) => <button type="button" class={`three-note ${used.has(p) ? 'is-used' : ''}`} onClick={() => void s.tapNote({ pitch: p, durationTicks: 720, velocity: 0.75 })}>{pname(p)}</button>)}
         <Btn sm kind="ghost" icon="dice" onClick={() => { setFromMine(false); setSeed(randomSeed()); setMel({ notes: [], lengthTicks: mel.lengthTicks }); }}>換三個音</Btn>
-        {s.current && s.current.mel.notes.length >= 3 && <button type="button" class={`g-chip ${fromMine ? 'is-active' : ''}`} onClick={() => setFromMine(!fromMine)}>用「{s.current.name}」最常出現的三個音</button>}
+        {s.current && s.current.mel.notes.length >= 3 && <button type="button" class={`g-chip ${fromMine ? 'is-active' : ''}`} onClick={() => setFromMine(!fromMine)}>用{s.current.name}的三個音</button>}
       </div>
       <div class="row-wrap">
         <button type="button" class={`g-chip ${octaves ? 'is-active' : ''}`} aria-pressed={octaves} onClick={() => setOctaves(!octaves)}>允許換八度</button>
         {[1, 2, 4].map((b) => <button type="button" class={`g-chip ${bars === b ? 'is-active' : ''}`} onClick={() => { setBars(b); setMel({ notes: mel.notes.filter((n) => n.startTick + n.durationTicks <= b * BAR), lengthTicks: b * BAR }); }}>{b} 小節</button>)}
       </div>
-      {octaves && <p class="muted">換八度之後就不再是「三個絕對的音高」，而是三個音名。</p>}
-      <Pad mel={mel} onChange={setMel} pitches={pitches} exact={!octaves} label="三個音的宇宙" playKey="three" hint="只用這三個音。重複、留白、長短和力度都由你決定。" />
-      {outside.length > 0 && <p class="warn-t">有 {outside.length} 個音不在這三個音裡（可以保留，只是提醒）。</p>}
+      <Pad mel={mel} onChange={setMel} pitches={pitches} exact={!octaves} label="三個音的宇宙" playKey="three" />
+      {outside.length > 0 && <p class="warn-t">{outside.length} 個音不在這三個音裡</p>}
       <div class="row-wrap">
         <Btn sm disabled={!mel.notes.length} onClick={() => setMel(gym.rhythmKeepPitchesNew(mel, pitches, randomSeed()))}>節奏不變，換音高順序</Btn>
         <Btn sm disabled={!mel.notes.length} onClick={() => setMel(gym.pitchesKeepRhythmNew(mel, 'even'))}>音高不變，換成平均節奏</Btn>
@@ -111,18 +110,18 @@ export function ForbiddenGame({ onKept }: { onKept?: (id: string) => void }) {
   return (
     <div class="game">
       <div class="row-wrap">
-        <span class="muted">用哪一句：</span>
+        
         <div class="chips">
           {SEEDS.slice(0, 6).map((d) => <button type="button" class={`g-chip ${srcId === 'seed:' + d.id ? 'is-active' : ''}`} onClick={() => { setSrc('seed:' + d.id); const m = seedMel(d); const p = gym.breakPoints(m); const a = p[Math.floor(p.length / 2)] ?? 0; setAt(a); reset(m, a); }}>{d.name}</button>)}
           {pool.slice(-6).map((r) => <button type="button" class={`g-chip ${srcId === r.id ? 'is-active' : ''}`} onClick={() => { setSrc(r.id); const p = gym.breakPoints(r.mel); const a = p[Math.floor(p.length / 2)] ?? 0; setAt(a); reset(r.mel, a); }}>{r.name}</button>)}
         </div>
       </div>
       <div class="row-wrap">
-        <span class="muted">在哪裡停：</span>
+        
         {points.slice(0, 8).map((p, i) => <button type="button" class={`g-chip ${at === p ? 'is-active' : ''}`} onClick={() => { setAt(p); reset(from, p); }}>第 {i + 3} 個音前</button>)}
       </div>
-      <p class="challenge"><Ico name="compass2" size={16} /> 這一輪：<b>{chal.text}</b> <button type="button" class="link" onClick={() => setChal(gym.NEXT_CHALLENGES[(gym.NEXT_CHALLENGES.indexOf(chal) + 1) % gym.NEXT_CHALLENGES.length])}>換一個</button></p>
-      <Pad mel={mel} onChange={setMel} editFrom={round.at} label="前半句＋我的下一步" playKey="forbidden" ghost={reveal ? { notes: round.hidden.notes.map((n) => ({ ...n, startTick: n.startTick + round.at })), lengthTicks: round.length } : null} hint="前面是聽到的部分。原本的下一個音藏起來了：換你畫新的下一步。" />
+      <p class="challenge"><Ico name="compass2" size={16} /> <b>{chal.text}</b> <button type="button" class="link" onClick={() => setChal(gym.NEXT_CHALLENGES[(gym.NEXT_CHALLENGES.indexOf(chal) + 1) % gym.NEXT_CHALLENGES.length])}>換一個</button></p>
+      <Pad mel={mel} onChange={setMel} editFrom={round.at} label="前半句＋我的下一步" playKey="forbidden" ghost={reveal ? { notes: round.hidden.notes.map((n) => ({ ...n, startTick: n.startTick + round.at })), lengthTicks: round.length } : null} />
       <p class="muted">{cmp.message}</p>
       <KeepRow mel={mel} name="新的下一步" game="禁止下一個音" parents={srcId.startsWith('seed:') ? [] : [srcId]} onKept={onKept}
         extra={<><Btn sm kind="ghost" icon={reveal ? 'eyeoff' : 'eye'} onClick={() => setReveal(!reveal)}>{reveal ? '藏起原本的' : '寫完了，看看原本怎麼走'}</Btn>
@@ -148,7 +147,7 @@ export function UnfinishedGame({ onKept }: { onKept?: (id: string) => void }) {
       </div>
       <Pad mel={mel} onChange={setMel} editFrom={gap.a} editTo={gap.b} label="半成品" playKey="unfinished" shade={[{ a: gap.a, b: gap.b, kind: 'gap' }]}
         ghost={show ? { notes: gap.hidden.notes.map((n) => ({ ...n, startTick: n.startTick + gap.a })), lengthTicks: gap.from.lengthTicks } : null}
-        hint="前後都在，只缺中間。補上它、留空，或讓它長得很不一樣。" />
+        />
       <p class="muted">{gym.describeFill(gap, mel)}</p>
       <KeepRow mel={mel} name="補完的花" game="半成品花園" onKept={onKept} extra={<Btn sm kind="ghost" icon={show ? 'eyeoff' : 'eye'} onClick={() => setShow(!show)}>{show ? '藏起原本的' : '看看原本的'}</Btn>} />
     </div>
@@ -187,7 +186,7 @@ function ChainGame() {
       )}
       {mine && (
         <div>
-          <Pad mel={mine} onChange={setMine} editFrom={L} label="我的這一句" playKey="chain-mine" hint="前面的句子不會被蓋掉，只在後面接。" />
+          <Pad mel={mine} onChange={setMine} editFrom={L} label="我的這一句" playKey="chain-mine" />
           <div class="row-wrap"><Btn sm kind="ghost" onClick={() => setMine(null)}>取消</Btn><Btn sm kind="ink" icon="check" onClick={() => { setTurns(gym.addTurn(turns, 'me', L, mine.lengthTicks)); setMel(mine); setMine(null); }}>接上去</Btn></div>
         </div>
       )}
@@ -203,11 +202,10 @@ function MutationGame() {
   const [parent, setParent] = useState<Mel | null>(base?.mel ?? null);
   const [mel, setMel] = useState<Mel | null>(base?.mel ?? null);
   const [rounds, setRounds] = useState<Array<{ mel: Mel; text: string }>>([]);
-  if (!base || !parent || !mel) return <p class="muted">先在工作室選一顆種子，再回來這裡。</p>;
+  if (!base || !parent || !mel) return <p class="muted">先選一顆種子</p>;
   const ch = gym.oneChange(parent, mel);
   return (
     <div class="game">
-      <p class="muted">從「{base.name}」開始。每一輪只改一顆音的一件事，聽一聽，再下一輪。</p>
       <Pad mel={mel} onChange={setMel} label="這一輪" playKey={`mut-${rounds.length}`} />
       <p class={ch.ok ? 'muted' : 'warn-t'}>{ch.text}</p>
       <div class="row-wrap">
@@ -225,7 +223,7 @@ function MutationGame() {
 function InnerGame() {
   const s = useGarden();
   const [drawing, setDrawing] = useState(false);
-  if (!s.current) return <p class="muted">先在工作室選一顆種子。</p>;
+  if (!s.current) return <p class="muted">先選一顆種子</p>;
   return drawing ? <DrawNext onKept={() => setDrawing(false)} /> : <InnerEar from={s.current.mel} onDraw={() => setDrawing(true)} />;
 }
 
@@ -235,19 +233,16 @@ function HabitGame() {
   const [turn, setTurn] = useState(() => gym.pickTurn(randomSeed()));
   return (
     <div class="game">
-      <p>覺得腦中又冒出熟悉的歌？那很正常。抽一個小限制，只改一個地方，換條路走：</p>
       <p class="challenge big"><Ico name="compass2" size={20} /> {turn.text}</p>
       <div class="row-wrap">
         <Btn sm kind="ghost" icon="dice" onClick={() => setTurn(gym.pickTurn(randomSeed(), turn.id))}>換一個</Btn>
         {turn.id === 'world' && <Btn sm onClick={() => s.setMode('studio')}>去換世界</Btn>}
-        {turn.id === 'three' && <span class="muted">到「三個音的宇宙」玩一輪</span>}
       </div>
       {s.current ? (
         <>
-          <p class="muted">在「{s.current.name}」上親手改（改的會長成新的一枝）：</p>
           <HabitEditor />
         </>
-      ) : <p class="muted">先在工作室選一顆種子。</p>}
+      ) : <p class="muted">先選一顆種子</p>}
     </div>
   );
 }

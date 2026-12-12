@@ -17,13 +17,13 @@ import { BAR, type EnvPrefs, type Mel, type Note } from './types';
 
 export type GameId = 'forbidden' | 'three' | 'unfinished' | 'chain' | 'mutation' | 'inner' | 'habit';
 export const GAMES: Array<{ id: GameId; name: string; en: string; hint: string; p0: boolean }> = [
-  { id: 'forbidden', name: '禁止下一個音', en: 'Forbidden next note', hint: '聽到一半，原本的下一個音被藏起來。換你畫出新的下一步。', p0: true },
-  { id: 'three', name: '三個音的宇宙', en: 'Three note universe', hint: '只有三個聲音。重複、留白、長短、力度都由你決定。', p0: true },
-  { id: 'unfinished', name: '半成品花園', en: 'Unfinished garden', hint: '一句旋律中間缺了一塊。補上它、留空、或延伸。', p0: true },
-  { id: 'chain', name: '旋律接龍', en: 'Melody continue', hint: '一人一句輪流接。回答不會蓋掉前一句。', p0: true },
-  { id: 'mutation', name: '手工突變', en: 'Handmade mutation', hint: '每輪只改一顆音：高低、長短、力度或時間之一。', p0: true },
-  { id: 'inner', name: '預想實驗', en: 'Inner ear', hint: '聽完前句，先安靜地想，再打開空白畫布試出來。', p0: false },
-  { id: 'habit', name: '換條路', en: 'Break the habit', hint: '覺得又想到熟悉的歌時，抽一個局部限制換條路走。', p0: false },
+  { id: 'forbidden', name: '禁止下一個音', en: 'Forbidden next note', hint: '下一個音被藏起來了，換你寫。', p0: true },
+  { id: 'three', name: '三個音的宇宙', en: 'Three note universe', hint: '只能用這三個音。', p0: true },
+  { id: 'unfinished', name: '半成品花園', en: 'Unfinished garden', hint: '補上中間缺的那塊。', p0: true },
+  { id: 'chain', name: '旋律接龍', en: 'Melody continue', hint: '輪流接一句。', p0: true },
+  { id: 'mutation', name: '手工突變', en: 'Handmade mutation', hint: '每輪只改一個音。', p0: true },
+  { id: 'inner', name: '預想實驗', en: 'Inner ear', hint: '先在腦中想，再畫出來。', p0: false },
+  { id: 'habit', name: '換條路', en: 'Break the habit', hint: '抽一個限制，換條路走。', p0: false },
 ];
 
 // ── 禁止下一個音 (10.1) ──────────────────────────────────────────────────

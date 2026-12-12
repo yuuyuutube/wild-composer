@@ -55,7 +55,7 @@ export function App() {
       <header class="gh-top">
         <div class="g-brand" aria-label="WILD COMPOSER 05 MELODY GARDEN">
           <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9" stroke="currentColor" stroke-width="1.7" fill="none" /><path d="M12 13c-4 0-6-2-6-6 4 0 6 2 6 6zM12 10c0-3 2-6 6-6 0 4-2 6-6 6z" fill="currentColor" opacity=".85" /></svg>
-          <span><b>MELODY GARDEN</b><small>旋律育種花園</small></span>
+          <span><b>MELODY GARDEN</b></span>
         </div>
         <input class="g-title" value={g.title} aria-label="花園的名字" onChange={(e) => s.rename((e.target as HTMLInputElement).value)} />
         <nav class="modes" aria-label="模式">
@@ -90,7 +90,6 @@ export function App() {
       <Transport />
       {menu && <Menu onClose={() => setMenu(false)} />}
       <Dialog open={worldOpen} title="這顆種子生長的世界" onClose={() => { s.endAudition(); setWorldOpen(false); }} wide actions={<Btn kind="ink" onClick={() => { s.endAudition(); setWorldOpen(false); }}>好了</Btn>}>
-        <p class="muted">世界＝伴奏、鼓和生長的傾向。換世界不會改動任何一個已有的音，只影響之後新長出來的音。</p>
         <WorldCards compare onPick={() => undefined} />
       </Dialog>
       <ImportDialog />
@@ -118,16 +117,12 @@ function Entry({ onGo }: { onGo: () => void }) {
   const last = s.gardens.find((x) => x.key === s.key && x.revisions > 0);
   return (
     <div class="g-entry">
-      <div class="entry-hero">
-        <h1>一個音，也可以長成一段旋律。</h1>
-        <p>挑一顆種子、聽它在不同的世界裡生長，保留你喜歡的特質，親手改、親手接。花園只是給你更多可以聽、可以拒絕的可能。</p>
-      </div>
       <WizardStart />
       <div class="entry-more">
-        {last && <Btn kind="leaf" icon="sprout" onClick={() => { onGo(); s.setMode(s.garden.mode === 'wizard' && !s.garden.wizard ? 'studio' : s.garden.mode); }}>繼續「{last.title}」（{last.revisions} 個版本）</Btn>}
-        <Btn icon="sprout" onClick={() => { onGo(); s.setMode('studio'); }}>直接進工作室</Btn>
-        <Btn icon="flask" onClick={() => { onGo(); s.setMode('lab'); }}>去實驗室玩一個小遊戲</Btn>
-        <Btn kind="ghost" icon="upload" onClick={() => { pickFile(); onGo(); }}>打開檔案</Btn>
+        {last && <Btn kind="leaf" icon="sprout" onClick={() => { onGo(); s.setMode(s.garden.mode === 'wizard' && !s.garden.wizard ? 'studio' : s.garden.mode); }}>繼續 {last.title}</Btn>}
+        <Btn icon="sprout" onClick={() => { onGo(); s.setMode('studio'); }}>工作室</Btn>
+        <Btn icon="flask" onClick={() => { onGo(); s.setMode('lab'); }}>實驗室</Btn>
+        <Btn kind="ghost" icon="upload" onClick={() => { pickFile(); onGo(); }}>匯入</Btn>
       </div>
     </div>
   );
@@ -142,7 +137,7 @@ function Transport() {
       <button type="button" class={`tp-play ${s.playing ? 'is-on' : ''}`} aria-label={s.playing ? '停止' : '播放目前的種子'} disabled={!s.playing && !s.current} onClick={() => (s.playing ? s.stop() : s.current && void s.play({ kind: 'rev', id: s.current.id }))}>
         <Icon name={s.playing ? 'stop' : 'play'} size={22} />
       </button>
-      <span class="tp-what">{s.playing ? `正在聽：${what ?? ''}` : s.current ? `「${s.current.name}」` : '還沒有種子'}{s.playing && s.auditionEnvId ? `・試聽世界：${s.playEnv?.name ?? '沒有伴奏'}` : ''}</span>
+      <span class="tp-what">{s.playing ? what ?? '' : s.current?.name ?? ''}{s.playing && s.auditionEnvId ? `・${s.playEnv?.name ?? '沒有伴奏'}` : ''}</span>
       <span class="grow-sp" />
       <button type="button" role="switch" aria-checked={s.settings.withWorld !== false} class={`g-chip ${s.settings.withWorld !== false ? 'is-active' : ''}`} onClick={() => s.setSetting({ withWorld: s.settings.withWorld === false })}>伴奏</button>
       <button type="button" role="switch" aria-checked={s.settings.loop !== false} class={`g-chip ${s.settings.loop !== false ? 'is-active' : ''}`} onClick={() => s.setSetting({ loop: s.settings.loop === false })}><Icon name="loop" size={15} /> 循環</button>
@@ -175,11 +170,10 @@ function Menu({ onClose }: { onClose: () => void }) {
         </div>
       )}
       <div class="menu-sec">
-        <Switch checked={!!s.settings.portable} onChange={(v) => s.setSetting({ portable: v })} label="通用音色" hint="和其他工具、其他電腦聽起來一樣（比較樸素）" />
-        <Switch checked={!!s.settings.blind} onChange={(v) => s.setSetting({ blind: v })} label="盲聽" hint="藏起植物和說明，只用耳朵選" />
+        <Switch checked={!!s.settings.portable} onChange={(v) => s.setSetting({ portable: v })} label="通用音色" />
+        <Switch checked={!!s.settings.blind} onChange={(v) => s.setSetting({ blind: v })} label="盲聽" />
         <Slider label="音量" value={s.settings.master ?? 0.8} min={0} max={1} step={0.05} onInput={(v) => s.setSetting({ master: v })} valueText={`${Math.round((s.settings.master ?? 0.8) * 100)}%`} showLabel />
       </div>
-      <p class="muted menu-foot">所有東西都存在這台裝置的瀏覽器裡。換電腦或清除瀏覽器資料前，請下載花園備份。</p>
     </div>
   );
 }
@@ -197,7 +191,6 @@ function ImportDialog() {
   const sel = mel === undefined ? guess : mel;
   return (
     <Dialog open title={`打開「${pi.project.title || '作品'}」`} onClose={() => s.cancelImport()} actions={<><Btn kind="ghost" onClick={() => s.cancelImport()}>取消</Btn><Btn kind="ink" onClick={() => s.confirmImport({ melodyTrack: sel, useWorld })}>{sel ? '種下這個旋律' : '當成我的世界'}</Btn></>}>
-      <p>哪一個聲部是旋律？其他的可以變成它生長的世界（伴奏）。</p>
       <div class="g-track-pick" role="radiogroup" aria-label="旋律聲部">
         {tr.map((t) => (
           <button type="button" role="radio" aria-checked={sel === t.id} class={`track ${sel === t.id ? 'is-active' : ''}`} onClick={() => setMel(t.id)}>
@@ -206,8 +199,7 @@ function ImportDialog() {
         ))}
         <button type="button" role="radio" aria-checked={sel === null} class={`track ${sel === null ? 'is-active' : ''}`} onClick={() => setMel(null)}><b>沒有旋律</b><small>全部當成伴奏</small></button>
       </div>
-      {sel && tr.length > 1 && <Switch checked={useWorld} onChange={setUseWorld} label="其他聲部當成伴奏" hint="之後也可以在「世界」換掉" />}
-      {!guess && <p class="muted">這份作品看起來只有和聲或伴奏：建議當成你的世界，再在上面種一顆旋律。</p>}
+      {sel && tr.length > 1 && <Switch checked={useWorld} onChange={setUseWorld} label="其他聲部當成伴奏" />}
     </Dialog>
   );
 }
@@ -234,8 +226,8 @@ function RhythmDialog() {
   return (
     <Dialog open title={`節奏「${doc.title || '我的節奏'}」`} onClose={() => s.cancelImport()} actions={<><Btn kind="ghost" onClick={() => s.cancelImport()}>取消</Btn><Btn kind="ink" disabled={!asDrums && !asSeed} onClick={go}>好</Btn></>}>
       <p class="muted">{doc.voices.length} 個聲部・{doc.hits.length} 下・{doc.lengthTicks / 3840} 小節・速度 {doc.tempoBpm}</p>
-      <Switch checked={asDrums} onChange={setAsDrums} label="當成世界裡的鼓" hint="照原樣播放；和現在的伴奏和聲放在一起" />
-      <Switch checked={asSeed} onChange={setAsSeed} label="從節奏長出一顆旋律種子" hint="用 03 RHYTHM FIRST 的方法：起音照抄，音高之後自己改" />
+      <Switch checked={asDrums} onChange={setAsDrums} label="當成世界裡的鼓" />
+      <Switch checked={asSeed} onChange={setAsSeed} label="長出一顆旋律種子" />
       {asSeed && (
         <>
           <div class="chips" aria-label="用哪些聲部">

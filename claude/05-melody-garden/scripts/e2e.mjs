@@ -252,7 +252,7 @@ const ui = async (id, fn) => { try { const d = await fn(); rec(id, 'PASS', d); }
 
 await ui('G05-06', async () => {
   await fresh();
-  await p.getByText('直接進工作室').click();
+  await p.getByRole('button', { name: '工作室', exact: true }).first().click();
   await p.getByRole('radio', { name: '育苗室' }).click().catch(() => p.getByRole('button', { name: '育苗室' }).click());
   await p.locator('.seed-card').first().getByRole('button', { name: '種下' }).click();
   await p.getByRole('button', { name: '看看它還可以變成什麼' }).click();

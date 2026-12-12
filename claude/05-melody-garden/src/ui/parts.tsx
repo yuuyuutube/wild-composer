@@ -200,7 +200,7 @@ export function HandTools({ compact }: { compact?: boolean }) {
   const sel = s.current?.mel.notes.find((n) => n.id === s.noteSel);
   return (
     <div class="hand" role="group" aria-label="親手改選取的音">
-      <span class="hand-what">{sel ? `選到 ${pname(sel.pitch)}，長 ${(sel.durationTicks / 960).toFixed(2).replace(/\.?0+$/, '')} 拍` : '點一個音（或在空白處點一下加一個音）'}</span>
+      <span class="hand-what">{sel ? pname(sel.pitch) : ''}</span>
       <div class="hand-btns">
         <Btn sm icon="up" disabled={!has} onClick={() => s.higher()}>高一點</Btn>
         <Btn sm icon="down" disabled={!has} onClick={() => s.lower()}>低一點</Btn>

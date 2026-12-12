@@ -14,7 +14,7 @@ export function JourneyStrip({ big }: { big?: boolean }) {
   if (!j && !big) {
     return (
       <section class="journey is-empty" aria-label="樂句旅程">
-        <Ico name="journey" /> <span class="muted">樂句旅程：把喜歡的句子按「放進旅程」排起來，就能長成 4／8／16 小節。</span>
+        <Ico name="journey" /> <span class="muted">樂句旅程</span>
       </section>
     );
   }
@@ -45,7 +45,7 @@ export function JourneyStrip({ big }: { big?: boolean }) {
                   <small>{barsText(l.len)}</small>
                 </div>
                 {r && big && <Plant mel={r.mel} seedKey={r.id} small width={44} height={64} blind={!!s.settings.blind} />}
-                {l.missing && <small class="warn-t">這個版本已經不在了</small>}
+                {l.missing && <small class="warn-t">已刪除</small>}
                 <div class="clip-act">
                   <button type="button" class="mini" aria-label="往前" disabled={i === 0} onClick={() => s.moveClip(l.clip.id, -1)}>‹</button>
                   <button type="button" class="mini" aria-label="往後" disabled={i === laid.length - 1} onClick={() => s.moveClip(l.clip.id, 1)}>›</button>
@@ -63,7 +63,6 @@ export function JourneyStrip({ big }: { big?: boolean }) {
       )}
       {j && j.clips.length > 1 && (
         <div class="row-wrap jr-foot">
-          <span class="muted">重複一段 = 再放一次同一顆；回歸 = 把開頭那顆放到最後附近。</span>
           <span class="grow-sp" />
           <Btn sm icon="seed" onClick={() => { const r = s.journeyToRevision(); if (r) s.say(`整段旅程變成一顆新種子「${r.name}」：可以再育種、親手改或帶去其他工具`, 'info', 6000); }}>整段變成一顆種子</Btn>
         </div>
@@ -89,7 +88,6 @@ function DraftForm({ onDone }: { onDone: () => void }) {
   );
   return (
     <div class="draft">
-      <p class="muted">選你自己的句子，排成「陳述—回應—對比—回歸／結尾」的草稿。只是一個起點，每一段都可以再換、再改。</p>
       {pick('statement', '陳述', false)}
       {pick('answer', '回應', true)}
       {pick('contrast', '對比', true)}

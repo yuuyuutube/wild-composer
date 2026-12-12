@@ -511,7 +511,7 @@ export class GardenStore {
       const a = addRevision(g, rev);
       if (a.error) { this.say(a.error, 'error'); return false; }
       this.commit(a.garden, label);
-      this.say('親手改的版本長成新的一枝，原本的那顆還在', 'info', 3500);
+      this.say('分出新的一枝', 'info', 3500);
     }
     return true;
   }

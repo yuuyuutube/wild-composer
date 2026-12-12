@@ -42,12 +42,10 @@ export function Wizard() {
           ))}
         </ol>
         <span class="grow-sp" />
-        <Btn sm kind="ghost" onClick={() => s.wizExit('studio')}>到工作室（之後可以回來）</Btn>
+        <Btn sm kind="ghost" onClick={() => s.wizExit('studio')}>到工作室</Btn>
       </nav>
       <header class="wz-head">
-        <p class="wz-path">{wiz.pathOf(w.path).mood}</p>
         <h2>{text.title}</h2>
-        <p class="muted">{text.hint}</p>
       </header>
       <div class="wz-body">
         {w.step === 'seed' && <SeedStep />}
@@ -62,7 +60,6 @@ export function Wizard() {
       <footer class="wz-foot">
         <Btn kind="ghost" icon="left" disabled={i === 0} onClick={() => s.wizBack()}>上一步</Btn>
         <span class="grow-sp" />
-        {!ok.ok && <span class="muted">{ok.why}</span>}
         {wiz.canSkip(w) && i < st.length - 1 && <Btn kind="ghost" onClick={() => s.wizSkip()}>先跳過</Btn>}
         {i < st.length - 1 ? <Btn kind="ink" icon="right" disabled={!ok.ok} onClick={() => next(s)}>下一步</Btn> : <Btn kind="leaf" icon="check" onClick={() => { s.wizExit('herbarium'); }}>完成，去標本館</Btn>}
       </footer>
@@ -87,16 +84,13 @@ export function WizardStart() {
   const s = useGarden();
   return (
     <div class="wz-start">
-      <h2>今天想從哪裡開始？</h2>
       <div class="wz-paths">
         {wiz.PATHS.map((p) => (
           <button type="button" class={`wz-path-card p-${p.id}`} onClick={() => s.startWizard(p.id)}>
             <b>{p.mood}</b>
-            <small>{p.route}</small>
           </button>
         ))}
       </div>
-      {s.garden.wizard === null && s.garden.revisions.length > 0 && <p class="muted">這座花園已經有 {s.garden.revisions.length} 個版本：嚮導會從它們繼續，什麼都不會被覆蓋。</p>}
     </div>
   );
 }
@@ -112,7 +106,7 @@ function SeedStep() {
       {chosen && (
         <div class="wz-chosen">
           <Plant mel={chosen.mel} seedKey={chosen.id} small width={64} height={96} blind={!!s.settings.blind} />
-          <div><b>選了「{chosen.name}」</b><small class="muted">可以直接下一步，或換一顆。</small></div>
+          <b>{chosen.name}</b>
           <PlayBtn target={{ kind: 'rev', id: chosen.id }} label={chosen.name} text="再聽一次" sm />
         </div>
       )}
@@ -147,7 +141,7 @@ export function SiblingPicker({ worldOnly }: { worldOnly?: boolean }) {
   const s = useGarden();
   return (
     <details class="more">
-      <summary>在其他 WILD COMPOSER 工具裡的作品（{s.siblings.length}）</summary>
+      <summary>其他工具的作品（{s.siblings.length}）</summary>
       <ul class="sib-list">
         {s.siblings.slice(0, 30).map((x) => (
           <li><span class="tool-tag">{x.tool}</span><span class="sib-t">{x.title}</span>
@@ -170,7 +164,6 @@ function HabitSeed({ onKept }: { onKept: (id: string) => void }) {
       {game === 'three' && <ThreeGame onKept={onKept} />}
       {game === 'forbidden' && <ForbiddenGame onKept={onKept} />}
       {game === 'unfinished' && <UnfinishedGame onKept={onKept} />}
-      {w.seedId && <p class="muted">已經種下「{revById(s.garden, w.seedId)?.name}」：可以下一步。</p>}
     </div>
   );
 }
@@ -185,7 +178,7 @@ export function WorldCards({ onPick, compare }: { onPick: (envId: string | null)
     <div class="worlds">
       <ul class="world-grid">
         <li class={`world w-none ${!g.envId ? 'is-active' : ''}`}>
-          <b>不要伴奏</b><small>只有旋律，聽清楚每一個音</small>
+          <b>不要伴奏</b>
           <div class="world-act">
             {here && compare && <button type="button" class="g-chip" onClick={() => { s.auditionWorld(null); s.listen({ kind: 'rev', id: here.id }); }}>試聽</button>}
             <Btn sm kind={!g.envId ? 'leaf' : undefined} onClick={() => { s.useWorld(null); onPick(null); }}>{!g.envId ? '正在用' : '用這個'}</Btn>
@@ -195,8 +188,7 @@ export function WorldCards({ onPick, compare }: { onPick: (envId: string | null)
           const on = cur?.presetId === p.id && cur.source?.kind === 'preset';
           return (
             <li class={`world w-${p.id} ${on ? 'is-active' : ''}`}>
-              <b>{p.name}</b><small>{p.hint}</small>
-              <details><summary>它實際做什麼</summary><ul>{p.conditions.map((c) => <li>{c}</li>)}</ul></details>
+              <b title={p.conditions.join('\n')}>{p.name}</b>
               <div class="world-act">
                 {here && <button type="button" class={`g-chip ${s.auditionEnvId && s.playEnv?.presetId === p.id && s.playing ? 'is-active' : ''}`} onClick={() => { s.auditionWorld(p.id); s.listen({ kind: 'rev', id: here.id }); }}>試聽</button>}
                 <Btn sm kind={on ? 'leaf' : undefined} onClick={() => { s.endAudition(); s.useWorld(p.id); onPick(s.garden.envId); }}>{on ? '正在用' : '用這個'}</Btn>
@@ -206,8 +198,7 @@ export function WorldCards({ onPick, compare }: { onPick: (envId: string | null)
         })}
         {mine.map((e) => (
           <li class={`world w-mine ${g.envId === e.id ? 'is-active' : ''}`}>
-            <b>{e.name}</b><small>{e.source?.tool ? `來自 ${e.source.tool}` : e.source?.fileName ?? '我的世界'}</small>
-            <details><summary>它實際做什麼</summary><ul>{e.conditions.map((c) => <li>{c}</li>)}</ul></details>
+            <b title={e.conditions.join('\n')}>{e.name}</b>
             <div class="world-act">
               {here && <button type="button" class="g-chip" onClick={() => { s.auditionWorld(e.id); s.listen({ kind: 'rev', id: here.id }); }}>試聽</button>}
               <Btn sm kind={g.envId === e.id ? 'leaf' : undefined} onClick={() => { s.endAudition(); s.useEnv(e.id); onPick(e.id); }}>{g.envId === e.id ? '正在用' : '用這個'}</Btn>
@@ -232,7 +223,7 @@ function WorldStep() {
   useEffect(() => { if (s.garden.envId && s.garden.envId !== w.envId) s.wizSet({ envId: s.garden.envId }); }, [s.garden.envId]);
   return (
     <div>
-      {s.current && <p class="muted">按「試聽」會用同一個播放器切換背景，旋律不變。「{s.current.name}」：<PlayBtn target={{ kind: 'rev', id: s.current.id }} label={s.current.name} sm /></p>}
+      {s.current && <div class="row-wrap"><PlayBtn target={{ kind: 'rev', id: s.current.id }} label={s.current.name} sm /><span>{s.current.name}</span></div>}
       <WorldCards compare onPick={(id) => s.wizSet({ envId: id })} />
     </div>
   );
@@ -249,8 +240,6 @@ function EvolveStep() {
       </div>
       <div>
         <Candidates max={6} onKept={(id) => s.wizSet({ keptIds: [...w.keptIds, id] })} />
-        {w.keptIds.length > 0 && <p class="muted">收藏了 {w.keptIds.length} 個子代：{w.keptIds.map((id) => revById(s.garden, id)?.name).join('、')}。下一步會從最後一個繼續。</p>}
-        {!s.batch && <p class="muted">選一個方向，按「看看它還可以變成什麼」。都不喜歡就再按一次，或直接下一步。</p>}
       </div>
     </div>
   );
@@ -261,7 +250,7 @@ function KeepStep() {
   const r = s.current;
   const L = s.locks;
   const opt = (on: boolean, label: string, hint: string, fn: () => void) => (
-    <button type="button" class={`keep-opt ${on ? 'is-active' : ''}`} aria-pressed={on} onClick={fn}><Ico name={on ? 'lock' : 'unlock'} size={16} /><b>{label}</b><small>{hint}</small></button>
+    <button type="button" class={`keep-opt ${on ? 'is-active' : ''}`} aria-pressed={on} title={hint} onClick={fn}><Ico name={on ? 'lock' : 'unlock'} size={16} /><b>{label}</b></button>
   );
   return (
     <div class="wz-two">
@@ -291,7 +280,7 @@ function TouchStep() {
     <div>
       {base && s.current && s.current.id !== base.id && (
         <div class="ab-row">
-          <span class="muted">前後比較：</span>
+          
           <PlayBtn target={{ kind: 'rev', id: base.id }} label="改之前" text="改之前" sm />
           <PlayBtn target={{ kind: 'rev', id: s.current.id }} label="改之後" text="改之後" sm />
         </div>
@@ -306,14 +295,14 @@ function NextStep() {
   const w = s.garden.wizard!;
   const r = s.current;
   const [mode, setMode] = useState<'think' | 'draw' | 'listen'>('think');
-  if (!r) return <p class="muted">先回到前面選一顆種子。</p>;
+  if (!r) return <p class="muted">先選一顆種子</p>;
   const nextRev = revById(s.garden, w.nextId);
   return (
     <div>
       <div class="chips" role="radiogroup" aria-label="怎麼找下一句">
         {([['think', '先安靜想一下'], ['draw', '自己畫下一句'], ['listen', '聽幾種接法']] as const).map(([id, l]) => <button type="button" role="radio" aria-checked={mode === id} class={`g-chip ${mode === id ? 'is-active' : ''}`} onClick={() => setMode(id)}>{l}</button>)}
       </div>
-      {nextRev && <p class="muted">已經接上：「{nextRev.name}」<PlayBtn target={{ kind: 'rev', id: nextRev.id }} label={nextRev.name} sm /></p>}
+      {nextRev && <div class="row-wrap"><PlayBtn target={{ kind: 'rev', id: nextRev.id }} label={nextRev.name} sm /><span>{nextRev.name}</span></div>}
       {mode === 'think' && <InnerEar from={r.mel} onDraw={() => setMode('draw')} />}
       {mode === 'draw' && <DrawNext key={r.id} onKept={(id) => s.wizSet({ nextId: id })} />}
       {mode === 'listen' && (
@@ -339,10 +328,10 @@ export function InnerEar({ from, onDraw }: { from: Mel; onDraw: () => void }) {
   }, [phase, left]);
   return (
     <div class="inner">
-      <p>先聽一次這一句。停下來之後，什麼都不看，在腦中想下一句怎麼走：往上？停一下？重複？</p>
+      <p>聽完，在腦中想下一句。</p>
       <div class="row-wrap">
         <PlayBtn target={{ kind: 'mel', key: 'inner-from', mel: from, label: '前句' }} label="前句" text="聽前句" />
-        <Btn kind="ghost" onClick={() => { s.stop(); setLeft(8); setPhase('quiet'); }}>我聽完了，安靜想 8 秒</Btn>
+        <Btn kind="ghost" onClick={() => { s.stop(); setLeft(8); setPhase('quiet'); }}>安靜想 8 秒</Btn>
       </div>
       {phase === 'quiet' && <div class="quiet" role="status" aria-live="polite">{left > 0 ? `安靜…${left}` : ''}</div>}
       {phase === 'done' && <div class="row-wrap"><span>想到一點點了嗎？</span><Btn kind="ink" icon="pencil" onClick={onDraw}>把它畫出來</Btn></div>}
@@ -359,9 +348,9 @@ export function DrawNext({ onKept }: { onKept: (id: string) => void }) {
   const mine = mel.notes.filter((n) => n.startTick >= L).length;
   return (
     <div>
-      <Pad mel={mel} onChange={setMel} editFrom={L} label="原句＋我的下一句" playKey={`draw-${r.id}`} hint={`前 ${L / BAR} 小節是原句（不會被改）。在亮起來的地方畫你的下一句。`} />
+      <Pad mel={mel} onChange={setMel} editFrom={L} label="原句＋我的下一句" playKey={`draw-${r.id}`} />
       <div class="row-wrap">
-        <span class="muted">{mine ? `畫了 ${mine} 個音` : '還沒有音'}</span>
+        <span class="muted">{mine ? `畫了 ${mine} 個音` : ''}</span>
         <span class="grow-sp" />
         <Btn kind="leaf" icon="check" disabled={!mine} onClick={() => { const k = s.plantMel(mel, `${r.name}・我的下一句`, 'human', { kind: 'blank' }, [r.id], { kind: 'grow-hand', label: '親手寫下一句' }); if (k) { s.select(k.id); onKept(k.id); } }}>保留這兩句</Btn>
       </div>
@@ -376,7 +365,6 @@ function JourneyStep() {
   const uniq = [...new Set(ids)].filter((id) => revById(s.garden, id));
   return (
     <div>
-      <p class="muted">這一路上收下的句子：{uniq.map((id) => revById(s.garden, id)!.name).join('、') || '（還沒有）'}</p>
       <div class="row-wrap">
         <Btn sm kind="ink" icon="sparkle" disabled={!uniq.length} onClick={() => { const last = uniq[uniq.length - 1]; s.draft(8, { statement: w.nextId ?? last, answer: null, contrast: uniq.length > 2 ? uniq[uniq.length - 2] : null, close: w.seedId && w.seedId !== (w.nextId ?? last) ? w.seedId : null }); s.wizSet({ journeyId: s.journey?.id ?? null }); }}>用它們排一個 8 小節草稿</Btn>
         <Btn sm disabled={!s.current} onClick={() => s.current && s.addToJourney(s.current.id)}>只放目前這一句</Btn>

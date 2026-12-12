@@ -10,14 +10,14 @@
 import { NO_LOCKS, type WizardPath, type WizardState, type WizardStep } from './types';
 
 export const STEP_TEXT: Record<WizardStep, { n: string; title: string; hint: string }> = {
-  seed: { n: '1', title: '選一顆想多聽幾次的種子', hint: '少量候選，可以看更多；也可以從空白畫出幾個音。' },
-  world: { n: '2', title: '讓它在一個世界裡生長', hint: '選一段伴奏、一個環境，或不要伴奏。先聽，不用設定調性。' },
-  evolve: { n: '3', title: '看看它還可以變成什麼', hint: '幾個差異清楚的子代。可以收藏好幾顆，親代會留著。' },
-  keep: { n: '4', title: '你想保留什麼？', hint: '節奏、音高、留白，或最喜歡的一小段。可以跳過。' },
-  touch: { n: '5', title: '親手改一點點', hint: '選一個音，讓它更高、更低、更長或更安靜。前後都能聽。' },
-  next: { n: '6', title: '接下來想怎麼說？', hint: '先安靜想一下、自己畫下一句，或聽幾種接法。原句不會動。' },
-  journey: { n: '7', title: '把它長成一段旋律', hint: '把句子排成 4／8／16 小節，安排重複、回歸和結尾。可以提早完成。' },
-  home: { n: '8', title: '想讓它在哪裡繼續生活？', hint: '收進標本館、存成私人印章、帶去 01 畫布或 04 作品，或回 02 試和聲。' },
+  seed: { n: '1', title: '選一顆種子', hint: '少量候選，可以看更多；也可以從空白畫出幾個音。' },
+  world: { n: '2', title: '選一個世界', hint: '選一段伴奏、一個環境，或不要伴奏。先聽，不用設定調性。' },
+  evolve: { n: '3', title: '它還可以變成什麼', hint: '幾個差異清楚的子代。可以收藏好幾顆，親代會留著。' },
+  keep: { n: '4', title: '保留什麼', hint: '節奏、音高、留白，或最喜歡的一小段。可以跳過。' },
+  touch: { n: '5', title: '親手改一點', hint: '選一個音，讓它更高、更低、更長或更安靜。前後都能聽。' },
+  next: { n: '6', title: '下一句', hint: '先安靜想一下、自己畫下一句，或聽幾種接法。原句不會動。' },
+  journey: { n: '7', title: '排成一段旋律', hint: '把句子排成 4／8／16 小節，安排重複、回歸和結尾。可以提早完成。' },
+  home: { n: '8', title: '帶去哪裡', hint: '收進標本館、存成私人印章、帶去 01 畫布或 04 作品，或回 02 試和聲。' },
 };
 
 export const PATHS: Array<{ id: WizardPath; mood: string; route: string; steps: WizardStep[] }> = [

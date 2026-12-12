@@ -74,7 +74,7 @@ export function Pad(p: PadProps) {
     <div class="pad">
       <div class="pad-top">
         <PlayBtn target={{ kind: 'mel', key: p.playKey, mel: p.mel, label: p.label }} label={p.label} text="聽" sm />
-        <span class="muted">{p.hint ?? (cur ? `選到 ${pname(cur.pitch)}` : '在亮起來的地方點一下加一個音')}</span>
+        <span class="muted">{p.hint ?? (cur ? pname(cur.pitch) : '')}</span>
       </div>
       <NoteView mel={p.mel} editable sel={sel} onSelect={setSel} onAdd={add} ghost={p.ghost} height={p.height ?? 150} target={{ kind: 'mel', key: p.playKey, mel: p.mel, label: p.label }}
         shade={p.shade ?? (from > 0 || to < p.mel.lengthTicks ? [{ a: from, b: to, kind: 'new' }] : [])} label={p.label} />
