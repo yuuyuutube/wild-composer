@@ -13,7 +13,7 @@
 - 匯出：WAV、完整備份、SVG 封面、主旋律 WMF、第二段旋律 WMF、和聲 WMF、節奏 WRF、04 專案。
 - 獨立 IndexedDB `wild-composer-claude-lite`、自動儲存狀態、版本、備份匯入另存新作品。
 - 場景插畫跟著音訊時間動；減少動態時靜止。
-- favicon、Apple touch icon、OG 1200×630、OG／Twitter meta、build-info.json。
+- favicon、Apple touch icon、OG 1200×630、OG／Twitter meta、build-info.json。線上網址 og.png、apple-touch-icon.png 回應 200；wild-composer 入口頁有一個 CLAUDE LITE 區塊（開始創作、實驗室）。
 
 ## 2. 自動測試（vitest，30 項通過）
 
@@ -27,7 +27,7 @@
 
 ## 3. 真實瀏覽器（Chrome，Playwright，44 項通過）
 
-在開發版與「放在子目錄的建置版」（模擬 GitHub Pages 路徑）都跑過，全部通過：
+在開發版、放在子目錄的建置版，以及部署後的線上網址（https://yuuyuutube.github.io/pages/wild-composer/claude-lite/ ，build-info rev bc98189）都跑過，三次都是 44/44：
 
 - 三個公開場景各從首頁開始做完六步，完成頁能播放整首；時間顯示是 `00:01 / 01:13` 這種格式；按停止顯示「已停止」。
 - 整首聲音：沒有 NaN、不靜音、峰值 ≤ 0.98（例：餐酒館 0.57、音樂祭 0.96、異世界 0.63）。
@@ -44,7 +44,7 @@
 
 ## 4. 接收工具實際匯入（11 項通過）
 
-把 Lite 下載的檔案，用各工具自己的「匯入」放進已建置的 01–05：
+把 Lite 下載的檔案，用各工具自己的「匯入」放進已建置的 01–05（本機建置版與線上網站都跑過，兩次都是 11/11）：
 
 - 01 MELODY PAINT：主旋律 WMF 開成新作品，音符數、速度、長度一致；重新整理後還在。
 - 02 CHORD PALETTE：和聲 WMF 開成新作品，4 個和弦區段都在。
