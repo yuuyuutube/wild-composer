@@ -1,0 +1,955 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "lite-pack-jazz-path-harmony",
+  "title": "jazz-path・伴奏",
+  "ppq": 960,
+  "tempoBpm": 112,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "comp",
+      "name": "和聲",
+      "patchId": "lite-comp",
+      "gain": 0.4
+    },
+    {
+      "id": "bass",
+      "name": "低音",
+      "patchId": "lite-bass",
+      "gain": 0.62
+    }
+  ],
+  "patches": [
+    {
+      "id": "lite-comp",
+      "name": "鈴舌電琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.7
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.12
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.04
+          },
+          {
+            "ratio": 14,
+            "amplitude": 0.02
+          }
+        ],
+        "attackSec": 0.003,
+        "decaySec": 2.2,
+        "sustain": 0.25,
+        "releaseSec": 0.35,
+        "gain": 0.307
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "l1-tine-ep",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 4,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.75
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.1
+                  }
+                ],
+                "gain": 0.5
+              },
+              {
+                "kind": "fm",
+                "ratio": 1,
+                "index": 1.5,
+                "indexSustain": 0.12,
+                "indexDecay": 0.5,
+                "gain": 0.32
+              },
+              {
+                "kind": "fm",
+                "ratio": 14,
+                "index": 0.9,
+                "indexSustain": 0,
+                "indexDecay": 0.06,
+                "gain": 0.12
+              }
+            ],
+            "env": {
+              "a": 0.002,
+              "d": 2.8,
+              "s": 0.24,
+              "r": 0.38
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 8,
+              "q": 0.5,
+              "keytrack": 0.9
+            },
+            "tremolo": {
+              "rate": 4.6,
+              "depth": 0.32
+            },
+            "keyDecay": 0.4,
+            "velToBright": 0.7,
+            "space": 0.2,
+            "gain": 0.531
+          }
+        }
+      }
+    },
+    {
+      "id": "lite-bass",
+      "name": "木身低音",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.666
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.249
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.083
+          }
+        ],
+        "attackSec": 0.004,
+        "decaySec": 1.2,
+        "sustain": 0.05,
+        "releaseSec": 0.16,
+        "gain": 0.389
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "l1-upright-bass",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 32,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.85
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.35,
+                    "decay": 0.7
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.14,
+                    "decay": 0.35
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.06,
+                    "decay": 0.2
+                  }
+                ],
+                "gain": 0.85
+              },
+              {
+                "kind": "noise",
+                "filter": "lowpass",
+                "freqRatio": 3,
+                "q": 0.8,
+                "gain": 0.3,
+                "decay": 0.035
+              }
+            ],
+            "env": {
+              "a": 0.004,
+              "d": 1.6,
+              "s": 0.04,
+              "r": 0.16
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 4,
+              "q": 0.7,
+              "env": 1.2,
+              "envDecay": 0.15,
+              "keytrack": 0.5
+            },
+            "pitchEnv": {
+              "semis": 0.25,
+              "decay": 0.03
+            },
+            "body": [
+              {
+                "hz": 110,
+                "q": 1.5,
+                "db": 4
+              },
+              {
+                "hz": 420,
+                "q": 1.6,
+                "db": 2
+              }
+            ],
+            "keyDecay": 0.3,
+            "velToBright": 0.5,
+            "space": 0.1,
+            "gain": 0.359
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "n17",
+      "trackId": "bass",
+      "startTick": 0,
+      "durationTicks": 1890,
+      "pitch": 41,
+      "velocity": 0.86
+    },
+    {
+      "id": "n1",
+      "trackId": "comp",
+      "startTick": 0,
+      "durationTicks": 1530,
+      "pitch": 56,
+      "velocity": 1
+    },
+    {
+      "id": "n2",
+      "trackId": "comp",
+      "startTick": 0,
+      "durationTicks": 1530,
+      "pitch": 63,
+      "velocity": 1
+    },
+    {
+      "id": "n3",
+      "trackId": "comp",
+      "startTick": 1555,
+      "durationTicks": 350,
+      "pitch": 56,
+      "velocity": 0.705
+    },
+    {
+      "id": "n4",
+      "trackId": "comp",
+      "startTick": 1555,
+      "durationTicks": 350,
+      "pitch": 63,
+      "velocity": 0.705
+    },
+    {
+      "id": "n18",
+      "trackId": "bass",
+      "startTick": 1920,
+      "durationTicks": 1890,
+      "pitch": 46,
+      "velocity": 0.76
+    },
+    {
+      "id": "n19",
+      "trackId": "bass",
+      "startTick": 3840,
+      "durationTicks": 1890,
+      "pitch": 39,
+      "velocity": 0.86
+    },
+    {
+      "id": "n5",
+      "trackId": "comp",
+      "startTick": 3840,
+      "durationTicks": 1530,
+      "pitch": 55,
+      "velocity": 1
+    },
+    {
+      "id": "n6",
+      "trackId": "comp",
+      "startTick": 3840,
+      "durationTicks": 1530,
+      "pitch": 62,
+      "velocity": 1
+    },
+    {
+      "id": "n7",
+      "trackId": "comp",
+      "startTick": 5395,
+      "durationTicks": 350,
+      "pitch": 55,
+      "velocity": 0.7
+    },
+    {
+      "id": "n8",
+      "trackId": "comp",
+      "startTick": 5395,
+      "durationTicks": 350,
+      "pitch": 62,
+      "velocity": 0.7
+    },
+    {
+      "id": "n20",
+      "trackId": "bass",
+      "startTick": 5760,
+      "durationTicks": 937,
+      "pitch": 43,
+      "velocity": 0.74
+    },
+    {
+      "id": "n21",
+      "trackId": "bass",
+      "startTick": 6720,
+      "durationTicks": 930,
+      "pitch": 42,
+      "velocity": 0.7
+    },
+    {
+      "id": "n22",
+      "trackId": "bass",
+      "startTick": 7680,
+      "durationTicks": 1890,
+      "pitch": 41,
+      "velocity": 0.86
+    },
+    {
+      "id": "n9",
+      "trackId": "comp",
+      "startTick": 7680,
+      "durationTicks": 1530,
+      "pitch": 56,
+      "velocity": 0.965
+    },
+    {
+      "id": "n10",
+      "trackId": "comp",
+      "startTick": 7680,
+      "durationTicks": 1530,
+      "pitch": 63,
+      "velocity": 0.965
+    },
+    {
+      "id": "n11",
+      "trackId": "comp",
+      "startTick": 9235,
+      "durationTicks": 350,
+      "pitch": 56,
+      "velocity": 0.627
+    },
+    {
+      "id": "n12",
+      "trackId": "comp",
+      "startTick": 9235,
+      "durationTicks": 350,
+      "pitch": 63,
+      "velocity": 0.627
+    },
+    {
+      "id": "n23",
+      "trackId": "bass",
+      "startTick": 9600,
+      "durationTicks": 1890,
+      "pitch": 46,
+      "velocity": 0.76
+    },
+    {
+      "id": "n24",
+      "trackId": "bass",
+      "startTick": 11520,
+      "durationTicks": 1890,
+      "pitch": 39,
+      "velocity": 0.86
+    },
+    {
+      "id": "n13",
+      "trackId": "comp",
+      "startTick": 11520,
+      "durationTicks": 1530,
+      "pitch": 55,
+      "velocity": 0.997
+    },
+    {
+      "id": "n14",
+      "trackId": "comp",
+      "startTick": 11520,
+      "durationTicks": 1530,
+      "pitch": 62,
+      "velocity": 0.997
+    },
+    {
+      "id": "n15",
+      "trackId": "comp",
+      "startTick": 13075,
+      "durationTicks": 350,
+      "pitch": 55,
+      "velocity": 0.694
+    },
+    {
+      "id": "n16",
+      "trackId": "comp",
+      "startTick": 13075,
+      "durationTicks": 350,
+      "pitch": 62,
+      "velocity": 0.694
+    },
+    {
+      "id": "n25",
+      "trackId": "bass",
+      "startTick": 13440,
+      "durationTicks": 937,
+      "pitch": 43,
+      "velocity": 0.74
+    },
+    {
+      "id": "n26",
+      "trackId": "bass",
+      "startTick": 14400,
+      "durationTicks": 930,
+      "pitch": 40,
+      "velocity": 0.7
+    }
+  ],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 3,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11
+    ]
+  },
+  "extensions": {
+    "claude.wild-composer": {
+      "groove": {
+        "on": true,
+        "preset": "velvet",
+        "variant": 0,
+        "swing": null,
+        "density": 1,
+        "dynamics": 0.5,
+        "volume": 0.5,
+        "rhythm": {
+          "title": "鼓",
+          "lengthTicks": 15360,
+          "hits": [
+            {
+              "tick": 0,
+              "voice": "kickSoft",
+              "vel": 0.333
+            },
+            {
+              "tick": 0,
+              "voice": "ride",
+              "vel": 0.778
+            },
+            {
+              "tick": 960,
+              "voice": "hatC",
+              "vel": 0.667
+            },
+            {
+              "tick": 960,
+              "voice": "ride",
+              "vel": 0.667
+            },
+            {
+              "tick": 1555,
+              "voice": "ride",
+              "vel": 0.444
+            },
+            {
+              "tick": 1920,
+              "voice": "kickSoft",
+              "vel": 0.333
+            },
+            {
+              "tick": 1920,
+              "voice": "ride",
+              "vel": 0.778
+            },
+            {
+              "tick": 2880,
+              "voice": "hatC",
+              "vel": 0.667
+            },
+            {
+              "tick": 2880,
+              "voice": "ride",
+              "vel": 0.667
+            },
+            {
+              "tick": 3475,
+              "voice": "ride",
+              "vel": 0.444
+            },
+            {
+              "tick": 3840,
+              "voice": "kickSoft",
+              "vel": 0.333
+            },
+            {
+              "tick": 3840,
+              "voice": "ride",
+              "vel": 0.778
+            },
+            {
+              "tick": 4800,
+              "voice": "hatC",
+              "vel": 0.667
+            },
+            {
+              "tick": 4800,
+              "voice": "ride",
+              "vel": 0.667
+            },
+            {
+              "tick": 5395,
+              "voice": "ride",
+              "vel": 0.444
+            },
+            {
+              "tick": 5760,
+              "voice": "kickSoft",
+              "vel": 0.333
+            },
+            {
+              "tick": 5760,
+              "voice": "ride",
+              "vel": 0.778
+            },
+            {
+              "tick": 6720,
+              "voice": "hatC",
+              "vel": 0.667
+            },
+            {
+              "tick": 6720,
+              "voice": "ride",
+              "vel": 0.667
+            },
+            {
+              "tick": 7315,
+              "voice": "ride",
+              "vel": 0.444
+            },
+            {
+              "tick": 7680,
+              "voice": "kickSoft",
+              "vel": 0.333
+            },
+            {
+              "tick": 7680,
+              "voice": "ride",
+              "vel": 0.778
+            },
+            {
+              "tick": 8640,
+              "voice": "hatC",
+              "vel": 0.667
+            },
+            {
+              "tick": 8640,
+              "voice": "ride",
+              "vel": 0.667
+            },
+            {
+              "tick": 9235,
+              "voice": "ride",
+              "vel": 0.444
+            },
+            {
+              "tick": 9600,
+              "voice": "kickSoft",
+              "vel": 0.333
+            },
+            {
+              "tick": 9600,
+              "voice": "ride",
+              "vel": 0.778
+            },
+            {
+              "tick": 10560,
+              "voice": "hatC",
+              "vel": 0.667
+            },
+            {
+              "tick": 10560,
+              "voice": "ride",
+              "vel": 0.667
+            },
+            {
+              "tick": 11155,
+              "voice": "ride",
+              "vel": 0.444
+            },
+            {
+              "tick": 11520,
+              "voice": "kickSoft",
+              "vel": 0.333
+            },
+            {
+              "tick": 11520,
+              "voice": "ride",
+              "vel": 0.778
+            },
+            {
+              "tick": 12480,
+              "voice": "hatC",
+              "vel": 0.667
+            },
+            {
+              "tick": 12480,
+              "voice": "ride",
+              "vel": 0.667
+            },
+            {
+              "tick": 13075,
+              "voice": "ride",
+              "vel": 0.444
+            },
+            {
+              "tick": 13440,
+              "voice": "kickSoft",
+              "vel": 0.333
+            },
+            {
+              "tick": 13440,
+              "voice": "ride",
+              "vel": 0.778
+            },
+            {
+              "tick": 14400,
+              "voice": "hatC",
+              "vel": 0.667
+            },
+            {
+              "tick": 14400,
+              "voice": "ride",
+              "vel": 0.667
+            },
+            {
+              "tick": 14995,
+              "voice": "ride",
+              "vel": 0.444
+            }
+          ],
+          "source": "CLAUDE LITE"
+        }
+      },
+      "harmony": {
+        "version": 1,
+        "harmonyTrackId": "comp",
+        "bassTrackId": "bass",
+        "regions": [
+          {
+            "id": "r1",
+            "start": 0,
+            "dur": 1920,
+            "swatch": {
+              "id": "lite-m7",
+              "name": "Fm7",
+              "color": "#4b9790",
+              "intervals": [
+                0,
+                3,
+                7,
+                10,
+                14,
+                17
+              ]
+            },
+            "root": 53,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              56,
+              63
+            ],
+            "bass": 41,
+            "perf": "held",
+            "velocity": 0.7,
+            "seed": 1,
+            "noteIds": [
+              "n1",
+              "n2",
+              "n3",
+              "n4",
+              "n17"
+            ],
+            "source": {
+              "kind": "import",
+              "reason": "CLAUDE LITE"
+            },
+            "edited": true
+          },
+          {
+            "id": "r2",
+            "start": 1920,
+            "dur": 1920,
+            "swatch": {
+              "id": "lite-7",
+              "name": "B♭7",
+              "color": "#4b9790",
+              "intervals": [
+                0,
+                4,
+                7,
+                10,
+                14,
+                21
+              ]
+            },
+            "root": 58,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [],
+            "bass": 46,
+            "perf": "held",
+            "velocity": 0.7,
+            "seed": 1,
+            "noteIds": [
+              "n18"
+            ],
+            "source": {
+              "kind": "import",
+              "reason": "CLAUDE LITE"
+            },
+            "edited": true
+          },
+          {
+            "id": "r3",
+            "start": 3840,
+            "dur": 3840,
+            "swatch": {
+              "id": "lite-maj7",
+              "name": "E♭maj7",
+              "color": "#4b9790",
+              "intervals": [
+                0,
+                4,
+                7,
+                11,
+                14,
+                18
+              ]
+            },
+            "root": 51,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              55,
+              62
+            ],
+            "bass": 39,
+            "perf": "held",
+            "velocity": 0.7,
+            "seed": 1,
+            "noteIds": [
+              "n5",
+              "n6",
+              "n7",
+              "n8",
+              "n19",
+              "n20",
+              "n21"
+            ],
+            "source": {
+              "kind": "import",
+              "reason": "CLAUDE LITE"
+            },
+            "edited": true
+          },
+          {
+            "id": "r4",
+            "start": 7680,
+            "dur": 1920,
+            "swatch": {
+              "id": "lite-m7",
+              "name": "Fm7",
+              "color": "#4b9790",
+              "intervals": [
+                0,
+                3,
+                7,
+                10,
+                14,
+                17
+              ]
+            },
+            "root": 53,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              56,
+              63
+            ],
+            "bass": 41,
+            "perf": "held",
+            "velocity": 0.7,
+            "seed": 1,
+            "noteIds": [
+              "n9",
+              "n10",
+              "n11",
+              "n12",
+              "n22"
+            ],
+            "source": {
+              "kind": "import",
+              "reason": "CLAUDE LITE"
+            },
+            "edited": true
+          },
+          {
+            "id": "r5",
+            "start": 9600,
+            "dur": 1920,
+            "swatch": {
+              "id": "lite-7",
+              "name": "B♭7",
+              "color": "#4b9790",
+              "intervals": [
+                0,
+                4,
+                7,
+                10,
+                14,
+                21
+              ]
+            },
+            "root": 58,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [],
+            "bass": 46,
+            "perf": "held",
+            "velocity": 0.7,
+            "seed": 1,
+            "noteIds": [
+              "n23"
+            ],
+            "source": {
+              "kind": "import",
+              "reason": "CLAUDE LITE"
+            },
+            "edited": true
+          },
+          {
+            "id": "r6",
+            "start": 11520,
+            "dur": 3840,
+            "swatch": {
+              "id": "lite-maj7",
+              "name": "E♭maj7",
+              "color": "#4b9790",
+              "intervals": [
+                0,
+                4,
+                7,
+                11,
+                14,
+                18
+              ]
+            },
+            "root": 51,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              55,
+              62
+            ],
+            "bass": 39,
+            "perf": "held",
+            "velocity": 0.7,
+            "seed": 1,
+            "noteIds": [
+              "n13",
+              "n14",
+              "n15",
+              "n16",
+              "n24",
+              "n25",
+              "n26"
+            ],
+            "source": {
+              "kind": "import",
+              "reason": "CLAUDE LITE"
+            },
+            "edited": true
+          }
+        ]
+      }
+    },
+    "claude.wild-composer.lite": {
+      "what": "harmony",
+      "workId": "pack-jazz-path",
+      "workName": "jazz-path",
+      "genre": "jazz",
+      "scene": "餐酒館",
+      "key": 3,
+      "materials": {
+        "harmony": "j-h1",
+        "rhythm": "j-r1",
+        "melodyA": "j-m1",
+        "melodyB": "j-d1",
+        "arrange": "j-a1",
+        "ending": "j-e1"
+      },
+      "engine": "lite-engine/1",
+      "app": "dev",
+      "version": 1,
+      "exportedAt": "2026-12-13T05:47:49.117Z"
+    }
+  }
+}

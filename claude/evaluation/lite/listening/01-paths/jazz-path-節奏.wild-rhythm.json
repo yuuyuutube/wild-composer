@@ -1,0 +1,1646 @@
+{
+  "format": "wild-rhythm",
+  "version": "0.1.0",
+  "kind": "rhythm",
+  "id": "lite-pack-jazz-path-rhythm",
+  "title": "jazz-path・節奏",
+  "ppq": 960,
+  "meter": [
+    4,
+    4
+  ],
+  "tempoBpm": 112,
+  "lengthTicks": 122880,
+  "voices": [
+    {
+      "id": "v-kickSoft",
+      "name": "軟大鼓",
+      "role": "kick",
+      "gain": 1,
+      "extensions": {
+        "claude.wild-composer": {
+          "sound": "kickSoft"
+        }
+      }
+    },
+    {
+      "id": "v-ride",
+      "name": "叮叮鈸",
+      "role": "ride",
+      "gain": 1
+    },
+    {
+      "id": "v-hatC",
+      "name": "閉合鈸",
+      "role": "closed-hat",
+      "gain": 1
+    },
+    {
+      "id": "v-snareSoft",
+      "name": "軟小鼓",
+      "role": "snare",
+      "gain": 1,
+      "extensions": {
+        "claude.wild-composer": {
+          "sound": "snareSoft"
+        }
+      }
+    }
+  ],
+  "hits": [
+    {
+      "id": "h1",
+      "voiceId": "v-kickSoft",
+      "tick": 15360,
+      "velocity": 0.236
+    },
+    {
+      "id": "h2",
+      "voiceId": "v-ride",
+      "tick": 15360,
+      "velocity": 0.496
+    },
+    {
+      "id": "h3",
+      "voiceId": "v-hatC",
+      "tick": 16320,
+      "velocity": 0.425
+    },
+    {
+      "id": "h4",
+      "voiceId": "v-ride",
+      "tick": 16320,
+      "velocity": 0.425
+    },
+    {
+      "id": "h5",
+      "voiceId": "v-ride",
+      "tick": 16915,
+      "velocity": 0.284
+    },
+    {
+      "id": "h6",
+      "voiceId": "v-kickSoft",
+      "tick": 17280,
+      "velocity": 0.236
+    },
+    {
+      "id": "h7",
+      "voiceId": "v-ride",
+      "tick": 17280,
+      "velocity": 0.496
+    },
+    {
+      "id": "h8",
+      "voiceId": "v-hatC",
+      "tick": 18240,
+      "velocity": 0.425
+    },
+    {
+      "id": "h9",
+      "voiceId": "v-ride",
+      "tick": 18240,
+      "velocity": 0.425
+    },
+    {
+      "id": "h10",
+      "voiceId": "v-ride",
+      "tick": 18835,
+      "velocity": 0.284
+    },
+    {
+      "id": "h11",
+      "voiceId": "v-kickSoft",
+      "tick": 19200,
+      "velocity": 0.236
+    },
+    {
+      "id": "h12",
+      "voiceId": "v-ride",
+      "tick": 19200,
+      "velocity": 0.496
+    },
+    {
+      "id": "h13",
+      "voiceId": "v-hatC",
+      "tick": 20160,
+      "velocity": 0.425
+    },
+    {
+      "id": "h14",
+      "voiceId": "v-ride",
+      "tick": 20160,
+      "velocity": 0.425
+    },
+    {
+      "id": "h15",
+      "voiceId": "v-ride",
+      "tick": 20755,
+      "velocity": 0.284
+    },
+    {
+      "id": "h16",
+      "voiceId": "v-kickSoft",
+      "tick": 21120,
+      "velocity": 0.236
+    },
+    {
+      "id": "h17",
+      "voiceId": "v-ride",
+      "tick": 21120,
+      "velocity": 0.496
+    },
+    {
+      "id": "h18",
+      "voiceId": "v-hatC",
+      "tick": 22080,
+      "velocity": 0.425
+    },
+    {
+      "id": "h19",
+      "voiceId": "v-ride",
+      "tick": 22080,
+      "velocity": 0.425
+    },
+    {
+      "id": "h20",
+      "voiceId": "v-ride",
+      "tick": 22675,
+      "velocity": 0.284
+    },
+    {
+      "id": "h21",
+      "voiceId": "v-kickSoft",
+      "tick": 23040,
+      "velocity": 0.236
+    },
+    {
+      "id": "h22",
+      "voiceId": "v-ride",
+      "tick": 23040,
+      "velocity": 0.496
+    },
+    {
+      "id": "h23",
+      "voiceId": "v-hatC",
+      "tick": 24000,
+      "velocity": 0.425
+    },
+    {
+      "id": "h24",
+      "voiceId": "v-ride",
+      "tick": 24000,
+      "velocity": 0.425
+    },
+    {
+      "id": "h25",
+      "voiceId": "v-ride",
+      "tick": 24595,
+      "velocity": 0.284
+    },
+    {
+      "id": "h26",
+      "voiceId": "v-kickSoft",
+      "tick": 24960,
+      "velocity": 0.236
+    },
+    {
+      "id": "h27",
+      "voiceId": "v-ride",
+      "tick": 24960,
+      "velocity": 0.496
+    },
+    {
+      "id": "h28",
+      "voiceId": "v-hatC",
+      "tick": 25920,
+      "velocity": 0.425
+    },
+    {
+      "id": "h29",
+      "voiceId": "v-ride",
+      "tick": 25920,
+      "velocity": 0.425
+    },
+    {
+      "id": "h30",
+      "voiceId": "v-ride",
+      "tick": 26515,
+      "velocity": 0.284
+    },
+    {
+      "id": "h31",
+      "voiceId": "v-kickSoft",
+      "tick": 26880,
+      "velocity": 0.236
+    },
+    {
+      "id": "h32",
+      "voiceId": "v-ride",
+      "tick": 26880,
+      "velocity": 0.496
+    },
+    {
+      "id": "h33",
+      "voiceId": "v-hatC",
+      "tick": 27840,
+      "velocity": 0.425
+    },
+    {
+      "id": "h34",
+      "voiceId": "v-ride",
+      "tick": 27840,
+      "velocity": 0.425
+    },
+    {
+      "id": "h35",
+      "voiceId": "v-ride",
+      "tick": 28435,
+      "velocity": 0.284
+    },
+    {
+      "id": "h36",
+      "voiceId": "v-kickSoft",
+      "tick": 28800,
+      "velocity": 0.236
+    },
+    {
+      "id": "h37",
+      "voiceId": "v-ride",
+      "tick": 28800,
+      "velocity": 0.496
+    },
+    {
+      "id": "h38",
+      "voiceId": "v-hatC",
+      "tick": 29760,
+      "velocity": 0.425
+    },
+    {
+      "id": "h39",
+      "voiceId": "v-ride",
+      "tick": 29760,
+      "velocity": 0.425
+    },
+    {
+      "id": "h40",
+      "voiceId": "v-ride",
+      "tick": 30355,
+      "velocity": 0.284
+    },
+    {
+      "id": "h41",
+      "voiceId": "v-kickSoft",
+      "tick": 30720,
+      "velocity": 0.308
+    },
+    {
+      "id": "h42",
+      "voiceId": "v-ride",
+      "tick": 30720,
+      "velocity": 0.719
+    },
+    {
+      "id": "h43",
+      "voiceId": "v-hatC",
+      "tick": 31680,
+      "velocity": 0.616
+    },
+    {
+      "id": "h44",
+      "voiceId": "v-ride",
+      "tick": 31680,
+      "velocity": 0.616
+    },
+    {
+      "id": "h45",
+      "voiceId": "v-ride",
+      "tick": 32275,
+      "velocity": 0.411
+    },
+    {
+      "id": "h46",
+      "voiceId": "v-kickSoft",
+      "tick": 32640,
+      "velocity": 0.308
+    },
+    {
+      "id": "h47",
+      "voiceId": "v-ride",
+      "tick": 32640,
+      "velocity": 0.719
+    },
+    {
+      "id": "h48",
+      "voiceId": "v-hatC",
+      "tick": 33600,
+      "velocity": 0.616
+    },
+    {
+      "id": "h49",
+      "voiceId": "v-ride",
+      "tick": 33600,
+      "velocity": 0.616
+    },
+    {
+      "id": "h50",
+      "voiceId": "v-ride",
+      "tick": 34195,
+      "velocity": 0.411
+    },
+    {
+      "id": "h51",
+      "voiceId": "v-kickSoft",
+      "tick": 34560,
+      "velocity": 0.308
+    },
+    {
+      "id": "h52",
+      "voiceId": "v-ride",
+      "tick": 34560,
+      "velocity": 0.719
+    },
+    {
+      "id": "h53",
+      "voiceId": "v-hatC",
+      "tick": 35520,
+      "velocity": 0.616
+    },
+    {
+      "id": "h54",
+      "voiceId": "v-ride",
+      "tick": 35520,
+      "velocity": 0.616
+    },
+    {
+      "id": "h55",
+      "voiceId": "v-ride",
+      "tick": 36115,
+      "velocity": 0.411
+    },
+    {
+      "id": "h56",
+      "voiceId": "v-kickSoft",
+      "tick": 36480,
+      "velocity": 0.308
+    },
+    {
+      "id": "h57",
+      "voiceId": "v-ride",
+      "tick": 36480,
+      "velocity": 0.719
+    },
+    {
+      "id": "h58",
+      "voiceId": "v-hatC",
+      "tick": 37440,
+      "velocity": 0.616
+    },
+    {
+      "id": "h59",
+      "voiceId": "v-ride",
+      "tick": 37440,
+      "velocity": 0.616
+    },
+    {
+      "id": "h60",
+      "voiceId": "v-ride",
+      "tick": 38035,
+      "velocity": 0.411
+    },
+    {
+      "id": "h61",
+      "voiceId": "v-kickSoft",
+      "tick": 38400,
+      "velocity": 0.308
+    },
+    {
+      "id": "h62",
+      "voiceId": "v-ride",
+      "tick": 38400,
+      "velocity": 0.719
+    },
+    {
+      "id": "h63",
+      "voiceId": "v-hatC",
+      "tick": 39360,
+      "velocity": 0.616
+    },
+    {
+      "id": "h64",
+      "voiceId": "v-ride",
+      "tick": 39360,
+      "velocity": 0.616
+    },
+    {
+      "id": "h65",
+      "voiceId": "v-ride",
+      "tick": 39955,
+      "velocity": 0.411
+    },
+    {
+      "id": "h66",
+      "voiceId": "v-kickSoft",
+      "tick": 40320,
+      "velocity": 0.308
+    },
+    {
+      "id": "h67",
+      "voiceId": "v-ride",
+      "tick": 40320,
+      "velocity": 0.719
+    },
+    {
+      "id": "h68",
+      "voiceId": "v-hatC",
+      "tick": 41280,
+      "velocity": 0.616
+    },
+    {
+      "id": "h69",
+      "voiceId": "v-ride",
+      "tick": 41280,
+      "velocity": 0.616
+    },
+    {
+      "id": "h70",
+      "voiceId": "v-ride",
+      "tick": 41875,
+      "velocity": 0.411
+    },
+    {
+      "id": "h71",
+      "voiceId": "v-kickSoft",
+      "tick": 42240,
+      "velocity": 0.308
+    },
+    {
+      "id": "h72",
+      "voiceId": "v-ride",
+      "tick": 42240,
+      "velocity": 0.719
+    },
+    {
+      "id": "h73",
+      "voiceId": "v-hatC",
+      "tick": 43200,
+      "velocity": 0.616
+    },
+    {
+      "id": "h74",
+      "voiceId": "v-ride",
+      "tick": 43200,
+      "velocity": 0.616
+    },
+    {
+      "id": "h75",
+      "voiceId": "v-ride",
+      "tick": 43795,
+      "velocity": 0.411
+    },
+    {
+      "id": "h76",
+      "voiceId": "v-kickSoft",
+      "tick": 44160,
+      "velocity": 0.308
+    },
+    {
+      "id": "h77",
+      "voiceId": "v-ride",
+      "tick": 44160,
+      "velocity": 0.719
+    },
+    {
+      "id": "h78",
+      "voiceId": "v-hatC",
+      "tick": 45120,
+      "velocity": 0.616
+    },
+    {
+      "id": "h79",
+      "voiceId": "v-ride",
+      "tick": 45120,
+      "velocity": 0.616
+    },
+    {
+      "id": "h80",
+      "voiceId": "v-ride",
+      "tick": 45715,
+      "velocity": 0.411
+    },
+    {
+      "id": "h81",
+      "voiceId": "v-kickSoft",
+      "tick": 46080,
+      "velocity": 0.314
+    },
+    {
+      "id": "h82",
+      "voiceId": "v-ride",
+      "tick": 46080,
+      "velocity": 0.733
+    },
+    {
+      "id": "h83",
+      "voiceId": "v-hatC",
+      "tick": 47040,
+      "velocity": 0.629
+    },
+    {
+      "id": "h84",
+      "voiceId": "v-ride",
+      "tick": 47040,
+      "velocity": 0.629
+    },
+    {
+      "id": "h85",
+      "voiceId": "v-ride",
+      "tick": 47635,
+      "velocity": 0.419
+    },
+    {
+      "id": "h86",
+      "voiceId": "v-kickSoft",
+      "tick": 48000,
+      "velocity": 0.314
+    },
+    {
+      "id": "h87",
+      "voiceId": "v-ride",
+      "tick": 48000,
+      "velocity": 0.733
+    },
+    {
+      "id": "h88",
+      "voiceId": "v-hatC",
+      "tick": 48960,
+      "velocity": 0.629
+    },
+    {
+      "id": "h89",
+      "voiceId": "v-ride",
+      "tick": 48960,
+      "velocity": 0.629
+    },
+    {
+      "id": "h90",
+      "voiceId": "v-ride",
+      "tick": 49555,
+      "velocity": 0.419
+    },
+    {
+      "id": "h91",
+      "voiceId": "v-kickSoft",
+      "tick": 49920,
+      "velocity": 0.314
+    },
+    {
+      "id": "h92",
+      "voiceId": "v-ride",
+      "tick": 49920,
+      "velocity": 0.733
+    },
+    {
+      "id": "h93",
+      "voiceId": "v-hatC",
+      "tick": 50880,
+      "velocity": 0.629
+    },
+    {
+      "id": "h94",
+      "voiceId": "v-ride",
+      "tick": 50880,
+      "velocity": 0.629
+    },
+    {
+      "id": "h95",
+      "voiceId": "v-ride",
+      "tick": 51475,
+      "velocity": 0.419
+    },
+    {
+      "id": "h96",
+      "voiceId": "v-kickSoft",
+      "tick": 51840,
+      "velocity": 0.314
+    },
+    {
+      "id": "h97",
+      "voiceId": "v-ride",
+      "tick": 51840,
+      "velocity": 0.733
+    },
+    {
+      "id": "h98",
+      "voiceId": "v-hatC",
+      "tick": 52800,
+      "velocity": 0.629
+    },
+    {
+      "id": "h99",
+      "voiceId": "v-ride",
+      "tick": 52800,
+      "velocity": 0.629
+    },
+    {
+      "id": "h100",
+      "voiceId": "v-ride",
+      "tick": 53395,
+      "velocity": 0.419
+    },
+    {
+      "id": "h101",
+      "voiceId": "v-kickSoft",
+      "tick": 53760,
+      "velocity": 0.314
+    },
+    {
+      "id": "h102",
+      "voiceId": "v-ride",
+      "tick": 53760,
+      "velocity": 0.733
+    },
+    {
+      "id": "h103",
+      "voiceId": "v-hatC",
+      "tick": 54720,
+      "velocity": 0.629
+    },
+    {
+      "id": "h104",
+      "voiceId": "v-ride",
+      "tick": 54720,
+      "velocity": 0.629
+    },
+    {
+      "id": "h105",
+      "voiceId": "v-ride",
+      "tick": 55315,
+      "velocity": 0.419
+    },
+    {
+      "id": "h106",
+      "voiceId": "v-kickSoft",
+      "tick": 55680,
+      "velocity": 0.314
+    },
+    {
+      "id": "h107",
+      "voiceId": "v-ride",
+      "tick": 55680,
+      "velocity": 0.733
+    },
+    {
+      "id": "h108",
+      "voiceId": "v-hatC",
+      "tick": 56640,
+      "velocity": 0.629
+    },
+    {
+      "id": "h109",
+      "voiceId": "v-ride",
+      "tick": 56640,
+      "velocity": 0.629
+    },
+    {
+      "id": "h110",
+      "voiceId": "v-ride",
+      "tick": 57235,
+      "velocity": 0.419
+    },
+    {
+      "id": "h111",
+      "voiceId": "v-snareSoft",
+      "tick": 59520,
+      "velocity": 0.419
+    },
+    {
+      "id": "h112",
+      "voiceId": "v-snareSoft",
+      "tick": 60115,
+      "velocity": 0.524
+    },
+    {
+      "id": "h113",
+      "voiceId": "v-snareSoft",
+      "tick": 60480,
+      "velocity": 0.629
+    },
+    {
+      "id": "h114",
+      "voiceId": "v-kickSoft",
+      "tick": 61075,
+      "velocity": 0.629
+    },
+    {
+      "id": "h115",
+      "voiceId": "v-snareSoft",
+      "tick": 61075,
+      "velocity": 0.733
+    },
+    {
+      "id": "h116",
+      "voiceId": "v-kickSoft",
+      "tick": 61440,
+      "velocity": 0.226
+    },
+    {
+      "id": "h117",
+      "voiceId": "v-ride",
+      "tick": 61440,
+      "velocity": 0.475
+    },
+    {
+      "id": "h118",
+      "voiceId": "v-hatC",
+      "tick": 62400,
+      "velocity": 0.407
+    },
+    {
+      "id": "h119",
+      "voiceId": "v-ride",
+      "tick": 62400,
+      "velocity": 0.407
+    },
+    {
+      "id": "h120",
+      "voiceId": "v-ride",
+      "tick": 62995,
+      "velocity": 0.271
+    },
+    {
+      "id": "h121",
+      "voiceId": "v-kickSoft",
+      "tick": 63360,
+      "velocity": 0.226
+    },
+    {
+      "id": "h122",
+      "voiceId": "v-ride",
+      "tick": 63360,
+      "velocity": 0.475
+    },
+    {
+      "id": "h123",
+      "voiceId": "v-hatC",
+      "tick": 64320,
+      "velocity": 0.407
+    },
+    {
+      "id": "h124",
+      "voiceId": "v-ride",
+      "tick": 64320,
+      "velocity": 0.407
+    },
+    {
+      "id": "h125",
+      "voiceId": "v-ride",
+      "tick": 64915,
+      "velocity": 0.271
+    },
+    {
+      "id": "h126",
+      "voiceId": "v-kickSoft",
+      "tick": 65280,
+      "velocity": 0.226
+    },
+    {
+      "id": "h127",
+      "voiceId": "v-ride",
+      "tick": 65280,
+      "velocity": 0.475
+    },
+    {
+      "id": "h128",
+      "voiceId": "v-hatC",
+      "tick": 66240,
+      "velocity": 0.407
+    },
+    {
+      "id": "h129",
+      "voiceId": "v-ride",
+      "tick": 66240,
+      "velocity": 0.407
+    },
+    {
+      "id": "h130",
+      "voiceId": "v-ride",
+      "tick": 66835,
+      "velocity": 0.271
+    },
+    {
+      "id": "h131",
+      "voiceId": "v-kickSoft",
+      "tick": 67200,
+      "velocity": 0.226
+    },
+    {
+      "id": "h132",
+      "voiceId": "v-ride",
+      "tick": 67200,
+      "velocity": 0.475
+    },
+    {
+      "id": "h133",
+      "voiceId": "v-hatC",
+      "tick": 68160,
+      "velocity": 0.407
+    },
+    {
+      "id": "h134",
+      "voiceId": "v-ride",
+      "tick": 68160,
+      "velocity": 0.407
+    },
+    {
+      "id": "h135",
+      "voiceId": "v-ride",
+      "tick": 68755,
+      "velocity": 0.271
+    },
+    {
+      "id": "h136",
+      "voiceId": "v-kickSoft",
+      "tick": 69120,
+      "velocity": 0.226
+    },
+    {
+      "id": "h137",
+      "voiceId": "v-ride",
+      "tick": 69120,
+      "velocity": 0.475
+    },
+    {
+      "id": "h138",
+      "voiceId": "v-hatC",
+      "tick": 70080,
+      "velocity": 0.407
+    },
+    {
+      "id": "h139",
+      "voiceId": "v-ride",
+      "tick": 70080,
+      "velocity": 0.407
+    },
+    {
+      "id": "h140",
+      "voiceId": "v-ride",
+      "tick": 70675,
+      "velocity": 0.271
+    },
+    {
+      "id": "h141",
+      "voiceId": "v-kickSoft",
+      "tick": 71040,
+      "velocity": 0.226
+    },
+    {
+      "id": "h142",
+      "voiceId": "v-ride",
+      "tick": 71040,
+      "velocity": 0.475
+    },
+    {
+      "id": "h143",
+      "voiceId": "v-hatC",
+      "tick": 72000,
+      "velocity": 0.407
+    },
+    {
+      "id": "h144",
+      "voiceId": "v-ride",
+      "tick": 72000,
+      "velocity": 0.407
+    },
+    {
+      "id": "h145",
+      "voiceId": "v-ride",
+      "tick": 72595,
+      "velocity": 0.271
+    },
+    {
+      "id": "h146",
+      "voiceId": "v-kickSoft",
+      "tick": 72960,
+      "velocity": 0.226
+    },
+    {
+      "id": "h147",
+      "voiceId": "v-ride",
+      "tick": 72960,
+      "velocity": 0.475
+    },
+    {
+      "id": "h148",
+      "voiceId": "v-hatC",
+      "tick": 73920,
+      "velocity": 0.407
+    },
+    {
+      "id": "h149",
+      "voiceId": "v-ride",
+      "tick": 73920,
+      "velocity": 0.407
+    },
+    {
+      "id": "h150",
+      "voiceId": "v-ride",
+      "tick": 74515,
+      "velocity": 0.271
+    },
+    {
+      "id": "h151",
+      "voiceId": "v-kickSoft",
+      "tick": 74880,
+      "velocity": 0.226
+    },
+    {
+      "id": "h152",
+      "voiceId": "v-ride",
+      "tick": 74880,
+      "velocity": 0.475
+    },
+    {
+      "id": "h153",
+      "voiceId": "v-hatC",
+      "tick": 75840,
+      "velocity": 0.407
+    },
+    {
+      "id": "h154",
+      "voiceId": "v-ride",
+      "tick": 75840,
+      "velocity": 0.407
+    },
+    {
+      "id": "h155",
+      "voiceId": "v-ride",
+      "tick": 76435,
+      "velocity": 0.271
+    },
+    {
+      "id": "h156",
+      "voiceId": "v-kickSoft",
+      "tick": 76800,
+      "velocity": 0.321
+    },
+    {
+      "id": "h157",
+      "voiceId": "v-ride",
+      "tick": 76800,
+      "velocity": 0.748
+    },
+    {
+      "id": "h158",
+      "voiceId": "v-hatC",
+      "tick": 77760,
+      "velocity": 0.641
+    },
+    {
+      "id": "h159",
+      "voiceId": "v-ride",
+      "tick": 77760,
+      "velocity": 0.641
+    },
+    {
+      "id": "h160",
+      "voiceId": "v-ride",
+      "tick": 78355,
+      "velocity": 0.428
+    },
+    {
+      "id": "h161",
+      "voiceId": "v-kickSoft",
+      "tick": 78720,
+      "velocity": 0.321
+    },
+    {
+      "id": "h162",
+      "voiceId": "v-ride",
+      "tick": 78720,
+      "velocity": 0.748
+    },
+    {
+      "id": "h163",
+      "voiceId": "v-hatC",
+      "tick": 79680,
+      "velocity": 0.641
+    },
+    {
+      "id": "h164",
+      "voiceId": "v-ride",
+      "tick": 79680,
+      "velocity": 0.641
+    },
+    {
+      "id": "h165",
+      "voiceId": "v-ride",
+      "tick": 80275,
+      "velocity": 0.428
+    },
+    {
+      "id": "h166",
+      "voiceId": "v-kickSoft",
+      "tick": 80640,
+      "velocity": 0.321
+    },
+    {
+      "id": "h167",
+      "voiceId": "v-ride",
+      "tick": 80640,
+      "velocity": 0.748
+    },
+    {
+      "id": "h168",
+      "voiceId": "v-hatC",
+      "tick": 81600,
+      "velocity": 0.641
+    },
+    {
+      "id": "h169",
+      "voiceId": "v-ride",
+      "tick": 81600,
+      "velocity": 0.641
+    },
+    {
+      "id": "h170",
+      "voiceId": "v-ride",
+      "tick": 82195,
+      "velocity": 0.428
+    },
+    {
+      "id": "h171",
+      "voiceId": "v-kickSoft",
+      "tick": 82560,
+      "velocity": 0.321
+    },
+    {
+      "id": "h172",
+      "voiceId": "v-ride",
+      "tick": 82560,
+      "velocity": 0.748
+    },
+    {
+      "id": "h173",
+      "voiceId": "v-hatC",
+      "tick": 83520,
+      "velocity": 0.641
+    },
+    {
+      "id": "h174",
+      "voiceId": "v-ride",
+      "tick": 83520,
+      "velocity": 0.641
+    },
+    {
+      "id": "h175",
+      "voiceId": "v-ride",
+      "tick": 84115,
+      "velocity": 0.428
+    },
+    {
+      "id": "h176",
+      "voiceId": "v-kickSoft",
+      "tick": 84480,
+      "velocity": 0.321
+    },
+    {
+      "id": "h177",
+      "voiceId": "v-ride",
+      "tick": 84480,
+      "velocity": 0.748
+    },
+    {
+      "id": "h178",
+      "voiceId": "v-hatC",
+      "tick": 85440,
+      "velocity": 0.641
+    },
+    {
+      "id": "h179",
+      "voiceId": "v-ride",
+      "tick": 85440,
+      "velocity": 0.641
+    },
+    {
+      "id": "h180",
+      "voiceId": "v-ride",
+      "tick": 86035,
+      "velocity": 0.428
+    },
+    {
+      "id": "h181",
+      "voiceId": "v-kickSoft",
+      "tick": 86400,
+      "velocity": 0.321
+    },
+    {
+      "id": "h182",
+      "voiceId": "v-ride",
+      "tick": 86400,
+      "velocity": 0.748
+    },
+    {
+      "id": "h183",
+      "voiceId": "v-hatC",
+      "tick": 87360,
+      "velocity": 0.641
+    },
+    {
+      "id": "h184",
+      "voiceId": "v-ride",
+      "tick": 87360,
+      "velocity": 0.641
+    },
+    {
+      "id": "h185",
+      "voiceId": "v-ride",
+      "tick": 87955,
+      "velocity": 0.428
+    },
+    {
+      "id": "h186",
+      "voiceId": "v-kickSoft",
+      "tick": 88320,
+      "velocity": 0.321
+    },
+    {
+      "id": "h187",
+      "voiceId": "v-ride",
+      "tick": 88320,
+      "velocity": 0.748
+    },
+    {
+      "id": "h188",
+      "voiceId": "v-hatC",
+      "tick": 89280,
+      "velocity": 0.641
+    },
+    {
+      "id": "h189",
+      "voiceId": "v-ride",
+      "tick": 89280,
+      "velocity": 0.641
+    },
+    {
+      "id": "h190",
+      "voiceId": "v-ride",
+      "tick": 89875,
+      "velocity": 0.428
+    },
+    {
+      "id": "h191",
+      "voiceId": "v-kickSoft",
+      "tick": 90240,
+      "velocity": 0.321
+    },
+    {
+      "id": "h192",
+      "voiceId": "v-ride",
+      "tick": 90240,
+      "velocity": 0.748
+    },
+    {
+      "id": "h193",
+      "voiceId": "v-hatC",
+      "tick": 91200,
+      "velocity": 0.641
+    },
+    {
+      "id": "h194",
+      "voiceId": "v-ride",
+      "tick": 91200,
+      "velocity": 0.641
+    },
+    {
+      "id": "h195",
+      "voiceId": "v-ride",
+      "tick": 91795,
+      "velocity": 0.428
+    },
+    {
+      "id": "h196",
+      "voiceId": "v-kickSoft",
+      "tick": 92160,
+      "velocity": 0.333
+    },
+    {
+      "id": "h197",
+      "voiceId": "v-ride",
+      "tick": 92160,
+      "velocity": 0.778
+    },
+    {
+      "id": "h198",
+      "voiceId": "v-hatC",
+      "tick": 93120,
+      "velocity": 0.667
+    },
+    {
+      "id": "h199",
+      "voiceId": "v-ride",
+      "tick": 93120,
+      "velocity": 0.667
+    },
+    {
+      "id": "h200",
+      "voiceId": "v-ride",
+      "tick": 93715,
+      "velocity": 0.444
+    },
+    {
+      "id": "h201",
+      "voiceId": "v-kickSoft",
+      "tick": 94080,
+      "velocity": 0.333
+    },
+    {
+      "id": "h202",
+      "voiceId": "v-ride",
+      "tick": 94080,
+      "velocity": 0.778
+    },
+    {
+      "id": "h203",
+      "voiceId": "v-hatC",
+      "tick": 95040,
+      "velocity": 0.667
+    },
+    {
+      "id": "h204",
+      "voiceId": "v-ride",
+      "tick": 95040,
+      "velocity": 0.667
+    },
+    {
+      "id": "h205",
+      "voiceId": "v-ride",
+      "tick": 95635,
+      "velocity": 0.444
+    },
+    {
+      "id": "h206",
+      "voiceId": "v-kickSoft",
+      "tick": 96000,
+      "velocity": 0.333
+    },
+    {
+      "id": "h207",
+      "voiceId": "v-ride",
+      "tick": 96000,
+      "velocity": 0.778
+    },
+    {
+      "id": "h208",
+      "voiceId": "v-hatC",
+      "tick": 96960,
+      "velocity": 0.667
+    },
+    {
+      "id": "h209",
+      "voiceId": "v-ride",
+      "tick": 96960,
+      "velocity": 0.667
+    },
+    {
+      "id": "h210",
+      "voiceId": "v-ride",
+      "tick": 97555,
+      "velocity": 0.444
+    },
+    {
+      "id": "h211",
+      "voiceId": "v-kickSoft",
+      "tick": 97920,
+      "velocity": 0.333
+    },
+    {
+      "id": "h212",
+      "voiceId": "v-ride",
+      "tick": 97920,
+      "velocity": 0.778
+    },
+    {
+      "id": "h213",
+      "voiceId": "v-hatC",
+      "tick": 98880,
+      "velocity": 0.667
+    },
+    {
+      "id": "h214",
+      "voiceId": "v-ride",
+      "tick": 98880,
+      "velocity": 0.667
+    },
+    {
+      "id": "h215",
+      "voiceId": "v-ride",
+      "tick": 99475,
+      "velocity": 0.444
+    },
+    {
+      "id": "h216",
+      "voiceId": "v-kickSoft",
+      "tick": 99840,
+      "velocity": 0.333
+    },
+    {
+      "id": "h217",
+      "voiceId": "v-ride",
+      "tick": 99840,
+      "velocity": 0.778
+    },
+    {
+      "id": "h218",
+      "voiceId": "v-hatC",
+      "tick": 100800,
+      "velocity": 0.667
+    },
+    {
+      "id": "h219",
+      "voiceId": "v-ride",
+      "tick": 100800,
+      "velocity": 0.667
+    },
+    {
+      "id": "h220",
+      "voiceId": "v-ride",
+      "tick": 101395,
+      "velocity": 0.444
+    },
+    {
+      "id": "h221",
+      "voiceId": "v-kickSoft",
+      "tick": 101760,
+      "velocity": 0.333
+    },
+    {
+      "id": "h222",
+      "voiceId": "v-ride",
+      "tick": 101760,
+      "velocity": 0.778
+    },
+    {
+      "id": "h223",
+      "voiceId": "v-hatC",
+      "tick": 102720,
+      "velocity": 0.667
+    },
+    {
+      "id": "h224",
+      "voiceId": "v-ride",
+      "tick": 102720,
+      "velocity": 0.667
+    },
+    {
+      "id": "h225",
+      "voiceId": "v-ride",
+      "tick": 103315,
+      "velocity": 0.444
+    },
+    {
+      "id": "h226",
+      "voiceId": "v-snareSoft",
+      "tick": 105600,
+      "velocity": 0.444
+    },
+    {
+      "id": "h227",
+      "voiceId": "v-snareSoft",
+      "tick": 106195,
+      "velocity": 0.556
+    },
+    {
+      "id": "h228",
+      "voiceId": "v-snareSoft",
+      "tick": 106560,
+      "velocity": 0.667
+    },
+    {
+      "id": "h229",
+      "voiceId": "v-kickSoft",
+      "tick": 107155,
+      "velocity": 0.667
+    },
+    {
+      "id": "h230",
+      "voiceId": "v-snareSoft",
+      "tick": 107155,
+      "velocity": 0.778
+    },
+    {
+      "id": "h231",
+      "voiceId": "v-kickSoft",
+      "tick": 107520,
+      "velocity": 0.321
+    },
+    {
+      "id": "h232",
+      "voiceId": "v-ride",
+      "tick": 107520,
+      "velocity": 0.748
+    },
+    {
+      "id": "h233",
+      "voiceId": "v-hatC",
+      "tick": 108480,
+      "velocity": 0.641
+    },
+    {
+      "id": "h234",
+      "voiceId": "v-ride",
+      "tick": 108480,
+      "velocity": 0.641
+    },
+    {
+      "id": "h235",
+      "voiceId": "v-ride",
+      "tick": 109075,
+      "velocity": 0.428
+    },
+    {
+      "id": "h236",
+      "voiceId": "v-kickSoft",
+      "tick": 109440,
+      "velocity": 0.321
+    },
+    {
+      "id": "h237",
+      "voiceId": "v-ride",
+      "tick": 109440,
+      "velocity": 0.748
+    },
+    {
+      "id": "h238",
+      "voiceId": "v-hatC",
+      "tick": 110400,
+      "velocity": 0.641
+    },
+    {
+      "id": "h239",
+      "voiceId": "v-ride",
+      "tick": 110400,
+      "velocity": 0.641
+    },
+    {
+      "id": "h240",
+      "voiceId": "v-ride",
+      "tick": 110995,
+      "velocity": 0.428
+    },
+    {
+      "id": "h241",
+      "voiceId": "v-kickSoft",
+      "tick": 111360,
+      "velocity": 0.321
+    },
+    {
+      "id": "h242",
+      "voiceId": "v-ride",
+      "tick": 111360,
+      "velocity": 0.748
+    },
+    {
+      "id": "h243",
+      "voiceId": "v-hatC",
+      "tick": 112320,
+      "velocity": 0.641
+    },
+    {
+      "id": "h244",
+      "voiceId": "v-ride",
+      "tick": 112320,
+      "velocity": 0.641
+    },
+    {
+      "id": "h245",
+      "voiceId": "v-ride",
+      "tick": 112915,
+      "velocity": 0.428
+    },
+    {
+      "id": "h246",
+      "voiceId": "v-kickSoft",
+      "tick": 113280,
+      "velocity": 0.321
+    },
+    {
+      "id": "h247",
+      "voiceId": "v-ride",
+      "tick": 113280,
+      "velocity": 0.748
+    },
+    {
+      "id": "h248",
+      "voiceId": "v-hatC",
+      "tick": 114240,
+      "velocity": 0.641
+    },
+    {
+      "id": "h249",
+      "voiceId": "v-ride",
+      "tick": 114240,
+      "velocity": 0.641
+    },
+    {
+      "id": "h250",
+      "voiceId": "v-ride",
+      "tick": 114835,
+      "velocity": 0.428
+    },
+    {
+      "id": "h251",
+      "voiceId": "v-kickSoft",
+      "tick": 115200,
+      "velocity": 0.321
+    },
+    {
+      "id": "h252",
+      "voiceId": "v-ride",
+      "tick": 115200,
+      "velocity": 0.748
+    },
+    {
+      "id": "h253",
+      "voiceId": "v-hatC",
+      "tick": 116160,
+      "velocity": 0.641
+    },
+    {
+      "id": "h254",
+      "voiceId": "v-ride",
+      "tick": 116160,
+      "velocity": 0.641
+    },
+    {
+      "id": "h255",
+      "voiceId": "v-ride",
+      "tick": 116755,
+      "velocity": 0.428
+    },
+    {
+      "id": "h256",
+      "voiceId": "v-kickSoft",
+      "tick": 117120,
+      "velocity": 0.321
+    },
+    {
+      "id": "h257",
+      "voiceId": "v-ride",
+      "tick": 117120,
+      "velocity": 0.748
+    },
+    {
+      "id": "h258",
+      "voiceId": "v-hatC",
+      "tick": 118080,
+      "velocity": 0.641
+    },
+    {
+      "id": "h259",
+      "voiceId": "v-ride",
+      "tick": 118080,
+      "velocity": 0.641
+    },
+    {
+      "id": "h260",
+      "voiceId": "v-ride",
+      "tick": 118675,
+      "velocity": 0.428
+    },
+    {
+      "id": "h261",
+      "voiceId": "v-kickSoft",
+      "tick": 119040,
+      "velocity": 0.72
+    },
+    {
+      "id": "h262",
+      "voiceId": "v-ride",
+      "tick": 119040,
+      "velocity": 0.63
+    }
+  ],
+  "extensions": {
+    "claude.wild-composer.lite": {
+      "what": "rhythm",
+      "workId": "pack-jazz-path",
+      "workName": "jazz-path",
+      "genre": "jazz",
+      "scene": "餐酒館",
+      "key": 3,
+      "materials": {
+        "harmony": "j-h1",
+        "rhythm": "j-r1",
+        "melodyA": "j-m1",
+        "melodyB": "j-d1",
+        "arrange": "j-a1",
+        "ending": "j-e1"
+      },
+      "engine": "lite-engine/1",
+      "app": "dev",
+      "version": 1,
+      "exportedAt": "2026-12-13T05:47:49.117Z"
+    }
+  }
+}
