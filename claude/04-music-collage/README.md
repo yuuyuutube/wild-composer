@@ -2,7 +2,7 @@
 
 把一段喜歡的四小節，拼成一首有開始、變化、結束的小曲。不需要懂樂理，也沒有「一鍵生成整首」：每一步都是先聽候選、再由你決定。
 
-- 正式網站：`https://yuuyuutube.github.io/wild-composer/claude/04-music-collage/`
+- 正式網站：`https://yuuyuutube.github.io/pages/wild-composer/claude/04-music-collage/`
 - 規格：`../../docs/04-MUSIC-COLLAGE-LITE-PROMPT.md`
 - 重用 01 的核心（`../01-melody-paint/src`，以 `@core` 匯入）：音色、鼓點、WMF、MIDI、WAV、對話框與控制項。04 的編排資料只存在 04。
 

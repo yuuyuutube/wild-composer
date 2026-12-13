@@ -2,7 +2,7 @@
 
 用 4×4 鼓墊親手敲出節奏：跟著自己在 01／02／04 寫的音樂即興、循環疊錄、蓋節奏印章、比較不同的律動，把喜歡的鼓點長成一首歌需要的各段變體，再帶回 01／02／04 完成作品。
 
-- 正式網站（部署後）：`https://yuuyuutube.github.io/wild-composer/claude/03-rhythm-stamp/`
+- 正式網站（部署後）：`https://yuuyuutube.github.io/pages/wild-composer/claude/03-rhythm-stamp/`
 - 規格：`../../docs/03-RHYTHM-STAMP-PROMPT.md`
 - 重用 01 的核心（`../01-melody-paint/src`，以 `@core` 匯入）：鼓音色與鼓點素材庫（53 種）、音訊引擎、WMF、WAV、對話框與控制項。WRF（節奏交換檔）也放在核心，01／02／03／04 共用同一份。
 - 共通節奏交換：[`contracts/WRF-V0.1.md`](contracts/WRF-V0.1.md)。WMF v0.1 完全沒有改。
