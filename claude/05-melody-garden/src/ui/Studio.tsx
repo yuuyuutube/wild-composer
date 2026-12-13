@@ -1,7 +1,7 @@
 /** Studio 花園: nursery + family tree │ the specimen, its candidates │ genes, evolve, grow, crossbreed, toolbox; journey below. */
 import { useMemo, useState } from 'preact/hooks';
 import { Segmented } from '@core/ui/controls';
-import { useGarden } from '../app/store';
+import { useGarden, type Target } from '../app/store';
 import { AMPLITUDES, DIRECTIONS, type Candidate, type Direction } from '../engine/evolve';
 import { GROW_DIRS, type GrowDir } from '../engine/grow';
 import { CROSS_METHODS, COUNT_RULES, cutPoints, type CountRule, type CrossMethod } from '../engine/cross';
@@ -51,12 +51,12 @@ export function Studio({ mobileTab }: { mobileTab: 'left' | 'center' | 'right' }
 
 // ── left: nursery ──
 
-export function Nursery({ onPlanted, compact }: { onPlanted?: (r: Revision) => void; compact?: boolean }) {
+export function Nursery({ onPlanted, compact, grid }: { onPlanted?: (r: Revision) => void; compact?: boolean; grid?: boolean }) {
   const s = useGarden();
   const [cat, setCat] = useState<string>('all');
   const [more, setMore] = useState(false);
   const seeds = s.seeds().filter((d) => cat === 'all' || d.category === cat);
-  const shown = compact && !more ? seeds.slice(0, 6) : seeds;
+  const shown = compact && !more ? seeds.slice(0, grid ? 8 : 6) : seeds;
   const plant = (r: Revision | null) => { if (r) onPlanted?.(r); };
   return (
     <div class="nursery">
@@ -64,19 +64,26 @@ export function Nursery({ onPlanted, compact }: { onPlanted?: (r: Revision) => v
         <button type="button" class={`g-chip ${cat === 'all' ? 'is-active' : ''}`} onClick={() => setCat('all')}>全部</button>
         {CATEGORIES.map((c) => <button type="button" class={`g-chip ${cat === c.id ? 'is-active' : ''}`} title={c.hint} onClick={() => setCat(c.id)}>{c.name}</button>)}
       </div>
-      <ul class="seed-list">
+      <ul class={`seed-list ${grid ? 'is-grid' : ''}`}>
         {shown.map((d) => {
           const mel = useMemoSeed(d.id);
+          const t: Target = { kind: 'mel', key: `seed:${d.id}`, mel, label: d.name };
+          const cat = CATEGORIES.find((c) => c.id === d.category);
           return (
-            <li class="seed-card">
-              <PlayBtn target={{ kind: 'mel', key: `seed:${d.id}`, mel, label: d.name }} label={d.name} sm />
-              <div class="seed-txt"><b>{d.name}</b><small>{d.bars} 小節</small></div>
-              <Btn sm kind="leaf" icon="seed" onClick={() => plant(s.plantSeed(d))}>種下</Btn>
+            <li class={`seed-card ${grid ? 'is-packet' : ''} ${s.isPlaying(t) ? 'is-playing' : ''}`}>
+              <button type="button" class="seed-face" aria-label={`聽 ${d.name}`} onClick={() => s.toggle(t)}>
+                <Plant card mel={mel} seedKey={d.id} small width={grid ? 96 : 40} height={grid ? 132 : 58} target={t} label={d.name} />
+              </button>
+              <div class="seed-txt"><b>{d.name}</b><small>{grid && cat ? `${cat.name} · ` : ''}{d.bars} 小節</small></div>
+              <div class="seed-act">
+                <PlayBtn target={t} label={d.name} sm />
+                <Btn sm kind="leaf" icon="seed" onClick={() => plant(s.plantSeed(d))}>種下</Btn>
+              </div>
             </li>
           );
         })}
       </ul>
-      {compact && seeds.length > 6 && <Btn sm kind="ghost" onClick={() => setMore(!more)}>{more ? '少一點' : `看更多（${seeds.length - 6}）`}</Btn>}
+      {compact && seeds.length > (grid ? 8 : 6) && <Btn sm kind="ghost" onClick={() => setMore(!more)}>{more ? '少一點' : `看更多（${seeds.length - (grid ? 8 : 6)}）`}</Btn>}
       {!compact && <>
         <div class="sub-h">也可以這樣開始</div>
         <div class="row-wrap">
@@ -142,13 +149,13 @@ export function Specimen({ editable = true, compact }: { editable?: boolean; com
   const s = useGarden();
   const r = s.current;
   const [protectMode, setProtectMode] = useState(false);
-  if (!r) return <section class="specimen is-empty"><Ico name="sprout" size={40} /></section>;
+  if (!r) return <section class="specimen is-empty" aria-label="還沒有種子：挑一顆來聽"><Nursery compact grid /></section>;
   const blind = !!s.settings.blind;
   const parents = r.parentIds.map((p) => revById(s.garden, p)).filter(Boolean) as Revision[];
   return (
     <section class="specimen" aria-label={`標本：${r.name}`}>
       <div class="sp-plant">
-        <Plant card mel={r.mel} seedKey={r.id} blind={blind} label={r.name} home={0} sel={s.noteSel} onLeaf={(id) => s.selectNote(id)} width={compact ? 120 : 150} height={compact ? 180 : 220} />
+        <Plant card mel={r.mel} seedKey={r.id} blind={blind} label={r.name} home={0} target={{ kind: 'rev', id: r.id }} sel={s.noteSel} onLeaf={(id) => s.selectNote(id)} width={compact ? 120 : 150} height={compact ? 180 : 220} />
         <div class="sp-label">
           <input class="sp-name" value={r.name} aria-label="名字" onChange={(e) => s.renameRev(r.id, (e.target as HTMLInputElement).value)} />
           <small>{barsText(r.mel.lengthTicks)}</small>
@@ -164,7 +171,7 @@ export function Specimen({ editable = true, compact }: { editable?: boolean; com
           <button type="button" class={`g-chip ${blind ? 'is-active' : ''}`} aria-pressed={blind} onClick={() => s.setSetting({ blind: !blind })} title="隱藏植物，只用耳朵聽"><Ico name={blind ? 'eyeoff' : 'eye'} size={15} /> 盲聽</button>
           {editable && <button type="button" class={`g-chip ${protectMode ? 'is-active' : ''}`} aria-pressed={protectMode} onClick={() => setProtectMode(!protectMode)} title="點音符把它保護起來（演化時不會動）"><Ico name="lock" size={15} /> 點音保護</button>}
         </div>
-        <NoteView mel={r.mel} editable={editable && !protectMode} sel={s.noteSel} onSelect={(id) => s.selectNote(id)} onAdd={(t, p) => s.addNoteAt(t, p)} protectIds={s.locks.protectIds} protectMode={protectMode} onProtect={(id) => s.toggleProtect(id)} target={{ kind: 'rev', id: r.id }}
+        <NoteView mel={r.mel} height={220} editable={editable && !protectMode} sel={s.noteSel} onSelect={(id) => s.selectNote(id)} onAdd={(t, p) => s.addNoteAt(t, p)} onMove={(id, m) => { s.moveNote(id, m); s.selectNote(id); }} protectIds={s.locks.protectIds} protectMode={protectMode} onProtect={(id) => s.toggleProtect(id)} target={{ kind: 'rev', id: r.id }}
           shade={s.locks.protect.map((p) => ({ a: p.startTick, b: p.endTick, kind: 'protect' as const }))} />
         {editable && <HandTools compact={compact} />}
         {editable && !compact && (
@@ -221,7 +228,7 @@ function CandCard({ c, n, onKept }: { c: Candidate; n: number; onKept?: (id: str
         <span class="cand-n">B{n}</span>
       </div>
       <div class="cand-body">
-        <Plant card mel={c.mel} seedKey={c.id} blind={blind} changed={c.changedIds} small width={70} height={104} />
+        <Plant card mel={c.mel} seedKey={c.id} blind={blind} changed={c.changedIds} small width={70} height={104} target={{ kind: 'cand', id: c.id }} />
         <NoteView mel={c.mel} height={84} changed={c.changedIds} target={{ kind: 'cand', id: c.id }} label={`子代 ${n} 的音符`} />
       </div>
       {!blind && c.summary.changed[0] && <p class="cand-sum" title={[...c.summary.changed, ...c.summary.kept.map((x) => `保留：${x}`)].join('\n')}>{c.summary.changed[0]}</p>}

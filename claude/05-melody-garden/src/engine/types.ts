@@ -16,7 +16,7 @@ export const SIXTEENTH = 240;
 export const GARDEN_FORMAT = 'claude.wild-composer.garden';
 export const GARDEN_SCHEMA = 1;
 /** Every algorithm writes this with what it made; old results are never regenerated. */
-export const ENGINE_VERSION = 'garden-engine/1';
+export const ENGINE_VERSION = 'garden-engine/2';
 
 export type { CurvePoint, Note };
 

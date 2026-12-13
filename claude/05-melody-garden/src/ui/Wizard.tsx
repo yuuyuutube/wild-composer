@@ -120,7 +120,7 @@ function SeedStep() {
           <WatchNewImport onNew={take} />
         </div>
       )}
-      <Nursery compact onPlanted={(r) => take(r.id)} />
+      <Nursery compact grid onPlanted={(r) => take(r.id)} />
       <div class="row-wrap">
         <Btn icon="pencil" onClick={() => { const r = s.plantBlank(1, '我畫的幾個音'); if (r) { take(r.id); s.wizGo('touch'); } }}>從空白畫幾個音</Btn>
       </div>

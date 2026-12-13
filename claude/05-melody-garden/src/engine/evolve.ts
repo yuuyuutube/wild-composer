@@ -12,6 +12,7 @@
  *   遠房親戚 cousin  — at most ~50 %, steps ≤ 4, one tactic may reshape a whole bar.
  *   未知物種 alien   — any note, larger moves, several tactics combined.
  */
+import { isStrong } from './phrase';
 import { makeRng, type Rng } from '@core/domain/rng';
 import { describe, diff, exactSig, ideaSig, mkNote, nid, noteEnd, sorted, trimCurve } from './mel';
 import { freedomOf, imposeLocks, protectedIds, validateConstraints, describeLocks, type Freedom } from './locks';
@@ -604,6 +605,19 @@ export function vary(req: VaryRequest): Batch {
       let mel: Mel | null = { notes: res.notes.map((n) => ({ ...n })), lengthTicks: req.parent.lengthTicks };
       mel = imposeLocks(req.parent, mel, req.locks);
       if (!mel) continue;
+      // strong beats of the notes this candidate CHANGED sit on the chord (an intended tension
+      // — 更有懸念、意外的突變 — is left alone; locked, protected and untouched notes too)
+      if (free.pitch && dir !== 'suspense' && dir !== 'mutate') {
+        const before = new Map(req.parent.notes.map((n) => [n.id, n.pitch]));
+        const rg = req.locks.range;
+        const m0: Mel = mel;
+        mel = { ...m0, notes: m0.notes.map((n) => {
+          const was = before.get(n.id);
+          if ((was !== undefined && (was === n.pitch || !mutable.has(n.id))) || !isStrong(n.startTick, n.durationTicks)) return n;
+          const p = req.space.fit(n.pitch, n.startTick, true);
+          return p === n.pitch || (rg && (p < rg.low || p > rg.high)) ? n : { ...n, pitch: p };
+        }) };
+      }
       const v = validateConstraints(req.parent, mel, req.locks);
       if (!v.ok) continue;
       const sig = ideaSig(mel), ex = exactSig(mel);

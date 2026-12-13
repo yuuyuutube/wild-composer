@@ -115,7 +115,19 @@ html { background: var(--page); }
 
 .nursery { display: flex; flex-direction: column; gap: 8px; }
 .seed-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.seed-card { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
+.seed-card { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; transition: border-color 160ms, box-shadow 160ms; }
+.seed-card.is-playing { border-color: var(--bloom); box-shadow: 0 0 0 3px rgba(229, 72, 47, 0.12); }
+.seed-face { all: unset; cursor: pointer; display: block; border-radius: 3px; line-height: 0; }
+.seed-face:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.seed-act { display: flex; align-items: center; gap: 6px; }
+/* seed packets: a bench of specimens to hear (wizard step 1) */
+.seed-list.is-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.seed-card.is-packet { flex-direction: column; align-items: stretch; padding: 12px 10px 10px; gap: 8px; text-align: center; }
+.seed-card.is-packet .seed-face { align-self: center; }
+.seed-card.is-packet .seed-face .plant { transition: transform 200ms ease; }
+.seed-card.is-packet:hover .seed-face .plant { transform: translateY(-2px) rotate(-0.6deg); }
+.seed-card.is-packet .seed-act { justify-content: center; }
+@media (max-width: 520px) { .seed-list.is-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
 .seed-txt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .seed-txt b { font-size: 14px; }
 .seed-txt small { font-size: 11px; color: var(--ink-3); }
@@ -139,7 +151,7 @@ html { background: var(--page); }
 /* specimen: a herbarium sheet */
 .specimen { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; box-shadow: var(--shadow); position: relative; }
 .specimen::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--line-2); pointer-events: none; }
-.specimen.is-empty { display: flex; flex-direction: column; align-items: center; color: var(--ink-3); padding: 40px; }
+.specimen.is-empty { display: block; color: var(--ink); padding: 16px; }
 .sp-plant { display: flex; flex-direction: column; gap: 8px; align-items: center; }
 .sp-label { border-top: 1px solid var(--ink); padding-top: 6px; width: 100%; max-width: 180px; display: flex; flex-direction: column; gap: 3px; }
 .sp-label small { font-family: var(--font); font-size: 11px; color: var(--ink-3); line-height: 1.45; }
@@ -375,3 +387,22 @@ html { background: var(--page); }
 .postcards { display: grid; grid-template-columns: repeat(auto-fill, 220px); gap: 28px 24px; padding: 32px; justify-content: center; }
 .postcards figure { margin: 0; }
 .postcards figcaption { font-size: 12px; color: var(--ink-2); margin-top: 8px; letter-spacing: 0.04em; }
+
+/* ── note editor: harmony map, key names, drag ── */
+.noteview.is-big { padding-left: 30px; }
+.noteview.is-big .nv-bars { padding-left: 0; }
+.nv-keys { position: absolute; left: 0; top: 0; width: 28px; pointer-events: none; }
+.nv-keys span { position: absolute; right: 4px; transform: translateY(-50%); font-size: 9.5px; line-height: 1; color: var(--ink-3); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.nv-keys span.is-c { color: var(--ink-2); font-weight: 600; }
+.nv-chord { fill: rgba(54, 110, 78, 0.085); }
+.nv-note.is-drag { cursor: grab; touch-action: none; }
+.noteview.is-dragging, .noteview.is-dragging .nv-note { cursor: grabbing; }
+.nv-grip { fill: var(--paper); stroke: var(--bloom); stroke-width: 1.5; vector-effect: non-scaling-stroke; cursor: ew-resize; }
+.nv-note.is-on rect:first-child { fill: var(--bloom); filter: drop-shadow(0 0 3px rgba(229, 72, 47, 0.55)); }
+.nv-note.is-on .nv-curve { stroke: var(--bloom); }
+/* the plant sings: the leaf of the sounding note lifts and warms */
+.plant .leaf { transition: opacity 120ms; }
+.plant .leaf.is-on > path:first-child { filter: drop-shadow(0 0 2.5px rgba(229, 72, 47, 0.6)); }
+.plant .flower.is-on { animation: bloom-pulse 420ms ease-out; }
+@keyframes bloom-pulse { 0% { transform-box: fill-box; } 40% { opacity: 1; filter: brightness(1.15) drop-shadow(0 0 4px rgba(229, 72, 47, 0.5)); } 100% { filter: none; } }
+@media (prefers-reduced-motion: reduce) { .plant .flower.is-on { animation: none; } }

@@ -12,6 +12,7 @@ import { describe, exactSig, mkNote, nid, noteEnd, slice, sorted } from './mel';
 import { validateConstraints } from './locks';
 import { summarize, type Batch } from './evolve';
 import type { PitchSpace } from './space';
+import { CELLS, cadencePitch, contourLine, isStrong, landingRhythm, shiftLine, tileCell, toNotes, type Slot } from './phrase';
 import { ENGINE_VERSION, NO_LOCKS, type EnvPrefs, type Mel, type Note } from './types';
 
 export type GrowDir = 'again' | 'restate' | 'continue' | 'answer' | 'turn' | 'climb' | 'calm' | 'hesitate' | 'recall' | 'conclude';
@@ -67,9 +68,6 @@ function tileRhythm(src: Note[], L: number, at: number, len: number): Array<{ t:
 
 const contourSteps = (src: Note[]) => src.slice(1).map((n, i) => { const d = n.pitch - src[i].pitch; return d === 0 ? 0 : Math.sign(d) * Math.max(1, Math.min(4, Math.round(Math.abs(d) / 1.8))); });
 
-function place(rh: Array<{ t: number; d: number; v: number }>, pitches: number[], _g: G): Note[] {
-  return rh.map((r, i) => mkNote(r.t, Math.max(30, r.d), Math.max(0, Math.min(127, pitches[i])), clampV(r.v)));
-}
 
 const again: Grower = (g) => {
   const useCore = g.core.length && g.core.length < g.src.length && g.rng.next() < 0.5;
@@ -87,20 +85,32 @@ const again: Grower = (g) => {
   return { notes, tactic: useCore ? '只重複核心動機' : '整句原樣再說一次' };
 };
 
+const BAR = 3840;
+/** Where new phrases may go: around the original's own register, a little wider. */
+const regOf = (g: G) => { const ps = g.src.map((n) => n.pitch); return { low: Math.max(36, Math.min(...ps) - 5), high: Math.min(96, Math.max(...ps) + 7) }; };
+const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / Math.max(1, xs.length);
+/** The opening idea: what sounds in the first bar of the phrase (2–6 notes). */
+function motifOf(src: Note[]): Note[] {
+  const first = src[0].startTick;
+  let m = src.filter((n) => n.startTick < Math.floor(first / BAR) * BAR + BAR);
+  if (m.length < 2) m = src.slice(0, Math.min(3, src.length));
+  return m.slice(0, 6);
+}
+
 const restate: Grower = (g) => {
   const rh = tileRhythm(g.src, g.L, g.at, g.len);
   if (!rh.length) return { fail: '原句沒有音' };
-  if (g.rng.next() < 0.5) {
-    // same rhythm, the contour moved: start a step or two away and keep the motif's steps
-    const steps = contourSteps(g.src);
-    let p = g.space.step(g.src[0].pitch, g.rng.next() < 0.5 ? 2 : -1, g.at);
-    const ps = rh.map((r, i) => { if (i) p = g.space.step(p, steps[(i - 1) % Math.max(1, steps.length)] ?? 0, r.t); return p; });
-    return { notes: place(rh, ps, g), tactic: '同樣的節奏，從別的高度照著輪廓說' };
+  if (g.rng.next() < 0.55) {
+    // the same rhythm and contour, said from another height (a diatonic restatement), ending open
+    const k = [2, -2, 3, -1][Math.floor(g.rng.next() * 4)];
+    const ps = shiftLine(g.src.map((n) => n.pitch), rh, k, g.space);
+    const last = rh[rh.length - 1];
+    ps[ps.length - 1] = cadencePitch(g.rng.next() < 0.5 ? 'half' : 'open', ps[ps.length - 1], g.space, last.t);
+    return { notes: toNotes(rh, ps), tactic: `同樣的節奏和輪廓，從${k > 0 ? '高' : '低'} ${Math.abs(k)} 階的地方再說一次，停在還沒說完的音` };
   }
   // same pitches, a new rhythm: dotted ↔ even (lengths traded inside each pair)
   const ps = g.src.map((n) => n.pitch);
-  const rr = rh.slice(0, ps.length * Math.ceil(rh.length / Math.max(1, ps.length)));
-  const out = rr.map((r) => ({ ...r }));
+  const out = rh.map((r) => ({ ...r }));
   for (let i = 0; i + 1 < out.length; i += 2) {
     const a = out[i], b = out[i + 1];
     const span = b.t - a.t;
@@ -111,63 +121,87 @@ const restate: Grower = (g) => {
     b.d = Math.max(60, b.d + (b.t - nb)); b.t = nb;
     if (b.t + b.d > g.at + g.len) b.d = g.at + g.len - b.t;
   }
-  return { notes: place(out, out.map((_, i) => ps[i % ps.length]), g), tactic: '同樣的音，換一種長短的節奏' };
+  return { notes: toNotes(out, out.map((_, i) => ps[i % ps.length])), tactic: '同樣的音，換一種長短的節奏' };
 };
 
+/** 繼續說: the opening motif comes back one or two steps higher / lower each time (a sequence), then pauses on an open note. */
 const cont: Grower = (g) => {
-  const rh = tileRhythm(g.src, g.L, g.at, g.len);
-  if (!rh.length) return { fail: '原句沒有音' };
+  const motif = motifOf(g.src);
   const tail = g.src.slice(-3);
   const trend = tail.length > 1 ? Math.sign(tail[tail.length - 1].pitch - tail[0].pitch) || (g.rng.next() < 0.5 ? 1 : -1) : 1;
-  let p = tail[tail.length - 1].pitch;
-  const turnAt = Math.max(2, Math.floor(rh.length * (0.4 + g.rng.next() * 0.3)));
-  const ps = rh.map((r, i) => {
-    const dir = i < turnAt ? trend : -trend;
-    const big = g.rng.next() < 0.2 * (1 - g.prefs.smooth);
-    p = g.space.step(p, dir * (big ? 2 : 1) * (g.rng.next() < 0.15 ? 0 : 1), r.t);
-    return p;
-  });
-  return { notes: place(rh, ps, g), tactic: `順著最後幾個音的方向（${trend > 0 ? '往上' : '往下'}）走，再轉回來` };
+  const k = (g.rng.next() < 0.75 ? 1 : 2) * (g.rng.next() < 0.7 ? trend : -trend);
+  const bar0 = Math.floor(motif[0].startTick / BAR) * BAR;
+  const span = Math.max(BAR / 2, Math.ceil((Math.max(...motif.map(noteEnd)) - bar0) / (BAR / 2)) * (BAR / 2));
+  const slots: Slot[] = [], src: number[] = [];
+  for (let c = 0; c * span < g.len; c++) for (const n of motif) {
+    const t = g.at + c * span + (n.startTick - bar0);
+    if (t >= g.at + g.len - 120) continue;
+    slots.push({ t, d: Math.min(n.durationTicks, g.at + g.len - t), v: n.velocity * (1 + c * 0.04) });
+    src.push(g.space.step(n.pitch, k * (c + 1), t));
+  }
+  if (slots.length < 2) return { fail: '這一句太長，裝不下一次模進（加長下一句試試）' };
+  const ps = slots.map((s, i) => g.space.fit(src[i], s.t, isStrong(s.t, s.d), k > 0 ? 1 : -1));
+  // the last note breathes on an open degree, held to the end of its bar
+  const last = slots[slots.length - 1];
+  last.d = Math.max(last.d, Math.min(1440, g.at + g.len - last.t - 120));
+  ps[ps.length - 1] = cadencePitch('half', ps[ps.length - 1], g.space, last.t);
+  return { notes: toNotes(slots, ps), tactic: `開頭的動機每次${k > 0 ? '往上' : '往下'}移 ${Math.abs(k)} 階再說（模進），最後停在還沒說完的音` };
 };
 
+/** 有人回答: starts like the question (parallel period) or mirrors it, and LANDS home on a strong beat. */
 const answer: Grower = (g) => {
-  const rh = tileRhythm(g.src, g.L, g.at, g.len);
-  if (!rh.length) return { fail: '原句沒有音' };
+  const rh0 = tileRhythm(g.src, g.L, g.at, g.len);
+  if (!rh0.length) return { fail: '原句沒有音' };
+  const { low, high } = regOf(g);
+  const pick = g.rng.next();
+  const late = pick > 0.75;
+  const mid = g.rng.next() < 0.35;
+  let rh = landingRhythm(late ? rh0.filter((s) => s.t >= g.at + 960) : rh0, g.at, g.len, mid);
+  if (rh.length < 2) rh = landingRhythm(rh0, g.at, g.len, mid);
+  const land = rh[rh.length - 1];
+  const src = g.src.map((n) => n.pitch);
+  const target = cadencePitch('full', mean(src) - 1, g.space, land.t);
+  if (pick < 0.45 && rh.length >= 3) {
+    // parallel period: the answer begins exactly as the question began, then turns home
+    const keep = Math.max(1, Math.min(rh.length - 2, rh.filter((s) => s.t < g.at + Math.min(g.len, g.L) / 2).length));
+    const head = rh.slice(0, keep).map((_, i) => src[i % src.length]);
+    const tail = contourLine(rh.slice(keep - 1), head[keep - 1], target, g.rng.next() < 0.5 ? 2 : -1, g.space, low, high);
+    return { notes: toNotes(rh, [...head, ...tail.slice(1)]), tactic: '開頭和問句一樣，後半轉向，落在主音上（平行樂段）' };
+  }
+  // mirror: the question's steps upside down, landing home
   const steps = contourSteps(g.src).map((s) => -s);
-  const last = g.src[g.src.length - 1].pitch;
-  let p = g.space.step(last, steps[0] ? -Math.sign(steps[0]) : 1, rh[0].t);
-  const ps = rh.map((r, i) => { if (i) p = g.space.step(p, steps[(i - 1) % Math.max(1, steps.length)] ?? 0, r.t); return p; });
-  // land: the last answer note goes home (the chord root when the harmony is known there)
-  const lastR = rh[rh.length - 1];
-  const core = g.space.coreAt(lastR.t);
-  const want = core ? core[0] : ((g.space.root % 12) + 12) % 12;
-  let home = ps[ps.length - 1];
-  for (let q = Math.floor(home) - 6; q <= Math.ceil(home) + 6; q++) if (((q % 12) + 12) % 12 === want && Math.abs(q - ps[ps.length - 1]) < Math.abs(home - ps[ps.length - 1]) + (((Math.round(home) % 12) + 12) % 12 === want ? 0 : 99)) home = q;
-  ps[ps.length - 1] = home;
-  const tactic = g.rng.next() < 0.4 ? '先留一拍空白再回答，方向相反，最後落地' : '同樣的步伐、相反的方向，最後落地';
-  let rr = rh;
-  if (tactic.startsWith('先留') && rh.length > 2) rr = rh.filter((r) => r.t >= g.at + 960).length ? rh.filter((r) => r.t >= g.at + 960) : rh;
-  return { notes: place(rr, ps.slice(ps.length - rr.length), g), tactic };
+  // the mirrored answer starts around the middle of the question's register (not under it)
+  let p = g.space.fit(mean(src) + (steps[0] ? -Math.sign(steps[0]) * 2 : 0), rh[0].t, true);
+  const body = rh.slice(0, -1).map((s, i) => {
+    if (i) p = g.space.fit(g.space.step(p, steps[(i - 1) % Math.max(1, steps.length)] ?? 0, s.t), s.t, isStrong(s.t, s.d));
+    p = Math.max(low, Math.min(high, p));
+    return p;
+  });
+  const ps = [...body, target];
+  if (ps.length >= 3 && Math.abs(ps[ps.length - 2] - target) > 4) ps[ps.length - 2] = g.space.step(target, ps[ps.length - 2] > target ? 1 : -1, rh[rh.length - 2].t);
+  return { notes: toNotes(rh, ps), tactic: late ? '先空一拍，再用相反的方向回答，落在主音上' : '同樣的步伐、相反的方向，落在主音上' };
 };
 
 const hesitate: Grower = (g) => {
   const rh = tileRhythm(g.src, g.L, g.at, g.len);
   if (rh.length < 2) return { fail: '原句太短' };
-  const half = rh.slice(0, Math.max(1, Math.ceil(rh.length / (g.rng.next() < 0.5 ? 2 : 3))));
-  let p = g.src[0].pitch;
-  const steps = contourSteps(g.src);
-  const ps = half.map((r, i) => { if (i) p = g.space.step(p, steps[(i - 1) % Math.max(1, steps.length)] ?? 1, r.t); return p; });
-  // leave the last word hanging: a step above, never home
-  const lastP = g.space.step(ps[ps.length - 1], 1, half[half.length - 1].t);
-  ps[ps.length - 1] = lastP;
-  const notes = place(half, ps, g);
-  if (g.rng.next() < 0.5 && half.length >= 2 && g.len >= 3840) {
-    // a second fragment after the silence, softer, still unfinished
-    const at = g.at + Math.round(g.len * 0.6 / 240) * 240;
-    if (at + 480 <= g.at + g.len) { notes.push(mkNote(at, 360, g.space.step(lastP, 1, at), 0.45)); notes.push(mkNote(at + 480, Math.min(720, g.at + g.len - at - 480), g.space.step(lastP, 2, at + 480), 0.4)); }
-    return { notes, tactic: '說一半就停，再小聲補兩個音' };
+  const half = rh.slice(0, Math.max(2, Math.ceil(rh.length / (g.rng.next() < 0.5 ? 2 : 3))));
+  const ps = half.map((s, i) => g.space.fit(g.src[i % g.src.length].pitch, s.t, isStrong(s.t, s.d)));
+  // the last word hangs on the second or the fifth, a little longer, never home
+  const lastS = half[half.length - 1];
+  ps[ps.length - 1] = cadencePitch('half', ps[ps.length - 1] + 1, g.space, lastS.t);
+  lastS.d = Math.min(Math.max(lastS.d, 720), g.at + g.len - lastS.t);
+  const notes = toNotes(half, ps);
+  if (g.rng.next() < 0.5 && g.len >= BAR) {
+    // after the silence, two soft notes that still don't finish the sentence
+    const at = g.at + Math.round(g.len * 0.62 / 480) * 480;
+    if (at + 960 <= g.at + g.len) {
+      const a1 = g.space.step(ps[ps.length - 1], 1, at);
+      notes.push(mkNote(at, 400, a1, 0.42), mkNote(at + 480, Math.min(960, g.at + g.len - at - 480), g.space.step(a1, -1, at + 480), 0.38));
+      return { notes, tactic: '說一半就停在懸著的音，安靜之後小聲補兩個音' };
+    }
   }
-  return { notes, tactic: '說一半就停，留下安靜' };
+  return { notes, tactic: '說一半就停在懸著的音，留下安靜' };
 };
 
 const recall: Grower = (g) => {
@@ -190,43 +224,70 @@ const recall: Grower = (g) => {
   return { notes: notes.map((n) => { if (!n.pitchCurve) delete n.pitchCurve; return n; }), tactic: own ? '它是第一代：把這一句自己開頭的動機原樣帶回來' : `帶回祖先「${g.ancestor!.name}」的核心動機（原本的高度與時間）` };
 };
 
+/** 說完了: the opening cell once more (so you know whose ending it is), then a line that lands. */
 const conclude: Grower = (g) => {
-  const last = g.src[g.src.length - 1].pitch;
+  const { low, high } = regOf(g);
   const kind = g.rng.next();
-  const home = g.space.home(last);
-  const notes: Note[] = [];
-  const beats = Math.max(2, Math.min(4, Math.floor(g.len / 960) - 1));
-  const dir = home <= last ? -1 : 1;
-  const tones: number[] = [];
-  let p = last;
-  for (let i = 0; i < beats - 1; i++) { p = g.space.step(p, dir, g.at + i * 960); tones.push(p); }
-  if (kind < 0.55) {
-    tones.push(home);
-    tones.forEach((tp, i) => { const t = g.at + i * 960; const final = i === tones.length - 1; notes.push(mkNote(t, final ? Math.min(g.len - i * 960 - 240, 1920) : 900, tp, final ? 0.66 : 0.6 - i * 0.03)); });
-    return { notes, tactic: '一步一步走回家，最後一個音拉長' };
-  }
-  if (kind < 0.8) {
-    const t = g.at;
-    notes.push(mkNote(t, 900, tones[0] ?? last, 0.6), mkNote(t + 960, 960, home, 0.55));
-    return { notes, tactic: '很快回家，後面留下安靜' };
-  }
-  // suspended: end on the fifth above home, held
-  const fifth = g.space.step(home, 4, g.at);
-  notes.push(mkNote(g.at, 900, tones[0] ?? last, 0.58), mkNote(g.at + 960, Math.min(g.len - 1200, 2400), fifth, 0.6));
-  return { notes, tactic: '停在懸著的音上，不完全結束' };
+  const bar0 = Math.floor(g.src[0].startTick / BAR) * BAR;
+  const cell = g.src.filter((n) => n.startTick < g.src[0].startTick + 1920).slice(0, 4);
+  const lift = g.rng.next() < 0.5 ? 0 : (g.rng.next() < 0.5 ? 1 : -1);
+  const headS: Slot[] = cell.map((n) => ({ t: g.at + n.startTick - bar0, d: n.durationTicks, v: n.velocity })).filter((s) => s.t < g.at + g.len - 960);
+  const headP = cell.slice(0, headS.length).map((n, i) => g.space.fit(g.space.step(n.pitch, lift, headS[i].t), headS[i].t, isStrong(headS[i].t, headS[i].d)));
+  const after = headS.length ? Math.ceil((headS[headS.length - 1].t + 240) / 960) * 960 : g.at;
+  const fill: Slot[] = [];
+  for (let t = after; t < g.at + g.len - 240; t += 960) fill.push({ t, d: 900, v: 0.6 });
+  const quick = kind > 0.55 && kind < 0.8;
+  const hang = kind >= 0.8;
+  const rh = landingRhythm([...headS, ...fill], g.at, quick ? Math.min(g.len, BAR) : g.len, quick);
+  const land = rh[rh.length - 1];
+  const target = cadencePitch(hang ? 'half' : 'full', mean(g.src.map((n) => n.pitch)) - 2, g.space, land.t);
+  const k = Math.min(headP.length, rh.length - 1);
+  const from = k ? headP[k - 1] : g.src[g.src.length - 1].pitch;
+  const tail = contourLine(rh.slice(Math.max(0, k - 1)), from, target, g.rng.next() < 0.4 ? 2 : 0, g.space, low, high);
+  const ps = [...headP.slice(0, k), ...tail.slice(k ? 1 : 0)];
+  if (land.t + land.d < g.at + g.len - 240 && !quick) land.d = Math.min(2880, g.at + g.len - 240 - land.t);
+  const what = hang ? '最後停在懸著的五度，不完全結束' : quick ? '很快落地，後面留下安靜' : '一步一步走回家，最後一個音落在強拍上拉長';
+  return { notes: toNotes(rh, ps), tactic: `開頭的動機${lift ? (lift > 0 ? '高一階' : '低一階') : ''}再出現，${what}` };
 };
 
+/**
+ * 突然轉折: a NEW one-bar idea (spacious ↔ running, another register, its own arc), then that idea
+ * said again a step lower each bar (a sequence), and a last bar that pauses on an open degree —
+ * the way a B section contrasts and still leads back.
+ */
 const turn: Grower = (g) => {
   const d = describe({ notes: g.src, lengthTicks: g.L });
-  const dense = d.density > 5;
-  const notes: Note[] = [];
+  const dense = d.density > 4;
+  const cells = dense ? CELLS.long : CELLS.run;
+  const cell = cells[Math.floor(g.rng.next() * cells.length)];
+  const barLen = Math.min(BAR, g.len);
+  const idea = tileCell(cell, 0, barLen, dense ? 0.62 : 0.7);
+  if (idea.length < 2) return { fail: '下一句太短' };
   const last = g.src[g.src.length - 1].pitch;
-  let p = g.space.step(last, g.rng.next() < 0.5 ? 3 : -3, g.at);
-  const step = dense ? 960 : 240;
-  const dur = dense ? 900 : 200;
-  const n = Math.max(2, Math.min(16, Math.floor(g.len * 0.75 / step)));
-  for (let i = 0; i < n; i++) { const t = g.at + i * step; if (t + 60 > g.at + g.len) break; notes.push(mkNote(t, dur, p, dense ? 0.6 : 0.68 - (i % 4 === 0 ? 0 : 0.08))); p = g.space.step(p, dense ? (g.rng.next() < 0.5 ? -1 : 2) : [1, 1, -2, 1][i % 4], t); }
-  return { notes, tactic: dense ? '突然變成長長的音，換一個高度' : '突然跑起來，換一個高度' };
+  const jump = (g.rng.next() < 0.5 ? 1 : -1) * (5 + Math.floor(g.rng.next() * 3));
+  const from = g.space.fit(last + jump, g.at, true);
+  const rise = (g.rng.next() < 0.5 ? 1 : -1) * (4 + Math.floor(g.rng.next() * 4));
+  const ideaP = contourLine(idea.map((x) => ({ ...x, t: x.t + g.at })), from, g.space.snap(from + rise, g.at + barLen - 1), -Math.sign(rise) * 2, g.space, 45, 90);
+  const bars = Math.max(1, Math.floor(g.len / BAR));
+  const seq = g.rng.next() < 0.7 ? -1 : 1;
+  const slots: Slot[] = [], ps: number[] = [];
+  for (let k = 0; k < bars; k++) {
+    const sl = idea.map((x) => ({ ...x, t: x.t + g.at + k * BAR }));
+    const pk = k === 0 ? ideaP : shiftLine(ideaP, sl, seq * k, g.space);
+    sl.forEach((x, i) => { if (x.t < g.at + g.len - 120) { slots.push(x); ps.push(pk[i]); } });
+  }
+  // the last bar pauses: its final note is held on an open degree (half cadence)
+  if (bars > 1) {
+    const lastBar = g.at + (bars - 1) * BAR;
+    const keep = slots.filter((x) => x.t < lastBar + 1920);
+    const n = keep.length;
+    keep[n - 1] = { ...keep[n - 1], d: Math.max(keep[n - 1].d, Math.min(1920, g.at + g.len - keep[n - 1].t - 240)) };
+    ps.length = n;
+    ps[n - 1] = cadencePitch('half', ps[n - 1], g.space, keep[n - 1].t);
+    return { notes: toNotes(keep, ps), tactic: `新的${dense ? '長音' : '跑動'}動機從${jump > 0 ? '高' : '低'}處進來，每小節${seq < 0 ? '往下' : '往上'}移一階（模進），最後停在懸著的音` };
+  }
+  ps[ps.length - 1] = cadencePitch('half', ps[ps.length - 1], g.space, slots[slots.length - 1].t);
+  return { notes: toNotes(slots, ps), tactic: dense ? `突然變成長長的音，從${jump > 0 ? '高' : '低'}處接過來` : `突然跑起來，從${jump > 0 ? '高' : '低'}處接過來` };
 };
 
 const climb: Grower = (g) => {
@@ -234,20 +295,22 @@ const climb: Grower = (g) => {
   if (!rh.length) return { fail: '原句沒有音' };
   const extra: typeof rh = [];
   for (const r of rh) if (r.d >= 480 && g.rng.next() < 0.6) { extra.push({ t: r.t + Math.round(r.d / 2 / 120) * 120, d: Math.round(r.d / 2) - 20, v: r.v }); r.d = Math.round(r.d / 2) - 20; }
-  const all = [...rh, ...extra].sort((a, b) => a.t - b.t);
-  const steps = contourSteps(g.src);
-  let p = g.src[0].pitch;
-  const ps = all.map((r, i) => { const lift = Math.floor((i / all.length) * 4); if (i) p = g.space.step(p, (steps[(i - 1) % Math.max(1, steps.length)] ?? 1), r.t); return g.space.step(p, lift, r.t); });
-  return { notes: place(all.map((r, i) => ({ ...r, v: Math.min(1, r.v + 0.05 + i * 0.01) })), ps, g), tactic: '更密、越來越高、越來越用力' };
+  const all = [...rh, ...extra].sort((a, b) => a.t - b.t).map((r, i, arr) => ({ ...r, v: Math.min(1, r.v + 0.05 + (i / arr.length) * 0.2) }));
+  const top = Math.max(...g.src.map((n) => n.pitch));
+  const from = g.space.fit(g.src[0].pitch, all[0].t, true);
+  const to = cadencePitch('open', top + 4, g.space, all[all.length - 1].t);
+  const ps = contourLine(all, from, to, 2, g.space, 45, Math.min(96, top + 9));
+  return { notes: toNotes(all, ps), tactic: '更密、越來越高、越來越用力，停在最高的地方' };
 };
 
 const calm: Grower = (g) => {
   const rh = tileRhythm(g.src, g.L, g.at, g.len).filter((_r, i) => i % 2 === 0);
   if (!rh.length) return { fail: '原句沒有音' };
-  let p = g.src[g.src.length - 1].pitch;
-  const ps = rh.map((r) => { p = g.space.step(p, -1, r.t); return p; });
   const out = rh.map((r, i) => ({ ...r, d: Math.min((rh[i + 1]?.t ?? g.at + g.len) - r.t - 40, r.d * 2), v: Math.max(0.2, r.v * (0.85 - i * 0.04)) }));
-  return { notes: place(out, ps, g), tactic: '音變少、變長、往下、變輕' };
+  const last = g.src[g.src.length - 1].pitch;
+  const to = cadencePitch(g.rng.next() < 0.6 ? 'full' : 'open', last - 5, g.space, out[out.length - 1].t);
+  const ps = contourLine(out, g.space.fit(last, out[0].t, true), to, 0, g.space, 40, last + 2);
+  return { notes: toNotes(out, ps), tactic: '音變少、變長、往下、變輕' };
 };
 
 /**

@@ -76,7 +76,13 @@ export function Pad(p: PadProps) {
         <PlayBtn target={{ kind: 'mel', key: p.playKey, mel: p.mel, label: p.label }} label={p.label} text="聽" sm />
         <span class="muted">{p.hint ?? (cur ? pname(cur.pitch) : '')}</span>
       </div>
-      <NoteView mel={p.mel} editable sel={sel} onSelect={setSel} onAdd={add} ghost={p.ghost} height={p.height ?? 150} target={{ kind: 'mel', key: p.playKey, mel: p.mel, label: p.label }}
+      <NoteView mel={p.mel} editable sel={sel} onSelect={setSel} onAdd={add}
+        canDrag={editable} snapPitch={(q, t) => (p.pitches?.length ? ladder(q, 0, t) : r4(sp().snap(q, t)))}
+        onMove={(id, m) => {
+          if (m.startTick < from || m.startTick >= to || m.startTick + m.durationTicks > Math.min(to, p.mel.lengthTicks)) { s.say('只能在亮起來的地方改', 'warn'); return; }
+          p.onChange({ ...p.mel, notes: p.mel.notes.map((y) => (y.id === id ? (() => { const x = { ...y, ...m }; if (x.pitchCurve) { x.pitchCurve = x.pitchCurve.filter((c) => c.tickOffset <= x.durationTicks); if (!x.pitchCurve.length) delete x.pitchCurve; } return x; })() : y)) });
+          setSel(id);
+        }} ghost={p.ghost} height={p.height ?? 150} target={{ kind: 'mel', key: p.playKey, mel: p.mel, label: p.label }}
         shade={p.shade ?? (from > 0 || to < p.mel.lengthTicks ? [{ a: from, b: to, kind: 'new' }] : [])} label={p.label} />
       <div class="hand-btns">
         <Btn sm icon="up" disabled={!has} onClick={() => op((n) => ({ ...n, pitch: ladder(n.pitch, 1, n.startTick), pitchCurve: undefined }))}>高一點</Btn>

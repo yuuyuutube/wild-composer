@@ -553,8 +553,20 @@ export class GardenStore {
       id = n.id;
       return { ...m, notes: [...m.notes, n] };
     }, '加一個音');
-    if (ok) this.noteSel = id;
+    if (ok) { this.noteSel = id; const n = this.current?.mel.notes.find((x) => x.id === id); if (n) void this.tapNote(n); }
     return ok;
+  }
+  /** A finished drag in the note view: move / stretch one note (one undo step). */
+  moveNote(id: string, patch: { startTick: number; pitch: number; durationTicks: number }) {
+    const was = this.current?.mel.notes.find((n) => n.id === id);
+    const label = was && was.durationTicks !== patch.durationTicks ? '拉長／縮短' : '移動';
+    return this.noteOp(id, (n, m) => {
+      if (patch.startTick < 0 || patch.startTick + patch.durationTicks > m.lengthTicks) return '超出片段';
+      if (patch.pitch < 0 || patch.pitch > 127) return '超出音域';
+      const x: Note = { ...n, startTick: patch.startTick, pitch: r4(patch.pitch), durationTicks: patch.durationTicks };
+      if (x.pitchCurve) { x.pitchCurve = x.pitchCurve.filter((c) => c.tickOffset <= x.durationTicks); if (!x.pitchCurve.length) delete x.pitchCurve; }
+      return x;
+    }, label);
   }
   /** Change the clip length (add or remove bars at the end; notes past the end are not deleted silently). */
   setLength(bars: number) {

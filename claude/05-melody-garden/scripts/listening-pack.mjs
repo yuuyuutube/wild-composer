@@ -89,11 +89,16 @@ const result = await p.evaluate(async ({ refText, wrfText }) => {
   await both('03-growth', '01-4bars-answer', g4, false);
   await both('03-growth', '02-6bars-restate', g6, false);
   await both('03-growth', '03-8bars-conclude', g8, false);
+  // 8 → 16: a contrasting B (突然轉折, 4 bars), the opening motif comes back (回到從前, 2 bars), and it ends (說完了, 2 bars)
   s.select(g8.id);
-  const calm = keepFirst(s.grow('calm', 7680, { seed: 24 }), '生長-平靜');
-  s.draft(16, { statement: g8.id, answer: calm?.id ?? null, contrast: null, close: g4.id });
+  const g12 = keepFirst(s.grow('turn', 15360, { seed: 24 }), '生長-轉折');
+  s.select(g12.id);
+  const g14 = keepFirst(s.grow('recall', 7680, { seed: 25 }), '生長-回到從前');
+  s.select(g14.id);
+  const g16 = keepFirst(s.grow('conclude', 7680, { seed: 26 }), '生長-16 小節');
+  s.draft(16, { statement: g16.id, answer: null, contrast: null, close: null });
   const j16 = s.journeyToRevision();
-  if (j16) await both('03-growth', '04-16bars-journey', j16, false, { note: '樂句旅程 16 小節草稿：8 小節生長 + 平靜 + 回到回答句' });
+  if (j16) await both('03-growth', '04-16bars-journey', j16, false, { note: '16 小節：8 小節（問、答、換句話說、說完了）+ 突然轉折 4 小節 + 回到開頭的動機 2 小節 + 說完了 2 小節（A A′ B A″）' });
 
   // 04 crossbreed
   const A = s.plantSeed(T.SEEDS.find((x) => x.id === 's-lantern-walk'));
