@@ -134,7 +134,7 @@ function harmonyData(spec: ProjectSpec, notes: Note[]): HarmonyData {
       const first = comp.length ? comp.filter((n) => n.startTick === comp[0].startTick).map((n) => n.pitch) : [];
       regions.push({
         id: `r${regions.length + 1}`, start, dur,
-        swatch: { id: `lite-${c.q}`, name: chordSymbol(c, spec.key), color: '#4b9790', intervals: [...QUALITIES[c.q].tones, ...QUALITIES[c.q].tensions] },
+        swatch: { id: `lite-${c.q}`, name: chordSymbol(c, spec.key), color: '#6a52c8', intervals: [...QUALITIES[c.q].tones, ...QUALITIES[c.q].tensions] },
         root: 48 + rootPc,
         voicing: { spread: 'close', thickness: 0, bass: c.bassDeg !== undefined ? 'third' : 'root', center: 62 },
         upper: first, bass: bass[0]?.pitch ?? null,

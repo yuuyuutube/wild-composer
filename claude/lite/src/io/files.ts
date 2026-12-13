@@ -57,14 +57,14 @@ export async function coverPng(w: Work, size = 1200): Promise<Blob> {
   g.beginPath(); g.rect(0, 0, size, artH); g.clip();
   drawScene(g, w.genre, size, artH, 6.5, { energy: 1 });
   g.restore();
-  g.fillStyle = '#f1e6d2'; g.fillRect(0, artH, size, size - artH);
-  g.fillStyle = '#232b3a';
+  g.fillStyle = '#f6f3ee'; g.fillRect(0, artH, size, size - artH);
+  g.fillStyle = '#1f1b2e';
   g.font = `700 ${Math.round(size * 0.06)}px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif`;
   g.textBaseline = 'middle';
   const title = baseName(w);
   g.fillText(title, size * 0.06, artH + (size - artH) * 0.42, size * 0.88);
   g.font = `400 ${Math.round(size * 0.028)}px "Noto Sans TC", "PingFang TC", sans-serif`;
-  g.fillStyle = '#4b5563';
+  g.fillStyle = '#5b5568';
   g.fillText(`${genre(w.genre).scene}・CLAUDE LITE`, size * 0.06, artH + (size - artH) * 0.75);
   return new Promise((res, rej) => cv.toBlob((b) => (b ? res(b) : rej(new Error('cover'))), 'image/png'));
 }
@@ -82,10 +82,10 @@ export async function coverSvg(w: Work, size = 1200): Promise<Blob> {
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
   <title>${esc(baseName(w))}</title>
-  <rect width="${size}" height="${size}" fill="#f1e6d2"/>
+  <rect width="${size}" height="${size}" fill="#f6f3ee"/>
   <image x="0" y="0" width="${size}" height="${artH}" href="${png}" xlink:href="${png}"/>
-  <text x="${size * 0.06}" y="${artH + (size - artH) * 0.47}" font-family="${font}" font-weight="700" font-size="${Math.round(size * 0.06)}" fill="#232b3a">${esc(baseName(w))}</text>
-  <text x="${size * 0.06}" y="${artH + (size - artH) * 0.8}" font-family="${font}" font-size="${Math.round(size * 0.028)}" fill="#4b5563">${esc(genre(w.genre).scene)}・CLAUDE LITE</text>
+  <text x="${size * 0.06}" y="${artH + (size - artH) * 0.47}" font-family="${font}" font-weight="700" font-size="${Math.round(size * 0.06)}" fill="#1f1b2e">${esc(baseName(w))}</text>
+  <text x="${size * 0.06}" y="${artH + (size - artH) * 0.8}" font-family="${font}" font-size="${Math.round(size * 0.028)}" fill="#5b5568">${esc(genre(w.genre).scene)}・CLAUDE LITE</text>
 </svg>
 `;
   return new Blob([svg], { type: 'image/svg+xml' });

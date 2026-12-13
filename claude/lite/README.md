@@ -36,6 +36,10 @@ node scripts/share-assets.mjs http://localhost:5230/   # og.png、apple-touch-ic
 - `src/art/scenes.ts`：場景插畫（Canvas），動作跟著音訊時間走；`prefers-reduced-motion` 時是靜止畫面。
 - `src/ui/`：Preact 介面，hash 路由（GitHub Pages 子目錄、重新整理都能用）。
 
+### 視覺語言「五線譜絲帶」
+
+CLAUDE LITE 自己的設計：五條平行曲線組成的絲帶（在餐酒館是流動的紅酒、在音樂祭是海浪、在異世界繞成魔法陣）、每拍向外打開的聲音圓環、騎在絲帶上的音符、細線條加半透明色塊、網點質感。介面是紙白底、深墨色文字與主要按鈕、紫色代表「可以按、已選擇、正在播」。
+
 ### 共用的程式
 
 - `@core` → `../01-melody-paint/src`（音色、鼓組、WMF/WRF、WAV 編碼）；`@collage` → `../04-music-collage/src`（04 的歌曲模型與備份格式）。只讀取，不修改。
