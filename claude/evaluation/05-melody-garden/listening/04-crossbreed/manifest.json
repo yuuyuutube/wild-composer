@@ -1,0 +1,125 @@
+[
+  {
+    "file": "A-lantern-walk.wav",
+    "notes": 9,
+    "bars": 2,
+    "op": "種下",
+    "origin": "seed",
+    "changed": [],
+    "world": null,
+    "seconds": 4.85,
+    "peakDb": -10.39,
+    "rmsDb": -21.64
+  },
+  {
+    "file": "A-lantern-walk.wild.json",
+    "notes": 9,
+    "bars": 2,
+    "op": "種下",
+    "origin": "seed",
+    "changed": [],
+    "world": null
+  },
+  {
+    "file": "B-doorway.wav",
+    "notes": 8,
+    "bars": 2,
+    "op": "種下",
+    "origin": "seed",
+    "changed": [],
+    "world": null,
+    "seconds": 4.95,
+    "peakDb": -10.32,
+    "rmsDb": -21.46
+  },
+  {
+    "file": "B-doorway.wild.json",
+    "notes": 8,
+    "bars": 2,
+    "op": "種下",
+    "origin": "seed",
+    "changed": [],
+    "world": null
+  },
+  {
+    "file": "1-rhythm.wav",
+    "notes": 9,
+    "bars": 2,
+    "op": "借來的節奏",
+    "origin": "cross",
+    "changed": [
+      "A 的 9 個起音與長度；B 的 8 個音高（B 的音不夠時從頭再用）；B 的音重複使用了 1 次"
+    ],
+    "world": null,
+    "method": "rhythm",
+    "keepsRhythmOf": "A",
+    "seconds": 4.85,
+    "peakDb": -9.16,
+    "rmsDb": -21.71
+  },
+  {
+    "file": "1-rhythm.wild.json",
+    "notes": 9,
+    "bars": 2,
+    "op": "借來的節奏",
+    "origin": "cross",
+    "changed": [
+      "A 的 9 個起音與長度；B 的 8 個音高（B 的音不夠時從頭再用）；B 的音重複使用了 1 次"
+    ],
+    "world": null
+  },
+  {
+    "file": "2-headtail.wav",
+    "notes": 9,
+    "bars": 2,
+    "op": "頭尾交換",
+    "origin": "cross",
+    "changed": [
+      "A 的第 0–1 小節，接 B 從第 1 小節開始的部分（接點在 1 小節）"
+    ],
+    "world": null,
+    "method": "headtail",
+    "keepsRhythmOf": null,
+    "seconds": 4.95,
+    "peakDb": -10.7,
+    "rmsDb": -21.19
+  },
+  {
+    "file": "2-headtail.wild.json",
+    "notes": 9,
+    "bars": 2,
+    "op": "頭尾交換",
+    "origin": "cross",
+    "changed": [
+      "A 的第 0–1 小節，接 B 從第 1 小節開始的部分（接點在 1 小節）"
+    ],
+    "world": null
+  },
+  {
+    "file": "3-qa.wav",
+    "notes": 17,
+    "bars": 4,
+    "op": "一問一答",
+    "origin": "cross",
+    "changed": [
+      "A 完整當前句，B 完整當後句"
+    ],
+    "world": null,
+    "method": "qa",
+    "keepsRhythmOf": null,
+    "seconds": 9.75,
+    "peakDb": -10.32,
+    "rmsDb": -21.48
+  },
+  {
+    "file": "3-qa.wild.json",
+    "notes": 17,
+    "bars": 4,
+    "op": "一問一答",
+    "origin": "cross",
+    "changed": [
+      "A 完整當前句，B 完整當後句"
+    ],
+    "world": null
+  }
+]
