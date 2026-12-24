@@ -1,0 +1,593 @@
+{
+ "at": "2026-12-24T17:40:11.273Z",
+ "rows": [
+  {
+   "id": "CON",
+   "what": "no console errors",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-01",
+   "what": "pressing a seed plays it; nothing is planted yet",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-01",
+   "what": "planted: an editable melody on the stage",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-02",
+   "what": "a stamp becomes a plant",
+   "result": "PASS",
+   "info": "119"
+  },
+  {
+   "id": "G05-02",
+   "what": "the dice offers several; you choose one",
+   "result": "PASS",
+   "info": "6"
+  },
+  {
+   "id": "G05-02",
+   "what": "your own line, from an empty bed",
+   "result": "PASS",
+   "info": "4 notes"
+  },
+  {
+   "id": "G05-03",
+   "what": "32 seeds on the shelf",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-04",
+   "what": "one press grows 4–8 shoots, all different",
+   "result": "PASS",
+   "info": "6"
+  },
+  {
+   "id": "G05-06",
+   "what": "switching shoots keeps the beat; only the chosen melody sounds",
+   "result": "PASS",
+   "info": "{\"on\":true,\"t\":558.3786666666666,\"n\":7,\"m\":7}"
+  },
+  {
+   "id": "G05-06",
+   "what": "solo / backing only / together",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-07",
+   "what": "shoots not planted leave the garden untouched",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-07",
+   "what": "leaving the batch: still untouched",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-08",
+   "what": "two children of one parent; parents valid and earlier",
+   "result": "PASS",
+   "info": "{\"kids\":2,\"sel\":true,\"ok\":true}"
+  },
+  {
+   "id": "G05-08",
+   "what": "back to the ancestor, a third branch",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-09",
+   "what": "rhythm locked: onsets, lengths, rests, count identical in every shoot",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-10",
+   "what": "pitch locked: pitches and slides identical, rhythm moves",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-11",
+   "what": "everything locked: says why, grows nothing, locks stay on",
+   "result": "PASS",
+   "info": "「音高、起音、長短與留白、力度」都鎖住了，這個方向沒有可以動的地方。放開其中一個再試。"
+  },
+  {
+   "id": "G05-12",
+   "what": "drag a leaf up: one pitch changes, the rest stay",
+   "result": "PASS",
+   "info": "72→74"
+  },
+  {
+   "id": "G05-12",
+   "what": "the parent is unchanged; the edit is its own branch",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-12",
+   "what": "drag the tip: length",
+   "result": "PASS",
+   "info": "1380→936"
+  },
+  {
+   "id": "G05-12",
+   "what": "buttons: higher, louder, remove",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-12",
+   "what": "draw on the empty part adds notes",
+   "result": "PASS",
+   "info": "6→9"
+  },
+  {
+   "id": "G05-12",
+   "what": "undo step by step returns to the exact notes",
+   "result": "PASS",
+   "info": "6 steps"
+  },
+  {
+   "id": "G05-12",
+   "what": "redo returns to the last edit",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-13",
+   "what": "all exact tools give drafts to hear first",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-15",
+   "what": "an empty bed is a valid plant",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-16",
+   "what": "cross: 借來的節奏",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-16",
+   "what": "cross: 頭尾交換",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-16",
+   "what": "cross: 一問一答",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-16",
+   "what": "both parents unchanged",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-16",
+   "what": "the child has two parents",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-18",
+   "what": "grow: phrase + next line, the phrase untouched",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-18",
+   "what": "10 directions on offer",
+   "result": "PASS",
+   "info": "10"
+  },
+  {
+   "id": "G05-19",
+   "what": "2 bars → 8 bars, part A is the phrase itself",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-20",
+   "what": "reorder, copy, silence, trim",
+   "result": "PASS",
+   "info": "[[\"A\",8],[\"B\",8],[\"A′\",7],[\"A′\",8],[\"A″\",8],[\"留白\",4]]"
+  },
+  {
+   "id": "G05-20",
+   "what": "the band becomes one plant",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-21",
+   "what": "我自己接: draw in the new bars; the old bars are locked",
+   "result": "PASS",
+   "info": "9→12"
+  },
+  {
+   "id": "G05-22",
+   "what": "9 worlds; changing them changes neither melody nor tempo",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-23",
+   "what": "02 harmony comes in as known chords",
+   "result": "PASS",
+   "info": "known,known,known,known"
+  },
+  {
+   "id": "G05-24",
+   "what": "melody, chords and drums share one clock and one tempo",
+   "result": "PASS",
+   "info": "{\"bpm\":true,\"both\":true,\"play\":true,\"own\":96}"
+  },
+  {
+   "id": "G05-25",
+   "what": "WRF → a melody: every onset kept, force kept",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-26",
+   "what": "禁止下一個音: the rest is hidden, A/B with the original",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-26",
+   "what": "禁止下一個音: ends as an editable plant",
+   "result": "PASS",
+   "info": "{\"k\":\"gym\",\"m\":\"garden\",\"n\":7}"
+  },
+  {
+   "id": "G05-26",
+   "what": "三個音的宇宙: pads, only those pitches; same pitches / same rhythm toys",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-26",
+   "what": "三個音的宇宙: ends as an editable plant",
+   "result": "PASS",
+   "info": "{\"k\":\"gym\",\"m\":\"garden\",\"n\":4}"
+  },
+  {
+   "id": "G05-26",
+   "what": "半成品花園: a hole, 2–4 proposals, one accepted",
+   "result": "PASS",
+   "info": "4"
+  },
+  {
+   "id": "G05-26",
+   "what": "半成品花園: ends as an editable plant",
+   "result": "PASS",
+   "info": "{\"k\":\"gym\",\"m\":\"garden\",\"n\":3}"
+  },
+  {
+   "id": "G05-26",
+   "what": "旋律接龍: you, it, back one round",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-26",
+   "what": "旋律接龍: ends as an editable plant",
+   "result": "PASS",
+   "info": "{\"k\":\"gym\",\"m\":\"garden\",\"n\":9}"
+  },
+  {
+   "id": "G05-26",
+   "what": "手工突變: one note per round; a bigger change is refused and explained",
+   "result": "PASS",
+   "info": "這裡一次只改一個音。想一起改，按「不限一個」。"
+  },
+  {
+   "id": "G05-26",
+   "what": "手工突變: ends as an editable plant",
+   "result": "PASS",
+   "info": "{\"k\":\"gym\",\"m\":\"garden\",\"n\":9}"
+  },
+  {
+   "id": "G05-27",
+   "what": "back twice and forward again: the same choice, nothing regrown",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-27",
+   "what": "path 1 (沒有靈感) reaches the end with a whole phrase",
+   "result": "PASS",
+   "info": "16"
+  },
+  {
+   "id": "G05-27",
+   "what": "path 2 (有一小段) import → next line → whole → send",
+   "result": "PASS",
+   "info": "3"
+  },
+  {
+   "id": "G05-27",
+   "what": "path 3 (有伴奏) to the end, the world is still yours",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-27",
+   "what": "path 4 (熟悉的歌) game → hand → growth → end",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-27",
+   "what": "leaving keeps everything",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-28",
+   "what": "reload in the middle: same step, same melody",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-28",
+   "what": "guide → garden: the same melody",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-29",
+   "what": "favourite, tag, note, search",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-29",
+   "what": "grow again from a specimen",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-30",
+   "what": "hide the plant and listen; see the real notes",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-30",
+   "what": "the same melody grows the same plant after a reload",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-31",
+   "what": "melody-reference: import, play, export untouched = same file",
+   "result": "PASS",
+   "info": "true,true"
+  },
+  {
+   "id": "G05-31",
+   "what": "free-pitch: import, play, export untouched = same file",
+   "result": "PASS",
+   "info": "true,true"
+  },
+  {
+   "id": "G05-31",
+   "what": "garden-seed: import, play, export untouched = same file",
+   "result": "PASS",
+   "info": "true,true"
+  },
+  {
+   "id": "G05-32",
+   "what": "WRF as drums: saved again it is the same rhythm, unknown extensions kept",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-33",
+   "what": "01 → 05: every note arrives, asks which voice is the melody",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-33",
+   "what": "05 → 01: a new work with the edited line, the other voice untouched",
+   "result": "PASS",
+   "info": "{\"line\":true,\"reply\":true,\"n\":9,\"key\":\"local-k8vruk4413\"}"
+  },
+  {
+   "id": "G05-34",
+   "what": "02 → 05: the chords are the world, the seed did not replace them",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-34",
+   "what": "05 → 02: melody exact, chords there once and still editable",
+   "result": "PASS",
+   "info": "{\"line\":true,\"once\":true,\"count\":22,\"want\":22,\"harmony\":true}"
+  },
+  {
+   "id": "G05-35",
+   "what": "a rhythm exported from 03 grows into a melody in 05",
+   "result": "PASS",
+   "info": "13 hits → 14 notes"
+  },
+  {
+   "id": "G05-35",
+   "what": "05 → 04: arrives as a block, nothing placed by itself",
+   "result": "PASS",
+   "info": "{\"lib\":[\"原版的旋律・再說一次\"],\"clips\":0}"
+  },
+  {
+   "id": "G05-36",
+   "what": "04 → 05 → 04: comes back as a choice, the song is untouched (1 section)",
+   "result": "PASS",
+   "info": "{\"cand\":\"return\",\"opts\":[\"newlane\",\"replace\",\"layer\"],\"same\":true}"
+  },
+  {
+   "id": "G05-37",
+   "what": "reload: the same garden, exactly",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-37",
+   "what": "backup restores as another garden with family, worlds, band",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-37",
+   "what": "storage full: says so, the work stays, backup still works",
+   "result": "PASS",
+   "info": "沒有存成功"
+  },
+  {
+   "id": "G05-37",
+   "what": "when storage works again it saves by itself",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-38",
+   "what": "WAV = length + tail, no clipping; MIDI, WMF, WRF read back",
+   "result": "PASS",
+   "info": "{\"sec\":30.35707482993197,\"len\":28.043478260869566,\"peak\":0.859130859375,\"notes\":189,\"ok\":true,\"own\":189,\"all\":4,\"wrf\":true,\"err\":[]}"
+  },
+  {
+   "id": "G05-39",
+   "what": "stop / play / pause hammered: silent and stopped at the end",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-39",
+   "what": "seek on the ruler while playing",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-39",
+   "what": "tour: seven stops, closes, garden unchanged",
+   "result": "PASS",
+   "info": "7"
+  },
+  {
+   "id": "G05-40",
+   "what": "tablet 820px: no sideways overflow on 11 screens",
+   "result": "PASS",
+   "info": "0,0,0,0,0,0,0,0,0,0,0"
+  },
+  {
+   "id": "G05-40",
+   "what": "tablet: no tiny buttons",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-40",
+   "what": "phone 390px: no sideways overflow on 11 screens",
+   "result": "PASS",
+   "info": "0,0,0,0,0,0,0,0,0,0,0"
+  },
+  {
+   "id": "G05-40",
+   "what": "phone: no tiny buttons",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-40",
+   "what": "small 360px: no sideways overflow on 11 screens",
+   "result": "PASS",
+   "info": "0,0,0,0,0,0,0,0,0,0,0"
+  },
+  {
+   "id": "G05-40",
+   "what": "small: no tiny buttons",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-40",
+   "what": "finger drags a leaf (real touch events)",
+   "result": "PASS",
+   "info": "67→71"
+  },
+  {
+   "id": "G05-40",
+   "what": "keyboard edits a note; reduced motion",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "G05-40",
+   "what": "600 branches: only rows in sight are drawn, choosing stays quick",
+   "result": "PASS",
+   "info": "17 rows, 22 ms, build 13 ms"
+  },
+  {
+   "id": "G05-41",
+   "what": "refused: x.json",
+   "result": "PASS",
+   "info": "「x.json」讀不出來，可能已經損毀。花園沒有改變"
+  },
+  {
+   "id": "G05-41",
+   "what": "refused: y.wild.json",
+   "result": "PASS",
+   "info": "不能匯入：不支援的版本「9.9.9」。目前只能開啟 0.1.0；原檔不會被修改，請保留備份。。花園沒有改變"
+  },
+  {
+   "id": "G05-41",
+   "what": "refused: z.wild.json",
+   "result": "PASS",
+   "info": "不能匯入：檔案格式不符合 WMF v0.1：。花園沒有改變"
+  },
+  {
+   "id": "G05-41",
+   "what": "refused: r.json",
+   "result": "PASS",
+   "info": "節奏檔不能匯入：不支援的 WRF 版本：7（這裡只讀 0.1.0）。。花園沒有改變"
+  },
+  {
+   "id": "G05-41",
+   "what": "refused: big.json",
+   "result": "PASS",
+   "info": "檔案超過 10 MB，沒有匯入"
+  },
+  {
+   "id": "G05-41",
+   "what": "refused: g.json",
+   "result": "PASS",
+   "info": "不支援的備份版本「99」。檔案沒有被修改。目前的花園沒有改變"
+  },
+  {
+   "id": "G05-41",
+   "what": "refused: loop.json",
+   "result": "PASS",
+   "info": "家族關係有循環或找不到親代。目前的花園沒有改變"
+  }
+ ]
+}

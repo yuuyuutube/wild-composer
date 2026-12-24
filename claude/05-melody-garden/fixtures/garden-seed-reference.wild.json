@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "kind": "melody",
   "id": "garden-seed-reference",
-  "title": "共同種子：花園參考",
+  "title": "Garden seed reference",
   "ppq": 960,
   "tempoBpm": 100,
   "meter": [
@@ -13,16 +13,16 @@
   "lengthTicks": 7680,
   "tracks": [
     {
-      "id": "lead",
-      "name": "Lead",
-      "patchId": "garden-ref",
+      "id": "garden-lead",
+      "name": "Garden lead",
+      "patchId": "garden-reference-patch",
       "gain": 0.8
     }
   ],
   "patches": [
     {
-      "id": "garden-ref",
-      "name": "Garden Reference",
+      "id": "garden-reference-patch",
+      "name": "Garden reference",
       "portable": {
         "partials": [
           {
@@ -45,7 +45,7 @@
   "notes": [
     {
       "id": "g1",
-      "trackId": "lead",
+      "trackId": "garden-lead",
       "startTick": 240,
       "durationTicks": 480,
       "pitch": 60,
@@ -53,7 +53,7 @@
     },
     {
       "id": "g2",
-      "trackId": "lead",
+      "trackId": "garden-lead",
       "startTick": 960,
       "durationTicks": 720,
       "pitch": 64,
@@ -61,7 +61,7 @@
     },
     {
       "id": "g3",
-      "trackId": "lead",
+      "trackId": "garden-lead",
       "startTick": 1980,
       "durationTicks": 360,
       "pitch": 67,
@@ -69,7 +69,7 @@
     },
     {
       "id": "g4",
-      "trackId": "lead",
+      "trackId": "garden-lead",
       "startTick": 2460,
       "durationTicks": 600,
       "pitch": 65,
@@ -77,7 +77,7 @@
     },
     {
       "id": "g5",
-      "trackId": "lead",
+      "trackId": "garden-lead",
       "startTick": 3840,
       "durationTicks": 720,
       "pitch": 64,
@@ -85,7 +85,7 @@
     },
     {
       "id": "g6",
-      "trackId": "lead",
+      "trackId": "garden-lead",
       "startTick": 4800,
       "durationTicks": 480,
       "pitch": 62,
@@ -93,7 +93,7 @@
     },
     {
       "id": "g7",
-      "trackId": "lead",
+      "trackId": "garden-lead",
       "startTick": 5520,
       "durationTicks": 960,
       "pitch": 60,
@@ -103,8 +103,8 @@
   "strokes": [],
   "assistance": {
     "mode": "greenhouse",
-    "pitchSnap": "scale",
-    "timeSnapTicks": 240,
+    "pitchSnap": "off",
+    "timeSnapTicks": 0,
     "rootPitchClass": 0,
     "scaleIntervals": [
       0,
@@ -117,16 +117,15 @@
     ]
   },
   "extensions": {
-    "example.fixture.roundtrip": {
-      "keep": true,
-      "note": "Unknown namespaced extension: must survive a no-edit round trip.",
-      "nested": {
-        "a": [
-          1,
-          2,
-          3
-        ]
-      }
+    "org.example.garden-fixture": {
+      "note": "unknown extension: keep verbatim",
+      "keep": [
+        1,
+        2,
+        {
+          "deep": true
+        }
+      ]
     }
   }
 }

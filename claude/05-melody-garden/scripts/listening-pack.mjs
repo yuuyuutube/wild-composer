@@ -1,193 +1,46 @@
-/**
- * §18.2 listening pack for 05 MELODY GARDEN (Claude track). Runs in a real browser against the app
- * (dev server on :5220, or GARDEN_URL) through the same store calls the UI uses, and writes
- * ../evaluation/05-melody-garden/listening/<set>/… with a manifest per set and an index.
- *
- *   npm run dev   (in another terminal)   then   node scripts/listening-pack.mjs
- *
- * Honest limits: nothing here was LISTENED to. Every number is an objective render / data check
- * (duration, peak, RMS, note counts). Files are not loudness-normalised; each WAV's RMS / peak is
- * recorded so a listener can compensate. Gym examples are programmatic demonstrations (seeded), not
- * anyone's own creative work.
- */
-import { mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
-import { join, resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+// Renders the listening pack (§18.2) in a real browser, reads every file back, writes manifest.json and index.html.
 import { chromium } from 'playwright';
-
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const out = resolve(root, '../evaluation/05-melody-garden/listening');
-const URL = process.env.GARDEN_URL ?? 'http://localhost:5220/';
-rmSync(out, { recursive: true, force: true });
-mkdirSync(out, { recursive: true });
-
-const wavStats = (buf) => {
-  const sr = buf.readUInt32LE(24); const data = buf.readUInt32LE(40); const n = data / 2;
-  let peak = 0; let sum = 0;
-  for (let i = 0; i < n; i++) { const v = Math.abs(buf.readInt16LE(44 + i * 2)) / 32768; if (v > peak) peak = v; sum += v * v; }
-  return { seconds: +(n / 2 / sr).toFixed(3), peakDb: +(20 * Math.log10(peak || 1e-9)).toFixed(2), rmsDb: +(20 * Math.log10(Math.sqrt(sum / n) || 1e-9)).toFixed(2) };
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { ROOT, site } from './site.mjs';
+const OUT = resolve(ROOT, '../evaluation/05-melody-garden/listening'); mkdirSync(OUT, { recursive: true });
+const read = (p) => readFileSync(p, 'utf8'), st = await site(), b = await chromium.launch({ channel: 'chrome' });
+const files = { ref: read(join(ROOT, 'fixtures/garden-seed-reference.wild.json')), harmony: read(resolve(ROOT, '../evaluation/02-chord-palette/01-reference-clear-harmony.wild.json')), wrf: read(resolve(ROOT, '../03-rhythm-stamp/fixtures/rhythm-reference.wild-rhythm.json')) };
+const run = async (set) => {
+  const c = await b.newContext(), p = await c.newPage(); p.on('pageerror', (e) => { console.error(set, e.message); process.exitCode = 1; });
+  await p.goto(st.u5); await p.waitForFunction(() => window.__garden);
+  const r = await p.evaluate(async ({ set, files }) => {
+    const X = __garden, S = X.store, out = [], b64 = (u) => { let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
+    const seedOf = (id) => X.SEEDS.find((s) => s.id === id), lean = () => X.worlds.leanOf(S.world), ground = () => X.worlds.groundOf(S.world);
+    const add = async (file, name, how, r, o = {}) => {
+      const x = await X.io.wavOf(X.io.wavProject(r, o.solo ? 'solo' : 'all'), o.solo ? 'solo' : 'all'), back = X.decodeWav(x.bytes), wmf = X.io.wmfText({ id: 'x', name, tags: [], note: '', fav: null, at: 0, parents: [], op: { kind: 'hand', name: '', engine: '' }, world: S.g.world, ...r }, !o.solo), chk = X.parseWild(wmf);
+      out.push({ file, name, how, bpm: r.bpm, bars: r.phrase.len / 3840, seconds: +back.seconds.toFixed(2), peak: +back.peak.toFixed(3), rms: +(x.stats.rms ?? 0).toFixed(4), notes: r.phrase.notes.length, melody: X.printed(r.phrase, ground()), wmfOk: chk.ok, wav: b64(x.bytes), wmf });
+    };
+    const reset = (world) => { S.fresh(); if (world) S.setWorld({ id: world, turn: 0 }); };
+    const planted = (id) => { S.plantSeed(seedOf(id)); return S.rev; };
+    const importRef = () => { reset('open'); const pr = X.parseWild(files.ref).project; X.io.takeIn(pr, pr.tracks[0].id, [], 'file', { a: 0, b: pr.lengthTicks }); return S.rev; };
+    const journey = (r, form, seed) => { const parts = X.journeyParts(r.phrase, ground(), lean(), form, seed), notes = []; let at = 0; for (const q of parts) { notes.push(...q.phrase.notes.map((n) => ({ ...n, id: `${n.id}-${at}`, s: n.s + at }))); at += q.phrase.len; } return { phrase: { len: at, notes }, bpm: r.bpm, lead: r.lead, plan: parts.map((q) => `${q.name}（${q.how}）`).join('、') }; };
+    if (set === '01') { const r = importRef(); await add('01-reference', '共同原種子', '規格 §18.1 的固定事件與音色，只有旋律', r, { solo: true }); out[0].wmf = X.io.wmfText(r, false); out[0].same = X.semanticEqual(JSON.parse(out[0].wmf), JSON.parse(files.ref)); }
+    if (set === '02') { const r = importRef(); S.setWorld({ id: 'greenhouse', turn: 0 }); await add('02-0-original', '原種', '同一個音色、同一段伴奏', r); let k = 1; for (const way of ['sing', 'dance', 'high', 'calm', 'hang', 'strong', 'reword', 'ending']) { const s = X.evolve(r.phrase, ground(), lean(), { way, size: 2, locks: {}, seed: 7, count: 4 }).shoots[0]; if (s) await add(`02-${k++}-${way}`, s.aim, s.said, { ...r, phrase: s.phrase }); } }
+    if (set === '03') { const r = importRef(); S.setWorld({ id: 'greenhouse', turn: 0 }); const j = journey(r, 'aaba', 5); await add('03-1-eight-bars', '兩小節長成 8 小節', j.plan, { ...r, ...j }); const s = X.grow(j.phrase, ground(), lean(), { dir: 'turn', bars: 4, seed: 3, count: 6 }).shoots[0], t = X.grow(s.phrase, ground(), lean(), { dir: 'done', bars: 4, seed: 4, count: 6, past: r.phrase }).shoots[0]; await add('03-2-sixteen-bars', '再長成 16 小節', `8 小節，${s.aim}，${t.aim}`, { ...r, phrase: t.phrase }); }
+    if (set === '04') { const A = (reset(), planted('vine-laundry')), B = (S.plantSeed(seedOf('vine-whereru')), S.rev); await add('04-0-parent-a', `親代 A：${A.name}`, '原創種子', A); await add('04-0-parent-b', `親代 B：${B.name}`, '原創種子', B); let k = 1; for (const mix of ['rhythm', 'splice', 'talk']) { const s = X.cross(A.phrase, B.phrase, mix, ground(), lean(), { seed: 7, bpmA: A.bpm, bpmB: B.bpm }).shoots[0]; const on = (q) => JSON.stringify(q.notes.map((n) => n.s)); await add(`04-${k++}-${mix}`, s.aim, `${s.said ?? ''}${on(s.phrase) === on(A.phrase) ? '（起音和 A 完全相同）' : ''}`, { ...A, phrase: s.phrase }); } }
+    if (set === '05') { reset(); const r = planted('vine-laundry'); for (const w of ['jazz', 'sea', 'desert']) { S.setWorld({ id: w, turn: 0 }); const nm = X.worlds.nameOfWorld(S.world); await add(`05-${w}-a-same-melody`, `${nm}：只換背景`, '旋律一個音都沒改，速度也沒改', r); const s = X.evolve(r.phrase, ground(), lean(), { way: null, size: 3, locks: {}, seed: 7, count: 6 }).shoots[0]; await add(`05-${w}-b-bred`, `${nm}：在這裡育種`, `${s.aim}；${s.said ?? ''}`, { ...r, phrase: s.phrase }); } }
+    if (set === '06') { reset(); const r = planted('vine-laundry'), Y = X.gym, base = { from: r.id, title: r.name, phrase: r.phrase, lead: r.lead, bpm: r.bpm };
+      const f = Y.start('forbid', base, 3), head = f.draft, g1 = X.grow({ len: 3840, notes: head.notes.filter((n) => n.s < 3840) }, ground(), lean(), { dir: 'turn', bars: 1, seed: 3, count: 6 }).shoots[0]; await add('06-1-forbid', '禁止下一個音', '藏起後半，改接一句轉折', { ...r, phrase: g1.phrase });
+      const mk = (s, d, p) => ({ id: `t${s}-${p}`, s, d, p, v: s % 3840 === 0 ? 0.84 : 0.7 }), three = { len: 7680, notes: [mk(0, 900, 64), mk(960, 440, 67), mk(1440, 900, 72), mk(2880, 440, 67), mk(3360, 440, 64), mk(3840, 1400, 67), mk(5760, 440, 72), mk(6240, 1300, 64)] }; await add('06-2-three', '三個音的宇宙', '只用 E、G、C', { ...r, phrase: three });
+      const o = Y.start('one', base, 3), n = o.draft.notes[2]; const one = Y.edited(o, { ...o.draft, notes: o.draft.notes.map((q) => (q.id === n.id ? { ...q, p: q.p + 4 } : q)) }, '高一點'); await add('06-3-one', '手工突變', '只把第三個音拉高大三度', { ...r, phrase: typeof one === 'string' ? o.draft : one.draft }); }
+    if (set === '07') { reset(); const h = X.parseWild(files.harmony).project; X.io.takeIn(h, null, h.tracks.map((t) => t.id), '02', { a: 0, b: h.lengthTicks }); X.io.takeRhythm(X.parseWrf(files.wrf).doc, 'drums', null); S.plantSeed(seedOf('vine-laundry')); const r = S.rev, fit = X.evolve(r.phrase, ground(), lean(), { way: 'sing', size: 2, locks: {}, seed: 7, count: 4 }).shoots[0]; S.child({ name: '合作的一句', parents: [r.id], op: { kind: 'evolve', name: '更像在唱歌', engine: 'x', said: fit.said }, phrase: fit.phrase }); const v = S.rev, j = journey(v, 'aaba', 5); S.child({ name: '05＋02＋03', parents: [v.id], op: { kind: 'grow', name: '排成曲', engine: 'x' }, phrase: j.phrase }); await add('07-integration', '05 旋律＋02 伴奏＋03 鼓', `02 的「${h.title}」、03 的節奏、05 長成 8 小節`, S.rev); out[0].wrf = X.serializeWrf(X.exchange.worldToWrf(S.world, S.rev.bpm)); out[0].backup = X.garden.writeBackup(S.g); }
+    if (set === '08') { let k = 1; for (const [id, form] of [['vine-if', 'story'], ['vine-window', 'aaba'], ['vine-coins', 'aaba']]) { reset(); const r = planted(id), j = journey(r, form, 5); await add(`08-${k++}-${id.slice(5)}`, r.name, `${X.worlds.nameOfWorld(S.world)}；${j.plan}`, { ...r, ...j }); } }
+    if (set === 'garden') { reset(); const a = planted('vine-laundry'); const put = (from, x, kind, name) => { S.choose(from); return S.child({ name, parents: Array.isArray(x.parents) ? x.parents : [from], op: { kind, name, engine: 'sample', said: x.said, aim: x.aim }, phrase: x.phrase }); }; const ev = (way, seed, r = S.rev) => X.evolve(r.phrase, ground(), lean(), { way, size: 2, locks: {}, seed, count: 4 }).shoots[0]; const s1 = put(a.id, ev('sing', 1, a), 'evolve', '晾衣繩・更像在唱歌'); put(a.id, ev('dance', 2, a), 'evolve', '晾衣繩・更有舞步'); const s3 = put(s1, ev('hang', 3, S.g.revs[s1]), 'evolve', '晾衣繩・更有懸念'); S.plantSeed(seedOf('vine-whereru')); const w = S.rev; const c = X.cross(a.phrase, w.phrase, 'rhythm', ground(), lean(), { seed: 7, bpmA: a.bpm, bpmB: w.bpm }).shoots[0]; put(a.id, { ...c, parents: [a.id, w.id] }, 'cross', '晾衣繩×你在哪裡'); S.choose(s3); S.layForm('aaba'); S.stripToRev(); return [{ garden: X.garden.writeBackup(S.g), revs: S.g.order.length }]; }
+    return out;
+  }, { set, files });
+  await c.close(); return r;
 };
-
-const b = await chromium.launch({ channel: 'chrome' });
-const p = await b.newPage();
-const errs = [];
-p.on('pageerror', (e) => errs.push(e.message));
-await p.goto(URL);
-await p.evaluate(() => new Promise((r) => { const q = indexedDB.deleteDatabase('wild-composer-claude-05'); q.onsuccess = q.onerror = q.onblocked = () => r(0); }));
-await p.reload();
-await p.waitForFunction(() => window.__gardenTest?.garden?.ready);
-const refText = readFileSync(join(root, 'fixtures/garden-seed-reference.wild.json'), 'utf8');
-const wrfText = readFileSync(join(root, 'fixtures/rhythm-reference.wild-rhythm.json'), 'utf8');
-
-const result = await p.evaluate(async ({ refText, wrfText }) => {
-  const T = window.__gardenTest;
-  const s = T.garden;
-  const files = [];
-  const sets = {};
-  const b64 = async (blob) => { const a = new Uint8Array(await blob.arrayBuffer()); let x = ''; for (let i = 0; i < a.length; i += 0x8000) x += String.fromCharCode(...a.subarray(i, i + 0x8000)); return btoa(x); };
-  const add = async (set, name, blob, info = {}) => { files.push({ path: `${set}/${name}`, data: await b64(blob) }); (sets[set] ??= []).push({ file: name, ...info }); };
-  const describe = (r) => ({ notes: r.mel.notes.length, bars: r.mel.lengthTicks / 3840, op: r.op.label, origin: r.origin, changed: r.summary?.changed ?? [] });
-  const both = async (set, base, rev, withWorld, info = {}) => {
-    const w = await s.exportWav({ kind: 'rev', id: rev.id }, withWorld);
-    const m = s.exportRevisionWmf(rev.id, withWorld);
-    if (w) await add(set, `${base}.wav`, w.blob, { ...describe(rev), world: withWorld ? s.env?.name ?? null : null, ...info });
-    if (m) await add(set, `${base}.wild.json`, m.blob, { ...describe(rev), world: withWorld ? s.env?.name ?? null : null });
-  };
-  s.setSetting({ portable: true, withWorld: true });
-  const keepFirst = (batch, name) => { const c = batch?.candidates?.[0]; return c ? s.keep(c.id, name) : null; };
-
-  // the fixture as the reference seed
-  const ref = T.parseWild(refText).project;
-  s.pendingImport = { project: ref, kind: 'wmf', fileName: 'garden-seed-reference.wild.json' };
-  s.confirmImport({ melodyTrack: ref.tracks[0].id, useWorld: false });
-  const seed = s.current;
-  s.setTempo(100);
-
-  // 01 reference
-  await both('01-reference', 'reference', seed, false, { note: '§18.1 garden-seed-reference, portable patch, 100 BPM' });
-
-  // 02 variants: six directions, same timbre, no backing
-  const DIRS = ['sing', 'dance', 'higher', 'suspense', 'retell', 'ending'];
-  await both('02-variants', '00-parent', seed, false);
-  let k = 1;
-  for (const d of DIRS) {
-    s.select(seed.id); s.dirs = [d]; s.amp = 'cousin';
-    const r = keepFirst(s.evolve(1000 + k), `變奏-${d}`);
-    if (r) await both('02-variants', `${String(k).padStart(2, '0')}-${d}`, r, false, { direction: d });
-    k++;
-  }
-  s.dirs = [];
-
-  // 03 growth: 2 → 4 → 6 → 8 bars (answer, restate, conclude), then a 16-bar journey draft
-  s.select(seed.id);
-  const g4 = keepFirst(s.grow('answer', 7680, { seed: 21 }), '生長-回答');
-  s.select(g4.id);
-  const g6 = keepFirst(s.grow('restate', 7680, { seed: 22 }), '生長-換句話說');
-  s.select(g6.id);
-  const g8 = keepFirst(s.grow('conclude', 7680, { seed: 23 }), '生長-說完了');
-  await both('03-growth', '00-seed-2bars', seed, false);
-  await both('03-growth', '01-4bars-answer', g4, false);
-  await both('03-growth', '02-6bars-restate', g6, false);
-  await both('03-growth', '03-8bars-conclude', g8, false);
-  // 8 → 16: a contrasting B (突然轉折, 4 bars), the opening motif comes back (回到從前, 2 bars), and it ends (說完了, 2 bars)
-  s.select(g8.id);
-  const g12 = keepFirst(s.grow('turn', 15360, { seed: 24 }), '生長-轉折');
-  s.select(g12.id);
-  const g14 = keepFirst(s.grow('recall', 7680, { seed: 25 }), '生長-回到從前');
-  s.select(g14.id);
-  const g16 = keepFirst(s.grow('conclude', 7680, { seed: 26 }), '生長-16 小節');
-  s.draft(16, { statement: g16.id, answer: null, contrast: null, close: null });
-  const j16 = s.journeyToRevision();
-  if (j16) await both('03-growth', '04-16bars-journey', j16, false, { note: '16 小節：8 小節（問、答、換句話說、說完了）+ 突然轉折 4 小節 + 回到開頭的動機 2 小節 + 說完了 2 小節（A A′ B A″）' });
-
-  // 04 crossbreed
-  const A = s.plantSeed(T.SEEDS.find((x) => x.id === 's-lantern-walk'));
-  const B = s.plantSeed(T.SEEDS.find((x) => x.id === 's-doorway'));
-  await both('04-crossbreed', 'A-lantern-walk', A, false);
-  await both('04-crossbreed', 'B-doorway', B, false);
-  for (const [i, m] of ['rhythm', 'headtail', 'qa'].entries()) {
-    s.select(A.id);
-    const r = keepFirst(s.cross(B.id, m), `雜交-${m}`);
-    if (r) await both('04-crossbreed', `${i + 1}-${m}`, r, false, { method: m, keepsRhythmOf: m === 'rhythm' ? 'A' : null });
-  }
-
-  // 05 environment: background only, then actual growth under each world
-  for (const env of ['bright', 'sea', 'city']) {
-    s.select(seed.id);
-    s.useWorld(env);
-    s.setTempo(100);
-    await both('05-environment', `${env}-background-only`, seed, true, { note: '同一顆種子，只換背景（音符不變）' });
-    const r = keepFirst(s.grow('answer', 7680, { seed: 31 }), `環境-${env}`);
-    if (r) await both('05-environment', `${env}-grown`, r, true, { note: '在這個世界裡實際生長的下一句' });
-  }
-  s.useWorld(null);
-
-  // 06 wild gym (programmatic demonstrations, seeded)
-  const sp = s.space(null);
-  const three = T.gym.threeNotes(sp, 7);
-  const rhythmSrc = T.seedMel(T.SEEDS.find((x) => x.id === 's-hopscotch'));
-  const threeMel = T.gym.rhythmKeepPitchesNew({ ...rhythmSrc, lengthTicks: 7680, notes: [...rhythmSrc.notes, ...rhythmSrc.notes.map((n) => ({ ...n, id: n.id + 'b', startTick: n.startTick + 3840 }))] }, three, 7);
-  const g1 = s.keepGameResult(threeMel, '三個音的宇宙（程式示範）', '三個音的宇宙');
-  if (g1) await both('06-wild-gym', '1-three-note-universe', g1, false, { source: 'programmatic', pitches: three });
-  const gap = T.gym.seedGap(T.SEEDS.find((x) => x.id === 's-letter'), 3);
-  const fill = { ...gap.given, notes: [...gap.given.notes, T.mel.mkNote(gap.a, Math.max(120, gap.b - gap.a), 69, 0.7)] };
-  const g2 = s.keepGameResult(fill, '半成品花園（程式示範：缺口放一個長音）', '半成品花園');
-  if (g2) await both('06-wild-gym', '2-unfinished-garden', g2, false, { source: 'programmatic', gap: [gap.a, gap.b] });
-  const chain = T.gym.chainAnswers(seed.mel, s.space(seed.mel, 11520), 5, { bars: 1 });
-  const g3 = chain[0] ? s.keepGameResult(chain[0], '旋律接龍（程式示範）', '旋律接龍', [seed.id]) : null;
-  if (g3) await both('06-wild-gym', '3-melody-chain', g3, false, { source: 'programmatic' });
-
-  // 07 integration: 05 melody + 02-style harmony world + 03 drums (shared WRF fixture)
-  s.select(g8.id);
-  s.useWorld('bright');
-  const wrf = T.parseWrf(wrfText);
-  if (wrf.ok) s.addWorldFromWrf(wrf.doc, 'rhythm-reference.wild-rhythm.json');
-  s.setTempo(100);
-  await both('07-integration', 'melody-harmony-drums', g8, true, { note: '05 的 8 小節旋律 + 明亮溫室（02 和聲卡）+ 03 共同節奏 fixture' });
-  const rf = s.exportRhythm(g8.id);
-  if (rf) await add('07-integration', 'melody-rhythm.wild-rhythm.json', rf.blob, { note: '旋律的起音給 03' });
-  const wf = s.exportWorldRhythm();
-  if (wf) await add('07-integration', 'world-drums.wild-rhythm.json', wf.blob, { note: '世界裡的鼓（原 WRF，原樣）' });
-
-  // 08 artistic: three developments with the rich timbres
-  s.setSetting({ portable: false });
-  const art = [['s-long-breath', 'sea', 'calm'], ['s-street-corner', 'forest', 'answer'], ['s-glide', 'zerog', 'continue']];
-  for (const [i, [id, env, dir]] of art.entries()) {
-    s.useWorld(env);
-    const r0 = s.plantSeed(T.SEEDS.find((x) => x.id === id));
-    s.select(r0.id);
-    s.dirs = ['sing']; s.amp = 'sister';
-    const v = keepFirst(s.evolve(400 + i), '藝術-變奏') ?? r0;
-    s.dirs = [];
-    s.select(v.id);
-    const gr = keepFirst(s.grow(dir, v.mel.lengthTicks, { seed: 500 + i }), '藝術-生長') ?? v;
-    s.select(gr.id);
-    const end = keepFirst(s.grow('conclude', 7680, { seed: 600 + i }), `藝術-${id}`) ?? gr;
-    await both('08-artistic', `${i + 1}-${id}-${env}`, end, true, { seed: id, world: env, path: `sing 變奏 → ${dir} → conclude` });
-  }
-  s.useWorld(null);
-
-  const bk = s.backup();
-  await add('07-integration', 'garden-backup.wild-garden.json', bk.blob, { note: '整座花園的備份（含全部 lineage 與世界）' });
-  return { files, sets };
-}, { refText, wrfText });
-
-const index = [];
-for (const f of result.files) {
-  const buf = Buffer.from(f.data, 'base64');
-  const pth = join(out, f.path);
-  mkdirSync(dirname(pth), { recursive: true });
-  writeFileSync(pth, buf);
-  if (f.path.endsWith('.wav')) {
-    const [set, name] = f.path.split('/');
-    const e = result.sets[set].find((x) => x.file === name);
-    Object.assign(e, wavStats(buf));
-  }
-}
-for (const [set, list] of Object.entries(result.sets)) {
-  writeFileSync(join(out, set, 'manifest.json'), JSON.stringify(list, null, 2));
-  index.push({ set, files: list.length, wav: list.filter((x) => x.file.endsWith('.wav')).length });
-}
-writeFileSync(join(out, 'index.json'), JSON.stringify({ made: new Date().toISOString(), track: 'claude', tool: '05 MELODY GARDEN', listened: false, note: '未經人耳聽測；數值為客觀渲染檢查。未做響度正規化，請參考各 manifest 的 rmsDb。06 為程式化示範。', sets: index, pageErrors: errs }, null, 2));
-console.log(JSON.stringify(index), errs.length ? `errors: ${errs.join(' | ')}` : 'no page errors');
-await b.close();
+const sets = [['01', '共同原種子'], ['02', '六種以上的子代'], ['03', '從兩小節長大'], ['04', '雜交'], ['05', '三個環境'], ['06', '遊樂場'], ['07', '05＋02＋03'], ['08', '代表作']], man = { made: new Date().toISOString().slice(0, 10), listened: false, note: '數字都是檔案檢查，沒有人或程式評過好不好聽。06 是照遊戲規則由程式操作的示範，不是使用者作品。', sets: [] };
+const queue = [...sets.map((s) => s[0]), 'garden'], got = {}; const work = async () => { for (let s; (s = queue.shift());) got[s] = await run(s); }; await Promise.all([work(), work(), work(), work()]);
+let bad = 0; for (const [id, title] of sets) { const items = got[id].map(({ wav, wmf, wrf, backup, ...x }) => { writeFileSync(join(OUT, `${x.file}.wav`), Buffer.from(wav, 'base64')); writeFileSync(join(OUT, `${x.file}.wild.json`), wmf); if (wrf) writeFileSync(join(OUT, `${x.file}.wild-rhythm.json`), wrf); if (backup) writeFileSync(join(OUT, `${x.file}.vine-garden.json`), backup); const want = x.bars * 4 * 60 / x.bpm, ok = x.wmfOk && x.peak > 0.05 && x.peak < 1 && x.seconds >= want - 0.01 && x.same !== false; if (!ok) { bad++; console.log('FAIL', x.file, JSON.stringify(x).slice(0, 300)); } return { ...x, ok, rhythm: !!wrf, backup: !!backup }; }); man.sets.push({ id, title, items }); }
+writeFileSync(join(OUT, 'sample-garden.vine-garden.json'), got.garden[0].garden); writeFileSync(join(OUT, 'manifest.json'), JSON.stringify(man, null, 1));
+const quiet = Math.min(...man.sets.flatMap((s) => s.items.map((i) => i.rms)));
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+writeFileSync(join(OUT, 'index.html'), `<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>05 聽測包</title><style>body{margin:0;background:#ece6dc;color:#1e1c1a;font:15px/1.6 Helvetica,"PingFang TC",sans-serif;letter-spacing:.02em}main{max-width:820px;margin:auto;padding:28px 16px 80px}h2{font-size:17px;margin:34px 0 6px}.i{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:12px 0;border-top:1px solid #d3cabb}button{width:48px;height:48px;border:0;border-radius:50%;background:#1e1c1a;cursor:pointer}button.on{background:#e5482f}svg{display:block;margin:auto;fill:#faf6ec}small{color:#6b645a;display:block}pre{white-space:pre-wrap;font-size:12px;margin:6px 0 0;color:#6b645a}a{color:inherit;margin-right:12px}summary{cursor:pointer;font-size:13px;color:#6b645a}</style><main><p>${esc(man.note)}這一頁播放時把音量拉近方便比較，下載的檔案是原始混音。</p>${man.sets.map((s) => `<h2>${s.id} ${esc(s.title)}</h2>${s.items.map((i) => `<div class="i"><button aria-label="播放 ${esc(i.name)}" data-f="${i.file}.wav" data-v="${Math.max(0.15, Math.min(1, (quiet * 1.6) / i.rms)).toFixed(2)}"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 2l11 7-11 7z"/></svg></button><div><b>${esc(i.name)}</b><small>${esc(i.how)}</small><small>${i.bpm} BPM，${i.bars} 小節，${i.seconds} 秒</small><a href="${i.file}.wav" download>WAV</a><a href="${i.file}.wild.json" download>WMF</a>${i.rhythm ? `<a href="${i.file}.wild-rhythm.json" download>WRF</a>` : ''}${i.backup ? `<a href="${i.file}.vine-garden.json" download>備份</a>` : ''}<details><summary>音名與和弦</summary><pre>${esc(i.melody)}</pre></details></div></div>`).join('')}`).join('')}<h2>範例花園</h2><p><a href="sample-garden.vine-garden.json" download>下載</a>在 05 按「匯入」打開。</p></main><script>const a=new Audio();let on;document.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(on===b&&!a.paused){a.pause();b.classList.remove('on');return}on?.classList.remove('on');on=b;b.classList.add('on');a.src=b.dataset.f;a.volume=+b.dataset.v;a.play()});a.onended=()=>on?.classList.remove('on')</script></html>`);
+console.log(`${man.sets.reduce((n, s) => n + s.items.length, 0)} files, ${bad} FAIL, garden ${got.garden[0].revs} plants`); await b.close(); st.close(); process.exit(bad ? 1 : 0);

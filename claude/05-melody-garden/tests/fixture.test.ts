@@ -1,179 +1,180 @@
-/** §18.1 — the shared fixed operations on garden-seed-reference (each from the original, independently). */
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { semanticEqual, exportWild, parseWild } from '@core/storage/wmf';
-import { append, invert, repeat, scaleTime, setEnding, transpose, melErrors, retrograde } from '../src/engine/mel';
-import { vary } from '../src/engine/evolve';
-import { NO_LOCKS, type LockSpec } from '../src/engine/types';
-import { validateConstraints } from '../src/engine/locks';
-import { importFromProject, revisionProject } from '../src/engine/io';
-import { addRevision, makeRevision, newGarden } from '../src/engine/garden';
-import { envFromWrf, seedFromWrf } from '../src/engine/rhythmSeed';
-import { compose } from '../src/engine/compose';
-import { byStart, melOf, prefs, seedRef, snapshot, space, text, wmf, wrf } from './helpers';
+import { exportWild, parseWild, semanticEqual } from '@core/storage/wmf';
+import { parseWrf, serializeWrf, sameWrf } from '@core/storage/wrf';
+import { curveAt } from '@core/domain/music';
+import { invert, reverse, sayAgain, setLeaf, slice, stretch, transpose, type Result } from '../src/music/transform';
+import { cutProject, leadFromTrack, lookAt, melodyFrom, revToWmf, seedFromRhythm, withWorld, worldFrom, worldToWrf } from '../src/music/exchange';
+import { editByHand, leadOf, newGarden, plant, readBackup, setWorld, stripPhrase, clipOf, writeBackup, plantSeed, selOf, lineage, childrenOf } from '../src/music/garden';
+import { evolve } from '../src/music/evolve';
+import { grow, journeyParts } from '../src/music/grow';
+import { cross } from '../src/music/cross';
+import { backingFor, groundOf, grooveOf, leanOf, WORLDS } from '../src/music/worlds';
+import { SEEDS, seedPhrase } from '../src/music/seeds';
+import { problems, type Phrase } from '../src/music/model';
+import { harmonyOf } from '@core/harmony/model';
 
-const ok = <T extends { ok: boolean }>(r: T) => { if (!r.ok) throw new Error((r as unknown as { reason: string }).reason); return r as Extract<T, { ok: true }>; };
+const kit = (n: string) => readFileSync(new URL(`../../../docs/wild-composer-kit/fixtures/${n}`, import.meta.url), 'utf8');
+const refText = readFileSync(new URL('../fixtures/garden-seed-reference.wild.json', import.meta.url), 'utf8');
+const wrfText = readFileSync(new URL('../../03-rhythm-stamp/fixtures/rhythm-reference.wild-rhythm.json', import.meta.url), 'utf8');
+const load = (t: string) => { const r = parseWild(t); if (!r.project) throw new Error(r.errors.join()); return r.project; };
+const val = (r: Result): Phrase => { if (!r.ok) throw new Error(r.why); return r.phrase; };
+const ref = load(refText);
+const seed = melodyFrom(ref, 'garden-lead');
+const home = { id: 'greenhouse', turn: 0 };
+const g = groundOf(home), lean = leanOf(home);
+const imported = () => plant(newGarden(), { name: 'ref', parents: [], op: { kind: 'import', name: '匯入', engine: 'x' }, phrase: seed, bpm: ref.tempoBpm, world: 'home', lead: leadFromTrack(ref, 'garden-lead'), src: ref });
 
-describe('garden-seed-reference fixture', () => {
-  it('is legal WMF with the specified events, rests and extension', () => {
-    const p = wmf('garden-seed-reference.wild.json');
-    expect(p.tempoBpm).toBe(100);
-    expect(p.lengthTicks).toBe(7680);
-    const m = seedRef();
-    expect(melErrors(m)).toEqual([]);
-    const s = byStart(m);
-    expect(s[0].startTick).toBe(240);
-    expect(s[6].startTick + s[6].durationTicks).toBe(6480);
-    expect(p.extensions?.['example.fixture.roundtrip']).toBeTruthy();
+describe('§18.1 fixture', () => {
+  it('+12', () => { const o = val(transpose(seed, 12)); expect(o.len).toBe(7680); expect(o.notes).toEqual(seed.notes.map((n) => ({ ...n, p: n.p + 12 }))); });
+  it('×2', () => { const o = val(stretch(seed, 2)); expect(o.len).toBe(15360); expect(o.notes.map((n) => [n.s, n.d, n.p, n.v])).toEqual(seed.notes.map((n) => [n.s * 2, n.d * 2, n.p, n.v])); expect((o.len / 960) * 60 / 100).toBeCloseTo(9.6); });
+  it('pivot 64', () => { const o = val(invert(seed, 64)); expect(o.notes.map((n) => n.p)).toEqual([68, 64, 61, 63, 64, 66, 68]); expect(o.notes.map((n) => [n.s, n.d, n.v])).toEqual(seed.notes.map((n) => [n.s, n.d, n.v])); });
+  it('ending only', () => { const o = setLeaf(seed, 'g7', { p: 67 }); expect(o.notes.slice(0, 6)).toEqual(seed.notes.slice(0, 6)); expect(o.notes[6]).toEqual({ ...seed.notes[6], p: 67 }); expect(o.len).toBe(7680); });
+  it('say it again', () => { const o = val(sayAgain(seed)); expect(o.len).toBe(15360); expect(o.notes.slice(0, 7)).toEqual(seed.notes); expect(o.notes.slice(7).map((n) => [n.s - 7680, n.d, n.p, n.v])).toEqual(seed.notes.map((n) => [n.s, n.d, n.p, n.v])); expect(new Set(o.notes.map((n) => n.id)).size).toBe(14); });
+  it('rhythm locked, pitch free', () => {
+    const b = evolve(seed, g, lean, { size: 2, seed: 7, count: 6, locks: { time: true, hold: true, touch: true } });
+    expect(b.shoots.length).toBeGreaterThanOrEqual(4);
+    for (const s of b.shoots) { expect(s.phrase.len).toBe(7680); expect(s.phrase.notes.map((n) => [n.s, n.d, n.v])).toEqual(seed.notes.map((n) => [n.s, n.d, n.v])); expect(s.phrase.notes.map((n) => n.p)).not.toEqual(seed.notes.map((n) => n.p)); }
   });
-
-  it('+12 transposes every pitch, nothing else', () => {
-    const m = seedRef();
-    const before = snapshot(m);
-    const r = ok(transpose(m, 12)).mel;
-    expect(byStart(r).map((n) => n.pitch)).toEqual([72, 76, 79, 77, 76, 74, 72]);
-    expect(byStart(r).map((n) => [n.startTick, n.durationTicks, n.velocity])).toEqual(byStart(m).map((n) => [n.startTick, n.durationTicks, n.velocity]));
-    expect(r.lengthTicks).toBe(7680);
-    expect(snapshot(m)).toBe(before);
-  });
-
-  it('×2 augmentation doubles every time and the clip (15360), keeping rest proportions', () => {
-    const m = seedRef();
-    const r = ok(scaleTime(m, 2)).mel;
-    expect(r.lengthTicks).toBe(15360);
-    byStart(r).forEach((n, i) => { const o = byStart(m)[i]; expect(n.startTick).toBe(o.startTick * 2); expect(n.durationTicks).toBe(o.durationTicks * 2); expect(n.pitch).toBe(o.pitch); });
-    expect(byStart(r)[0].startTick).toBe(480);
-    expect(r.lengthTicks - (byStart(r)[6].startTick + byStart(r)[6].durationTicks)).toBe(2400);
-  });
-
-  it('inversion around 64 gives 68,64,61,63,64,66,68; time and velocity unchanged', () => {
-    const m = seedRef();
-    const r = ok(invert(m, 64)).mel;
-    expect(byStart(r).map((n) => n.pitch)).toEqual([68, 64, 61, 63, 64, 66, 68]);
-    expect(byStart(r).map((n) => [n.startTick, n.durationTicks, n.velocity])).toEqual(byStart(m).map((n) => [n.startTick, n.durationTicks, n.velocity]));
-  });
-
-  it('ending only: g7 → 67, g1–g6 identical, length unchanged', () => {
-    const m = seedRef();
-    const r = ok(setEnding(m, { pitch: 67 })).mel;
-    const g7 = r.notes.find((n) => n.id === 'g7')!;
-    expect(g7.pitch).toBe(67);
-    expect(g7.startTick).toBe(5520);
-    expect(g7.durationTicks).toBe(960);
-    for (const id of ['g1', 'g2', 'g3', 'g4', 'g5', 'g6']) expect(r.notes.find((n) => n.id === id)).toEqual(m.notes.find((n) => n.id === id));
-    expect(r.lengthTicks).toBe(7680);
-  });
-
-  it('repeat once: 15360 long, copy offset by 7680, unique ids, the gap between kept', () => {
-    const m = seedRef();
-    const r = ok(repeat(m, 1)).mel;
-    expect(r.lengthTicks).toBe(15360);
-    expect(r.notes.length).toBe(14);
-    expect(new Set(r.notes.map((n) => n.id)).size).toBe(14);
-    const s = byStart(r);
-    expect(s.slice(7).map((n) => n.startTick)).toEqual(s.slice(0, 7).map((n) => n.startTick + 7680));
-    expect(s[7].startTick - (s[6].startTick + s[6].durationTicks)).toBe(1200 + 240);
-    expect(melErrors(r)).toEqual([]);
-    // append with the same rule
-    expect(ok(append(m, m)).mel.lengthTicks).toBe(15360);
-  });
-
-  it('rhythm + duration lock: every candidate keeps onsets, lengths, count and length; pitches differ', () => {
-    const m = seedRef();
-    const locks: LockSpec = { ...NO_LOCKS, rhythm: 'exact', duration: 'exact', expression: 'exact' };
-    const b = vary({ parent: m, parentId: 'ref', directions: [], amp: 'cousin', locks, space: space(), prefs, seed: 7 });
-    expect(b.candidates.length).toBeGreaterThanOrEqual(4);
-    for (const c of b.candidates) {
-      const s = byStart(c.mel), o = byStart(m);
-      expect(s.length).toBe(o.length);
-      expect(c.mel.lengthTicks).toBe(7680);
-      s.forEach((n, i) => { expect(n.startTick).toBe(o[i].startTick); expect(n.durationTicks).toBe(o[i].durationTicks); expect(n.velocity).toBe(o[i].velocity); });
-      expect(s.some((n, i) => n.pitch !== o[i].pitch)).toBe(true);
-      expect(validateConstraints(m, c.mel, locks).ok).toBe(true);
-    }
-  });
-
-  it('everything locked + asked to change pitch / add notes: no candidate, a clear reason, nothing loosened', () => {
-    const m = seedRef();
-    const locks: LockSpec = { ...NO_LOCKS, pitch: 'exact', rhythm: 'exact', duration: 'exact', expression: 'exact' };
-    const b = vary({ parent: m, parentId: 'ref', directions: ['higher', 'mutate', 'dance'], amp: 'alien', locks, space: space(), prefs, seed: 1 });
-    expect(b.candidates).toEqual([]);
-    expect(b.skipped[0].reason).toMatch(/鎖住/);
-  });
-
-  it('a no-edit WMF round trip through a garden revision is semantically equal (extension kept)', () => {
-    const p = wmf('garden-seed-reference.wild.json');
-    const im = importFromProject(p, { melodyTrack: 'lead' });
-    if ('error' in im) throw new Error(im.error);
-    let g = newGarden('t', { tempoBpm: p.tempoBpm });
-    const rev = makeRevision(g, { mel: im.mel, patch: im.patch, op: { kind: 'import', label: '匯入' }, origin: 'import', name: p.title, source: { kind: 'wmf', extensions: p.extensions } });
-    g = addRevision(g, rev).garden;
-    const out = revisionProject(g, rev, { env: null });
-    // same music: notes, patch, tempo, length, the unknown extension
-    expect(semanticEqual(out.notes, p.notes)).toBe(true);
-    expect(semanticEqual(out.patches, p.patches)).toBe(true);
-    expect(out.tempoBpm).toBe(100);
-    expect(out.lengthTicks).toBe(7680);
-    expect(out.extensions?.['example.fixture.roundtrip']).toEqual(p.extensions?.['example.fixture.roundtrip']);
-    expect(parseWild(exportWild(out)).ok).toBe(true);
+  it('everything locked: says so, grows nothing', () => { const b = evolve(seed, g, lean, { size: 3, seed: 1, locks: { pitch: true, time: true, hold: true, touch: true } }); expect(b.shoots).toEqual([]); expect(b.note).toMatch(/鎖/); });
+  it('unedited export is the same work; an edit keeps the source alone', () => {
+    const { g: a, id } = imported();
+    expect(semanticEqual(JSON.parse(exportWild(revToWmf(a, a.revs[id], { world: false }))), JSON.parse(refText))).toBe(true);
+    const b = editByHand(a, setLeaf(seed, 'g7', { p: 67 }), 'x');
+    expect(b.revs[id]).toBe(a.revs[id]);
+    const out = revToWmf(b, selOf(b)!, { world: false });
+    expect(parseWild(exportWild(out)).errors).toEqual([]);
+    expect(out.notes[6].pitch).toBe(67); expect(out.tempoBpm).toBe(100); expect(out.patches).toEqual(ref.patches);
   });
 });
 
-describe('free-pitch fixture (kept unchanged)', () => {
-  const raw = text('free-pitch.wild.json');
-  it('imports, transposes, inverts and scales with legal curves; the source never changes', () => {
-    const p = wmf('free-pitch.wild.json');
-    const m = melOf(p, 'lead');
-    expect(melErrors(m)).toEqual([]);
-    const curved = m.notes.filter((n) => n.pitchCurve);
-    expect(curved.length).toBeGreaterThan(0);
-    const t = ok(transpose(m, 5)).mel;
-    t.notes.forEach((n, i) => expect(n.pitchCurve).toEqual(m.notes[i].pitchCurve));
-    const inv = ok(invert(m, 66)).mel;
-    inv.notes.forEach((n, i) => { const o = m.notes[i]; expect(n.pitch).toBeCloseTo(132 - o.pitch, 6); n.pitchCurve?.forEach((c, k) => expect(c.semitones).toBe(o.pitchCurve![k].semitones === 0 ? 0 : -o.pitchCurve![k].semitones)); });
-    for (const f of [0.5, 1.5, 2]) expect(melErrors(ok(scaleTime(m, f)).mel)).toEqual([]);
-    expect(melErrors(ok(retrograde(m)).mel)).toEqual([]);
-    expect(transpose(m, 200).ok).toBe(false);
-    expect(text('free-pitch.wild.json')).toBe(raw);
+describe('free pitch', () => {
+  const src = load(kit('free-pitch.wild.json')), tid = src.tracks.find((t) => src.notes.some((n) => n.trackId === t.id))!.id, p = melodyFrom(src, tid);
+  const sound = (q: Phrase, i: number, o: number) => q.notes[i].p + curveAt(q.notes[i].c, o);
+  it('transpose, mirror and stretch keep what the ear hears', () => {
+    const t = val(transpose(p, 3)), inv = val(invert(p, 64)), x2 = val(stretch(p, 2)), rv = val(reverse(p));
+    p.notes.forEach((n, i) => {
+      expect(t.notes[i].c).toEqual(n.c);
+      for (const f of [0, 0.3, 0.7, 1]) {
+        const o = Math.round(n.d * f);
+        expect(sound(inv, i, o)).toBeCloseTo(128 - sound(p, i, o), 5);
+        expect(sound(x2, i, o * 2)).toBeCloseTo(sound(p, i, o), 5);
+        const r = rv.notes.findIndex((m) => m.id === n.id);
+        expect(sound(rv, r, n.d - o)).toBeCloseTo(sound(p, i, o), 3);
+      }
+    });
+    for (const q of [t, inv, x2, rv]) expect(problems(q)).toEqual([]);
+    expect(p).toEqual(melodyFrom(src, tid));
+    expect(transpose(p, 100).ok).toBe(false);
   });
+  it('a note across a cut keeps its real bend', () => { const n = p.notes.find((x) => x.c && x.c.length > 1); if (!n) return; const mid = n.s + Math.round(n.d / 2); const q = slice(p, mid, p.len); expect(problems(q)).toEqual([]); const m = q.notes.find((x) => x.id === n.id)!; expect(m.p + curveAt(m.c, 40)).toBeCloseTo(n.p + curveAt(n.c, mid - n.s + 40), 2); });
+  it('pitch lock keeps micro pitch and slides', () => { for (const s of evolve(p, g, lean, { size: 2, seed: 4, locks: { pitch: true } }).shoots) expect(s.phrase.notes.map((n) => [n.p, n.d === p.notes.find((x) => x.id === n.id)!.d ? n.c : 0])).toEqual(p.notes.map((n) => [n.p, s.phrase.notes.find((x) => x.id === n.id)!.d === n.d ? n.c : 0])); });
+  it('reference file roundtrips', () => { for (const f of ['melody-reference.wild.json', 'free-pitch.wild.json']) expect(semanticEqual(JSON.parse(exportWild(load(kit(f)))), JSON.parse(kit(f)))).toBe(true); });
+});
 
-  it('a no-edit round trip of the lead keeps notes semantically equal', () => {
-    const p = wmf('free-pitch.wild.json');
-    const im = importFromProject(p, { melodyTrack: 'lead' });
-    if ('error' in im) throw new Error(im.error);
-    expect(semanticEqual(im.mel.notes.map((n) => ({ ...n, trackId: 'lead' })), p.notes.filter((n) => n.trackId === 'lead'))).toBe(true);
-    // the other voice became the world, unchanged
-    expect(im.env?.backing?.notes.length).toBe(p.notes.filter((n) => n.trackId !== 'lead').length);
+describe('rhythm fixture', () => {
+  const r = parseWrf(wrfText); if (!r.ok) throw new Error('fixture');
+  it('one voice becomes a melody at the exact onsets; the WRF is not touched', () => {
+    const before = serializeWrf(r.doc);
+    for (const v of r.doc.voices) {
+      const hits = r.doc.hits.filter((h) => h.voiceId === v.id && h.velocity > 0);
+      const s = seedFromRhythm(r.doc, v.id, home, { path: 'three' });
+      expect(s.phrase.len).toBe(r.doc.lengthTicks); expect(problems(s.phrase)).toEqual([]);
+      expect(s.phrase.notes.map((n) => n.s).every((t) => hits.some((h) => h.tick === t))).toBe(true);
+      expect(s.phrase.notes.length).toBe(new Set(hits.map((h) => h.tick)).size);
+    }
+    expect(serializeWrf(r.doc)).toBe(before);
+    const w = { ...home, rhythm: undefined };
+    expect(grooveOf(w)).not.toBeNull();
+  });
+  it('as accompaniment it comes back out the same', async () => { const { rhythmWorld } = await import('../src/music/exchange'); const w = rhythmWorld(home, r.doc); expect(sameWrf(worldToWrf(w, 100)!, r.doc).same).toBe(true); });
+});
+
+describe('growing', () => {
+  const worlds = WORLDS.map((w) => ({ id: w.id, turn: 0 }));
+  it('every seed in every world: legal, different, the original kept, nothing off the scale by accident', () => {
+    let made = 0;
+    for (const s of SEEDS) for (const w of worlds) {
+      const p = seedPhrase(s), gg = groundOf(w), ll = leanOf(w), snap = JSON.stringify(p);
+      const e = evolve(p, gg, ll, { size: 2, seed: 11 });
+      const k = grow(p, gg, ll, { bars: 2, seed: 11 });
+      expect(e.shoots.length + k.shoots.length, `${s.name}/${w.id}`).toBeGreaterThanOrEqual(6);
+      for (const x of [...e.shoots, ...k.shoots]) { expect(problems(x.phrase), `${s.name} ${x.idea}`).toEqual([]); made++; }
+      for (const x of k.shoots) { expect(x.phrase.notes.slice(0, p.notes.length)).toEqual(p.notes); expect(x.phrase.len).toBe(p.len + 7680); }
+      expect(JSON.stringify(p)).toBe(snap);
+    }
+    expect(made).toBeGreaterThan(2500);
+  });
+  it('locks hold for every idea', () => {
+    for (const s of SEEDS.slice(0, 16)) {
+      const p = seedPhrase(s), k = p.notes[1].id;
+      for (const locks of [{ pitch: true }, { time: true }, { hold: true }, { touch: true }, { tail: 2 }, { keep: [k] }, { range: { lo: 60, hi: 72 } }, { time: true, touch: true }]) for (const size of [1, 2, 3] as const) for (const x of evolve(p, g, lean, { size, seed: 3, locks }).shoots) {
+        const o = x.phrase.notes;
+        if (locks.pitch) expect(o.map((n) => n.p)).toEqual(p.notes.map((n) => n.p));
+        if (locks.time) expect(o.map((n) => n.s)).toEqual(p.notes.map((n) => n.s));
+        if (locks.hold) expect(o.map((n) => [n.s, n.d])).toEqual(p.notes.map((n) => [n.s, n.d]));
+        if (locks.tail) expect(o.slice(-2)).toEqual(p.notes.slice(-2));
+        if (locks.keep) expect(o.find((n) => n.id === k)).toEqual(p.notes[1]);
+        if (locks.range) for (const n of o) if (!p.notes.some((q) => q.id === n.id && q.p === n.p)) { expect(n.p).toBeGreaterThanOrEqual(60); expect(n.p).toBeLessThanOrEqual(72); }
+      }
+    }
+  });
+  it('same seed, same shoots', () => { const a = evolve(seed, g, lean, { size: 2, seed: 42 }), b = evolve(seed, g, lean, { size: 2, seed: 42 }); expect(a.shoots.map((s) => s.phrase.notes.map((n) => [n.s, n.d, n.p, n.v]))).toEqual(b.shoots.map((s) => s.phrase.notes.map((n) => [n.s, n.d, n.p, n.v]))); });
+  it('2 → 4 → 8 → 16 bars', () => { let p = seed; for (const bars of [2, 4, 8]) { const s = grow(p, g, lean, { bars, seed: 2, dir: 'on' }).shoots[0]; expect(s.phrase.notes.slice(0, p.notes.length)).toEqual(p.notes); p = s.phrase; } expect(p.len).toBe(3840 * 16); expect(problems(p)).toEqual([]); });
+  it('three journeys, first part untouched', () => { for (const f of ['aaba', 'aba', 'story'] as const) { const x = journeyParts(seed, g, lean, f, 4); expect(x.length).toBe(4); expect(x[0].phrase).toBe(seed); expect(x.every((q) => q.phrase.len === seed.len && !problems(q.phrase).length)).toBe(true); } });
+  it('empty and single notes', () => { const e = { len: 3840, notes: [] }; expect(evolve(e, g, lean, { size: 2, seed: 1 }).note).toBeTruthy(); expect(grow(e, g, lean, { bars: 1, seed: 1 }).shoots).toEqual([]); const one = { len: 3840, notes: [seed.notes[0]] }; for (const x of [...evolve(one, g, lean, { size: 2, seed: 1 }).shoots, ...grow(one, g, lean, { bars: 1, seed: 1 }).shoots]) expect(problems(x.phrase)).toEqual([]); });
+});
+
+describe('crossing', () => {
+  it('rhythm from A, order from B, any count', () => {
+    for (const [i, a] of SEEDS.entries()) { const A = seedPhrase(a), B = seedPhrase(SEEDS[(i * 7 + 3) % SEEDS.length]), sa = JSON.stringify(A), sb = JSON.stringify(B);
+      for (const m of ['rhythm', 'splice', 'talk', 'shape', 'weave', 'touch'] as const) { const r = cross(A, B, m, g, lean, { seed: 1, bpmA: 90, bpmB: 120 }); if (!r.shoots.length) expect(r.note).toBeTruthy(); for (const x of r.shoots) { expect(problems(x.phrase), `${m} ${x.idea}`).toEqual([]); expect(x.said).toMatch(/以拍子對齊/); if (m === 'rhythm') expect(x.phrase.notes.map((n) => [n.s, n.d])).toEqual(A.notes.map((n) => [n.s, n.d])); if (m === 'talk') expect(x.phrase.notes.slice(0, A.notes.length)).toEqual(A.notes); } }
+      expect(JSON.stringify(A)).toBe(sa); expect(JSON.stringify(B)).toBe(sb); }
   });
 });
 
-describe('03 rhythm fixture as backing and as a seed', () => {
-  const raw = text('rhythm-reference.wild-rhythm.json');
-  it('plays as the world drums at its tempo, and one voice becomes a seed with exact onsets', () => {
-    const doc = wrf('rhythm-reference.wild-rhythm.json');
-    const env = envFromWrf(doc, { fileName: 'rhythm-reference.wild-rhythm.json' });
-    expect(env.tempoBpm).toBe(doc.tempoBpm);
-    expect(env.groove?.settings.rhythm?.lengthTicks).toBe(doc.lengthTicks);
-    const voice = doc.voices.find((v) => doc.hits.some((h) => h.voiceId === v.id && h.velocity > 0))!;
-    const r = seedFromWrf(doc, { voiceIds: [voice.id], path: 'same', gate: 'half', center: 64 });
-    const ticks = [...new Set(doc.hits.filter((h) => h.voiceId === voice.id && h.velocity > 0).map((h) => h.tick))].sort((a, b) => a - b);
-    // onsets within 30 ticks merge (03's rule): every seed onset is a real hit time
-    for (const n of r.mel.notes) expect(ticks).toContain(n.startTick);
-    expect(r.mel.lengthTicks).toBe(doc.lengthTicks);
-    expect(melErrors(r.mel)).toEqual([]);
-    // velocity follows the hit (louder hit → louder note)
-    const loud = doc.hits.filter((h) => h.voiceId === voice.id).sort((a, b) => b.velocity - a.velocity)[0];
-    const quiet = doc.hits.filter((h) => h.voiceId === voice.id && h.velocity > 0).sort((a, b) => a.velocity - b.velocity)[0];
-    if (loud.velocity > quiet.velocity) {
-      const nl = r.mel.notes.find((n) => n.startTick === loud.tick), nq = r.mel.notes.find((n) => n.startTick === quiet.tick);
-      if (nl && nq) expect(nl.velocity).toBeGreaterThanOrEqual(nq.velocity);
+describe('worlds and files', () => {
+  it('each world makes its own music and a legal WMF with editable chords', () => {
+    const seen = new Set<string>();
+    for (const w of WORLDS) {
+      const b = backingFor({ id: w.id, turn: 0 }, 3840 * 4, w.bpm);
+      seen.add(JSON.stringify(b.notes.map((n) => [n.startTick, n.pitch])));
+      const s = SEEDS.find((x) => x.world === w.id) ?? SEEDS[0];
+      const { g: gg, id } = plantSeed(newGarden(), s);
+      const p = revToWmf(gg, gg.revs[id], { world: true });
+      const r = parseWild(exportWild(p));
+      expect(r.errors, w.name).toEqual([]);
+      if (w.chords.length) expect(harmonyOf(p)).not.toBeNull();
     }
-    expect(text('rhythm-reference.wild-rhythm.json')).toBe(raw);
+    expect(seen.size).toBe(WORLDS.length);
   });
+  it('a world of your own keeps bar and chord together when you take a piece', () => {
+    const w = { id: 'jazz', turn: 0 }, back = backingFor(w, 3840 * 4, 116);
+    const full = withWorld({ ...ref, lengthTicks: 3840 * 4 }, w);
+    const look = lookAt(full); expect(look.melody).toBe('garden-lead'); expect(look.backing.length).toBe(back.tracks.length);
+    const mine = worldFrom(full, look.backing, 'x', { a: 3840, b: 3840 * 3 });
+    const gg = groundOf(mine); expect(gg.spans[0].sure).toBe('known'); expect(gg.spans[0].core.every((x) => groundOf(w).spans[1].core.includes(x))).toBe(true); expect(gg.spans[0].bass).toBe(7);
+    expect(parseWild(exportWild(cutProject(full, 3840, 7680))).errors).toEqual([]);
+  });
+  it('nothing sure stays unknown', () => { const lone = groundOf({ id: 'mine', turn: 0, mine: { project: ref, trackIds: [], title: 'x' } }); expect(lone.spans.every((s) => s.sure === 'unknown')).toBe(true); });
+});
 
-  it('the seed and the reference melody compose over the same timeline', () => {
-    const m = seedRef();
-    const p = compose({ title: 'x', tempoBpm: 100, layers: [{ mel: m, patch: wmf('garden-seed-reference.wild.json').patches[0] }] });
-    expect(p.notes.length).toBe(7);
-    expect(p.tempoBpm).toBe(100);
+describe('garden', () => {
+  it('branches, lineage, backup', () => {
+    let { g: a, id } = plantSeed(newGarden(), SEEDS[0]);
+    a = editByHand(a, setLeaf(a.revs[id].phrase, a.revs[id].phrase.notes[0].id, { p: 65 }), '1'); const h = a.sel!;
+    a = editByHand(a, setLeaf(a.revs[h].phrase, a.revs[h].phrase.notes[1].id, { p: 65 }), '2'); expect(a.sel).toBe(h); expect(childrenOf(a, id)).toEqual([h]);
+    const two = plant(a, { name: 'x', parents: [id, h], op: { kind: 'cross', name: 'x', engine: 'x' }, phrase: a.revs[h].phrase, bpm: 90, world: a.world, lead: leadOf('amber') }); a = two.g;
+    expect(lineage(a, two.id)).toEqual([two.id, id, h]);
+    a = { ...setWorld(a, { id: 'sea', turn: 0 }) }; expect(a.revs[id].world).not.toBe(a.world);
+    a = { ...a, strip: { ...a.strip, clips: [clipOf(a.revs[id]), clipOf(a.revs[h])] } };
+    expect(problems(stripPhrase(a.strip))).toEqual([]);
+    const back = readBackup(writeBackup(a)); expect(back.ok && back.garden).toEqual(a);
+  });
+  it('refuses broken backups', () => {
+    const { g: a, id } = plantSeed(newGarden(), SEEDS[0]); const t = () => JSON.parse(writeBackup(a));
+    const bad = [(x: any) => { x.version = 9; }, (x: any) => { x.revs[id].parents = [id]; }, (x: any) => { x.revs[id].phrase.notes[0].d = -1; }, (x: any) => { x.order = []; }, (x: any) => { x.sel = 'nope'; }, (x: any) => { delete x.worlds; }];
+    for (const f of bad) { const x = t(); f(x); expect(readBackup(JSON.stringify(x)).ok).toBe(false); }
+    expect(readBackup('{').ok).toBe(false); expect(readBackup('[]').ok).toBe(false);
   });
 });

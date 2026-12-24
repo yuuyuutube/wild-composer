@@ -6,11 +6,13 @@
 | 02 CHORD PALETTE 和聲調色盤 | [`02-chord-palette/`](02-chord-palette/README.md) | 2.0 與 2.1 MUSICAL BLUEPRINT：P0、P1、P2 完成 |
 | 03 RHYTHM STAMP 節奏印章工作室 | [`03-rhythm-stamp/`](03-rhythm-stamp/README.md) | P0、P1 完成（含精靈、導覽）；P2 待辦（暫緩） |
 | 04 MUSIC COLLAGE LITE 音樂拼貼工作室 | [`04-music-collage/`](04-music-collage/README.md) | P0、P1、P2 完成 |
-| 05 MELODY GARDEN 旋律育種花園 | [`05-melody-garden/`](05-melody-garden/README.md) | P0 完成（含 Wizard）；P1 部分完成 |
+| 05 MELODY GARDEN 旋律育種花園 | [`05-melody-garden/`](05-melody-garden/README.md) | 2026-12-25 從頭重做（v2）；P0 完成，P1 部分完成 |
 
 共同規格：`../docs/wild-composer-kit/`（唯讀）。這個資料夾不讀取也不修改 `../codex/`。
 
-本地資料（IndexedDB）：`wild-composer-claude-01`、`wild-composer-claude-02`、`wild-composer-claude-03`、`wild-composer-claude-04`、`wild-composer-claude-05`。開發 port：01 是 5180，02 是 5190，03 是 5210，04 是 5200，05 是 5220。
+本地資料（IndexedDB）：`wild-composer-claude-01`、`wild-composer-claude-02`、`wild-composer-claude-03`、`wild-composer-claude-04`、`wild-composer-claude-05`。開發 port：01 是 5180，02 是 5190，03 是 5210，04 是 5200，05 是 5230。新版 05 的花園放在 `wild-composer-claude-05-vine`，舊版的作品留在 `wild-composer-claude-05`，不會被改動。
+
+封存：[`archive/`](archive/README.md)（舊版 05 與舊版 CLAUDE LITE）。
 
 ## 導覽
 
@@ -51,5 +53,5 @@
 
 - 01、02 的「匯出」與 04 的段落工具多了「帶去 05」：旋律成為一顆種子，其他聲部（02 的和聲、04 的伴奏）成為它生長的世界。
 - 05 的任何一顆種子都可以帶去 01（含伴奏）、02（試和聲）、03（旋律的起音變成 WRF 節奏）、04；從 04 來的旋律會帶著回程資訊，帶回 04 時由 04 預覽、你決定怎麼放。
-- 04 會自動讀到 05 收進標本館的作品與樂句旅程（只讀）。
-- 驗收與聽測素材：[`05-melody-garden/docs/TEST-REPORT.md`](05-melody-garden/docs/TEST-REPORT.md)、`evaluation/05-melody-garden/`。
+- 04 會自動讀到 05 花園裡的作品（只讀）。
+- 驗收與聽測素材：[`05-melody-garden/TEST-REPORT.md`](05-melody-garden/TEST-REPORT.md)、`evaluation/05-melody-garden/`。

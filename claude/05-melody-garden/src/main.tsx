@@ -1,8 +1,8 @@
 import { render } from 'preact';
-import { App } from './ui/App';
-import { Postcards } from './ui/Postcards';
-import './app/testHooks';
 import '@core/ui/styles.css';
 import './ui/garden.css';
+import './app/testHooks';
+import { App } from './ui/App';
 
-render(import.meta.env.DEV && location.search.includes('postcards') ? <Postcards /> : <App />, document.getElementById('app')!);
+document.addEventListener('dragstart', (e) => { if ((e.target as HTMLElement).closest?.('img, svg')) e.preventDefault(); });
+render(<App />, document.getElementById('app')!);

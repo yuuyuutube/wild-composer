@@ -3,7 +3,11 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "jsx": "react-jsx",
     "jsxImportSource": "preact",
     "strict": true,
@@ -14,15 +18,32 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["vite/client", "node"],
+    "types": [
+      "vite/client",
+      "node"
+    ],
     "baseUrl": ".",
     "paths": {
-      "@core/*": ["../01-melody-paint/src/*"],
-      "@rhythm/*": ["../03-rhythm-stamp/src/*"],
-      "preact": ["./node_modules/preact"],
-      "preact/*": ["./node_modules/preact/*"],
-      "ajv/*": ["./node_modules/ajv/*"]
+      "@core/*": [
+        "../01-melody-paint/src/*"
+      ],
+      "@rhythm/*": [
+        "../03-rhythm-stamp/src/*"
+      ],
+      "preact": [
+        "./node_modules/preact"
+      ],
+      "preact/*": [
+        "./node_modules/preact/*"
+      ],
+      "ajv/*": [
+        "./node_modules/ajv/*"
+      ]
     }
   },
-  "include": ["src", "tests", "vite.config.ts"]
+  "include": [
+    "src",
+    "tests",
+    "vite.config.ts"
+  ]
 }
