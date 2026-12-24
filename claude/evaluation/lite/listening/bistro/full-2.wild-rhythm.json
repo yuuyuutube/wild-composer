@@ -1,0 +1,416 @@
+{
+  "format": "wild-rhythm",
+  "version": "0.1.0",
+  "kind": "rhythm",
+  "id": "listen-bistro-2-rhythm",
+  "title": "餐酒館・直拍 Bossa・節奏",
+  "ppq": 960,
+  "meter": [
+    4,
+    4
+  ],
+  "tempoBpm": 128,
+  "lengthTicks": 15360,
+  "voices": [
+    {
+      "id": "hatSoft",
+      "name": "軟鈸",
+      "role": "closed-hat",
+      "gain": 1,
+      "extensions": {
+        "claude.wild-composer": {
+          "sound": "hatSoft"
+        }
+      }
+    },
+    {
+      "id": "kickSoft",
+      "name": "軟大鼓",
+      "role": "kick",
+      "gain": 1,
+      "extensions": {
+        "claude.wild-composer": {
+          "sound": "kickSoft"
+        }
+      }
+    },
+    {
+      "id": "rim",
+      "name": "鼓邊",
+      "role": "rim",
+      "gain": 1,
+      "extensions": {
+        "claude.wild-composer": {
+          "sound": "rim"
+        }
+      }
+    }
+  ],
+  "hits": [
+    {
+      "id": "h1",
+      "voiceId": "hatSoft",
+      "tick": 0,
+      "velocity": 0.556
+    },
+    {
+      "id": "h2",
+      "voiceId": "kickSoft",
+      "tick": 0,
+      "velocity": 0.667
+    },
+    {
+      "id": "h3",
+      "voiceId": "rim",
+      "tick": 0,
+      "velocity": 0.778
+    },
+    {
+      "id": "h4",
+      "voiceId": "hatSoft",
+      "tick": 480,
+      "velocity": 0.444
+    },
+    {
+      "id": "h5",
+      "voiceId": "hatSoft",
+      "tick": 960,
+      "velocity": 0.556
+    },
+    {
+      "id": "h6",
+      "voiceId": "hatSoft",
+      "tick": 1440,
+      "velocity": 0.444
+    },
+    {
+      "id": "h7",
+      "voiceId": "kickSoft",
+      "tick": 1440,
+      "velocity": 0.444
+    },
+    {
+      "id": "h8",
+      "voiceId": "rim",
+      "tick": 1440,
+      "velocity": 0.778
+    },
+    {
+      "id": "h10",
+      "voiceId": "kickSoft",
+      "tick": 1920,
+      "velocity": 0.667
+    },
+    {
+      "id": "h9",
+      "voiceId": "hatSoft",
+      "tick": 1920,
+      "velocity": 0.556
+    },
+    {
+      "id": "h11",
+      "voiceId": "hatSoft",
+      "tick": 2400,
+      "velocity": 0.444
+    },
+    {
+      "id": "h12",
+      "voiceId": "hatSoft",
+      "tick": 2880,
+      "velocity": 0.556
+    },
+    {
+      "id": "h13",
+      "voiceId": "rim",
+      "tick": 2880,
+      "velocity": 0.778
+    },
+    {
+      "id": "h14",
+      "voiceId": "hatSoft",
+      "tick": 3360,
+      "velocity": 0.444
+    },
+    {
+      "id": "h15",
+      "voiceId": "kickSoft",
+      "tick": 3360,
+      "velocity": 0.444
+    },
+    {
+      "id": "h16",
+      "voiceId": "hatSoft",
+      "tick": 3840,
+      "velocity": 0.556
+    },
+    {
+      "id": "h17",
+      "voiceId": "kickSoft",
+      "tick": 3840,
+      "velocity": 0.667
+    },
+    {
+      "id": "h18",
+      "voiceId": "hatSoft",
+      "tick": 4320,
+      "velocity": 0.444
+    },
+    {
+      "id": "h19",
+      "voiceId": "hatSoft",
+      "tick": 4800,
+      "velocity": 0.556
+    },
+    {
+      "id": "h20",
+      "voiceId": "rim",
+      "tick": 4800,
+      "velocity": 0.778
+    },
+    {
+      "id": "h21",
+      "voiceId": "hatSoft",
+      "tick": 5280,
+      "velocity": 0.444
+    },
+    {
+      "id": "h22",
+      "voiceId": "kickSoft",
+      "tick": 5280,
+      "velocity": 0.444
+    },
+    {
+      "id": "h23",
+      "voiceId": "hatSoft",
+      "tick": 5760,
+      "velocity": 0.556
+    },
+    {
+      "id": "h24",
+      "voiceId": "kickSoft",
+      "tick": 5760,
+      "velocity": 0.667
+    },
+    {
+      "id": "h25",
+      "voiceId": "hatSoft",
+      "tick": 6240,
+      "velocity": 0.444
+    },
+    {
+      "id": "h26",
+      "voiceId": "rim",
+      "tick": 6240,
+      "velocity": 0.778
+    },
+    {
+      "id": "h27",
+      "voiceId": "hatSoft",
+      "tick": 6720,
+      "velocity": 0.556
+    },
+    {
+      "id": "h28",
+      "voiceId": "hatSoft",
+      "tick": 7200,
+      "velocity": 0.444
+    },
+    {
+      "id": "h29",
+      "voiceId": "kickSoft",
+      "tick": 7200,
+      "velocity": 0.444
+    },
+    {
+      "id": "h30",
+      "voiceId": "hatSoft",
+      "tick": 7680,
+      "velocity": 0.556
+    },
+    {
+      "id": "h31",
+      "voiceId": "kickSoft",
+      "tick": 7680,
+      "velocity": 0.667
+    },
+    {
+      "id": "h32",
+      "voiceId": "rim",
+      "tick": 7680,
+      "velocity": 0.778
+    },
+    {
+      "id": "h33",
+      "voiceId": "hatSoft",
+      "tick": 8160,
+      "velocity": 0.444
+    },
+    {
+      "id": "h34",
+      "voiceId": "hatSoft",
+      "tick": 8640,
+      "velocity": 0.556
+    },
+    {
+      "id": "h35",
+      "voiceId": "hatSoft",
+      "tick": 9120,
+      "velocity": 0.444
+    },
+    {
+      "id": "h36",
+      "voiceId": "kickSoft",
+      "tick": 9120,
+      "velocity": 0.444
+    },
+    {
+      "id": "h37",
+      "voiceId": "rim",
+      "tick": 9120,
+      "velocity": 0.778
+    },
+    {
+      "id": "h38",
+      "voiceId": "hatSoft",
+      "tick": 9600,
+      "velocity": 0.556
+    },
+    {
+      "id": "h39",
+      "voiceId": "kickSoft",
+      "tick": 9600,
+      "velocity": 0.667
+    },
+    {
+      "id": "h40",
+      "voiceId": "hatSoft",
+      "tick": 10080,
+      "velocity": 0.444
+    },
+    {
+      "id": "h41",
+      "voiceId": "hatSoft",
+      "tick": 10560,
+      "velocity": 0.556
+    },
+    {
+      "id": "h42",
+      "voiceId": "rim",
+      "tick": 10560,
+      "velocity": 0.778
+    },
+    {
+      "id": "h43",
+      "voiceId": "hatSoft",
+      "tick": 11040,
+      "velocity": 0.444
+    },
+    {
+      "id": "h44",
+      "voiceId": "kickSoft",
+      "tick": 11040,
+      "velocity": 0.444
+    },
+    {
+      "id": "h45",
+      "voiceId": "hatSoft",
+      "tick": 11520,
+      "velocity": 0.556
+    },
+    {
+      "id": "h46",
+      "voiceId": "kickSoft",
+      "tick": 11520,
+      "velocity": 0.667
+    },
+    {
+      "id": "h47",
+      "voiceId": "hatSoft",
+      "tick": 12000,
+      "velocity": 0.444
+    },
+    {
+      "id": "h48",
+      "voiceId": "hatSoft",
+      "tick": 12480,
+      "velocity": 0.556
+    },
+    {
+      "id": "h49",
+      "voiceId": "rim",
+      "tick": 12480,
+      "velocity": 0.778
+    },
+    {
+      "id": "h50",
+      "voiceId": "hatSoft",
+      "tick": 12960,
+      "velocity": 0.444
+    },
+    {
+      "id": "h51",
+      "voiceId": "kickSoft",
+      "tick": 12960,
+      "velocity": 0.444
+    },
+    {
+      "id": "h52",
+      "voiceId": "hatSoft",
+      "tick": 13440,
+      "velocity": 0.556
+    },
+    {
+      "id": "h53",
+      "voiceId": "kickSoft",
+      "tick": 13440,
+      "velocity": 0.667
+    },
+    {
+      "id": "h54",
+      "voiceId": "hatSoft",
+      "tick": 13920,
+      "velocity": 0.444
+    },
+    {
+      "id": "h55",
+      "voiceId": "rim",
+      "tick": 13920,
+      "velocity": 0.778
+    },
+    {
+      "id": "h56",
+      "voiceId": "hatSoft",
+      "tick": 14400,
+      "velocity": 0.556
+    },
+    {
+      "id": "h57",
+      "voiceId": "hatSoft",
+      "tick": 14880,
+      "velocity": 0.444
+    },
+    {
+      "id": "h58",
+      "voiceId": "kickSoft",
+      "tick": 14880,
+      "velocity": 0.444
+    }
+  ],
+  "extensions": {
+    "claude.wild-composer.lite": {
+      "from": "CLAUDE LITE",
+      "engine": "lite-2.0",
+      "pieceId": "listen-bistro-2",
+      "part": "rhythm",
+      "scene": "bistro",
+      "picks": {
+        "comp": "bs-c-bossa",
+        "rhythm": "bs-r-bossa",
+        "melody": "bs-m-leap",
+        "second": "bs-s-fall",
+        "form": "bs-f-theme0",
+        "ending": "bs-e-solo"
+      }
+    }
+  }
+}

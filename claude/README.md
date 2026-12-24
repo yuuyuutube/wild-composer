@@ -7,10 +7,11 @@
 | 03 RHYTHM STAMP 節奏印章工作室 | [`03-rhythm-stamp/`](03-rhythm-stamp/README.md) | P0、P1 完成（含精靈、導覽）；P2 待辦（暫緩） |
 | 04 MUSIC COLLAGE LITE 音樂拼貼工作室 | [`04-music-collage/`](04-music-collage/README.md) | P0、P1、P2 完成 |
 | 05 MELODY GARDEN 旋律育種花園 | [`05-melody-garden/`](05-melody-garden/README.md) | 2026-12-25 從頭重做（v2）；P0 完成，P1 部分完成 |
+| CLAUDE LITE 選卡片作曲 | [`lite/`](lite/README.md) | 2026-12-25 從頭重做；六步流程、快速模式、匯出、試聽室完成 |
 
 共同規格：`../docs/wild-composer-kit/`（唯讀）。這個資料夾不讀取也不修改 `../codex/`。
 
-本地資料（IndexedDB）：`wild-composer-claude-01`、`wild-composer-claude-02`、`wild-composer-claude-03`、`wild-composer-claude-04`、`wild-composer-claude-05`。開發 port：01 是 5180，02 是 5190，03 是 5210，04 是 5200，05 是 5230。新版 05 的花園放在 `wild-composer-claude-05-vine`，舊版的作品留在 `wild-composer-claude-05`，不會被改動。
+本地資料（IndexedDB）：`wild-composer-claude-01`、`wild-composer-claude-02`、`wild-composer-claude-03`、`wild-composer-claude-04`、`wild-composer-claude-05`。開發 port：01 是 5180，02 是 5190，03 是 5210，04 是 5200，05 是 5230，LITE 是 5240（資料庫 `wild-composer-claude-lite-2`）。新版 05 的花園放在 `wild-composer-claude-05-vine`，舊版的作品留在 `wild-composer-claude-05`，不會被改動。
 
 封存：[`archive/`](archive/README.md)（舊版 05 與舊版 CLAUDE LITE）。
 

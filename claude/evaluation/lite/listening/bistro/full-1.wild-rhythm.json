@@ -1,0 +1,236 @@
+{
+  "format": "wild-rhythm",
+  "version": "0.1.0",
+  "kind": "rhythm",
+  "id": "listen-bistro-1-rhythm",
+  "title": "餐酒館・兩拍與刷子・節奏",
+  "ppq": 960,
+  "meter": [
+    4,
+    4
+  ],
+  "tempoBpm": 112,
+  "lengthTicks": 15360,
+  "voices": [
+    {
+      "id": "brush",
+      "name": "刷子",
+      "role": "snare",
+      "gain": 1,
+      "extensions": {
+        "claude.wild-composer": {
+          "sound": "brush"
+        }
+      }
+    },
+    {
+      "id": "kickSoft",
+      "name": "軟大鼓",
+      "role": "kick",
+      "gain": 1,
+      "extensions": {
+        "claude.wild-composer": {
+          "sound": "kickSoft"
+        }
+      }
+    },
+    {
+      "id": "snareSoft",
+      "name": "軟小鼓",
+      "role": "snare",
+      "gain": 1,
+      "extensions": {
+        "claude.wild-composer": {
+          "sound": "snareSoft"
+        }
+      }
+    }
+  ],
+  "hits": [
+    {
+      "id": "h1",
+      "voiceId": "brush",
+      "tick": 0,
+      "velocity": 0.556
+    },
+    {
+      "id": "h2",
+      "voiceId": "kickSoft",
+      "tick": 0,
+      "velocity": 0.556
+    },
+    {
+      "id": "h3",
+      "voiceId": "snareSoft",
+      "tick": 640,
+      "velocity": 0.333
+    },
+    {
+      "id": "h4",
+      "voiceId": "brush",
+      "tick": 960,
+      "velocity": 0.889
+    },
+    {
+      "id": "h5",
+      "voiceId": "brush",
+      "tick": 1920,
+      "velocity": 0.556
+    },
+    {
+      "id": "h6",
+      "voiceId": "snareSoft",
+      "tick": 2560,
+      "velocity": 0.333
+    },
+    {
+      "id": "h7",
+      "voiceId": "brush",
+      "tick": 2880,
+      "velocity": 0.889
+    },
+    {
+      "id": "h8",
+      "voiceId": "brush",
+      "tick": 3840,
+      "velocity": 0.556
+    },
+    {
+      "id": "h9",
+      "voiceId": "kickSoft",
+      "tick": 3840,
+      "velocity": 0.556
+    },
+    {
+      "id": "h10",
+      "voiceId": "snareSoft",
+      "tick": 4480,
+      "velocity": 0.333
+    },
+    {
+      "id": "h11",
+      "voiceId": "brush",
+      "tick": 4800,
+      "velocity": 0.889
+    },
+    {
+      "id": "h12",
+      "voiceId": "brush",
+      "tick": 5760,
+      "velocity": 0.556
+    },
+    {
+      "id": "h13",
+      "voiceId": "snareSoft",
+      "tick": 6400,
+      "velocity": 0.333
+    },
+    {
+      "id": "h14",
+      "voiceId": "brush",
+      "tick": 6720,
+      "velocity": 0.889
+    },
+    {
+      "id": "h15",
+      "voiceId": "brush",
+      "tick": 7680,
+      "velocity": 0.556
+    },
+    {
+      "id": "h16",
+      "voiceId": "kickSoft",
+      "tick": 7680,
+      "velocity": 0.556
+    },
+    {
+      "id": "h17",
+      "voiceId": "snareSoft",
+      "tick": 8320,
+      "velocity": 0.333
+    },
+    {
+      "id": "h18",
+      "voiceId": "brush",
+      "tick": 8640,
+      "velocity": 0.889
+    },
+    {
+      "id": "h19",
+      "voiceId": "brush",
+      "tick": 9600,
+      "velocity": 0.556
+    },
+    {
+      "id": "h20",
+      "voiceId": "snareSoft",
+      "tick": 10240,
+      "velocity": 0.333
+    },
+    {
+      "id": "h21",
+      "voiceId": "brush",
+      "tick": 10560,
+      "velocity": 0.889
+    },
+    {
+      "id": "h22",
+      "voiceId": "brush",
+      "tick": 11520,
+      "velocity": 0.556
+    },
+    {
+      "id": "h23",
+      "voiceId": "kickSoft",
+      "tick": 11520,
+      "velocity": 0.556
+    },
+    {
+      "id": "h24",
+      "voiceId": "snareSoft",
+      "tick": 12160,
+      "velocity": 0.333
+    },
+    {
+      "id": "h25",
+      "voiceId": "brush",
+      "tick": 12480,
+      "velocity": 0.889
+    },
+    {
+      "id": "h26",
+      "voiceId": "brush",
+      "tick": 13440,
+      "velocity": 0.556
+    },
+    {
+      "id": "h27",
+      "voiceId": "snareSoft",
+      "tick": 14080,
+      "velocity": 0.333
+    },
+    {
+      "id": "h28",
+      "voiceId": "brush",
+      "tick": 14400,
+      "velocity": 0.889
+    }
+  ],
+  "extensions": {
+    "claude.wild-composer.lite": {
+      "from": "CLAUDE LITE",
+      "engine": "lite-2.0",
+      "pieceId": "listen-bistro-1",
+      "part": "rhythm",
+      "scene": "bistro",
+      "picks": {
+        "comp": "bs-c-two",
+        "rhythm": "bs-r-brush",
+        "melody": "bs-m-ask",
+        "second": "bs-s-higher",
+        "form": "bs-f-aaba",
+        "ending": "bs-e-land"
+      }
+    }
+  }
+}

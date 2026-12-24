@@ -1,0 +1,218 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "listen-isekai-2-second",
+  "title": "異世界・夜裡・第二段旋律",
+  "ppq": 960,
+  "tempoBpm": 132,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "主旋律",
+      "patchId": "cw-lite-wind",
+      "gain": 0.82
+    }
+  ],
+  "patches": [
+    {
+      "id": "cw-lite-wind",
+      "name": "合成風笛",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.66
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.22
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.07
+          }
+        ],
+        "attackSec": 0.02,
+        "decaySec": 0.4,
+        "sustain": 0.8,
+        "releaseSec": 0.16,
+        "gain": 0.29
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "lite-wind",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 75,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.72
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.26
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.07
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.05
+                  }
+                ],
+                "gain": 0.7
+              },
+              {
+                "kind": "wave",
+                "wave": "triangle",
+                "detune": 6,
+                "gain": 0.2
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 4,
+                    "amplitude": 1,
+                    "decay": 0.18
+                  }
+                ],
+                "gain": 0.08
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 2,
+                "q": 2,
+                "gain": 0.06,
+                "decay": 0.05,
+                "floor": 0.3
+              }
+            ],
+            "env": {
+              "a": 0.016,
+              "d": 0.4,
+              "s": 0.8,
+              "r": 0.16
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 7,
+              "q": 0.5,
+              "keytrack": 0.8
+            },
+            "vibrato": {
+              "rate": 5.6,
+              "depth": 11,
+              "delay": 0.3
+            },
+            "velToBright": 0.4,
+            "space": 0.3,
+            "gain": 0.52
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "lead-1",
+      "trackId": "lead",
+      "startTick": 0,
+      "durationTicks": 1880,
+      "pitch": 76,
+      "velocity": 0.82
+    },
+    {
+      "id": "lead-2",
+      "trackId": "lead",
+      "startTick": 1920,
+      "durationTicks": 1880,
+      "pitch": 79,
+      "velocity": 0.76
+    },
+    {
+      "id": "lead-3",
+      "trackId": "lead",
+      "startTick": 3840,
+      "durationTicks": 2840,
+      "pitch": 84,
+      "velocity": 0.82
+    },
+    {
+      "id": "lead-4",
+      "trackId": "lead",
+      "startTick": 6720,
+      "durationTicks": 920,
+      "pitch": 81,
+      "velocity": 0.7
+    },
+    {
+      "id": "lead-5",
+      "trackId": "lead",
+      "startTick": 7680,
+      "durationTicks": 2840,
+      "pitch": 78,
+      "velocity": 0.82
+    },
+    {
+      "id": "lead-6",
+      "trackId": "lead",
+      "startTick": 10560,
+      "durationTicks": 920,
+      "pitch": 76,
+      "velocity": 0.7
+    },
+    {
+      "id": "lead-7",
+      "trackId": "lead",
+      "startTick": 11520,
+      "durationTicks": 3320,
+      "pitch": 72,
+      "velocity": 0.82
+    }
+  ],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 7,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11
+    ]
+  },
+  "extensions": {
+    "claude.wild-composer.lite": {
+      "from": "CLAUDE LITE",
+      "engine": "lite-2.0",
+      "pieceId": "listen-isekai-2",
+      "part": "second",
+      "scene": "isekai",
+      "picks": {
+        "comp": "is-c-turn",
+        "rhythm": "is-r-half",
+        "melody": "is-m-wide",
+        "second": "is-s-broad",
+        "form": "is-f-story",
+        "ending": "is-e-climb"
+      }
+    }
+  }
+}

@@ -1,0 +1,2222 @@
+{
+ "app": "WILD COMPOSER CLAUDE LITE",
+ "engine": "lite-2.0",
+ "made": "2026-12-24",
+ "listened": false,
+ "note": "長度、峰值和響度都是從寫出的檔案量的。還沒有人聽過，沒有任何好不好聽的結論。",
+ "files": [
+  {
+   "file": "bistro/full-1.wav",
+   "set": "完整作品",
+   "title": "餐酒館・兩拍與刷子",
+   "mix": "original",
+   "mixNote": "原始混音，和下載的音檔相同；鼓聲裡的雜訊每次輸出不會完全一樣",
+   "gainDb": 0,
+   "scene": "bistro",
+   "sceneName": "餐酒館",
+   "pieceId": "listen-bistro-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 112,
+   "key": "F 大調",
+   "bars": 32,
+   "choices": {
+    "comp": {
+     "id": "bs-c-two",
+     "name": "兩拍低音",
+     "desc": "低音一小節兩下，鋼琴短短地回應"
+    },
+    "rhythm": {
+     "id": "bs-r-brush",
+     "name": "鼓刷",
+     "desc": "刷子掃過鼓面，沒有硬的敲擊"
+    },
+    "melody": {
+     "id": "bs-m-ask",
+     "name": "一問一答",
+     "desc": "兩小節問、兩小節答，中間停頓"
+    },
+    "second": {
+     "id": "bs-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "bs-f-aaba",
+     "name": "主題、中段、主題",
+     "desc": "第一次輕、第二次滿，中段換樂器"
+    },
+    "ending": {
+     "id": "bs-e-land",
+     "name": "和弦落定",
+     "desc": "回到主和弦，一起拉長"
+    }
+   },
+   "seconds": 71.73,
+   "musicSeconds": 68.57,
+   "peak": 0.584,
+   "loudnessLufs": -18.9,
+   "listenFor": "聽開場、主題、變化和結尾分不分得清楚；主旋律有沒有被伴奏蓋住；有沒有刺耳或打架的音。",
+   "also": {
+    "backup": "bistro/full-1.claude-lite.json",
+    "cover": "bistro/full-1.cover.svg",
+    "melody": "bistro/full-1.melody.wild.json",
+    "second": "bistro/full-1.second.wild.json",
+    "harmony": "bistro/full-1.harmony.wild.json",
+    "rhythm": "bistro/full-1.wild-rhythm.json",
+    "project04": "bistro/full-1.collage.json"
+   }
+  },
+  {
+   "file": "bistro/full-2.wav",
+   "set": "完整作品",
+   "title": "餐酒館・直拍 Bossa",
+   "mix": "original",
+   "mixNote": "原始混音，和下載的音檔相同；鼓聲裡的雜訊每次輸出不會完全一樣",
+   "gainDb": 0,
+   "scene": "bistro",
+   "sceneName": "餐酒館",
+   "pieceId": "listen-bistro-2",
+   "engine": "lite-2.0",
+   "seed": 1001,
+   "tempoBpm": 128,
+   "key": "G 大調",
+   "bars": 32,
+   "choices": {
+    "comp": {
+     "id": "bs-c-bossa",
+     "name": "直拍 Bossa",
+     "desc": "八分音符平均，吉他兩小節一個花樣"
+    },
+    "rhythm": {
+     "id": "bs-r-bossa",
+     "name": "Bossa 邊擊",
+     "desc": "鼓邊兩小節一輪，踩鈸平均"
+    },
+    "melody": {
+     "id": "bs-m-leap",
+     "name": "往上跳再回來",
+     "desc": "開頭一個大跳，之後慢慢回落"
+    },
+    "second": {
+     "id": "bs-s-fall",
+     "name": "由高往低",
+     "desc": "從最高處開始，每小節降一點"
+    },
+    "form": {
+     "id": "bs-f-theme0",
+     "name": "旋律先出來",
+     "desc": "一開始就是旋律，沒有前奏"
+    },
+    "ending": {
+     "id": "bs-e-solo",
+     "name": "只剩旋律",
+     "desc": "伴奏退掉，旋律獨自說完"
+    }
+   },
+   "seconds": 62.43,
+   "musicSeconds": 60,
+   "peak": 0.566,
+   "loudnessLufs": -18.5,
+   "listenFor": "聽開場、主題、變化和結尾分不分得清楚；主旋律有沒有被伴奏蓋住；有沒有刺耳或打架的音。",
+   "also": {
+    "backup": "bistro/full-2.claude-lite.json",
+    "cover": "bistro/full-2.cover.svg",
+    "melody": "bistro/full-2.melody.wild.json",
+    "second": "bistro/full-2.second.wild.json",
+    "harmony": "bistro/full-2.harmony.wild.json",
+    "rhythm": "bistro/full-2.wild-rhythm.json",
+    "project04": "bistro/full-2.collage.json"
+   }
+  },
+  {
+   "file": "bistro/melody-1.wav",
+   "set": "同一伴奏，不同主旋律",
+   "title": "一問一答",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 1.52,
+   "scene": "bistro",
+   "sceneName": "餐酒館",
+   "pieceId": "listen-bistro-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 112,
+   "key": "F 大調",
+   "bars": 4,
+   "choices": {
+    "comp": {
+     "id": "bs-c-two",
+     "name": "兩拍低音",
+     "desc": "低音一小節兩下，鋼琴短短地回應"
+    },
+    "rhythm": {
+     "id": "bs-r-brush",
+     "name": "鼓刷",
+     "desc": "刷子掃過鼓面，沒有硬的敲擊"
+    },
+    "melody": {
+     "id": "bs-m-ask",
+     "name": "一問一答",
+     "desc": "兩小節問、兩小節答，中間停頓"
+    },
+    "second": {
+     "id": "bs-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "bs-f-aaba",
+     "name": "主題、中段、主題",
+     "desc": "第一次輕、第二次滿，中段換樂器"
+    },
+    "ending": {
+     "id": "bs-e-land",
+     "name": "和弦落定",
+     "desc": "回到主和弦，一起拉長"
+    }
+   },
+   "changed": "melody",
+   "seconds": 9.65,
+   "musicSeconds": 8.57,
+   "peak": 0.532,
+   "loudnessLufs": -17,
+   "listenFor": "兩小節問、兩小節答，中間停頓。伴奏和鼓完全相同，只比旋律：哪一句記得住，長音穩不穩。"
+  },
+  {
+   "file": "bistro/melody-2.wav",
+   "set": "同一伴奏，不同主旋律",
+   "title": "長音開頭",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 1.1,
+   "scene": "bistro",
+   "sceneName": "餐酒館",
+   "pieceId": "listen-bistro-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 112,
+   "key": "F 大調",
+   "bars": 4,
+   "choices": {
+    "comp": {
+     "id": "bs-c-two",
+     "name": "兩拍低音",
+     "desc": "低音一小節兩下，鋼琴短短地回應"
+    },
+    "rhythm": {
+     "id": "bs-r-brush",
+     "name": "鼓刷",
+     "desc": "刷子掃過鼓面，沒有硬的敲擊"
+    },
+    "melody": {
+     "id": "bs-m-long",
+     "name": "長音開頭",
+     "desc": "先拉長音，再用幾個短音帶到下一個"
+    },
+    "second": {
+     "id": "bs-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "bs-f-aaba",
+     "name": "主題、中段、主題",
+     "desc": "第一次輕、第二次滿，中段換樂器"
+    },
+    "ending": {
+     "id": "bs-e-land",
+     "name": "和弦落定",
+     "desc": "回到主和弦，一起拉長"
+    }
+   },
+   "changed": "melody",
+   "seconds": 9.68,
+   "musicSeconds": 8.57,
+   "peak": 0.578,
+   "loudnessLufs": -17,
+   "listenFor": "先拉長音，再用幾個短音帶到下一個。伴奏和鼓完全相同，只比旋律：哪一句記得住，長音穩不穩。"
+  },
+  {
+   "file": "bistro/melody-3.wav",
+   "set": "同一伴奏，不同主旋律",
+   "title": "重複短句",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 2.02,
+   "scene": "bistro",
+   "sceneName": "餐酒館",
+   "pieceId": "listen-bistro-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 112,
+   "key": "F 大調",
+   "bars": 4,
+   "choices": {
+    "comp": {
+     "id": "bs-c-two",
+     "name": "兩拍低音",
+     "desc": "低音一小節兩下，鋼琴短短地回應"
+    },
+    "rhythm": {
+     "id": "bs-r-brush",
+     "name": "鼓刷",
+     "desc": "刷子掃過鼓面，沒有硬的敲擊"
+    },
+    "melody": {
+     "id": "bs-m-riff",
+     "name": "重複短句",
+     "desc": "同一短句重複三次，第四次換結尾"
+    },
+    "second": {
+     "id": "bs-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "bs-f-aaba",
+     "name": "主題、中段、主題",
+     "desc": "第一次輕、第二次滿，中段換樂器"
+    },
+    "ending": {
+     "id": "bs-e-land",
+     "name": "和弦落定",
+     "desc": "回到主和弦，一起拉長"
+    }
+   },
+   "changed": "melody",
+   "seconds": 9.85,
+   "musicSeconds": 8.57,
+   "peak": 0.573,
+   "loudnessLufs": -17,
+   "listenFor": "同一短句重複三次，第四次換結尾。伴奏和鼓完全相同，只比旋律：哪一句記得住，長音穩不穩。"
+  },
+  {
+   "file": "bistro/ab-1-first.wav",
+   "set": "主旋律與第二段旋律",
+   "title": "主旋律",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 1.52,
+   "scene": "bistro",
+   "sceneName": "餐酒館",
+   "pieceId": "listen-bistro-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 112,
+   "key": "F 大調",
+   "bars": 4,
+   "choices": {
+    "comp": {
+     "id": "bs-c-two",
+     "name": "兩拍低音",
+     "desc": "低音一小節兩下，鋼琴短短地回應"
+    },
+    "rhythm": {
+     "id": "bs-r-brush",
+     "name": "鼓刷",
+     "desc": "刷子掃過鼓面，沒有硬的敲擊"
+    },
+    "melody": {
+     "id": "bs-m-ask",
+     "name": "一問一答",
+     "desc": "兩小節問、兩小節答，中間停頓"
+    },
+    "second": {
+     "id": "bs-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "bs-f-aaba",
+     "name": "主題、中段、主題",
+     "desc": "第一次輕、第二次滿，中段換樂器"
+    },
+    "ending": {
+     "id": "bs-e-land",
+     "name": "和弦落定",
+     "desc": "回到主和弦，一起拉長"
+    }
+   },
+   "seconds": 9.65,
+   "musicSeconds": 8.57,
+   "peak": 0.532,
+   "loudnessLufs": -17,
+   "listenFor": "先聽這一段，再聽第二段。"
+  },
+  {
+   "file": "bistro/ab-2-second.wav",
+   "set": "主旋律與第二段旋律",
+   "title": "第二段旋律：從高一點接",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 1.09,
+   "scene": "bistro",
+   "sceneName": "餐酒館",
+   "pieceId": "listen-bistro-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 112,
+   "key": "F 大調",
+   "bars": 5,
+   "choices": {
+    "comp": {
+     "id": "bs-c-two",
+     "name": "兩拍低音",
+     "desc": "低音一小節兩下，鋼琴短短地回應"
+    },
+    "rhythm": {
+     "id": "bs-r-brush",
+     "name": "鼓刷",
+     "desc": "刷子掃過鼓面，沒有硬的敲擊"
+    },
+    "melody": {
+     "id": "bs-m-ask",
+     "name": "一問一答",
+     "desc": "兩小節問、兩小節答，中間停頓"
+    },
+    "second": {
+     "id": "bs-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "bs-f-aaba",
+     "name": "主題、中段、主題",
+     "desc": "第一次輕、第二次滿，中段換樂器"
+    },
+    "ending": {
+     "id": "bs-e-land",
+     "name": "和弦落定",
+     "desc": "回到主和弦，一起拉長"
+    }
+   },
+   "changed": "second",
+   "seconds": 11.7,
+   "musicSeconds": 10.71,
+   "peak": 0.598,
+   "loudnessLufs": -17,
+   "listenFor": "第 1 小節是主旋律的最後一小節，之後是第二段。開頭節奏相同，音高往上移。聽兩段接得順不順，像不像同一首。"
+  },
+  {
+   "file": "bistro/form-1.wav",
+   "set": "同一作品，不同安排",
+   "title": "主題、中段、主題",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 2.18,
+   "scene": "bistro",
+   "sceneName": "餐酒館",
+   "pieceId": "listen-bistro-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 112,
+   "key": "F 大調",
+   "bars": 8,
+   "choices": {
+    "comp": {
+     "id": "bs-c-two",
+     "name": "兩拍低音",
+     "desc": "低音一小節兩下，鋼琴短短地回應"
+    },
+    "rhythm": {
+     "id": "bs-r-brush",
+     "name": "鼓刷",
+     "desc": "刷子掃過鼓面，沒有硬的敲擊"
+    },
+    "melody": {
+     "id": "bs-m-ask",
+     "name": "一問一答",
+     "desc": "兩小節問、兩小節答，中間停頓"
+    },
+    "second": {
+     "id": "bs-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "bs-f-aaba",
+     "name": "主題、中段、主題",
+     "desc": "第一次輕、第二次滿，中段換樂器"
+    },
+    "ending": {
+     "id": "bs-e-land",
+     "name": "和弦落定",
+     "desc": "回到主和弦，一起拉長"
+    }
+   },
+   "changed": "form",
+   "seconds": 18.39,
+   "musicSeconds": 17.14,
+   "peak": 0.646,
+   "loudnessLufs": -17,
+   "listenFor": "第一次輕、第二次滿，中段換樂器。每個檔案是四個代表位置各兩小節：開頭、最滿、最空、結尾前。聽編制的差別。"
+  },
+  {
+   "file": "bistro/form-2.wav",
+   "set": "同一作品，不同安排",
+   "title": "中段變安靜",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 2.14,
+   "scene": "bistro",
+   "sceneName": "餐酒館",
+   "pieceId": "listen-bistro-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 112,
+   "key": "F 大調",
+   "bars": 8,
+   "choices": {
+    "comp": {
+     "id": "bs-c-two",
+     "name": "兩拍低音",
+     "desc": "低音一小節兩下，鋼琴短短地回應"
+    },
+    "rhythm": {
+     "id": "bs-r-brush",
+     "name": "鼓刷",
+     "desc": "刷子掃過鼓面，沒有硬的敲擊"
+    },
+    "melody": {
+     "id": "bs-m-ask",
+     "name": "一問一答",
+     "desc": "兩小節問、兩小節答，中間停頓"
+    },
+    "second": {
+     "id": "bs-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "bs-f-quietmid",
+     "name": "中段變安靜",
+     "desc": "中段鼓和低音停下，最後恢復"
+    },
+    "ending": {
+     "id": "bs-e-land",
+     "name": "和弦落定",
+     "desc": "回到主和弦，一起拉長"
+    }
+   },
+   "changed": "form",
+   "seconds": 18.08,
+   "musicSeconds": 17.14,
+   "peak": 0.583,
+   "loudnessLufs": -17,
+   "listenFor": "中段鼓和低音停下，最後恢復。每個檔案是四個代表位置各兩小節：開頭、最滿、最空、結尾前。聽編制的差別。"
+  },
+  {
+   "file": "bistro/form-3.wav",
+   "set": "同一作品，不同安排",
+   "title": "一路變滿",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 2.62,
+   "scene": "bistro",
+   "sceneName": "餐酒館",
+   "pieceId": "listen-bistro-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 112,
+   "key": "F 大調",
+   "bars": 8,
+   "choices": {
+    "comp": {
+     "id": "bs-c-two",
+     "name": "兩拍低音",
+     "desc": "低音一小節兩下，鋼琴短短地回應"
+    },
+    "rhythm": {
+     "id": "bs-r-brush",
+     "name": "鼓刷",
+     "desc": "刷子掃過鼓面，沒有硬的敲擊"
+    },
+    "melody": {
+     "id": "bs-m-ask",
+     "name": "一問一答",
+     "desc": "兩小節問、兩小節答，中間停頓"
+    },
+    "second": {
+     "id": "bs-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "bs-f-stairs",
+     "name": "一路變滿",
+     "desc": "從最少開始，每段多一樣"
+    },
+    "ending": {
+     "id": "bs-e-land",
+     "name": "和弦落定",
+     "desc": "回到主和弦，一起拉長"
+    }
+   },
+   "changed": "form",
+   "seconds": 18.19,
+   "musicSeconds": 17.14,
+   "peak": 0.672,
+   "loudnessLufs": -17,
+   "listenFor": "從最少開始，每段多一樣。每個檔案是四個代表位置各兩小節：開頭、最滿、最空、結尾前。聽編制的差別。"
+  },
+  {
+   "file": "bistro/ending-1.wav",
+   "set": "同一作品，不同結尾",
+   "title": "和弦落定",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 1.89,
+   "scene": "bistro",
+   "sceneName": "餐酒館",
+   "pieceId": "listen-bistro-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 112,
+   "key": "F 大調",
+   "bars": 6,
+   "choices": {
+    "comp": {
+     "id": "bs-c-two",
+     "name": "兩拍低音",
+     "desc": "低音一小節兩下，鋼琴短短地回應"
+    },
+    "rhythm": {
+     "id": "bs-r-brush",
+     "name": "鼓刷",
+     "desc": "刷子掃過鼓面，沒有硬的敲擊"
+    },
+    "melody": {
+     "id": "bs-m-ask",
+     "name": "一問一答",
+     "desc": "兩小節問、兩小節答，中間停頓"
+    },
+    "second": {
+     "id": "bs-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "bs-f-aaba",
+     "name": "主題、中段、主題",
+     "desc": "第一次輕、第二次滿，中段換樂器"
+    },
+    "ending": {
+     "id": "bs-e-land",
+     "name": "和弦落定",
+     "desc": "回到主和弦，一起拉長"
+    }
+   },
+   "changed": "ending",
+   "seconds": 14.01,
+   "musicSeconds": 12.86,
+   "peak": 0.609,
+   "loudnessLufs": -17,
+   "listenFor": "回到主和弦，一起拉長。前兩小節相同，之後是結尾。聽有沒有結束的感覺，尾音會不會太長或太短。"
+  },
+  {
+   "file": "bistro/ending-2.wav",
+   "set": "同一作品，不同結尾",
+   "title": "只剩旋律",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 2.67,
+   "scene": "bistro",
+   "sceneName": "餐酒館",
+   "pieceId": "listen-bistro-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 112,
+   "key": "F 大調",
+   "bars": 6,
+   "choices": {
+    "comp": {
+     "id": "bs-c-two",
+     "name": "兩拍低音",
+     "desc": "低音一小節兩下，鋼琴短短地回應"
+    },
+    "rhythm": {
+     "id": "bs-r-brush",
+     "name": "鼓刷",
+     "desc": "刷子掃過鼓面，沒有硬的敲擊"
+    },
+    "melody": {
+     "id": "bs-m-ask",
+     "name": "一問一答",
+     "desc": "兩小節問、兩小節答，中間停頓"
+    },
+    "second": {
+     "id": "bs-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "bs-f-aaba",
+     "name": "主題、中段、主題",
+     "desc": "第一次輕、第二次滿，中段換樂器"
+    },
+    "ending": {
+     "id": "bs-e-solo",
+     "name": "只剩旋律",
+     "desc": "伴奏退掉，旋律獨自說完"
+    }
+   },
+   "changed": "ending",
+   "seconds": 14.34,
+   "musicSeconds": 12.86,
+   "peak": 0.666,
+   "loudnessLufs": -17,
+   "listenFor": "伴奏退掉，旋律獨自說完。前兩小節相同，之後是結尾。聽有沒有結束的感覺，尾音會不會太長或太短。"
+  },
+  {
+   "file": "bistro/ending-3.wav",
+   "set": "同一作品，不同結尾",
+   "title": "重複句尾",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 2.92,
+   "scene": "bistro",
+   "sceneName": "餐酒館",
+   "pieceId": "listen-bistro-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 112,
+   "key": "F 大調",
+   "bars": 6,
+   "choices": {
+    "comp": {
+     "id": "bs-c-two",
+     "name": "兩拍低音",
+     "desc": "低音一小節兩下，鋼琴短短地回應"
+    },
+    "rhythm": {
+     "id": "bs-r-brush",
+     "name": "鼓刷",
+     "desc": "刷子掃過鼓面，沒有硬的敲擊"
+    },
+    "melody": {
+     "id": "bs-m-ask",
+     "name": "一問一答",
+     "desc": "兩小節問、兩小節答，中間停頓"
+    },
+    "second": {
+     "id": "bs-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "bs-f-aaba",
+     "name": "主題、中段、主題",
+     "desc": "第一次輕、第二次滿，中段換樂器"
+    },
+    "ending": {
+     "id": "bs-e-echo",
+     "name": "重複句尾",
+     "desc": "最後一句說三次，一次比一次小聲"
+    }
+   },
+   "changed": "ending",
+   "seconds": 13.87,
+   "musicSeconds": 12.86,
+   "peak": 0.686,
+   "loudnessLufs": -17,
+   "listenFor": "最後一句說三次，一次比一次小聲。前兩小節相同，之後是結尾。聽有沒有結束的感覺，尾音會不會太長或太短。"
+  },
+  {
+   "file": "fest/full-1.wav",
+   "set": "音樂祭的三條路",
+   "title": "音樂祭・第一條路",
+   "mix": "original",
+   "mixNote": "原始混音，和下載的音檔相同；鼓聲裡的雜訊每次輸出不會完全一樣",
+   "gainDb": 0,
+   "scene": "fest",
+   "sceneName": "音樂祭",
+   "pieceId": "listen-fest-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 124,
+   "key": "A 大調",
+   "bars": 32,
+   "choices": {
+    "comp": {
+     "id": "fs-c-ring",
+     "name": "長和弦",
+     "desc": "和弦刷下去讓它一直響，低音八分推進"
+    },
+    "rhythm": {
+     "id": "fs-r-eight",
+     "name": "標準八分",
+     "desc": "大鼓一三、小鼓二四，踩鈸平均"
+    },
+    "melody": {
+     "id": "fs-m-hook",
+     "name": "重複短句",
+     "desc": "兩小節短句唱兩次，第二次收尾"
+    },
+    "second": {
+     "id": "fs-s-rise",
+     "name": "逐小節升高",
+     "desc": "每小節高兩階，最後衝到最高"
+    },
+    "form": {
+     "id": "fs-f-build",
+     "name": "安靜到全開",
+     "desc": "第一段很輕，第二段全部進來"
+    },
+    "ending": {
+     "id": "fs-e-stop",
+     "name": "一起停",
+     "desc": "最後一下全員同時停住"
+    }
+   },
+   "seconds": 63.19,
+   "musicSeconds": 61.94,
+   "peak": 0.651,
+   "loudnessLufs": -18.1,
+   "listenFor": "三條路從伴奏到結尾都不同。聽開場、主題、變化和結尾分不分得清楚；主旋律有沒有被伴奏蓋住；有沒有刺耳或打架的音。",
+   "also": {
+    "backup": "fest/full-1.claude-lite.json",
+    "cover": "fest/full-1.cover.svg",
+    "melody": "fest/full-1.melody.wild.json",
+    "second": "fest/full-1.second.wild.json",
+    "harmony": "fest/full-1.harmony.wild.json",
+    "rhythm": "fest/full-1.wild-rhythm.json",
+    "project04": "fest/full-1.collage.json"
+   }
+  },
+  {
+   "file": "fest/full-2.wav",
+   "set": "音樂祭的三條路",
+   "title": "音樂祭・第二條路",
+   "mix": "original",
+   "mixNote": "原始混音，和下載的音檔相同；鼓聲裡的雜訊每次輸出不會完全一樣",
+   "gainDb": 0,
+   "scene": "fest",
+   "sceneName": "音樂祭",
+   "pieceId": "listen-fest-2",
+   "engine": "lite-2.0",
+   "seed": 1001,
+   "tempoBpm": 104,
+   "key": "D 大調",
+   "bars": 32,
+   "choices": {
+    "comp": {
+     "id": "fs-c-arp",
+     "name": "清音分解",
+     "desc": "吉他一個音一個音彈，聲音乾淨"
+    },
+    "rhythm": {
+     "id": "fs-r-half",
+     "name": "半拍感",
+     "desc": "小鼓只在第三拍，速度感變慢"
+    },
+    "melody": {
+     "id": "fs-m-synco",
+     "name": "切分重音",
+     "desc": "重音放在反拍，節奏感強"
+    },
+    "second": {
+     "id": "fs-s-split",
+     "name": "三音加停頓",
+     "desc": "每次只說三個音，中間空著"
+    },
+    "form": {
+     "id": "fs-f-drumintro",
+     "name": "鼓先開場",
+     "desc": "鼓、低音、吉他依序進"
+    },
+    "ending": {
+     "id": "fs-e-bang",
+     "name": "鼓一陣後重拍",
+     "desc": "鼓連續滾動，最後全員重重一下"
+    }
+   },
+   "seconds": 75.98,
+   "musicSeconds": 73.85,
+   "peak": 0.765,
+   "loudnessLufs": -19.6,
+   "listenFor": "三條路從伴奏到結尾都不同。聽開場、主題、變化和結尾分不分得清楚；主旋律有沒有被伴奏蓋住；有沒有刺耳或打架的音。",
+   "also": {
+    "backup": "fest/full-2.claude-lite.json",
+    "cover": "fest/full-2.cover.svg",
+    "melody": "fest/full-2.melody.wild.json",
+    "second": "fest/full-2.second.wild.json",
+    "harmony": "fest/full-2.harmony.wild.json",
+    "rhythm": "fest/full-2.wild-rhythm.json",
+    "project04": "fest/full-2.collage.json"
+   }
+  },
+  {
+   "file": "fest/full-3.wav",
+   "set": "音樂祭的三條路",
+   "title": "音樂祭・第三條路",
+   "mix": "original",
+   "mixNote": "原始混音，和下載的音檔相同；鼓聲裡的雜訊每次輸出不會完全一樣",
+   "gainDb": 0,
+   "scene": "fest",
+   "sceneName": "音樂祭",
+   "pieceId": "listen-fest-3",
+   "engine": "lite-2.0",
+   "seed": 1002,
+   "tempoBpm": 120,
+   "key": "C 大調",
+   "bars": 32,
+   "choices": {
+    "comp": {
+     "id": "fs-c-piano",
+     "name": "四拍鋼琴",
+     "desc": "鋼琴每拍敲和弦，低音往下走"
+    },
+    "rhythm": {
+     "id": "fs-r-sixteen",
+     "name": "十六分踩鈸",
+     "desc": "踩鈸很密，大鼓帶切分"
+    },
+    "melody": {
+     "id": "fs-m-gap",
+     "name": "喊與停",
+     "desc": "短短一喊，停兩拍，再喊"
+    },
+    "second": {
+     "id": "fs-s-mirror",
+     "name": "方向相反",
+     "desc": "原本往上的改成往下"
+    },
+    "form": {
+     "id": "fs-f-riffbreak",
+     "name": "純伴奏間奏",
+     "desc": "旋律唱完，讓吉他和低音接手"
+    },
+    "ending": {
+     "id": "fs-e-coda",
+     "name": "短尾奏",
+     "desc": "全員齊奏一小段下行，乾脆結束"
+    }
+   },
+   "seconds": 65.26,
+   "musicSeconds": 64,
+   "peak": 0.614,
+   "loudnessLufs": -19.3,
+   "listenFor": "三條路從伴奏到結尾都不同。聽開場、主題、變化和結尾分不分得清楚；主旋律有沒有被伴奏蓋住；有沒有刺耳或打架的音。",
+   "also": {
+    "backup": "fest/full-3.claude-lite.json",
+    "cover": "fest/full-3.cover.svg",
+    "melody": "fest/full-3.melody.wild.json",
+    "second": "fest/full-3.second.wild.json",
+    "harmony": "fest/full-3.harmony.wild.json",
+    "rhythm": "fest/full-3.wild-rhythm.json",
+    "project04": "fest/full-3.collage.json"
+   }
+  },
+  {
+   "file": "fest/melody-1.wav",
+   "set": "同一伴奏，不同主旋律",
+   "title": "重複短句",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 0.88,
+   "scene": "fest",
+   "sceneName": "音樂祭",
+   "pieceId": "listen-fest-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 124,
+   "key": "A 大調",
+   "bars": 4,
+   "choices": {
+    "comp": {
+     "id": "fs-c-ring",
+     "name": "長和弦",
+     "desc": "和弦刷下去讓它一直響，低音八分推進"
+    },
+    "rhythm": {
+     "id": "fs-r-eight",
+     "name": "標準八分",
+     "desc": "大鼓一三、小鼓二四，踩鈸平均"
+    },
+    "melody": {
+     "id": "fs-m-hook",
+     "name": "重複短句",
+     "desc": "兩小節短句唱兩次，第二次收尾"
+    },
+    "second": {
+     "id": "fs-s-rise",
+     "name": "逐小節升高",
+     "desc": "每小節高兩階，最後衝到最高"
+    },
+    "form": {
+     "id": "fs-f-build",
+     "name": "安靜到全開",
+     "desc": "第一段很輕，第二段全部進來"
+    },
+    "ending": {
+     "id": "fs-e-stop",
+     "name": "一起停",
+     "desc": "最後一下全員同時停住"
+    }
+   },
+   "changed": "melody",
+   "seconds": 8.9,
+   "musicSeconds": 7.74,
+   "peak": 0.684,
+   "loudnessLufs": -17,
+   "listenFor": "兩小節短句唱兩次，第二次收尾。伴奏和鼓完全相同，只比旋律：哪一句記得住，長音穩不穩。"
+  },
+  {
+   "file": "fest/melody-2.wav",
+   "set": "同一伴奏，不同主旋律",
+   "title": "長音旋律",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 0.88,
+   "scene": "fest",
+   "sceneName": "音樂祭",
+   "pieceId": "listen-fest-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 124,
+   "key": "A 大調",
+   "bars": 4,
+   "choices": {
+    "comp": {
+     "id": "fs-c-ring",
+     "name": "長和弦",
+     "desc": "和弦刷下去讓它一直響，低音八分推進"
+    },
+    "rhythm": {
+     "id": "fs-r-eight",
+     "name": "標準八分",
+     "desc": "大鼓一三、小鼓二四，踩鈸平均"
+    },
+    "melody": {
+     "id": "fs-m-long",
+     "name": "長音旋律",
+     "desc": "音少，每個都拉長"
+    },
+    "second": {
+     "id": "fs-s-rise",
+     "name": "逐小節升高",
+     "desc": "每小節高兩階，最後衝到最高"
+    },
+    "form": {
+     "id": "fs-f-build",
+     "name": "安靜到全開",
+     "desc": "第一段很輕，第二段全部進來"
+    },
+    "ending": {
+     "id": "fs-e-stop",
+     "name": "一起停",
+     "desc": "最後一下全員同時停住"
+    }
+   },
+   "changed": "melody",
+   "seconds": 8.85,
+   "musicSeconds": 7.74,
+   "peak": 0.656,
+   "loudnessLufs": -17,
+   "listenFor": "音少，每個都拉長。伴奏和鼓完全相同，只比旋律：哪一句記得住，長音穩不穩。"
+  },
+  {
+   "file": "fest/melody-3.wav",
+   "set": "同一伴奏，不同主旋律",
+   "title": "切分重音",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 1.29,
+   "scene": "fest",
+   "sceneName": "音樂祭",
+   "pieceId": "listen-fest-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 124,
+   "key": "A 大調",
+   "bars": 4,
+   "choices": {
+    "comp": {
+     "id": "fs-c-ring",
+     "name": "長和弦",
+     "desc": "和弦刷下去讓它一直響，低音八分推進"
+    },
+    "rhythm": {
+     "id": "fs-r-eight",
+     "name": "標準八分",
+     "desc": "大鼓一三、小鼓二四，踩鈸平均"
+    },
+    "melody": {
+     "id": "fs-m-synco",
+     "name": "切分重音",
+     "desc": "重音放在反拍，節奏感強"
+    },
+    "second": {
+     "id": "fs-s-rise",
+     "name": "逐小節升高",
+     "desc": "每小節高兩階，最後衝到最高"
+    },
+    "form": {
+     "id": "fs-f-build",
+     "name": "安靜到全開",
+     "desc": "第一段很輕，第二段全部進來"
+    },
+    "ending": {
+     "id": "fs-e-stop",
+     "name": "一起停",
+     "desc": "最後一下全員同時停住"
+    }
+   },
+   "changed": "melody",
+   "seconds": 8.92,
+   "musicSeconds": 7.74,
+   "peak": 0.662,
+   "loudnessLufs": -17,
+   "listenFor": "重音放在反拍，節奏感強。伴奏和鼓完全相同，只比旋律：哪一句記得住，長音穩不穩。"
+  },
+  {
+   "file": "fest/ab-1-first.wav",
+   "set": "主旋律與第二段旋律",
+   "title": "主旋律",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 0.88,
+   "scene": "fest",
+   "sceneName": "音樂祭",
+   "pieceId": "listen-fest-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 124,
+   "key": "A 大調",
+   "bars": 4,
+   "choices": {
+    "comp": {
+     "id": "fs-c-ring",
+     "name": "長和弦",
+     "desc": "和弦刷下去讓它一直響，低音八分推進"
+    },
+    "rhythm": {
+     "id": "fs-r-eight",
+     "name": "標準八分",
+     "desc": "大鼓一三、小鼓二四，踩鈸平均"
+    },
+    "melody": {
+     "id": "fs-m-hook",
+     "name": "重複短句",
+     "desc": "兩小節短句唱兩次，第二次收尾"
+    },
+    "second": {
+     "id": "fs-s-rise",
+     "name": "逐小節升高",
+     "desc": "每小節高兩階，最後衝到最高"
+    },
+    "form": {
+     "id": "fs-f-build",
+     "name": "安靜到全開",
+     "desc": "第一段很輕，第二段全部進來"
+    },
+    "ending": {
+     "id": "fs-e-stop",
+     "name": "一起停",
+     "desc": "最後一下全員同時停住"
+    }
+   },
+   "seconds": 8.9,
+   "musicSeconds": 7.74,
+   "peak": 0.684,
+   "loudnessLufs": -17,
+   "listenFor": "先聽這一段，再聽第二段。"
+  },
+  {
+   "file": "fest/ab-2-second.wav",
+   "set": "主旋律與第二段旋律",
+   "title": "第二段旋律：逐小節升高",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 0.45,
+   "scene": "fest",
+   "sceneName": "音樂祭",
+   "pieceId": "listen-fest-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 124,
+   "key": "A 大調",
+   "bars": 5,
+   "choices": {
+    "comp": {
+     "id": "fs-c-ring",
+     "name": "長和弦",
+     "desc": "和弦刷下去讓它一直響，低音八分推進"
+    },
+    "rhythm": {
+     "id": "fs-r-eight",
+     "name": "標準八分",
+     "desc": "大鼓一三、小鼓二四，踩鈸平均"
+    },
+    "melody": {
+     "id": "fs-m-hook",
+     "name": "重複短句",
+     "desc": "兩小節短句唱兩次，第二次收尾"
+    },
+    "second": {
+     "id": "fs-s-rise",
+     "name": "逐小節升高",
+     "desc": "每小節高兩階，最後衝到最高"
+    },
+    "form": {
+     "id": "fs-f-build",
+     "name": "安靜到全開",
+     "desc": "第一段很輕，第二段全部進來"
+    },
+    "ending": {
+     "id": "fs-e-stop",
+     "name": "一起停",
+     "desc": "最後一下全員同時停住"
+    }
+   },
+   "changed": "second",
+   "seconds": 10.94,
+   "musicSeconds": 9.68,
+   "peak": 0.692,
+   "loudnessLufs": -17,
+   "listenFor": "第 1 小節是主旋律的最後一小節，之後是第二段。每小節高兩階，最後衝到最高。聽兩段接得順不順，像不像同一首。"
+  },
+  {
+   "file": "fest/form-1.wav",
+   "set": "同一作品，不同安排",
+   "title": "安靜到全開",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 1.44,
+   "scene": "fest",
+   "sceneName": "音樂祭",
+   "pieceId": "listen-fest-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 124,
+   "key": "A 大調",
+   "bars": 8,
+   "choices": {
+    "comp": {
+     "id": "fs-c-ring",
+     "name": "長和弦",
+     "desc": "和弦刷下去讓它一直響，低音八分推進"
+    },
+    "rhythm": {
+     "id": "fs-r-eight",
+     "name": "標準八分",
+     "desc": "大鼓一三、小鼓二四，踩鈸平均"
+    },
+    "melody": {
+     "id": "fs-m-hook",
+     "name": "重複短句",
+     "desc": "兩小節短句唱兩次，第二次收尾"
+    },
+    "second": {
+     "id": "fs-s-rise",
+     "name": "逐小節升高",
+     "desc": "每小節高兩階，最後衝到最高"
+    },
+    "form": {
+     "id": "fs-f-build",
+     "name": "安靜到全開",
+     "desc": "第一段很輕，第二段全部進來"
+    },
+    "ending": {
+     "id": "fs-e-stop",
+     "name": "一起停",
+     "desc": "最後一下全員同時停住"
+    }
+   },
+   "changed": "form",
+   "seconds": 16.78,
+   "musicSeconds": 15.48,
+   "peak": 0.875,
+   "loudnessLufs": -17.2,
+   "listenFor": "第一段很輕，第二段全部進來。每個檔案是四個代表位置各兩小節：開頭、最滿、最空、結尾前。聽編制的差別。"
+  },
+  {
+   "file": "fest/form-2.wav",
+   "set": "同一作品，不同安排",
+   "title": "鼓先開場",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 1.6,
+   "scene": "fest",
+   "sceneName": "音樂祭",
+   "pieceId": "listen-fest-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 124,
+   "key": "A 大調",
+   "bars": 8,
+   "choices": {
+    "comp": {
+     "id": "fs-c-ring",
+     "name": "長和弦",
+     "desc": "和弦刷下去讓它一直響，低音八分推進"
+    },
+    "rhythm": {
+     "id": "fs-r-eight",
+     "name": "標準八分",
+     "desc": "大鼓一三、小鼓二四，踩鈸平均"
+    },
+    "melody": {
+     "id": "fs-m-hook",
+     "name": "重複短句",
+     "desc": "兩小節短句唱兩次，第二次收尾"
+    },
+    "second": {
+     "id": "fs-s-rise",
+     "name": "逐小節升高",
+     "desc": "每小節高兩階，最後衝到最高"
+    },
+    "form": {
+     "id": "fs-f-drumintro",
+     "name": "鼓先開場",
+     "desc": "鼓、低音、吉他依序進"
+    },
+    "ending": {
+     "id": "fs-e-stop",
+     "name": "一起停",
+     "desc": "最後一下全員同時停住"
+    }
+   },
+   "changed": "form",
+   "seconds": 16.8,
+   "musicSeconds": 15.48,
+   "peak": 0.89,
+   "loudnessLufs": -17.2,
+   "listenFor": "鼓、低音、吉他依序進。每個檔案是四個代表位置各兩小節：開頭、最滿、最空、結尾前。聽編制的差別。"
+  },
+  {
+   "file": "fest/form-3.wav",
+   "set": "同一作品，不同安排",
+   "title": "純伴奏間奏",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 1.88,
+   "scene": "fest",
+   "sceneName": "音樂祭",
+   "pieceId": "listen-fest-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 124,
+   "key": "A 大調",
+   "bars": 8,
+   "choices": {
+    "comp": {
+     "id": "fs-c-ring",
+     "name": "長和弦",
+     "desc": "和弦刷下去讓它一直響，低音八分推進"
+    },
+    "rhythm": {
+     "id": "fs-r-eight",
+     "name": "標準八分",
+     "desc": "大鼓一三、小鼓二四，踩鈸平均"
+    },
+    "melody": {
+     "id": "fs-m-hook",
+     "name": "重複短句",
+     "desc": "兩小節短句唱兩次，第二次收尾"
+    },
+    "second": {
+     "id": "fs-s-rise",
+     "name": "逐小節升高",
+     "desc": "每小節高兩階，最後衝到最高"
+    },
+    "form": {
+     "id": "fs-f-riffbreak",
+     "name": "純伴奏間奏",
+     "desc": "旋律唱完，讓吉他和低音接手"
+    },
+    "ending": {
+     "id": "fs-e-stop",
+     "name": "一起停",
+     "desc": "最後一下全員同時停住"
+    }
+   },
+   "changed": "form",
+   "seconds": 16.96,
+   "musicSeconds": 15.48,
+   "peak": 0.79,
+   "loudnessLufs": -17.2,
+   "listenFor": "旋律唱完，讓吉他和低音接手。每個檔案是四個代表位置各兩小節：開頭、最滿、最空、結尾前。聽編制的差別。"
+  },
+  {
+   "file": "fest/ending-1.wav",
+   "set": "同一作品，不同結尾",
+   "title": "一起停",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 0.14,
+   "scene": "fest",
+   "sceneName": "音樂祭",
+   "pieceId": "listen-fest-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 124,
+   "key": "A 大調",
+   "bars": 6,
+   "choices": {
+    "comp": {
+     "id": "fs-c-ring",
+     "name": "長和弦",
+     "desc": "和弦刷下去讓它一直響，低音八分推進"
+    },
+    "rhythm": {
+     "id": "fs-r-eight",
+     "name": "標準八分",
+     "desc": "大鼓一三、小鼓二四，踩鈸平均"
+    },
+    "melody": {
+     "id": "fs-m-hook",
+     "name": "重複短句",
+     "desc": "兩小節短句唱兩次，第二次收尾"
+    },
+    "second": {
+     "id": "fs-s-rise",
+     "name": "逐小節升高",
+     "desc": "每小節高兩階，最後衝到最高"
+    },
+    "form": {
+     "id": "fs-f-build",
+     "name": "安靜到全開",
+     "desc": "第一段很輕，第二段全部進來"
+    },
+    "ending": {
+     "id": "fs-e-stop",
+     "name": "一起停",
+     "desc": "最後一下全員同時停住"
+    }
+   },
+   "changed": "ending",
+   "seconds": 11.33,
+   "musicSeconds": 11.61,
+   "peak": 0.756,
+   "loudnessLufs": -17,
+   "listenFor": "最後一下全員同時停住。前兩小節相同，之後是結尾。聽有沒有結束的感覺，尾音會不會太長或太短。"
+  },
+  {
+   "file": "fest/ending-2.wav",
+   "set": "同一作品，不同結尾",
+   "title": "逐漸淡出",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 2.27,
+   "scene": "fest",
+   "sceneName": "音樂祭",
+   "pieceId": "listen-fest-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 124,
+   "key": "A 大調",
+   "bars": 6,
+   "choices": {
+    "comp": {
+     "id": "fs-c-ring",
+     "name": "長和弦",
+     "desc": "和弦刷下去讓它一直響，低音八分推進"
+    },
+    "rhythm": {
+     "id": "fs-r-eight",
+     "name": "標準八分",
+     "desc": "大鼓一三、小鼓二四，踩鈸平均"
+    },
+    "melody": {
+     "id": "fs-m-hook",
+     "name": "重複短句",
+     "desc": "兩小節短句唱兩次，第二次收尾"
+    },
+    "second": {
+     "id": "fs-s-rise",
+     "name": "逐小節升高",
+     "desc": "每小節高兩階，最後衝到最高"
+    },
+    "form": {
+     "id": "fs-f-build",
+     "name": "安靜到全開",
+     "desc": "第一段很輕，第二段全部進來"
+    },
+    "ending": {
+     "id": "fs-e-fade",
+     "name": "逐漸淡出",
+     "desc": "繼續演奏，音量慢慢降到沒有"
+    }
+   },
+   "changed": "ending",
+   "seconds": 12.45,
+   "musicSeconds": 11.61,
+   "peak": 0.837,
+   "loudnessLufs": -17,
+   "listenFor": "繼續演奏，音量慢慢降到沒有。前兩小節相同，之後是結尾。聽有沒有結束的感覺，尾音會不會太長或太短。"
+  },
+  {
+   "file": "fest/ending-3.wav",
+   "set": "同一作品，不同結尾",
+   "title": "短尾奏",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 0.22,
+   "scene": "fest",
+   "sceneName": "音樂祭",
+   "pieceId": "listen-fest-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 124,
+   "key": "A 大調",
+   "bars": 6,
+   "choices": {
+    "comp": {
+     "id": "fs-c-ring",
+     "name": "長和弦",
+     "desc": "和弦刷下去讓它一直響，低音八分推進"
+    },
+    "rhythm": {
+     "id": "fs-r-eight",
+     "name": "標準八分",
+     "desc": "大鼓一三、小鼓二四，踩鈸平均"
+    },
+    "melody": {
+     "id": "fs-m-hook",
+     "name": "重複短句",
+     "desc": "兩小節短句唱兩次，第二次收尾"
+    },
+    "second": {
+     "id": "fs-s-rise",
+     "name": "逐小節升高",
+     "desc": "每小節高兩階，最後衝到最高"
+    },
+    "form": {
+     "id": "fs-f-build",
+     "name": "安靜到全開",
+     "desc": "第一段很輕，第二段全部進來"
+    },
+    "ending": {
+     "id": "fs-e-coda",
+     "name": "短尾奏",
+     "desc": "全員齊奏一小段下行，乾脆結束"
+    }
+   },
+   "changed": "ending",
+   "seconds": 11.53,
+   "musicSeconds": 11.61,
+   "peak": 0.763,
+   "loudnessLufs": -17,
+   "listenFor": "全員齊奏一小段下行，乾脆結束。前兩小節相同，之後是結尾。聽有沒有結束的感覺，尾音會不會太長或太短。"
+  },
+  {
+   "file": "isekai/full-1.wav",
+   "set": "完整作品",
+   "title": "異世界・出發",
+   "mix": "original",
+   "mixNote": "原始混音，和下載的音檔相同；鼓聲裡的雜訊每次輸出不會完全一樣",
+   "gainDb": 0,
+   "scene": "isekai",
+   "sceneName": "異世界",
+   "pieceId": "listen-isekai-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 138,
+   "key": "D 大調",
+   "bars": 32,
+   "choices": {
+    "comp": {
+     "id": "is-c-royal",
+     "name": "鋼琴八分",
+     "desc": "鋼琴連續八分，弦樂墊在後面"
+    },
+    "rhythm": {
+     "id": "is-r-four",
+     "name": "每拍大鼓",
+     "desc": "大鼓四下，反拍開鈸，很平均"
+    },
+    "melody": {
+     "id": "is-m-theme",
+     "name": "清楚的主題",
+     "desc": "四個音的開頭，每次都認得出來"
+    },
+    "second": {
+     "id": "is-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "is-f-classic",
+     "name": "前段、第二段、再來",
+     "desc": "兩段輪流兩次，中間有空檔"
+    },
+    "ending": {
+     "id": "is-e-again",
+     "name": "開頭再來一次",
+     "desc": "重複最開頭的旋律再結束"
+    }
+   },
+   "seconds": 58.99,
+   "musicSeconds": 55.65,
+   "peak": 0.694,
+   "loudnessLufs": -18.3,
+   "listenFor": "聽開場、主題、變化和結尾分不分得清楚；主旋律有沒有被伴奏蓋住；有沒有刺耳或打架的音。",
+   "also": {
+    "backup": "isekai/full-1.claude-lite.json",
+    "cover": "isekai/full-1.cover.svg",
+    "melody": "isekai/full-1.melody.wild.json",
+    "second": "isekai/full-1.second.wild.json",
+    "harmony": "isekai/full-1.harmony.wild.json",
+    "rhythm": "isekai/full-1.wild-rhythm.json",
+    "project04": "isekai/full-1.collage.json"
+   }
+  },
+  {
+   "file": "isekai/full-2.wav",
+   "set": "完整作品",
+   "title": "異世界・夜裡",
+   "mix": "original",
+   "mixNote": "原始混音，和下載的音檔相同；鼓聲裡的雜訊每次輸出不會完全一樣",
+   "gainDb": 0,
+   "scene": "isekai",
+   "sceneName": "異世界",
+   "pieceId": "listen-isekai-2",
+   "engine": "lite-2.0",
+   "seed": 1001,
+   "tempoBpm": 132,
+   "key": "G 大調",
+   "bars": 32,
+   "choices": {
+    "comp": {
+     "id": "is-c-turn",
+     "name": "意外轉折",
+     "desc": "第二個和弦突然變色，再解決"
+    },
+    "rhythm": {
+     "id": "is-r-half",
+     "name": "半拍拍手",
+     "desc": "第三拍才拍手，感覺寬"
+    },
+    "melody": {
+     "id": "is-m-wide",
+     "name": "大步跳",
+     "desc": "四度五度連續跳，聽起來開闊"
+    },
+    "second": {
+     "id": "is-s-broad",
+     "name": "放慢一倍",
+     "desc": "同樣的音，每個都長一倍"
+    },
+    "form": {
+     "id": "is-f-story",
+     "name": "安靜開頭安靜回來",
+     "desc": "頭尾都很輕，中間最滿"
+    },
+    "ending": {
+     "id": "is-e-climb",
+     "name": "往上飛走",
+     "desc": "分解和弦一路往上，停在高處"
+    }
+   },
+   "seconds": 61.51,
+   "musicSeconds": 58.18,
+   "peak": 0.671,
+   "loudnessLufs": -19.4,
+   "listenFor": "聽開場、主題、變化和結尾分不分得清楚；主旋律有沒有被伴奏蓋住；有沒有刺耳或打架的音。",
+   "also": {
+    "backup": "isekai/full-2.claude-lite.json",
+    "cover": "isekai/full-2.cover.svg",
+    "melody": "isekai/full-2.melody.wild.json",
+    "second": "isekai/full-2.second.wild.json",
+    "harmony": "isekai/full-2.harmony.wild.json",
+    "rhythm": "isekai/full-2.wild-rhythm.json",
+    "project04": "isekai/full-2.collage.json"
+   }
+  },
+  {
+   "file": "isekai/melody-1.wav",
+   "set": "同一伴奏，不同主旋律",
+   "title": "清楚的主題",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 0.63,
+   "scene": "isekai",
+   "sceneName": "異世界",
+   "pieceId": "listen-isekai-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 138,
+   "key": "D 大調",
+   "bars": 4,
+   "choices": {
+    "comp": {
+     "id": "is-c-royal",
+     "name": "鋼琴八分",
+     "desc": "鋼琴連續八分，弦樂墊在後面"
+    },
+    "rhythm": {
+     "id": "is-r-four",
+     "name": "每拍大鼓",
+     "desc": "大鼓四下，反拍開鈸，很平均"
+    },
+    "melody": {
+     "id": "is-m-theme",
+     "name": "清楚的主題",
+     "desc": "四個音的開頭，每次都認得出來"
+    },
+    "second": {
+     "id": "is-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "is-f-classic",
+     "name": "前段、第二段、再來",
+     "desc": "兩段輪流兩次，中間有空檔"
+    },
+    "ending": {
+     "id": "is-e-again",
+     "name": "開頭再來一次",
+     "desc": "重複最開頭的旋律再結束"
+    }
+   },
+   "changed": "melody",
+   "seconds": 8.43,
+   "musicSeconds": 6.96,
+   "peak": 0.709,
+   "loudnessLufs": -17,
+   "listenFor": "四個音的開頭，每次都認得出來。伴奏和鼓完全相同，只比旋律：哪一句記得住，長音穩不穩。"
+  },
+  {
+   "file": "isekai/melody-2.wav",
+   "set": "同一伴奏，不同主旋律",
+   "title": "跳躍節奏",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 0.43,
+   "scene": "isekai",
+   "sceneName": "異世界",
+   "pieceId": "listen-isekai-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 138,
+   "key": "D 大調",
+   "bars": 4,
+   "choices": {
+    "comp": {
+     "id": "is-c-royal",
+     "name": "鋼琴八分",
+     "desc": "鋼琴連續八分，弦樂墊在後面"
+    },
+    "rhythm": {
+     "id": "is-r-four",
+     "name": "每拍大鼓",
+     "desc": "大鼓四下，反拍開鈸，很平均"
+    },
+    "melody": {
+     "id": "is-m-dotted",
+     "name": "跳躍節奏",
+     "desc": "長短長短，像在小跑"
+    },
+    "second": {
+     "id": "is-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "is-f-classic",
+     "name": "前段、第二段、再來",
+     "desc": "兩段輪流兩次，中間有空檔"
+    },
+    "ending": {
+     "id": "is-e-again",
+     "name": "開頭再來一次",
+     "desc": "重複最開頭的旋律再結束"
+    }
+   },
+   "changed": "melody",
+   "seconds": 8.44,
+   "musicSeconds": 6.96,
+   "peak": 0.63,
+   "loudnessLufs": -17,
+   "listenFor": "長短長短，像在小跑。伴奏和鼓完全相同，只比旋律：哪一句記得住，長音穩不穩。"
+  },
+  {
+   "file": "isekai/melody-3.wav",
+   "set": "同一伴奏，不同主旋律",
+   "title": "低聲回音",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 0.44,
+   "scene": "isekai",
+   "sceneName": "異世界",
+   "pieceId": "listen-isekai-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 138,
+   "key": "D 大調",
+   "bars": 4,
+   "choices": {
+    "comp": {
+     "id": "is-c-royal",
+     "name": "鋼琴八分",
+     "desc": "鋼琴連續八分，弦樂墊在後面"
+    },
+    "rhythm": {
+     "id": "is-r-four",
+     "name": "每拍大鼓",
+     "desc": "大鼓四下，反拍開鈸，很平均"
+    },
+    "melody": {
+     "id": "is-m-echo",
+     "name": "低聲回音",
+     "desc": "短句後面，低一點再說一次"
+    },
+    "second": {
+     "id": "is-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "is-f-classic",
+     "name": "前段、第二段、再來",
+     "desc": "兩段輪流兩次，中間有空檔"
+    },
+    "ending": {
+     "id": "is-e-again",
+     "name": "開頭再來一次",
+     "desc": "重複最開頭的旋律再結束"
+    }
+   },
+   "changed": "melody",
+   "seconds": 8.39,
+   "musicSeconds": 6.96,
+   "peak": 0.667,
+   "loudnessLufs": -17,
+   "listenFor": "短句後面，低一點再說一次。伴奏和鼓完全相同，只比旋律：哪一句記得住，長音穩不穩。"
+  },
+  {
+   "file": "isekai/ab-1-first.wav",
+   "set": "主旋律與第二段旋律",
+   "title": "主旋律",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 0.63,
+   "scene": "isekai",
+   "sceneName": "異世界",
+   "pieceId": "listen-isekai-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 138,
+   "key": "D 大調",
+   "bars": 4,
+   "choices": {
+    "comp": {
+     "id": "is-c-royal",
+     "name": "鋼琴八分",
+     "desc": "鋼琴連續八分，弦樂墊在後面"
+    },
+    "rhythm": {
+     "id": "is-r-four",
+     "name": "每拍大鼓",
+     "desc": "大鼓四下，反拍開鈸，很平均"
+    },
+    "melody": {
+     "id": "is-m-theme",
+     "name": "清楚的主題",
+     "desc": "四個音的開頭，每次都認得出來"
+    },
+    "second": {
+     "id": "is-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "is-f-classic",
+     "name": "前段、第二段、再來",
+     "desc": "兩段輪流兩次，中間有空檔"
+    },
+    "ending": {
+     "id": "is-e-again",
+     "name": "開頭再來一次",
+     "desc": "重複最開頭的旋律再結束"
+    }
+   },
+   "seconds": 8.43,
+   "musicSeconds": 6.96,
+   "peak": 0.709,
+   "loudnessLufs": -17,
+   "listenFor": "先聽這一段，再聽第二段。"
+  },
+  {
+   "file": "isekai/ab-2-second.wav",
+   "set": "主旋律與第二段旋律",
+   "title": "第二段旋律：從高一點接",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 0.43,
+   "scene": "isekai",
+   "sceneName": "異世界",
+   "pieceId": "listen-isekai-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 138,
+   "key": "D 大調",
+   "bars": 5,
+   "choices": {
+    "comp": {
+     "id": "is-c-royal",
+     "name": "鋼琴八分",
+     "desc": "鋼琴連續八分，弦樂墊在後面"
+    },
+    "rhythm": {
+     "id": "is-r-four",
+     "name": "每拍大鼓",
+     "desc": "大鼓四下，反拍開鈸，很平均"
+    },
+    "melody": {
+     "id": "is-m-theme",
+     "name": "清楚的主題",
+     "desc": "四個音的開頭，每次都認得出來"
+    },
+    "second": {
+     "id": "is-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "is-f-classic",
+     "name": "前段、第二段、再來",
+     "desc": "兩段輪流兩次，中間有空檔"
+    },
+    "ending": {
+     "id": "is-e-again",
+     "name": "開頭再來一次",
+     "desc": "重複最開頭的旋律再結束"
+    }
+   },
+   "changed": "second",
+   "seconds": 9.96,
+   "musicSeconds": 8.7,
+   "peak": 0.626,
+   "loudnessLufs": -17,
+   "listenFor": "第 1 小節是主旋律的最後一小節，之後是第二段。開頭節奏相同，音高往上移。聽兩段接得順不順，像不像同一首。"
+  },
+  {
+   "file": "isekai/form-1.wav",
+   "set": "同一作品，不同安排",
+   "title": "前段、第二段、再來",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 1.78,
+   "scene": "isekai",
+   "sceneName": "異世界",
+   "pieceId": "listen-isekai-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 138,
+   "key": "D 大調",
+   "bars": 8,
+   "choices": {
+    "comp": {
+     "id": "is-c-royal",
+     "name": "鋼琴八分",
+     "desc": "鋼琴連續八分，弦樂墊在後面"
+    },
+    "rhythm": {
+     "id": "is-r-four",
+     "name": "每拍大鼓",
+     "desc": "大鼓四下，反拍開鈸，很平均"
+    },
+    "melody": {
+     "id": "is-m-theme",
+     "name": "清楚的主題",
+     "desc": "四個音的開頭，每次都認得出來"
+    },
+    "second": {
+     "id": "is-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "is-f-classic",
+     "name": "前段、第二段、再來",
+     "desc": "兩段輪流兩次，中間有空檔"
+    },
+    "ending": {
+     "id": "is-e-again",
+     "name": "開頭再來一次",
+     "desc": "重複最開頭的旋律再結束"
+    }
+   },
+   "changed": "form",
+   "seconds": 15.39,
+   "musicSeconds": 13.91,
+   "peak": 0.839,
+   "loudnessLufs": -17,
+   "listenFor": "兩段輪流兩次，中間有空檔。每個檔案是四個代表位置各兩小節：開頭、最滿、最空、結尾前。聽編制的差別。"
+  },
+  {
+   "file": "isekai/form-2.wav",
+   "set": "同一作品，不同安排",
+   "title": "隊伍慢慢集合",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 2.41,
+   "scene": "isekai",
+   "sceneName": "異世界",
+   "pieceId": "listen-isekai-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 138,
+   "key": "D 大調",
+   "bars": 8,
+   "choices": {
+    "comp": {
+     "id": "is-c-royal",
+     "name": "鋼琴八分",
+     "desc": "鋼琴連續八分，弦樂墊在後面"
+    },
+    "rhythm": {
+     "id": "is-r-four",
+     "name": "每拍大鼓",
+     "desc": "大鼓四下，反拍開鈸，很平均"
+    },
+    "melody": {
+     "id": "is-m-theme",
+     "name": "清楚的主題",
+     "desc": "四個音的開頭，每次都認得出來"
+    },
+    "second": {
+     "id": "is-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "is-f-parade",
+     "name": "隊伍慢慢集合",
+     "desc": "鼓先走，樂器依序加入"
+    },
+    "ending": {
+     "id": "is-e-again",
+     "name": "開頭再來一次",
+     "desc": "重複最開頭的旋律再結束"
+    }
+   },
+   "changed": "form",
+   "seconds": 15.42,
+   "musicSeconds": 13.91,
+   "peak": 0.823,
+   "loudnessLufs": -17,
+   "listenFor": "鼓先走，樂器依序加入。每個檔案是四個代表位置各兩小節：開頭、最滿、最空、結尾前。聽編制的差別。"
+  },
+  {
+   "file": "isekai/form-3.wav",
+   "set": "同一作品，不同安排",
+   "title": "每段都不同",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 1.25,
+   "scene": "isekai",
+   "sceneName": "異世界",
+   "pieceId": "listen-isekai-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 138,
+   "key": "D 大調",
+   "bars": 8,
+   "choices": {
+    "comp": {
+     "id": "is-c-royal",
+     "name": "鋼琴八分",
+     "desc": "鋼琴連續八分，弦樂墊在後面"
+    },
+    "rhythm": {
+     "id": "is-r-four",
+     "name": "每拍大鼓",
+     "desc": "大鼓四下，反拍開鈸，很平均"
+    },
+    "melody": {
+     "id": "is-m-theme",
+     "name": "清楚的主題",
+     "desc": "四個音的開頭，每次都認得出來"
+    },
+    "second": {
+     "id": "is-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "is-f-three",
+     "name": "每段都不同",
+     "desc": "主題、變化、第二段、長音各一次"
+    },
+    "ending": {
+     "id": "is-e-again",
+     "name": "開頭再來一次",
+     "desc": "重複最開頭的旋律再結束"
+    }
+   },
+   "changed": "form",
+   "seconds": 15.39,
+   "musicSeconds": 13.91,
+   "peak": 0.836,
+   "loudnessLufs": -17,
+   "listenFor": "主題、變化、第二段、長音各一次。每個檔案是四個代表位置各兩小節：開頭、最滿、最空、結尾前。聽編制的差別。"
+  },
+  {
+   "file": "isekai/ending-1.wav",
+   "set": "同一作品，不同結尾",
+   "title": "開頭再來一次",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 0.27,
+   "scene": "isekai",
+   "sceneName": "異世界",
+   "pieceId": "listen-isekai-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 138,
+   "key": "D 大調",
+   "bars": 6,
+   "choices": {
+    "comp": {
+     "id": "is-c-royal",
+     "name": "鋼琴八分",
+     "desc": "鋼琴連續八分，弦樂墊在後面"
+    },
+    "rhythm": {
+     "id": "is-r-four",
+     "name": "每拍大鼓",
+     "desc": "大鼓四下，反拍開鈸，很平均"
+    },
+    "melody": {
+     "id": "is-m-theme",
+     "name": "清楚的主題",
+     "desc": "四個音的開頭，每次都認得出來"
+    },
+    "second": {
+     "id": "is-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "is-f-classic",
+     "name": "前段、第二段、再來",
+     "desc": "兩段輪流兩次，中間有空檔"
+    },
+    "ending": {
+     "id": "is-e-again",
+     "name": "開頭再來一次",
+     "desc": "重複最開頭的旋律再結束"
+    }
+   },
+   "changed": "ending",
+   "seconds": 11.71,
+   "musicSeconds": 10.43,
+   "peak": 0.642,
+   "loudnessLufs": -17,
+   "listenFor": "重複最開頭的旋律再結束。前兩小節相同，之後是結尾。聽有沒有結束的感覺，尾音會不會太長或太短。"
+  },
+  {
+   "file": "isekai/ending-2.wav",
+   "set": "同一作品，不同結尾",
+   "title": "旋律拉長",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 1.75,
+   "scene": "isekai",
+   "sceneName": "異世界",
+   "pieceId": "listen-isekai-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 138,
+   "key": "D 大調",
+   "bars": 6,
+   "choices": {
+    "comp": {
+     "id": "is-c-royal",
+     "name": "鋼琴八分",
+     "desc": "鋼琴連續八分，弦樂墊在後面"
+    },
+    "rhythm": {
+     "id": "is-r-four",
+     "name": "每拍大鼓",
+     "desc": "大鼓四下，反拍開鈸，很平均"
+    },
+    "melody": {
+     "id": "is-m-theme",
+     "name": "清楚的主題",
+     "desc": "四個音的開頭，每次都認得出來"
+    },
+    "second": {
+     "id": "is-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "is-f-classic",
+     "name": "前段、第二段、再來",
+     "desc": "兩段輪流兩次，中間有空檔"
+    },
+    "ending": {
+     "id": "is-e-hold",
+     "name": "旋律拉長",
+     "desc": "鼓先停，旋律一個長音到最後"
+    }
+   },
+   "changed": "ending",
+   "seconds": 11.72,
+   "musicSeconds": 10.43,
+   "peak": 0.761,
+   "loudnessLufs": -17,
+   "listenFor": "鼓先停，旋律一個長音到最後。前兩小節相同，之後是結尾。聽有沒有結束的感覺，尾音會不會太長或太短。"
+  },
+  {
+   "file": "isekai/ending-3.wav",
+   "set": "同一作品，不同結尾",
+   "title": "短尾奏",
+   "mix": "matched",
+   "mixNote": "試聽版：同一組調到相近響度，只調增益，沒有限幅；結尾低於 −66 dB 的靜音已剪掉",
+   "gainDb": 0.41,
+   "scene": "isekai",
+   "sceneName": "異世界",
+   "pieceId": "listen-isekai-1",
+   "engine": "lite-2.0",
+   "seed": 1000,
+   "tempoBpm": 138,
+   "key": "D 大調",
+   "bars": 6,
+   "choices": {
+    "comp": {
+     "id": "is-c-royal",
+     "name": "鋼琴八分",
+     "desc": "鋼琴連續八分，弦樂墊在後面"
+    },
+    "rhythm": {
+     "id": "is-r-four",
+     "name": "每拍大鼓",
+     "desc": "大鼓四下，反拍開鈸，很平均"
+    },
+    "melody": {
+     "id": "is-m-theme",
+     "name": "清楚的主題",
+     "desc": "四個音的開頭，每次都認得出來"
+    },
+    "second": {
+     "id": "is-s-higher",
+     "name": "從高一點接",
+     "desc": "開頭節奏相同，音高往上移"
+    },
+    "form": {
+     "id": "is-f-classic",
+     "name": "前段、第二段、再來",
+     "desc": "兩段輪流兩次，中間有空檔"
+    },
+    "ending": {
+     "id": "is-e-coda",
+     "name": "短尾奏",
+     "desc": "全員齊奏一小段下行，乾脆結束"
+    }
+   },
+   "changed": "ending",
+   "seconds": 10.71,
+   "musicSeconds": 10.43,
+   "peak": 0.709,
+   "loudnessLufs": -17,
+   "listenFor": "全員齊奏一小段下行，乾脆結束。前兩小節相同，之後是結尾。聽有沒有結束的感覺，尾音會不會太長或太短。"
+  }
+ ]
+}

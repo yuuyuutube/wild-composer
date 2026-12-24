@@ -1,0 +1,278 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "listen-fest-2-second",
+  "title": "音樂祭・第二條路・第二段旋律",
+  "ppq": 960,
+  "tempoBpm": 104,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "second",
+      "name": "第二段旋律",
+      "patchId": "cw-l1-brass",
+      "gain": 0.64
+    }
+  ],
+  "patches": [
+    {
+      "id": "cw-l1-brass",
+      "name": "銅管齊奏",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.314
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.238
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.176
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.125
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.088
+          },
+          {
+            "ratio": 6,
+            "amplitude": 0.056
+          }
+        ],
+        "attackSec": 0.03,
+        "decaySec": 0.3,
+        "sustain": 0.8,
+        "releaseSec": 0.2,
+        "gain": 0.525
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "l1-brass",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 61,
+            "layers": [
+              {
+                "kind": "wave",
+                "wave": "sawtooth",
+                "detune": -7,
+                "gain": 0.3
+              },
+              {
+                "kind": "wave",
+                "wave": "sawtooth",
+                "detune": 8,
+                "gain": 0.3
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.3
+                  },
+                  {
+                    "ratio": 5,
+                    "amplitude": 0.25
+                  },
+                  {
+                    "ratio": 6,
+                    "amplitude": 0.2
+                  },
+                  {
+                    "ratio": 8,
+                    "amplitude": 0.1
+                  }
+                ],
+                "gain": 0.3,
+                "shape": {
+                  "a": 0.03,
+                  "d": 0.4,
+                  "s": 0.4
+                }
+              }
+            ],
+            "env": {
+              "a": 0.03,
+              "d": 0.3,
+              "s": 0.8,
+              "r": 0.2
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 2.2,
+              "q": 1.1,
+              "env": 2.5,
+              "envDecay": 0.35,
+              "keytrack": 0.7
+            },
+            "pitchEnv": {
+              "semis": -0.3,
+              "decay": 0.05
+            },
+            "body": [
+              {
+                "hz": 1200,
+                "q": 1.5,
+                "db": 4
+              }
+            ],
+            "velToBright": 0.9,
+            "drive": 0.22,
+            "space": 0.28,
+            "gain": 0.482
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "second-1",
+      "trackId": "second",
+      "startTick": 0,
+      "durationTicks": 412,
+      "pitch": 71,
+      "velocity": 0.82
+    },
+    {
+      "id": "second-2",
+      "trackId": "second",
+      "startTick": 480,
+      "durationTicks": 412,
+      "pitch": 71,
+      "velocity": 0.72
+    },
+    {
+      "id": "second-3",
+      "trackId": "second",
+      "startTick": 960,
+      "durationTicks": 920,
+      "pitch": 74,
+      "velocity": 0.7
+    },
+    {
+      "id": "second-4",
+      "trackId": "second",
+      "startTick": 3840,
+      "durationTicks": 412,
+      "pitch": 73,
+      "velocity": 0.82
+    },
+    {
+      "id": "second-5",
+      "trackId": "second",
+      "startTick": 4320,
+      "durationTicks": 412,
+      "pitch": 71,
+      "velocity": 0.72
+    },
+    {
+      "id": "second-6",
+      "trackId": "second",
+      "startTick": 4800,
+      "durationTicks": 920,
+      "pitch": 73,
+      "velocity": 0.7
+    },
+    {
+      "id": "second-7",
+      "trackId": "second",
+      "startTick": 7680,
+      "durationTicks": 412,
+      "pitch": 76,
+      "velocity": 0.82
+    },
+    {
+      "id": "second-8",
+      "trackId": "second",
+      "startTick": 8160,
+      "durationTicks": 412,
+      "pitch": 73,
+      "velocity": 0.72
+    },
+    {
+      "id": "second-9",
+      "trackId": "second",
+      "startTick": 8640,
+      "durationTicks": 920,
+      "pitch": 76,
+      "velocity": 0.7
+    },
+    {
+      "id": "second-10",
+      "trackId": "second",
+      "startTick": 9600,
+      "durationTicks": 412,
+      "pitch": 76,
+      "velocity": 0.76
+    },
+    {
+      "id": "second-11",
+      "trackId": "second",
+      "startTick": 10080,
+      "durationTicks": 412,
+      "pitch": 76,
+      "velocity": 0.72
+    },
+    {
+      "id": "second-12",
+      "trackId": "second",
+      "startTick": 10560,
+      "durationTicks": 920,
+      "pitch": 78,
+      "velocity": 0.7
+    },
+    {
+      "id": "second-13",
+      "trackId": "second",
+      "startTick": 11520,
+      "durationTicks": 2840,
+      "pitch": 66,
+      "velocity": 0.82
+    }
+  ],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 2,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11
+    ]
+  },
+  "extensions": {
+    "claude.wild-composer.lite": {
+      "from": "CLAUDE LITE",
+      "engine": "lite-2.0",
+      "pieceId": "listen-fest-2",
+      "part": "second",
+      "scene": "fest",
+      "picks": {
+        "comp": "fs-c-arp",
+        "rhythm": "fs-r-half",
+        "melody": "fs-m-synco",
+        "second": "fs-s-split",
+        "form": "fs-f-drumintro",
+        "ending": "fs-e-bang"
+      }
+    }
+  }
+}

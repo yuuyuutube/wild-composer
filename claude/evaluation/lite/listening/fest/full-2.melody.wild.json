@@ -1,0 +1,255 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "listen-fest-2-melody",
+  "title": "音樂祭・第二條路・主旋律",
+  "ppq": 960,
+  "tempoBpm": 104,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 15360,
+  "tracks": [
+    {
+      "id": "lead",
+      "name": "主旋律",
+      "patchId": "cw-lite-sing",
+      "gain": 0.6
+    }
+  ],
+  "patches": [
+    {
+      "id": "cw-lite-sing",
+      "name": "合成主奏吉他",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.52
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.24
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.14
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.01,
+        "decaySec": 0.6,
+        "sustain": 0.78,
+        "releaseSec": 0.16,
+        "gain": 0.28
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "lite-sing",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 29,
+            "layers": [
+              {
+                "kind": "wave",
+                "wave": "sawtooth",
+                "gain": 0.42
+              },
+              {
+                "kind": "wave",
+                "wave": "triangle",
+                "detune": 4,
+                "gain": 0.4
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 5,
+                "q": 1,
+                "gain": 0.12,
+                "decay": 0.012
+              }
+            ],
+            "env": {
+              "a": 0.008,
+              "d": 0.9,
+              "s": 0.76,
+              "r": 0.14
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 5,
+              "q": 0.8,
+              "env": 2,
+              "envDecay": 0.3,
+              "keytrack": 0.5
+            },
+            "body": [
+              {
+                "hz": 1100,
+                "q": 1.4,
+                "db": 3
+              }
+            ],
+            "drive": 0.5,
+            "pitchEnv": {
+              "semis": -0.6,
+              "decay": 0.05
+            },
+            "vibrato": {
+              "rate": 5.3,
+              "depth": 16,
+              "delay": 0.3
+            },
+            "velToBright": 0.4,
+            "space": 0.26,
+            "gain": 0.36
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "lead-1",
+      "trackId": "lead",
+      "startTick": 0,
+      "durationTicks": 920,
+      "pitch": 69,
+      "velocity": 0.82
+    },
+    {
+      "id": "lead-2",
+      "trackId": "lead",
+      "startTick": 1440,
+      "durationTicks": 920,
+      "pitch": 69,
+      "velocity": 0.72
+    },
+    {
+      "id": "lead-3",
+      "trackId": "lead",
+      "startTick": 2400,
+      "durationTicks": 460,
+      "pitch": 71,
+      "velocity": 0.72
+    },
+    {
+      "id": "lead-4",
+      "trackId": "lead",
+      "startTick": 2880,
+      "durationTicks": 460,
+      "pitch": 69,
+      "velocity": 0.7
+    },
+    {
+      "id": "lead-5",
+      "trackId": "lead",
+      "startTick": 3360,
+      "durationTicks": 460,
+      "pitch": 66,
+      "velocity": 0.72
+    },
+    {
+      "id": "lead-6",
+      "trackId": "lead",
+      "startTick": 4320,
+      "durationTicks": 920,
+      "pitch": 69,
+      "velocity": 0.72
+    },
+    {
+      "id": "lead-7",
+      "trackId": "lead",
+      "startTick": 5280,
+      "durationTicks": 1400,
+      "pitch": 64,
+      "velocity": 0.72
+    },
+    {
+      "id": "lead-8",
+      "trackId": "lead",
+      "startTick": 7680,
+      "durationTicks": 920,
+      "pitch": 69,
+      "velocity": 0.82
+    },
+    {
+      "id": "lead-9",
+      "trackId": "lead",
+      "startTick": 9120,
+      "durationTicks": 920,
+      "pitch": 71,
+      "velocity": 0.72
+    },
+    {
+      "id": "lead-10",
+      "trackId": "lead",
+      "startTick": 10080,
+      "durationTicks": 460,
+      "pitch": 73,
+      "velocity": 0.72
+    },
+    {
+      "id": "lead-11",
+      "trackId": "lead",
+      "startTick": 10560,
+      "durationTicks": 460,
+      "pitch": 71,
+      "velocity": 0.7
+    },
+    {
+      "id": "lead-12",
+      "trackId": "lead",
+      "startTick": 11040,
+      "durationTicks": 460,
+      "pitch": 69,
+      "velocity": 0.72
+    },
+    {
+      "id": "lead-13",
+      "trackId": "lead",
+      "startTick": 12000,
+      "durationTicks": 2360,
+      "pitch": 71,
+      "velocity": 0.72
+    }
+  ],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 2,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11
+    ]
+  },
+  "extensions": {
+    "claude.wild-composer.lite": {
+      "from": "CLAUDE LITE",
+      "engine": "lite-2.0",
+      "pieceId": "listen-fest-2",
+      "part": "melody",
+      "scene": "fest",
+      "picks": {
+        "comp": "fs-c-arp",
+        "rhythm": "fs-r-half",
+        "melody": "fs-m-synco",
+        "second": "fs-s-split",
+        "form": "fs-f-drumintro",
+        "ending": "fs-e-bang"
+      }
+    }
+  }
+}

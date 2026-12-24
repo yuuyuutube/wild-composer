@@ -1,0 +1,596 @@
+{
+  "format": "wild-rhythm",
+  "version": "0.1.0",
+  "kind": "rhythm",
+  "id": "listen-fest-3-rhythm",
+  "title": "音樂祭・第三條路・節奏",
+  "ppq": 960,
+  "meter": [
+    4,
+    4
+  ],
+  "tempoBpm": 120,
+  "lengthTicks": 15360,
+  "voices": [
+    {
+      "id": "hatC",
+      "name": "閉合鈸",
+      "role": "closed-hat",
+      "gain": 1,
+      "extensions": {
+        "claude.wild-composer": {
+          "sound": "hatC"
+        }
+      }
+    },
+    {
+      "id": "kick",
+      "name": "大鼓",
+      "role": "kick",
+      "gain": 1,
+      "extensions": {
+        "claude.wild-composer": {
+          "sound": "kick"
+        }
+      }
+    },
+    {
+      "id": "snare",
+      "name": "小鼓",
+      "role": "snare",
+      "gain": 1,
+      "extensions": {
+        "claude.wild-composer": {
+          "sound": "snare"
+        }
+      }
+    }
+  ],
+  "hits": [
+    {
+      "id": "h1",
+      "voiceId": "hatC",
+      "tick": 0,
+      "velocity": 0.778
+    },
+    {
+      "id": "h2",
+      "voiceId": "kick",
+      "tick": 0,
+      "velocity": 1
+    },
+    {
+      "id": "h3",
+      "voiceId": "hatC",
+      "tick": 240,
+      "velocity": 0.333
+    },
+    {
+      "id": "h4",
+      "voiceId": "hatC",
+      "tick": 480,
+      "velocity": 0.556
+    },
+    {
+      "id": "h5",
+      "voiceId": "hatC",
+      "tick": 720,
+      "velocity": 0.444
+    },
+    {
+      "id": "h6",
+      "voiceId": "hatC",
+      "tick": 960,
+      "velocity": 0.778
+    },
+    {
+      "id": "h7",
+      "voiceId": "snare",
+      "tick": 960,
+      "velocity": 1
+    },
+    {
+      "id": "h8",
+      "voiceId": "hatC",
+      "tick": 1200,
+      "velocity": 0.333
+    },
+    {
+      "id": "h9",
+      "voiceId": "hatC",
+      "tick": 1440,
+      "velocity": 0.556
+    },
+    {
+      "id": "h10",
+      "voiceId": "hatC",
+      "tick": 1680,
+      "velocity": 0.444
+    },
+    {
+      "id": "h11",
+      "voiceId": "kick",
+      "tick": 1680,
+      "velocity": 0.778
+    },
+    {
+      "id": "h12",
+      "voiceId": "hatC",
+      "tick": 1920,
+      "velocity": 0.778
+    },
+    {
+      "id": "h13",
+      "voiceId": "hatC",
+      "tick": 2160,
+      "velocity": 0.333
+    },
+    {
+      "id": "h14",
+      "voiceId": "hatC",
+      "tick": 2400,
+      "velocity": 0.556
+    },
+    {
+      "id": "h15",
+      "voiceId": "kick",
+      "tick": 2400,
+      "velocity": 0.889
+    },
+    {
+      "id": "h16",
+      "voiceId": "hatC",
+      "tick": 2640,
+      "velocity": 0.444
+    },
+    {
+      "id": "h17",
+      "voiceId": "hatC",
+      "tick": 2880,
+      "velocity": 0.778
+    },
+    {
+      "id": "h18",
+      "voiceId": "snare",
+      "tick": 2880,
+      "velocity": 1
+    },
+    {
+      "id": "h19",
+      "voiceId": "hatC",
+      "tick": 3120,
+      "velocity": 0.333
+    },
+    {
+      "id": "h20",
+      "voiceId": "hatC",
+      "tick": 3360,
+      "velocity": 0.556
+    },
+    {
+      "id": "h21",
+      "voiceId": "hatC",
+      "tick": 3600,
+      "velocity": 0.444
+    },
+    {
+      "id": "h22",
+      "voiceId": "snare",
+      "tick": 3600,
+      "velocity": 0.333
+    },
+    {
+      "id": "h23",
+      "voiceId": "hatC",
+      "tick": 3840,
+      "velocity": 0.778
+    },
+    {
+      "id": "h24",
+      "voiceId": "kick",
+      "tick": 3840,
+      "velocity": 1
+    },
+    {
+      "id": "h25",
+      "voiceId": "hatC",
+      "tick": 4080,
+      "velocity": 0.333
+    },
+    {
+      "id": "h26",
+      "voiceId": "hatC",
+      "tick": 4320,
+      "velocity": 0.556
+    },
+    {
+      "id": "h27",
+      "voiceId": "hatC",
+      "tick": 4560,
+      "velocity": 0.444
+    },
+    {
+      "id": "h28",
+      "voiceId": "hatC",
+      "tick": 4800,
+      "velocity": 0.778
+    },
+    {
+      "id": "h29",
+      "voiceId": "snare",
+      "tick": 4800,
+      "velocity": 1
+    },
+    {
+      "id": "h30",
+      "voiceId": "hatC",
+      "tick": 5040,
+      "velocity": 0.333
+    },
+    {
+      "id": "h31",
+      "voiceId": "hatC",
+      "tick": 5280,
+      "velocity": 0.556
+    },
+    {
+      "id": "h32",
+      "voiceId": "hatC",
+      "tick": 5520,
+      "velocity": 0.444
+    },
+    {
+      "id": "h33",
+      "voiceId": "kick",
+      "tick": 5520,
+      "velocity": 0.778
+    },
+    {
+      "id": "h34",
+      "voiceId": "hatC",
+      "tick": 5760,
+      "velocity": 0.778
+    },
+    {
+      "id": "h35",
+      "voiceId": "hatC",
+      "tick": 6000,
+      "velocity": 0.333
+    },
+    {
+      "id": "h36",
+      "voiceId": "hatC",
+      "tick": 6240,
+      "velocity": 0.556
+    },
+    {
+      "id": "h37",
+      "voiceId": "kick",
+      "tick": 6240,
+      "velocity": 0.889
+    },
+    {
+      "id": "h38",
+      "voiceId": "hatC",
+      "tick": 6480,
+      "velocity": 0.444
+    },
+    {
+      "id": "h39",
+      "voiceId": "hatC",
+      "tick": 6720,
+      "velocity": 0.778
+    },
+    {
+      "id": "h40",
+      "voiceId": "snare",
+      "tick": 6720,
+      "velocity": 1
+    },
+    {
+      "id": "h41",
+      "voiceId": "hatC",
+      "tick": 6960,
+      "velocity": 0.333
+    },
+    {
+      "id": "h42",
+      "voiceId": "hatC",
+      "tick": 7200,
+      "velocity": 0.556
+    },
+    {
+      "id": "h43",
+      "voiceId": "hatC",
+      "tick": 7440,
+      "velocity": 0.444
+    },
+    {
+      "id": "h44",
+      "voiceId": "snare",
+      "tick": 7440,
+      "velocity": 0.333
+    },
+    {
+      "id": "h45",
+      "voiceId": "hatC",
+      "tick": 7680,
+      "velocity": 0.778
+    },
+    {
+      "id": "h46",
+      "voiceId": "kick",
+      "tick": 7680,
+      "velocity": 1
+    },
+    {
+      "id": "h47",
+      "voiceId": "hatC",
+      "tick": 7920,
+      "velocity": 0.333
+    },
+    {
+      "id": "h48",
+      "voiceId": "hatC",
+      "tick": 8160,
+      "velocity": 0.556
+    },
+    {
+      "id": "h49",
+      "voiceId": "hatC",
+      "tick": 8400,
+      "velocity": 0.444
+    },
+    {
+      "id": "h50",
+      "voiceId": "hatC",
+      "tick": 8640,
+      "velocity": 0.778
+    },
+    {
+      "id": "h51",
+      "voiceId": "snare",
+      "tick": 8640,
+      "velocity": 1
+    },
+    {
+      "id": "h52",
+      "voiceId": "hatC",
+      "tick": 8880,
+      "velocity": 0.333
+    },
+    {
+      "id": "h53",
+      "voiceId": "hatC",
+      "tick": 9120,
+      "velocity": 0.556
+    },
+    {
+      "id": "h54",
+      "voiceId": "hatC",
+      "tick": 9360,
+      "velocity": 0.444
+    },
+    {
+      "id": "h55",
+      "voiceId": "kick",
+      "tick": 9360,
+      "velocity": 0.778
+    },
+    {
+      "id": "h56",
+      "voiceId": "hatC",
+      "tick": 9600,
+      "velocity": 0.778
+    },
+    {
+      "id": "h57",
+      "voiceId": "hatC",
+      "tick": 9840,
+      "velocity": 0.333
+    },
+    {
+      "id": "h58",
+      "voiceId": "hatC",
+      "tick": 10080,
+      "velocity": 0.556
+    },
+    {
+      "id": "h59",
+      "voiceId": "kick",
+      "tick": 10080,
+      "velocity": 0.889
+    },
+    {
+      "id": "h60",
+      "voiceId": "hatC",
+      "tick": 10320,
+      "velocity": 0.444
+    },
+    {
+      "id": "h61",
+      "voiceId": "hatC",
+      "tick": 10560,
+      "velocity": 0.778
+    },
+    {
+      "id": "h62",
+      "voiceId": "snare",
+      "tick": 10560,
+      "velocity": 1
+    },
+    {
+      "id": "h63",
+      "voiceId": "hatC",
+      "tick": 10800,
+      "velocity": 0.333
+    },
+    {
+      "id": "h64",
+      "voiceId": "hatC",
+      "tick": 11040,
+      "velocity": 0.556
+    },
+    {
+      "id": "h65",
+      "voiceId": "hatC",
+      "tick": 11280,
+      "velocity": 0.444
+    },
+    {
+      "id": "h66",
+      "voiceId": "snare",
+      "tick": 11280,
+      "velocity": 0.333
+    },
+    {
+      "id": "h67",
+      "voiceId": "hatC",
+      "tick": 11520,
+      "velocity": 0.778
+    },
+    {
+      "id": "h68",
+      "voiceId": "kick",
+      "tick": 11520,
+      "velocity": 1
+    },
+    {
+      "id": "h69",
+      "voiceId": "hatC",
+      "tick": 11760,
+      "velocity": 0.333
+    },
+    {
+      "id": "h70",
+      "voiceId": "hatC",
+      "tick": 12000,
+      "velocity": 0.556
+    },
+    {
+      "id": "h71",
+      "voiceId": "hatC",
+      "tick": 12240,
+      "velocity": 0.444
+    },
+    {
+      "id": "h72",
+      "voiceId": "hatC",
+      "tick": 12480,
+      "velocity": 0.778
+    },
+    {
+      "id": "h73",
+      "voiceId": "snare",
+      "tick": 12480,
+      "velocity": 1
+    },
+    {
+      "id": "h74",
+      "voiceId": "hatC",
+      "tick": 12720,
+      "velocity": 0.333
+    },
+    {
+      "id": "h75",
+      "voiceId": "hatC",
+      "tick": 12960,
+      "velocity": 0.556
+    },
+    {
+      "id": "h76",
+      "voiceId": "hatC",
+      "tick": 13200,
+      "velocity": 0.444
+    },
+    {
+      "id": "h77",
+      "voiceId": "kick",
+      "tick": 13200,
+      "velocity": 0.778
+    },
+    {
+      "id": "h78",
+      "voiceId": "hatC",
+      "tick": 13440,
+      "velocity": 0.778
+    },
+    {
+      "id": "h79",
+      "voiceId": "hatC",
+      "tick": 13680,
+      "velocity": 0.333
+    },
+    {
+      "id": "h80",
+      "voiceId": "hatC",
+      "tick": 13920,
+      "velocity": 0.556
+    },
+    {
+      "id": "h81",
+      "voiceId": "kick",
+      "tick": 13920,
+      "velocity": 0.889
+    },
+    {
+      "id": "h82",
+      "voiceId": "hatC",
+      "tick": 14160,
+      "velocity": 0.444
+    },
+    {
+      "id": "h83",
+      "voiceId": "hatC",
+      "tick": 14400,
+      "velocity": 0.778
+    },
+    {
+      "id": "h84",
+      "voiceId": "snare",
+      "tick": 14400,
+      "velocity": 1
+    },
+    {
+      "id": "h85",
+      "voiceId": "hatC",
+      "tick": 14640,
+      "velocity": 0.333
+    },
+    {
+      "id": "h86",
+      "voiceId": "hatC",
+      "tick": 14880,
+      "velocity": 0.556
+    },
+    {
+      "id": "h87",
+      "voiceId": "hatC",
+      "tick": 15120,
+      "velocity": 0.444
+    },
+    {
+      "id": "h88",
+      "voiceId": "snare",
+      "tick": 15120,
+      "velocity": 0.333
+    }
+  ],
+  "extensions": {
+    "claude.wild-composer.lite": {
+      "from": "CLAUDE LITE",
+      "engine": "lite-2.0",
+      "pieceId": "listen-fest-3",
+      "part": "rhythm",
+      "scene": "fest",
+      "picks": {
+        "comp": "fs-c-piano",
+        "rhythm": "fs-r-sixteen",
+        "melody": "fs-m-gap",
+        "second": "fs-s-mirror",
+        "form": "fs-f-riffbreak",
+        "ending": "fs-e-coda"
+      }
+    }
+  }
+}

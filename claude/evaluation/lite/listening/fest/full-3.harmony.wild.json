@@ -1,0 +1,2206 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "listen-fest-3-harmony",
+  "title": "音樂祭・第三條路・和聲",
+  "ppq": 960,
+  "tempoBpm": 120,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 30720,
+  "tracks": [
+    {
+      "id": "chords",
+      "name": "和聲",
+      "patchId": "cw-l1-bright-piano",
+      "gain": 0.37
+    },
+    {
+      "id": "chords2",
+      "name": "和聲 2",
+      "patchId": "cw-lite-grit",
+      "gain": 0.19
+    },
+    {
+      "id": "bass",
+      "name": "低音",
+      "patchId": "cw-l1-finger-bass",
+      "gain": 0.58
+    }
+  ],
+  "patches": [
+    {
+      "id": "cw-l1-bright-piano",
+      "name": "晴窗琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.466
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.254
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.135
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.076
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.042
+          },
+          {
+            "ratio": 6,
+            "amplitude": 0.025
+          }
+        ],
+        "attackSec": 0.003,
+        "decaySec": 2.6,
+        "sustain": 0.1,
+        "releaseSec": 0.45,
+        "gain": 0.384
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "l1-bright-piano",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 1,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.62
+                  },
+                  {
+                    "ratio": 2.002,
+                    "amplitude": 0.34,
+                    "decay": 2.6
+                  },
+                  {
+                    "ratio": 3.006,
+                    "amplitude": 0.2,
+                    "decay": 1.6
+                  },
+                  {
+                    "ratio": 4.012,
+                    "amplitude": 0.12,
+                    "decay": 1.1
+                  },
+                  {
+                    "ratio": 5.02,
+                    "amplitude": 0.07,
+                    "decay": 0.7
+                  },
+                  {
+                    "ratio": 6.03,
+                    "amplitude": 0.05,
+                    "decay": 0.45
+                  },
+                  {
+                    "ratio": 8.05,
+                    "amplitude": 0.025,
+                    "decay": 0.25
+                  }
+                ],
+                "gain": 0.7
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.6
+                  },
+                  {
+                    "ratio": 2.002,
+                    "amplitude": 0.2,
+                    "decay": 1.8
+                  }
+                ],
+                "gain": 0.22,
+                "detune": 3
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 5,
+                "q": 0.9,
+                "gain": 0.16,
+                "decay": 0.022
+              }
+            ],
+            "env": {
+              "a": 0.002,
+              "d": 3.4,
+              "s": 0.12,
+              "r": 0.42
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 9,
+              "q": 0.5,
+              "env": 1.4,
+              "envDecay": 0.35,
+              "keytrack": 0.8
+            },
+            "body": [
+              {
+                "hz": 240,
+                "q": 0.9,
+                "db": 2
+              }
+            ],
+            "keyDecay": 0.5,
+            "velToBright": 0.7,
+            "space": 0.22,
+            "gain": 0.477
+          }
+        }
+      }
+    },
+    {
+      "id": "cw-lite-grit",
+      "name": "合成破音吉他",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.4
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.26
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.18
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.1
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.06
+          }
+        ],
+        "attackSec": 0.004,
+        "decaySec": 1.6,
+        "sustain": 0.6,
+        "releaseSec": 0.12,
+        "gain": 0.3
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "lite-grit",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 30,
+            "layers": [
+              {
+                "kind": "wave",
+                "wave": "sawtooth",
+                "detune": -5,
+                "gain": 0.34
+              },
+              {
+                "kind": "wave",
+                "wave": "sawtooth",
+                "detune": 6,
+                "gain": 0.34
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 5,
+                "q": 0.9,
+                "gain": 0.2,
+                "decay": 0.014
+              }
+            ],
+            "env": {
+              "a": 0.004,
+              "d": 2.2,
+              "s": 0.55,
+              "r": 0.1
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 8,
+              "q": 0.7,
+              "env": 3,
+              "envDecay": 0.25,
+              "keytrack": 0.3
+            },
+            "body": [
+              {
+                "hz": 420,
+                "q": 1,
+                "db": 2
+              },
+              {
+                "hz": 2300,
+                "q": 1.6,
+                "db": 3
+              }
+            ],
+            "drive": 0.6,
+            "velToBright": 0.5,
+            "space": 0.1,
+            "gain": 0.3
+          }
+        }
+      }
+    },
+    {
+      "id": "cw-l1-finger-bass",
+      "name": "指彈低音",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.546
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.234
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.125
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.062
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.031
+          }
+        ],
+        "attackSec": 0.005,
+        "decaySec": 1,
+        "sustain": 0.45,
+        "releaseSec": 0.12,
+        "gain": 0.43
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "timbre": "l1-finger-bass",
+          "recipe": {
+            "engine": "claude-voice/1",
+            "gm": 33,
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.8
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.36
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.2,
+                    "decay": 1.2
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.1,
+                    "decay": 0.6
+                  },
+                  {
+                    "ratio": 5,
+                    "amplitude": 0.06,
+                    "decay": 0.3
+                  }
+                ],
+                "gain": 0.6
+              },
+              {
+                "kind": "fm",
+                "ratio": 1,
+                "index": 1.3,
+                "indexSustain": 0.25,
+                "indexDecay": 0.25,
+                "gain": 0.25
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 6,
+                "q": 1.4,
+                "gain": 0.08,
+                "decay": 0.012
+              }
+            ],
+            "env": {
+              "a": 0.005,
+              "d": 1.2,
+              "s": 0.45,
+              "r": 0.12
+            },
+            "filter": {
+              "type": "lowpass",
+              "base": 3,
+              "q": 1.4,
+              "env": 2,
+              "envDecay": 0.12,
+              "keytrack": 0.5
+            },
+            "body": [
+              {
+                "hz": 700,
+                "q": 1.3,
+                "db": 3
+              }
+            ],
+            "velToBright": 0.6,
+            "drive": 0.15,
+            "space": 0.08,
+            "gain": 0.335
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "chords-1",
+      "trackId": "chords",
+      "startTick": 0,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-2",
+      "trackId": "chords",
+      "startTick": 0,
+      "durationTicks": 816,
+      "pitch": 64,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-3",
+      "trackId": "chords",
+      "startTick": 0,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.8
+    },
+    {
+      "id": "chords-4",
+      "trackId": "chords",
+      "startTick": 960,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-5",
+      "trackId": "chords",
+      "startTick": 960,
+      "durationTicks": 816,
+      "pitch": 64,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-6",
+      "trackId": "chords",
+      "startTick": 960,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords-7",
+      "trackId": "chords",
+      "startTick": 1920,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-8",
+      "trackId": "chords",
+      "startTick": 1920,
+      "durationTicks": 816,
+      "pitch": 64,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-9",
+      "trackId": "chords",
+      "startTick": 1920,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.7
+    },
+    {
+      "id": "chords-10",
+      "trackId": "chords",
+      "startTick": 2880,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-11",
+      "trackId": "chords",
+      "startTick": 2880,
+      "durationTicks": 816,
+      "pitch": 64,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-12",
+      "trackId": "chords",
+      "startTick": 2880,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords-13",
+      "trackId": "chords",
+      "startTick": 3840,
+      "durationTicks": 816,
+      "pitch": 59,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-14",
+      "trackId": "chords",
+      "startTick": 3840,
+      "durationTicks": 816,
+      "pitch": 62,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-15",
+      "trackId": "chords",
+      "startTick": 3840,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.8
+    },
+    {
+      "id": "chords-16",
+      "trackId": "chords",
+      "startTick": 4800,
+      "durationTicks": 816,
+      "pitch": 59,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-17",
+      "trackId": "chords",
+      "startTick": 4800,
+      "durationTicks": 816,
+      "pitch": 62,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-18",
+      "trackId": "chords",
+      "startTick": 4800,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords-19",
+      "trackId": "chords",
+      "startTick": 5760,
+      "durationTicks": 816,
+      "pitch": 59,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-20",
+      "trackId": "chords",
+      "startTick": 5760,
+      "durationTicks": 816,
+      "pitch": 62,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-21",
+      "trackId": "chords",
+      "startTick": 5760,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.7
+    },
+    {
+      "id": "chords-22",
+      "trackId": "chords",
+      "startTick": 6720,
+      "durationTicks": 816,
+      "pitch": 59,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-23",
+      "trackId": "chords",
+      "startTick": 6720,
+      "durationTicks": 816,
+      "pitch": 62,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-24",
+      "trackId": "chords",
+      "startTick": 6720,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords-25",
+      "trackId": "chords",
+      "startTick": 7680,
+      "durationTicks": 816,
+      "pitch": 57,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-26",
+      "trackId": "chords",
+      "startTick": 7680,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-27",
+      "trackId": "chords",
+      "startTick": 7680,
+      "durationTicks": 816,
+      "pitch": 64,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-28",
+      "trackId": "chords",
+      "startTick": 7680,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.8
+    },
+    {
+      "id": "chords-29",
+      "trackId": "chords",
+      "startTick": 8640,
+      "durationTicks": 816,
+      "pitch": 57,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-30",
+      "trackId": "chords",
+      "startTick": 8640,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-31",
+      "trackId": "chords",
+      "startTick": 8640,
+      "durationTicks": 816,
+      "pitch": 64,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-32",
+      "trackId": "chords",
+      "startTick": 8640,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords-33",
+      "trackId": "chords",
+      "startTick": 9600,
+      "durationTicks": 816,
+      "pitch": 57,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-34",
+      "trackId": "chords",
+      "startTick": 9600,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-35",
+      "trackId": "chords",
+      "startTick": 9600,
+      "durationTicks": 816,
+      "pitch": 64,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-36",
+      "trackId": "chords",
+      "startTick": 9600,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.7
+    },
+    {
+      "id": "chords-37",
+      "trackId": "chords",
+      "startTick": 10560,
+      "durationTicks": 816,
+      "pitch": 57,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-38",
+      "trackId": "chords",
+      "startTick": 10560,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-39",
+      "trackId": "chords",
+      "startTick": 10560,
+      "durationTicks": 816,
+      "pitch": 64,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-40",
+      "trackId": "chords",
+      "startTick": 10560,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords-41",
+      "trackId": "chords",
+      "startTick": 11520,
+      "durationTicks": 816,
+      "pitch": 57,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-42",
+      "trackId": "chords",
+      "startTick": 11520,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-43",
+      "trackId": "chords",
+      "startTick": 11520,
+      "durationTicks": 816,
+      "pitch": 65,
+      "velocity": 0.8
+    },
+    {
+      "id": "chords-44",
+      "trackId": "chords",
+      "startTick": 12480,
+      "durationTicks": 816,
+      "pitch": 57,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-45",
+      "trackId": "chords",
+      "startTick": 12480,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-46",
+      "trackId": "chords",
+      "startTick": 12480,
+      "durationTicks": 816,
+      "pitch": 65,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords-47",
+      "trackId": "chords",
+      "startTick": 13440,
+      "durationTicks": 816,
+      "pitch": 57,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-48",
+      "trackId": "chords",
+      "startTick": 13440,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-49",
+      "trackId": "chords",
+      "startTick": 13440,
+      "durationTicks": 816,
+      "pitch": 65,
+      "velocity": 0.7
+    },
+    {
+      "id": "chords-50",
+      "trackId": "chords",
+      "startTick": 14400,
+      "durationTicks": 816,
+      "pitch": 57,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-51",
+      "trackId": "chords",
+      "startTick": 14400,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-52",
+      "trackId": "chords",
+      "startTick": 14400,
+      "durationTicks": 816,
+      "pitch": 65,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords-53",
+      "trackId": "chords",
+      "startTick": 15360,
+      "durationTicks": 816,
+      "pitch": 57,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-54",
+      "trackId": "chords",
+      "startTick": 15360,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-55",
+      "trackId": "chords",
+      "startTick": 15360,
+      "durationTicks": 816,
+      "pitch": 65,
+      "velocity": 0.8
+    },
+    {
+      "id": "chords-56",
+      "trackId": "chords",
+      "startTick": 16320,
+      "durationTicks": 816,
+      "pitch": 57,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-57",
+      "trackId": "chords",
+      "startTick": 16320,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-58",
+      "trackId": "chords",
+      "startTick": 16320,
+      "durationTicks": 816,
+      "pitch": 65,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords-59",
+      "trackId": "chords",
+      "startTick": 17280,
+      "durationTicks": 816,
+      "pitch": 57,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-60",
+      "trackId": "chords",
+      "startTick": 17280,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-61",
+      "trackId": "chords",
+      "startTick": 17280,
+      "durationTicks": 816,
+      "pitch": 65,
+      "velocity": 0.7
+    },
+    {
+      "id": "chords-62",
+      "trackId": "chords",
+      "startTick": 18240,
+      "durationTicks": 816,
+      "pitch": 57,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-63",
+      "trackId": "chords",
+      "startTick": 18240,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-64",
+      "trackId": "chords",
+      "startTick": 18240,
+      "durationTicks": 816,
+      "pitch": 65,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords-65",
+      "trackId": "chords",
+      "startTick": 19200,
+      "durationTicks": 816,
+      "pitch": 59,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-66",
+      "trackId": "chords",
+      "startTick": 19200,
+      "durationTicks": 816,
+      "pitch": 62,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-67",
+      "trackId": "chords",
+      "startTick": 19200,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.8
+    },
+    {
+      "id": "chords-68",
+      "trackId": "chords",
+      "startTick": 20160,
+      "durationTicks": 816,
+      "pitch": 59,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-69",
+      "trackId": "chords",
+      "startTick": 20160,
+      "durationTicks": 816,
+      "pitch": 62,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-70",
+      "trackId": "chords",
+      "startTick": 20160,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords-71",
+      "trackId": "chords",
+      "startTick": 21120,
+      "durationTicks": 816,
+      "pitch": 59,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-72",
+      "trackId": "chords",
+      "startTick": 21120,
+      "durationTicks": 816,
+      "pitch": 62,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-73",
+      "trackId": "chords",
+      "startTick": 21120,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.7
+    },
+    {
+      "id": "chords-74",
+      "trackId": "chords",
+      "startTick": 22080,
+      "durationTicks": 816,
+      "pitch": 59,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-75",
+      "trackId": "chords",
+      "startTick": 22080,
+      "durationTicks": 816,
+      "pitch": 62,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-76",
+      "trackId": "chords",
+      "startTick": 22080,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords-77",
+      "trackId": "chords",
+      "startTick": 23040,
+      "durationTicks": 816,
+      "pitch": 59,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-78",
+      "trackId": "chords",
+      "startTick": 23040,
+      "durationTicks": 816,
+      "pitch": 62,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-79",
+      "trackId": "chords",
+      "startTick": 23040,
+      "durationTicks": 816,
+      "pitch": 64,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-80",
+      "trackId": "chords",
+      "startTick": 23040,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.8
+    },
+    {
+      "id": "chords-81",
+      "trackId": "chords",
+      "startTick": 24000,
+      "durationTicks": 816,
+      "pitch": 59,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-82",
+      "trackId": "chords",
+      "startTick": 24000,
+      "durationTicks": 816,
+      "pitch": 62,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-83",
+      "trackId": "chords",
+      "startTick": 24000,
+      "durationTicks": 816,
+      "pitch": 64,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-84",
+      "trackId": "chords",
+      "startTick": 24000,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords-85",
+      "trackId": "chords",
+      "startTick": 24960,
+      "durationTicks": 816,
+      "pitch": 59,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-86",
+      "trackId": "chords",
+      "startTick": 24960,
+      "durationTicks": 816,
+      "pitch": 62,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-87",
+      "trackId": "chords",
+      "startTick": 24960,
+      "durationTicks": 816,
+      "pitch": 64,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-88",
+      "trackId": "chords",
+      "startTick": 24960,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.7
+    },
+    {
+      "id": "chords-89",
+      "trackId": "chords",
+      "startTick": 25920,
+      "durationTicks": 816,
+      "pitch": 59,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-90",
+      "trackId": "chords",
+      "startTick": 25920,
+      "durationTicks": 816,
+      "pitch": 62,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-91",
+      "trackId": "chords",
+      "startTick": 25920,
+      "durationTicks": 816,
+      "pitch": 64,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-92",
+      "trackId": "chords",
+      "startTick": 25920,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords-93",
+      "trackId": "chords",
+      "startTick": 26880,
+      "durationTicks": 816,
+      "pitch": 57,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-94",
+      "trackId": "chords",
+      "startTick": 26880,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-95",
+      "trackId": "chords",
+      "startTick": 26880,
+      "durationTicks": 816,
+      "pitch": 64,
+      "velocity": 0.704
+    },
+    {
+      "id": "chords-96",
+      "trackId": "chords",
+      "startTick": 26880,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.8
+    },
+    {
+      "id": "chords-97",
+      "trackId": "chords",
+      "startTick": 27840,
+      "durationTicks": 816,
+      "pitch": 57,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-98",
+      "trackId": "chords",
+      "startTick": 27840,
+      "durationTicks": 816,
+      "pitch": 60,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-99",
+      "trackId": "chords",
+      "startTick": 27840,
+      "durationTicks": 816,
+      "pitch": 64,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-100",
+      "trackId": "chords",
+      "startTick": 27840,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords-101",
+      "trackId": "chords",
+      "startTick": 28800,
+      "durationTicks": 816,
+      "pitch": 59,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-102",
+      "trackId": "chords",
+      "startTick": 28800,
+      "durationTicks": 816,
+      "pitch": 62,
+      "velocity": 0.616
+    },
+    {
+      "id": "chords-103",
+      "trackId": "chords",
+      "startTick": 28800,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.7
+    },
+    {
+      "id": "chords-104",
+      "trackId": "chords",
+      "startTick": 29760,
+      "durationTicks": 816,
+      "pitch": 59,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-105",
+      "trackId": "chords",
+      "startTick": 29760,
+      "durationTicks": 816,
+      "pitch": 62,
+      "velocity": 0.528
+    },
+    {
+      "id": "chords-106",
+      "trackId": "chords",
+      "startTick": 29760,
+      "durationTicks": 816,
+      "pitch": 67,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords2-1",
+      "trackId": "chords2",
+      "startTick": 0,
+      "durationTicks": 2784,
+      "pitch": 48,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords2-2",
+      "trackId": "chords2",
+      "startTick": 0,
+      "durationTicks": 2784,
+      "pitch": 55,
+      "velocity": 0.51
+    },
+    {
+      "id": "chords2-3",
+      "trackId": "chords2",
+      "startTick": 0,
+      "durationTicks": 2784,
+      "pitch": 60,
+      "velocity": 0.51
+    },
+    {
+      "id": "chords2-4",
+      "trackId": "chords2",
+      "startTick": 3840,
+      "durationTicks": 2784,
+      "pitch": 43,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords2-5",
+      "trackId": "chords2",
+      "startTick": 3840,
+      "durationTicks": 2784,
+      "pitch": 50,
+      "velocity": 0.51
+    },
+    {
+      "id": "chords2-6",
+      "trackId": "chords2",
+      "startTick": 3840,
+      "durationTicks": 2784,
+      "pitch": 55,
+      "velocity": 0.51
+    },
+    {
+      "id": "chords2-7",
+      "trackId": "chords2",
+      "startTick": 7680,
+      "durationTicks": 2784,
+      "pitch": 45,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords2-8",
+      "trackId": "chords2",
+      "startTick": 7680,
+      "durationTicks": 2784,
+      "pitch": 52,
+      "velocity": 0.51
+    },
+    {
+      "id": "chords2-9",
+      "trackId": "chords2",
+      "startTick": 7680,
+      "durationTicks": 2784,
+      "pitch": 57,
+      "velocity": 0.51
+    },
+    {
+      "id": "chords2-10",
+      "trackId": "chords2",
+      "startTick": 11520,
+      "durationTicks": 2784,
+      "pitch": 41,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords2-11",
+      "trackId": "chords2",
+      "startTick": 11520,
+      "durationTicks": 2784,
+      "pitch": 48,
+      "velocity": 0.51
+    },
+    {
+      "id": "chords2-12",
+      "trackId": "chords2",
+      "startTick": 11520,
+      "durationTicks": 2784,
+      "pitch": 53,
+      "velocity": 0.51
+    },
+    {
+      "id": "chords2-13",
+      "trackId": "chords2",
+      "startTick": 15360,
+      "durationTicks": 2784,
+      "pitch": 41,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords2-14",
+      "trackId": "chords2",
+      "startTick": 15360,
+      "durationTicks": 2784,
+      "pitch": 48,
+      "velocity": 0.51
+    },
+    {
+      "id": "chords2-15",
+      "trackId": "chords2",
+      "startTick": 15360,
+      "durationTicks": 2784,
+      "pitch": 53,
+      "velocity": 0.51
+    },
+    {
+      "id": "chords2-16",
+      "trackId": "chords2",
+      "startTick": 19200,
+      "durationTicks": 2784,
+      "pitch": 43,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords2-17",
+      "trackId": "chords2",
+      "startTick": 19200,
+      "durationTicks": 2784,
+      "pitch": 50,
+      "velocity": 0.51
+    },
+    {
+      "id": "chords2-18",
+      "trackId": "chords2",
+      "startTick": 19200,
+      "durationTicks": 2784,
+      "pitch": 55,
+      "velocity": 0.51
+    },
+    {
+      "id": "chords2-19",
+      "trackId": "chords2",
+      "startTick": 23040,
+      "durationTicks": 2784,
+      "pitch": 40,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords2-20",
+      "trackId": "chords2",
+      "startTick": 23040,
+      "durationTicks": 2784,
+      "pitch": 47,
+      "velocity": 0.51
+    },
+    {
+      "id": "chords2-21",
+      "trackId": "chords2",
+      "startTick": 23040,
+      "durationTicks": 2784,
+      "pitch": 52,
+      "velocity": 0.51
+    },
+    {
+      "id": "chords2-22",
+      "trackId": "chords2",
+      "startTick": 26880,
+      "durationTicks": 1920,
+      "pitch": 45,
+      "velocity": 0.6
+    },
+    {
+      "id": "chords2-23",
+      "trackId": "chords2",
+      "startTick": 26880,
+      "durationTicks": 1920,
+      "pitch": 52,
+      "velocity": 0.51
+    },
+    {
+      "id": "chords2-24",
+      "trackId": "chords2",
+      "startTick": 26880,
+      "durationTicks": 1920,
+      "pitch": 57,
+      "velocity": 0.51
+    },
+    {
+      "id": "bass-1",
+      "trackId": "bass",
+      "startTick": 0,
+      "durationTicks": 1344,
+      "pitch": 36,
+      "velocity": 0.896
+    },
+    {
+      "id": "bass-2",
+      "trackId": "bass",
+      "startTick": 1440,
+      "durationTicks": 432,
+      "pitch": 36,
+      "velocity": 0.564
+    },
+    {
+      "id": "bass-3",
+      "trackId": "bass",
+      "startTick": 1920,
+      "durationTicks": 864,
+      "pitch": 36,
+      "velocity": 0.658
+    },
+    {
+      "id": "bass-4",
+      "trackId": "bass",
+      "startTick": 2880,
+      "durationTicks": 864,
+      "pitch": 36,
+      "velocity": 0.658
+    },
+    {
+      "id": "bass-5",
+      "trackId": "bass",
+      "startTick": 3840,
+      "durationTicks": 1344,
+      "pitch": 35,
+      "velocity": 0.896
+    },
+    {
+      "id": "bass-6",
+      "trackId": "bass",
+      "startTick": 5280,
+      "durationTicks": 432,
+      "pitch": 35,
+      "velocity": 0.564
+    },
+    {
+      "id": "bass-7",
+      "trackId": "bass",
+      "startTick": 5760,
+      "durationTicks": 864,
+      "pitch": 35,
+      "velocity": 0.658
+    },
+    {
+      "id": "bass-8",
+      "trackId": "bass",
+      "startTick": 6720,
+      "durationTicks": 864,
+      "pitch": 35,
+      "velocity": 0.658
+    },
+    {
+      "id": "bass-9",
+      "trackId": "bass",
+      "startTick": 7680,
+      "durationTicks": 1344,
+      "pitch": 33,
+      "velocity": 0.896
+    },
+    {
+      "id": "bass-10",
+      "trackId": "bass",
+      "startTick": 9120,
+      "durationTicks": 432,
+      "pitch": 33,
+      "velocity": 0.564
+    },
+    {
+      "id": "bass-11",
+      "trackId": "bass",
+      "startTick": 9600,
+      "durationTicks": 864,
+      "pitch": 33,
+      "velocity": 0.658
+    },
+    {
+      "id": "bass-12",
+      "trackId": "bass",
+      "startTick": 10560,
+      "durationTicks": 864,
+      "pitch": 31,
+      "velocity": 0.658
+    },
+    {
+      "id": "bass-13",
+      "trackId": "bass",
+      "startTick": 11520,
+      "durationTicks": 1344,
+      "pitch": 29,
+      "velocity": 0.896
+    },
+    {
+      "id": "bass-14",
+      "trackId": "bass",
+      "startTick": 12960,
+      "durationTicks": 432,
+      "pitch": 29,
+      "velocity": 0.564
+    },
+    {
+      "id": "bass-15",
+      "trackId": "bass",
+      "startTick": 13440,
+      "durationTicks": 864,
+      "pitch": 29,
+      "velocity": 0.658
+    },
+    {
+      "id": "bass-16",
+      "trackId": "bass",
+      "startTick": 14400,
+      "durationTicks": 864,
+      "pitch": 28,
+      "velocity": 0.658
+    },
+    {
+      "id": "bass-17",
+      "trackId": "bass",
+      "startTick": 15360,
+      "durationTicks": 1344,
+      "pitch": 41,
+      "velocity": 0.896
+    },
+    {
+      "id": "bass-18",
+      "trackId": "bass",
+      "startTick": 16800,
+      "durationTicks": 432,
+      "pitch": 41,
+      "velocity": 0.564
+    },
+    {
+      "id": "bass-19",
+      "trackId": "bass",
+      "startTick": 17280,
+      "durationTicks": 864,
+      "pitch": 41,
+      "velocity": 0.658
+    },
+    {
+      "id": "bass-20",
+      "trackId": "bass",
+      "startTick": 18240,
+      "durationTicks": 864,
+      "pitch": 41,
+      "velocity": 0.658
+    },
+    {
+      "id": "bass-21",
+      "trackId": "bass",
+      "startTick": 19200,
+      "durationTicks": 1344,
+      "pitch": 43,
+      "velocity": 0.896
+    },
+    {
+      "id": "bass-22",
+      "trackId": "bass",
+      "startTick": 20640,
+      "durationTicks": 432,
+      "pitch": 43,
+      "velocity": 0.564
+    },
+    {
+      "id": "bass-23",
+      "trackId": "bass",
+      "startTick": 21120,
+      "durationTicks": 864,
+      "pitch": 43,
+      "velocity": 0.658
+    },
+    {
+      "id": "bass-24",
+      "trackId": "bass",
+      "startTick": 22080,
+      "durationTicks": 864,
+      "pitch": 41,
+      "velocity": 0.658
+    },
+    {
+      "id": "bass-25",
+      "trackId": "bass",
+      "startTick": 23040,
+      "durationTicks": 1344,
+      "pitch": 40,
+      "velocity": 0.896
+    },
+    {
+      "id": "bass-26",
+      "trackId": "bass",
+      "startTick": 24480,
+      "durationTicks": 432,
+      "pitch": 40,
+      "velocity": 0.564
+    },
+    {
+      "id": "bass-27",
+      "trackId": "bass",
+      "startTick": 24960,
+      "durationTicks": 864,
+      "pitch": 40,
+      "velocity": 0.658
+    },
+    {
+      "id": "bass-28",
+      "trackId": "bass",
+      "startTick": 25920,
+      "durationTicks": 864,
+      "pitch": 43,
+      "velocity": 0.658
+    },
+    {
+      "id": "bass-29",
+      "trackId": "bass",
+      "startTick": 26880,
+      "durationTicks": 1344,
+      "pitch": 45,
+      "velocity": 0.896
+    },
+    {
+      "id": "bass-30",
+      "trackId": "bass",
+      "startTick": 28320,
+      "durationTicks": 432,
+      "pitch": 45,
+      "velocity": 0.564
+    },
+    {
+      "id": "bass-31",
+      "trackId": "bass",
+      "startTick": 28800,
+      "durationTicks": 864,
+      "pitch": 43,
+      "velocity": 0.658
+    },
+    {
+      "id": "bass-32",
+      "trackId": "bass",
+      "startTick": 29760,
+      "durationTicks": 864,
+      "pitch": 47,
+      "velocity": 0.658
+    }
+  ],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 0,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11
+    ]
+  },
+  "extensions": {
+    "claude.wild-composer": {
+      "harmony": {
+        "version": 1,
+        "harmonyTrackId": "chords",
+        "bassTrackId": "bass",
+        "regions": [
+          {
+            "id": "r1",
+            "start": 0,
+            "dur": 3840,
+            "swatch": {
+              "id": "dawn",
+              "name": "晨光",
+              "color": "#F2C14E",
+              "intervals": [
+                0,
+                4,
+                7
+              ],
+              "family": "bright"
+            },
+            "root": 0,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              60,
+              64,
+              67
+            ],
+            "bass": 36,
+            "perf": "held",
+            "velocity": 0.6,
+            "seed": 1,
+            "noteIds": [
+              "chords-1",
+              "chords-2",
+              "chords-3",
+              "chords-4",
+              "chords-5",
+              "chords-6",
+              "chords-7",
+              "chords-8",
+              "chords-9",
+              "chords-10",
+              "chords-11",
+              "chords-12",
+              "bass-1",
+              "bass-2",
+              "bass-3",
+              "bass-4"
+            ],
+            "source": {
+              "kind": "import"
+            },
+            "edited": true
+          },
+          {
+            "id": "r2",
+            "start": 3840,
+            "dur": 3840,
+            "swatch": {
+              "id": "dawn",
+              "name": "晨光",
+              "color": "#F2C14E",
+              "intervals": [
+                0,
+                4,
+                7
+              ],
+              "family": "bright"
+            },
+            "root": 7,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              59,
+              62,
+              67
+            ],
+            "bass": 35,
+            "perf": "held",
+            "velocity": 0.6,
+            "seed": 1,
+            "noteIds": [
+              "chords-13",
+              "chords-14",
+              "chords-15",
+              "chords-16",
+              "chords-17",
+              "chords-18",
+              "chords-19",
+              "chords-20",
+              "chords-21",
+              "chords-22",
+              "chords-23",
+              "chords-24",
+              "bass-5",
+              "bass-6",
+              "bass-7",
+              "bass-8"
+            ],
+            "source": {
+              "kind": "import"
+            },
+            "edited": true
+          },
+          {
+            "id": "r3",
+            "start": 7680,
+            "dur": 3840,
+            "swatch": {
+              "id": "letter",
+              "name": "未寄出的信",
+              "color": "#A88FB0",
+              "intervals": [
+                0,
+                3,
+                7,
+                10
+              ],
+              "family": "soft"
+            },
+            "root": 9,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              57,
+              60,
+              64,
+              67
+            ],
+            "bass": 33,
+            "perf": "held",
+            "velocity": 0.6,
+            "seed": 1,
+            "noteIds": [
+              "chords-25",
+              "chords-26",
+              "chords-27",
+              "chords-28",
+              "chords-29",
+              "chords-30",
+              "chords-31",
+              "chords-32",
+              "chords-33",
+              "chords-34",
+              "chords-35",
+              "chords-36",
+              "chords-37",
+              "chords-38",
+              "chords-39",
+              "chords-40",
+              "bass-9",
+              "bass-10",
+              "bass-11",
+              "bass-12"
+            ],
+            "source": {
+              "kind": "import"
+            },
+            "edited": true
+          },
+          {
+            "id": "r4",
+            "start": 11520,
+            "dur": 3840,
+            "swatch": {
+              "id": "dawn",
+              "name": "晨光",
+              "color": "#F2C14E",
+              "intervals": [
+                0,
+                4,
+                7
+              ],
+              "family": "bright"
+            },
+            "root": 5,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              57,
+              60,
+              65
+            ],
+            "bass": 29,
+            "perf": "held",
+            "velocity": 0.6,
+            "seed": 1,
+            "noteIds": [
+              "chords-41",
+              "chords-42",
+              "chords-43",
+              "chords-44",
+              "chords-45",
+              "chords-46",
+              "chords-47",
+              "chords-48",
+              "chords-49",
+              "chords-50",
+              "chords-51",
+              "chords-52",
+              "bass-13",
+              "bass-14",
+              "bass-15",
+              "bass-16"
+            ],
+            "source": {
+              "kind": "import"
+            },
+            "edited": true
+          },
+          {
+            "id": "r5",
+            "start": 15360,
+            "dur": 3840,
+            "swatch": {
+              "id": "dawn",
+              "name": "晨光",
+              "color": "#F2C14E",
+              "intervals": [
+                0,
+                4,
+                7
+              ],
+              "family": "bright"
+            },
+            "root": 5,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              57,
+              60,
+              65
+            ],
+            "bass": 41,
+            "perf": "held",
+            "velocity": 0.6,
+            "seed": 1,
+            "noteIds": [
+              "chords-53",
+              "chords-54",
+              "chords-55",
+              "chords-56",
+              "chords-57",
+              "chords-58",
+              "chords-59",
+              "chords-60",
+              "chords-61",
+              "chords-62",
+              "chords-63",
+              "chords-64",
+              "bass-17",
+              "bass-18",
+              "bass-19",
+              "bass-20"
+            ],
+            "source": {
+              "kind": "import"
+            },
+            "edited": true
+          },
+          {
+            "id": "r6",
+            "start": 19200,
+            "dur": 3840,
+            "swatch": {
+              "id": "dawn",
+              "name": "晨光",
+              "color": "#F2C14E",
+              "intervals": [
+                0,
+                4,
+                7
+              ],
+              "family": "bright"
+            },
+            "root": 7,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              59,
+              62,
+              67
+            ],
+            "bass": 43,
+            "perf": "held",
+            "velocity": 0.6,
+            "seed": 1,
+            "noteIds": [
+              "chords-65",
+              "chords-66",
+              "chords-67",
+              "chords-68",
+              "chords-69",
+              "chords-70",
+              "chords-71",
+              "chords-72",
+              "chords-73",
+              "chords-74",
+              "chords-75",
+              "chords-76",
+              "bass-21",
+              "bass-22",
+              "bass-23",
+              "bass-24"
+            ],
+            "source": {
+              "kind": "import"
+            },
+            "edited": true
+          },
+          {
+            "id": "r7",
+            "start": 23040,
+            "dur": 3840,
+            "swatch": {
+              "id": "letter",
+              "name": "未寄出的信",
+              "color": "#A88FB0",
+              "intervals": [
+                0,
+                3,
+                7,
+                10
+              ],
+              "family": "soft"
+            },
+            "root": 4,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              59,
+              62,
+              64,
+              67
+            ],
+            "bass": 40,
+            "perf": "held",
+            "velocity": 0.6,
+            "seed": 1,
+            "noteIds": [
+              "chords-77",
+              "chords-78",
+              "chords-79",
+              "chords-80",
+              "chords-81",
+              "chords-82",
+              "chords-83",
+              "chords-84",
+              "chords-85",
+              "chords-86",
+              "chords-87",
+              "chords-88",
+              "chords-89",
+              "chords-90",
+              "chords-91",
+              "chords-92",
+              "bass-25",
+              "bass-26",
+              "bass-27",
+              "bass-28"
+            ],
+            "source": {
+              "kind": "import"
+            },
+            "edited": true
+          },
+          {
+            "id": "r8",
+            "start": 26880,
+            "dur": 1920,
+            "swatch": {
+              "id": "letter",
+              "name": "未寄出的信",
+              "color": "#A88FB0",
+              "intervals": [
+                0,
+                3,
+                7,
+                10
+              ],
+              "family": "soft"
+            },
+            "root": 9,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              57,
+              60,
+              64,
+              67
+            ],
+            "bass": 45,
+            "perf": "held",
+            "velocity": 0.6,
+            "seed": 1,
+            "noteIds": [
+              "chords-93",
+              "chords-94",
+              "chords-95",
+              "chords-96",
+              "chords-97",
+              "chords-98",
+              "chords-99",
+              "chords-100",
+              "bass-29",
+              "bass-30"
+            ],
+            "source": {
+              "kind": "import"
+            },
+            "edited": true
+          },
+          {
+            "id": "r9",
+            "start": 28800,
+            "dur": 1920,
+            "swatch": {
+              "id": "dawn",
+              "name": "晨光",
+              "color": "#F2C14E",
+              "intervals": [
+                0,
+                4,
+                7
+              ],
+              "family": "bright"
+            },
+            "root": 7,
+            "voicing": {
+              "spread": "close",
+              "thickness": 0,
+              "bass": "root",
+              "center": 62
+            },
+            "upper": [
+              59,
+              62,
+              67
+            ],
+            "bass": 43,
+            "perf": "held",
+            "velocity": 0.6,
+            "seed": 1,
+            "noteIds": [
+              "chords-101",
+              "chords-102",
+              "chords-103",
+              "chords-104",
+              "chords-105",
+              "chords-106",
+              "bass-31",
+              "bass-32"
+            ],
+            "source": {
+              "kind": "import"
+            },
+            "edited": true
+          }
+        ]
+      }
+    },
+    "claude.wild-composer.lite": {
+      "from": "CLAUDE LITE",
+      "engine": "lite-2.0",
+      "pieceId": "listen-fest-3",
+      "part": "harmony",
+      "scene": "fest",
+      "picks": {
+        "comp": "fs-c-piano",
+        "rhythm": "fs-r-sixteen",
+        "melody": "fs-m-gap",
+        "second": "fs-s-mirror",
+        "form": "fs-f-riffbreak",
+        "ending": "fs-e-coda"
+      }
+    }
+  }
+}
