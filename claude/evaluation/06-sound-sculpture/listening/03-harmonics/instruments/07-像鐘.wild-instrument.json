@@ -1,0 +1,112 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "inst-nroul9b9s62",
+ "name": "像鐘",
+ "family": "electric",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [],
+ "trim": 0,
+ "roles": [
+  "lead"
+ ],
+ "feel": "",
+ "use": "",
+ "tags": [],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "ly-nroul9b9s61",
+   "name": "主體",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.4952843963740575,
+        "decay": 3
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.17688728441930626,
+        "decay": 2.4
+       },
+       {
+        "ratio": 3,
+        "amplitude": 0.6367942239095026,
+        "decay": 1.8
+       },
+       {
+        "ratio": 5,
+        "amplitude": 0.3891520257224738,
+        "decay": 1.2
+       },
+       {
+        "ratio": 8,
+        "amplitude": 0.3183971119547513,
+        "decay": 0.8
+       },
+       {
+        "ratio": 11,
+        "amplitude": 0.21226474130316753,
+        "decay": 0.5
+       },
+       {
+        "ratio": 14,
+        "amplitude": 0.14150982753544503,
+        "decay": 0.35
+       }
+      ],
+      "gain": 0.8
+     }
+    ],
+    "env": {
+     "a": 0.008,
+     "d": 0.4,
+     "s": 0.8,
+     "r": 0.15
+    },
+    "gain": 0.5
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 10,
+  "glide": 0,
+  "range": [
+   36,
+   96
+  ],
+  "sweet": [
+   48,
+   84
+  ],
+  "pitched": true,
+  "touch": 0.8,
+  "human": 0,
+  "seed": 1
+ },
+ "extensions": {
+  "claude.sound-sculpture.bars": {
+   "ly-nroul9b9s61": 0.5660393101417801
+  }
+ }
+}

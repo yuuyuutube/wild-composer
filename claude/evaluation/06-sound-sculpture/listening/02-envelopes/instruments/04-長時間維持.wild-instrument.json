@@ -1,0 +1,173 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "inst-2bs1l9b9i62",
+ "name": "長時間維持",
+ "family": "electric",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [],
+ "trim": 0,
+ "roles": [
+  "lead"
+ ],
+ "feel": "",
+ "use": "",
+ "tags": [],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "ly-2bs1l9b9i61",
+   "name": "主體",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.7165315326375401
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.29100222722482405
+       },
+       {
+        "ratio": 3,
+        "amplitude": 0.17178200845612585
+       },
+       {
+        "ratio": 4,
+        "amplitude": 0.11818362820418254
+       },
+       {
+        "ratio": 5,
+        "amplitude": 0.08842484386880599
+       },
+       {
+        "ratio": 6,
+        "amplitude": 0.06976517400968768
+       },
+       {
+        "ratio": 7,
+        "amplitude": 0.05709628548773722
+       },
+       {
+        "ratio": 8,
+        "amplitude": 0.047997467609460824
+       },
+       {
+        "ratio": 9,
+        "amplitude": 0.041183195833124284
+       },
+       {
+        "ratio": 10,
+        "amplitude": 0.035911645664931824
+       },
+       {
+        "ratio": 11,
+        "amplitude": 0.031726693758109006
+       },
+       {
+        "ratio": 12,
+        "amplitude": 0.028333464885789285
+       },
+       {
+        "ratio": 13,
+        "amplitude": 0.025533417664589362
+       },
+       {
+        "ratio": 14,
+        "amplitude": 0.023188297355227157
+       },
+       {
+        "ratio": 15,
+        "amplitude": 0.021199063244696937
+       },
+       {
+        "ratio": 16,
+        "amplitude": 0.01949302904240768
+       },
+       {
+        "ratio": 17,
+        "amplitude": 0.011218954590155048
+       },
+       {
+        "ratio": 19,
+        "amplitude": 0.008981379159431604
+       },
+       {
+        "ratio": 21,
+        "amplitude": 0.007352104028468954
+       },
+       {
+        "ratio": 23,
+        "amplitude": 0.0061290697099334775
+       },
+       {
+        "ratio": 25,
+        "amplitude": 0.005187644602487694
+       },
+       {
+        "ratio": 27,
+        "amplitude": 0.0044475691036417134
+       },
+       {
+        "ratio": 29,
+        "amplitude": 0.0038552650137393682
+       },
+       {
+        "ratio": 31,
+        "amplitude": 0.0033738583522942866
+       }
+      ],
+      "gain": 0.8
+     }
+    ],
+    "env": {
+     "a": 0.02,
+     "d": 0.1,
+     "s": 1,
+     "r": 0.09
+    },
+    "gain": 0.5
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 10,
+  "glide": 0,
+  "range": [
+   36,
+   96
+  ],
+  "sweet": [
+   48,
+   84
+  ],
+  "pitched": true,
+  "touch": 0.8,
+  "human": 0,
+  "seed": 1
+ },
+ "extensions": {
+  "claude.sound-sculpture.bars": {
+   "ly-2bs1l9b9i61": 0.6369169179000357
+  }
+ }
+}

@@ -1,0 +1,365 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "inst-nroul9cdh6e",
+ "name": "疊在一起",
+ "family": "mallet",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [
+  {
+   "kind": "reverb",
+   "on": true,
+   "wet": 0.21,
+   "p": {
+    "size": 2.039607805437114,
+    "tone": 4698.936049788293,
+    "pre": 0.0175
+   }
+  }
+ ],
+ "trim": -2.3,
+ "roles": [
+  "lead",
+  "rhythm",
+  "harmony",
+  "pad"
+ ],
+ "feel": "暖而短的木頭聲，低音像在箱子裡跳，高音乾脆。",
+ "use": "跳動的分解和弦、重複的節奏型、不想要尾音糊在一起的旋律。",
+ "tags": [
+  "木頭",
+  "短",
+  "跳動"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": {
+  "how": "分層",
+  "parents": [
+   {
+    "id": "snd-marimba",
+    "name": "木琴"
+   },
+   {
+    "id": "snd-choir",
+    "name": "無字合唱"
+   }
+  ],
+  "detail": {
+   "mode": "together",
+   "balance": 0
+  },
+  "at": 1798178849765
+ },
+ "createdAt": 1798178849765,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "木琴・木條",
+   "on": true,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 1,
+        "decay": 0.95
+       },
+       {
+        "ratio": 3.93,
+        "amplitude": 0.2,
+        "decay": 0.2
+       },
+       {
+        "ratio": 9.24,
+        "amplitude": 0.055,
+        "decay": 0.06
+       }
+      ],
+      "gain": 1
+     },
+     {
+      "kind": "noise",
+      "filter": "lowpass",
+      "freqRatio": 1.6,
+      "q": 0.9,
+      "gain": 0.55,
+      "decay": 0.022
+     }
+    ],
+    "env": {
+     "a": 0.002,
+     "d": 1.5,
+     "s": 0,
+     "r": 0.45
+    },
+    "body": [
+     {
+      "hz": 170,
+      "q": 1,
+      "db": 2
+     }
+    ],
+    "keyDecay": 0.52,
+    "gm": 12,
+    "gain": 0.25
+   },
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0
+  },
+  {
+   "id": "l2",
+   "name": "木琴・硬槌",
+   "on": true,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 3.93,
+        "amplitude": 0.4,
+        "decay": 0.14
+       },
+       {
+        "ratio": 9.24,
+        "amplitude": 0.26,
+        "decay": 0.05
+       },
+       {
+        "ratio": 15.8,
+        "amplitude": 0.1,
+        "decay": 0.03
+       }
+      ],
+      "gain": 1
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 9,
+      "q": 1,
+      "gain": 0.2,
+      "decay": 0.008
+     }
+    ],
+    "env": {
+     "a": 0.002,
+     "d": 0.3,
+     "s": 0,
+     "r": 0.1
+    },
+    "keyDecay": 0.6,
+    "gain": 0.25
+   },
+   "gain": 0.5,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "velLo": 0.8
+  },
+  {
+   "id": "l1b",
+   "name": "無字合唱・嗚",
+   "on": true,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.8
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.5
+       },
+       {
+        "ratio": 3,
+        "amplitude": 0.3
+       },
+       {
+        "ratio": 4,
+        "amplitude": 0.2
+       },
+       {
+        "ratio": 5,
+        "amplitude": 0.14
+       },
+       {
+        "ratio": 6,
+        "amplitude": 0.1
+       },
+       {
+        "ratio": 7,
+        "amplitude": 0.07
+       },
+       {
+        "ratio": 8,
+        "amplitude": 0.05
+       }
+      ],
+      "gain": 0.6,
+      "detune": -6,
+      "shape": {
+       "a": 0.12,
+       "d": 1.6,
+       "s": 0.35
+      }
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 4,
+      "q": 0.8,
+      "gain": 0.07
+     }
+    ],
+    "env": {
+     "a": 0.2,
+     "d": 0.8,
+     "s": 0.9,
+     "r": 0.5
+    },
+    "filter": {
+     "type": "lowpass",
+     "base": 2.4,
+     "q": 0.6,
+     "keytrack": 0.2
+    },
+    "vibrato": {
+     "rate": 5,
+     "depth": 14,
+     "delay": 0.5
+    },
+    "body": [
+     {
+      "hz": 330,
+      "q": 3,
+      "db": 9
+     },
+     {
+      "hz": 750,
+      "q": 4,
+      "db": 6
+     }
+    ],
+    "gm": 52,
+    "gain": 0.25
+   },
+   "gain": 0.5559042572704036,
+   "pan": -0.3,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0
+  },
+  {
+   "id": "l2b",
+   "name": "無字合唱・啊",
+   "on": true,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "wave",
+      "wave": "sawtooth",
+      "gain": 0.3,
+      "detune": 5,
+      "shape": {
+       "a": 0.7
+      }
+     },
+     {
+      "kind": "wave",
+      "wave": "sawtooth",
+      "gain": 0.22,
+      "detune": -9,
+      "shape": {
+       "a": 0.9
+      }
+     }
+    ],
+    "env": {
+     "a": 0.25,
+     "d": 1,
+     "s": 0.9,
+     "r": 0.55
+    },
+    "filter": {
+     "type": "lowpass",
+     "base": 3.6,
+     "q": 0.5,
+     "keytrack": 0.1
+    },
+    "vibrato": {
+     "rate": 5.6,
+     "depth": 17,
+     "delay": 0.7
+    },
+    "body": [
+     {
+      "hz": 700,
+      "q": 4,
+      "db": 12
+     },
+     {
+      "hz": 1120,
+      "q": 5,
+      "db": 10
+     },
+     {
+      "hz": 2650,
+      "q": 5,
+      "db": 9
+     },
+     {
+      "hz": 380,
+      "q": 2,
+      "db": -5
+     }
+    ],
+    "gain": 0.25
+   },
+   "gain": 0.3891329800892825,
+   "pan": 0.3,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 8,
+  "glide": 0,
+  "range": [
+   40,
+   96
+  ],
+  "sweet": [
+   48,
+   79
+  ],
+  "pitched": true,
+  "touch": 0.85,
+  "human": 0.25,
+  "seed": 126
+ },
+ "extensions": {
+  "claude.sound-sculpture.skin": "wood"
+ }
+}

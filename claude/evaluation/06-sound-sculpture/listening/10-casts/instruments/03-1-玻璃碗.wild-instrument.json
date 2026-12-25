@@ -1,0 +1,185 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-glass-bowl",
+ "name": "玻璃碗",
+ "family": "glass",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [
+  {
+   "kind": "reverb",
+   "on": true,
+   "wet": 0.24,
+   "p": {
+    "size": 3,
+    "tone": 6500,
+    "pre": 0.02
+   }
+  }
+ ],
+ "trim": -2.3,
+ "roles": [
+  "deco",
+  "lead",
+  "pad"
+ ],
+ "feel": "輕敲玻璃碗，再用濕手指沿著碗口畫圈，尾音緩緩明滅。",
+ "use": "開場的一個音、呼吸之間的點、很慢的旋律。",
+ "tags": [
+  "透明",
+  "共鳴",
+  "很長的尾音"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "敲",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.6,
+        "decay": 7
+       },
+       {
+        "ratio": 1.0031,
+        "amplitude": 0.2,
+        "decay": 6.4
+       },
+       {
+        "ratio": 2.71,
+        "amplitude": 0.3,
+        "decay": 2.8
+       },
+       {
+        "ratio": 2.719,
+        "amplitude": 0.18,
+        "decay": 2.4
+       },
+       {
+        "ratio": 5.13,
+        "amplitude": 0.13,
+        "decay": 1
+       },
+       {
+        "ratio": 8.2,
+        "amplitude": 0.07,
+        "decay": 0.4
+       },
+       {
+        "ratio": 11.9,
+        "amplitude": 0.035,
+        "decay": 0.16
+       }
+      ],
+      "gain": 1
+     }
+    ],
+    "env": {
+     "a": 0.002,
+     "d": 8,
+     "s": 0,
+     "r": 2.4
+    },
+    "gain": 0.25,
+    "keyDecay": 0.3,
+    "gm": 98
+   }
+  },
+  {
+   "id": "l2",
+   "name": "畫圈",
+   "on": true,
+   "gain": 0.5,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0.12,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1.0015,
+        "amplitude": 0.5
+       },
+       {
+        "ratio": 2.71,
+        "amplitude": 0.05
+       }
+      ],
+      "gain": 1
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 1,
+      "q": 22,
+      "gain": 1.1
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 5.1,
+      "q": 9,
+      "gain": 0.12
+     }
+    ],
+    "env": {
+     "a": 1.1,
+     "d": 1.5,
+     "s": 0.7,
+     "r": 1.6
+    },
+    "gain": 0.25,
+    "tremolo": {
+     "rate": 2.3,
+     "depth": 0.4
+    },
+    "vibrato": {
+     "rate": 0.7,
+     "depth": 3,
+     "delay": 0.6
+    }
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 8,
+  "glide": 0,
+  "range": [
+   55,
+   98
+  ],
+  "sweet": [
+   62,
+   88
+  ],
+  "pitched": true,
+  "touch": 0.95,
+  "human": 0.15,
+  "seed": 139
+ }
+}

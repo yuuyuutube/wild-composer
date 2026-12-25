@@ -1,0 +1,345 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-slap-bass",
+ "name": "拍弦低音",
+ "family": "bass",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [],
+ "trim": -2.3,
+ "roles": [
+  "bass",
+  "rhythm"
+ ],
+ "feel": "拇指敲、手指勾，金屬邊很亮，中間是空的。",
+ "use": "切分的放克句、要在鼓的縫隙裡跳出來的低音。",
+ "tags": [
+  "金屬",
+  "彈跳",
+  "亮"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "敲下的弦",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.6124,
+        "decay": 2
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.8134,
+        "decay": 1.9305
+       },
+       {
+        "ratio": 3,
+        "amplitude": 0.931,
+        "decay": 1.8248
+       },
+       {
+        "ratio": 4,
+        "amplitude": 0.99,
+        "decay": 1.6949
+       },
+       {
+        "ratio": 5,
+        "amplitude": 1,
+        "decay": 1.5528
+       },
+       {
+        "ratio": 6,
+        "amplitude": 0.9671,
+        "decay": 1.4085
+       },
+       {
+        "ratio": 7,
+        "amplitude": 0.8968,
+        "decay": 1.269
+       }
+      ],
+      "gain": 0.6
+     },
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 8,
+        "amplitude": 0.3
+       },
+       {
+        "ratio": 9,
+        "amplitude": 0.3
+       },
+       {
+        "ratio": 10,
+        "amplitude": 0.28
+       },
+       {
+        "ratio": 11,
+        "amplitude": 0.26
+       },
+       {
+        "ratio": 12,
+        "amplitude": 0.24
+       },
+       {
+        "ratio": 13,
+        "amplitude": 0.16
+       },
+       {
+        "ratio": 14,
+        "amplitude": 0.08
+       },
+       {
+        "ratio": 15,
+        "amplitude": 0.14
+       },
+       {
+        "ratio": 16,
+        "amplitude": 0.2
+       },
+       {
+        "ratio": 17,
+        "amplitude": 0.22
+       },
+       {
+        "ratio": 18,
+        "amplitude": 0.22
+       },
+       {
+        "ratio": 19,
+        "amplitude": 0.2
+       },
+       {
+        "ratio": 20,
+        "amplitude": 0.18
+       },
+       {
+        "ratio": 21,
+        "amplitude": 0.16
+       },
+       {
+        "ratio": 22,
+        "amplitude": 0.14
+       },
+       {
+        "ratio": 23,
+        "amplitude": 0.1
+       },
+       {
+        "ratio": 24,
+        "amplitude": 0.06
+       },
+       {
+        "ratio": 25,
+        "amplitude": 0.1
+       },
+       {
+        "ratio": 26,
+        "amplitude": 0.12
+       },
+       {
+        "ratio": 27,
+        "amplitude": 0.13
+       },
+       {
+        "ratio": 28,
+        "amplitude": 0.13
+       },
+       {
+        "ratio": 29,
+        "amplitude": 0.12
+       },
+       {
+        "ratio": 30,
+        "amplitude": 0.1
+       },
+       {
+        "ratio": 31,
+        "amplitude": 0.09
+       },
+       {
+        "ratio": 32,
+        "amplitude": 0.08
+       }
+      ],
+      "gain": 0.42,
+      "shape": {
+       "d": 0.7,
+       "s": 0.07
+      }
+     }
+    ],
+    "env": {
+     "a": 0.003,
+     "d": 2.4,
+     "s": 0,
+     "r": 0.07
+    },
+    "gain": 0.25,
+    "pitchEnv": {
+     "semis": 0.7,
+     "decay": 0.035
+    },
+    "keyDecay": 0.3,
+    "body": [
+     {
+      "hz": 85,
+      "q": 1.2,
+      "db": 6
+     },
+     {
+      "hz": 480,
+      "q": 0.8,
+      "db": -9
+     },
+     {
+      "hz": 1500,
+      "q": 1.1,
+      "db": 4.5
+     }
+    ],
+    "gm": 36
+   }
+  },
+  {
+   "id": "l2",
+   "name": "撞到品格",
+   "on": true,
+   "gain": 0.5,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "noise",
+      "filter": "highpass",
+      "freqRatio": 34,
+      "q": 0.8,
+      "gain": 0.7,
+      "decay": 0.02
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 30,
+      "q": 3,
+      "gain": 0.9,
+      "decay": 0.045
+     }
+    ],
+    "env": {
+     "a": 0.002,
+     "d": 0.12,
+     "s": 0,
+     "r": 0.04
+    },
+    "gain": 0.25
+   }
+  },
+  {
+   "id": "l3",
+   "name": "勾弦",
+   "on": true,
+   "gain": 0.4,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "velLo": 0.82,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 6,
+        "amplitude": 0.22,
+        "decay": 0.5
+       },
+       {
+        "ratio": 9,
+        "amplitude": 0.26,
+        "decay": 0.4
+       },
+       {
+        "ratio": 13,
+        "amplitude": 0.22,
+        "decay": 0.28
+       },
+       {
+        "ratio": 18,
+        "amplitude": 0.16,
+        "decay": 0.2
+       }
+      ],
+      "gain": 1
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 40,
+      "q": 2,
+      "gain": 0.6,
+      "decay": 0.012
+     }
+    ],
+    "env": {
+     "a": 0.002,
+     "d": 0.6,
+     "s": 0,
+     "r": 0.05
+    },
+    "gain": 0.25,
+    "pitchEnv": {
+     "semis": 1,
+     "decay": 0.025
+    },
+    "drive": 0.08
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 3,
+  "glide": 0,
+  "range": [
+   28,
+   67
+  ],
+  "sweet": [
+   28,
+   52
+  ],
+  "pitched": true,
+  "touch": 1,
+  "human": 0.2,
+  "seed": 111
+ }
+}

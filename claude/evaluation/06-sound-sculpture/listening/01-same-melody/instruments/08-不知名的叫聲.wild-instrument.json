@@ -1,0 +1,217 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-creature-voice",
+ "name": "不知名的叫聲",
+ "family": "creature",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [
+  {
+   "kind": "reverb",
+   "on": true,
+   "wet": 0.13,
+   "p": {
+    "size": 1.5,
+    "tone": 3600,
+    "pre": 0.012
+   }
+  }
+ ],
+ "trim": 10.2,
+ "roles": [
+  "answer",
+  "fx",
+  "lead"
+ ],
+ "feel": "不知道什麼動物在問你問題，嘴巴開了又合。",
+ "use": "角色出場、和旋律一問一答、讓人停下來聽的一個音。",
+ "tags": [
+  "有機",
+  "開合",
+  "喉音"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "喔",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "wave",
+      "wave": "sawtooth",
+      "gain": 0.4,
+      "shape": {
+       "d": 0.55,
+       "s": 0.12
+      }
+     },
+     {
+      "kind": "fm",
+      "carrier": 1.5,
+      "ratio": 1,
+      "index": 1.2,
+      "gain": 0.12,
+      "indexSustain": 0.8,
+      "indexDecay": 0.6,
+      "shape": {
+       "d": 0.6,
+       "s": 0.3
+      }
+     }
+    ],
+    "env": {
+     "a": 0.04,
+     "d": 0.4,
+     "s": 0.85,
+     "r": 0.16
+    },
+    "gain": 0.25,
+    "pitchEnv": {
+     "semis": -5,
+     "decay": 0.3
+    },
+    "vibrato": {
+     "rate": 6.8,
+     "depth": 34,
+     "delay": 0.3
+    },
+    "filter": {
+     "type": "bandpass",
+     "base": 1.15,
+     "q": 1.8,
+     "env": 0.9,
+     "envDecay": 0.35,
+     "keytrack": 0.15
+    },
+    "body": [
+     {
+      "hz": 400,
+      "q": 3,
+      "db": 8
+     },
+     {
+      "hz": 820,
+      "q": 4,
+      "db": 6
+     }
+    ],
+    "gm": 84
+   }
+  },
+  {
+   "id": "l2",
+   "name": "啊",
+   "on": true,
+   "gain": 1.1,
+   "pan": 0.1,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0.17,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "wave",
+      "wave": "sawtooth",
+      "gain": 0.65,
+      "shape": {
+       "a": 0.16,
+       "d": 1,
+       "s": 0.45
+      }
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 7,
+      "q": 1,
+      "gain": 0.5,
+      "shape": {
+       "a": 0.14,
+       "d": 0.7,
+       "s": 0.4
+      }
+     }
+    ],
+    "env": {
+     "a": 0.05,
+     "d": 0.6,
+     "s": 0.85,
+     "r": 0.22
+    },
+    "gain": 0.25,
+    "pitchEnv": {
+     "semis": 2.4,
+     "decay": 0.9
+    },
+    "vibrato": {
+     "rate": 5.3,
+     "depth": 46,
+     "delay": 0.2
+    },
+    "filter": {
+     "type": "bandpass",
+     "base": 3.3,
+     "q": 2.2,
+     "env": -0.75,
+     "envDecay": 0.6,
+     "keytrack": 0.12
+    },
+    "filterLfo": {
+     "rate": 1.6,
+     "depth": 900,
+     "delay": 0.35
+    },
+    "tremolo": {
+     "rate": 19,
+     "depth": 0.45
+    },
+    "body": [
+     {
+      "hz": 860,
+      "q": 3,
+      "db": 7
+     },
+     {
+      "hz": 2500,
+      "q": 3,
+      "db": 7
+     }
+    ]
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 3,
+  "glide": 0,
+  "range": [
+   36,
+   74
+  ],
+  "sweet": [
+   43,
+   64
+  ],
+  "pitched": true,
+  "touch": 1,
+  "human": 0.7,
+  "seed": 156
+ }
+}

@@ -121,6 +121,8 @@ export const SIBLING_SOURCES: ReadonlyArray<{ tool: SiblingTool; db: string; sto
   { tool: '01', db: 'wild-composer-claude-01', store: 'projects', strict: false },
   { tool: '03', db: 'wild-composer-claude-03', store: 'projects', strict: true },
   { tool: '05', db: 'wild-composer-claude-05', store: 'projects', strict: true },
+  { tool: '07', db: 'wild-composer-claude-07', store: 'projects', strict: true },
+  { tool: '08', db: 'wild-composer-claude-08', store: 'projects', strict: true },
 ];
 
 async function exists(name: string): Promise<boolean> {

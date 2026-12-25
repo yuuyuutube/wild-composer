@@ -1,0 +1,6731 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "wild-talk-0mw7kukmi61",
+  "title": "對方先開口",
+  "ppq": 960,
+  "tempoBpm": 102,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 30720,
+  "tracks": [
+    {
+      "id": "melody",
+      "name": "主旋律",
+      "patchId": "wif-snd-drawbar",
+      "gain": 0.87
+    },
+    {
+      "id": "v-explorer",
+      "name": "探險家",
+      "patchId": "wif-snd-glass-breath",
+      "gain": 0.72
+    },
+    {
+      "id": "back1",
+      "name": "清音吉他",
+      "patchId": "wif-snd-clean-gtr",
+      "gain": 0.34
+    },
+    {
+      "id": "bass",
+      "name": "低音",
+      "patchId": "wif-snd-slap-bass",
+      "gain": 0.65
+    }
+  ],
+  "patches": [
+    {
+      "id": "wif-snd-drawbar",
+      "name": "拉桿風琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.274
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.494
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.23
+          }
+        ],
+        "attackSec": 0.005,
+        "decaySec": 0.05,
+        "sustain": 1,
+        "releaseSec": 0.06,
+        "gain": 0.0790747902656114
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "recipe": {
+            "engine": "claude-voice/1",
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.5
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.9
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.42
+                  }
+                ],
+                "gain": 0.6
+              }
+            ],
+            "env": {
+              "a": 0.005,
+              "d": 0.05,
+              "s": 1,
+              "r": 0.06
+            },
+            "gain": 0,
+            "drive": 0.07,
+            "tremolo": {
+              "rate": 5.7,
+              "depth": 0.16
+            },
+            "vibrato": {
+              "rate": 5.7,
+              "depth": 3,
+              "delay": 0
+            },
+            "gm": 16,
+            "space": 0.144,
+            "stack": [
+              {
+                "recipe": {
+                  "engine": "claude-voice/1",
+                  "layers": [
+                    {
+                      "kind": "partials",
+                      "partials": [
+                        {
+                          "ratio": 1,
+                          "amplitude": 0.5
+                        },
+                        {
+                          "ratio": 2,
+                          "amplitude": 0.9
+                        },
+                        {
+                          "ratio": 3,
+                          "amplitude": 0.42
+                        }
+                      ],
+                      "gain": 0.6
+                    }
+                  ],
+                  "env": {
+                    "a": 0.005,
+                    "d": 0.05,
+                    "s": 1,
+                    "r": 0.06
+                  },
+                  "gain": 0.11296398609373058,
+                  "drive": 0.07,
+                  "tremolo": {
+                    "rate": 5.7,
+                    "depth": 0.16
+                  },
+                  "vibrato": {
+                    "rate": 5.7,
+                    "depth": 3,
+                    "delay": 0
+                  },
+                  "gm": 16,
+                  "space": 0.144
+                },
+                "semis": -12
+              },
+              {
+                "recipe": {
+                  "engine": "claude-voice/1",
+                  "layers": [
+                    {
+                      "kind": "partials",
+                      "partials": [
+                        {
+                          "ratio": 4,
+                          "amplitude": 0.5
+                        },
+                        {
+                          "ratio": 6,
+                          "amplitude": 0.34
+                        },
+                        {
+                          "ratio": 8,
+                          "amplitude": 0.3
+                        },
+                        {
+                          "ratio": 10,
+                          "amplitude": 0.12
+                        },
+                        {
+                          "ratio": 12,
+                          "amplitude": 0.1
+                        },
+                        {
+                          "ratio": 16,
+                          "amplitude": 0.16
+                        }
+                      ],
+                      "gain": 0.6
+                    }
+                  ],
+                  "env": {
+                    "a": 0.004,
+                    "d": 0.05,
+                    "s": 1,
+                    "r": 0.05
+                  },
+                  "gain": 0.14120498261716322,
+                  "drive": 0.06,
+                  "tremolo": {
+                    "rate": 6.7,
+                    "depth": 0.42
+                  },
+                  "vibrato": {
+                    "rate": 6.7,
+                    "depth": 11,
+                    "delay": 0
+                  },
+                  "space": 0.144
+                },
+                "semis": -12
+              },
+              {
+                "recipe": {
+                  "engine": "claude-voice/1",
+                  "layers": [
+                    {
+                      "kind": "partials",
+                      "partials": [
+                        {
+                          "ratio": 3,
+                          "amplitude": 0.8,
+                          "decay": 0.32
+                        }
+                      ],
+                      "gain": 1
+                    },
+                    {
+                      "kind": "noise",
+                      "filter": "highpass",
+                      "freqRatio": 9,
+                      "q": 0.6,
+                      "gain": 0.3,
+                      "decay": 0.007
+                    },
+                    {
+                      "kind": "noise",
+                      "filter": "bandpass",
+                      "freqRatio": 2.5,
+                      "q": 1,
+                      "gain": 0.6,
+                      "decay": 0.012
+                    }
+                  ],
+                  "env": {
+                    "a": 0.002,
+                    "d": 0.5,
+                    "s": 0,
+                    "r": 0.05
+                  },
+                  "gain": 0.05648199304686529,
+                  "space": 0.144
+                },
+                "semis": 0
+              }
+            ]
+          }
+        },
+        "claude.wild-composer.instrument": {
+          "format": "wild-instrument",
+          "version": "0.1.0",
+          "kind": "instrument",
+          "id": "snd-drawbar",
+          "name": "拉桿風琴",
+          "family": "organ",
+          "engine": {
+            "voice": "claude-voice/1",
+            "fx": "kit-fx/1"
+          },
+          "fx": [
+            {
+              "kind": "reverb",
+              "on": true,
+              "wet": 0.12,
+              "p": {
+                "size": 1.2,
+                "tone": 5000,
+                "pre": 0.008
+              }
+            }
+          ],
+          "trim": -6.9,
+          "roles": [
+            "harmony",
+            "lead",
+            "rhythm"
+          ],
+          "feel": "按住就一直在的風琴感，聲音在箱子裡打轉，開頭有一聲喀。",
+          "use": "撐住長和弦、短促的切分伴奏、放聲的獨奏。",
+          "tags": [
+            "持續",
+            "旋轉",
+            "有力"
+          ],
+          "assets": [],
+          "license": "自行合成，無外部素材",
+          "author": "WILD COMPOSER 內建",
+          "lineage": null,
+          "createdAt": 0,
+          "layers": [
+            {
+              "id": "l1",
+              "name": "低音喇叭",
+              "on": true,
+              "gain": 1,
+              "pan": -0.15,
+              "semis": -12,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.5
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.9
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.42
+                      }
+                    ],
+                    "gain": 0.6
+                  }
+                ],
+                "env": {
+                  "a": 0.005,
+                  "d": 0.05,
+                  "s": 1,
+                  "r": 0.06
+                },
+                "gain": 0.25,
+                "drive": 0.07,
+                "tremolo": {
+                  "rate": 5.7,
+                  "depth": 0.16
+                },
+                "vibrato": {
+                  "rate": 5.7,
+                  "depth": 3,
+                  "delay": 0
+                },
+                "gm": 16
+              }
+            },
+            {
+              "id": "l2",
+              "name": "高音喇叭",
+              "on": true,
+              "gain": 1.25,
+              "pan": 0.15,
+              "semis": -12,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 4,
+                        "amplitude": 0.5
+                      },
+                      {
+                        "ratio": 6,
+                        "amplitude": 0.34
+                      },
+                      {
+                        "ratio": 8,
+                        "amplitude": 0.3
+                      },
+                      {
+                        "ratio": 10,
+                        "amplitude": 0.12
+                      },
+                      {
+                        "ratio": 12,
+                        "amplitude": 0.1
+                      },
+                      {
+                        "ratio": 16,
+                        "amplitude": 0.16
+                      }
+                    ],
+                    "gain": 0.6
+                  }
+                ],
+                "env": {
+                  "a": 0.004,
+                  "d": 0.05,
+                  "s": 1,
+                  "r": 0.05
+                },
+                "gain": 0.25,
+                "drive": 0.06,
+                "tremolo": {
+                  "rate": 6.7,
+                  "depth": 0.42
+                },
+                "vibrato": {
+                  "rate": 6.7,
+                  "depth": 11,
+                  "delay": 0
+                }
+              }
+            },
+            {
+              "id": "l3",
+              "name": "敲擊與喀聲",
+              "on": true,
+              "gain": 0.5,
+              "pan": 0,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.8,
+                        "decay": 0.32
+                      }
+                    ],
+                    "gain": 1
+                  },
+                  {
+                    "kind": "noise",
+                    "filter": "highpass",
+                    "freqRatio": 9,
+                    "q": 0.6,
+                    "gain": 0.3,
+                    "decay": 0.007
+                  },
+                  {
+                    "kind": "noise",
+                    "filter": "bandpass",
+                    "freqRatio": 2.5,
+                    "q": 1,
+                    "gain": 0.6,
+                    "decay": 0.012
+                  }
+                ],
+                "env": {
+                  "a": 0.002,
+                  "d": 0.5,
+                  "s": 0,
+                  "r": 0.05
+                },
+                "gain": 0.25
+              }
+            }
+          ],
+          "play": {
+            "voices": "poly",
+            "polyphony": 10,
+            "glide": 0,
+            "range": [
+              36,
+              96
+            ],
+            "sweet": [
+              48,
+              79
+            ],
+            "pitched": true,
+            "touch": 0.25,
+            "human": 0.05,
+            "seed": 104
+          }
+        }
+      }
+    },
+    {
+      "id": "wif-snd-glass-breath",
+      "name": "玻璃上的呼吸",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.433
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.034
+          }
+        ],
+        "attackSec": 0.45,
+        "decaySec": 0.8,
+        "sustain": 0.85,
+        "releaseSec": 0.8,
+        "gain": 0.2773563086806949
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "recipe": {
+            "engine": "claude-voice/1",
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.62
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.05
+                  }
+                ],
+                "gain": 0.7
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 1,
+                "q": 26,
+                "gain": 2.6
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 2.32,
+                "q": 18,
+                "gain": 0.45,
+                "shape": {
+                  "a": 0.9
+                }
+              }
+            ],
+            "env": {
+              "a": 0.45,
+              "d": 0.8,
+              "s": 0.85,
+              "r": 0.8
+            },
+            "gain": 0.3962232981152784,
+            "tremolo": {
+              "rate": 7.3,
+              "depth": 0.28
+            },
+            "vibrato": {
+              "rate": 3.1,
+              "depth": 6,
+              "delay": 0.3
+            },
+            "gm": 92,
+            "space": 0.336,
+            "stack": [
+              {
+                "recipe": {
+                  "engine": "claude-voice/1",
+                  "layers": [
+                    {
+                      "kind": "partials",
+                      "partials": [
+                        {
+                          "ratio": 2.32,
+                          "amplitude": 0.5
+                        },
+                        {
+                          "ratio": 2.327,
+                          "amplitude": 0.4
+                        },
+                        {
+                          "ratio": 4.25,
+                          "amplitude": 0.26
+                        },
+                        {
+                          "ratio": 6.63,
+                          "amplitude": 0.1
+                        }
+                      ],
+                      "gain": 0.5,
+                      "shape": {
+                        "a": 1.4
+                      }
+                    }
+                  ],
+                  "env": {
+                    "a": 0.7,
+                    "d": 1,
+                    "s": 0.8,
+                    "r": 1.2
+                  },
+                  "gain": 0.11886698943458351,
+                  "tremolo": {
+                    "rate": 0.6,
+                    "depth": 0.7
+                  },
+                  "space": 0.336
+                },
+                "semis": 0
+              },
+              {
+                "recipe": {
+                  "engine": "claude-voice/1",
+                  "layers": [
+                    {
+                      "kind": "noise",
+                      "filter": "highpass",
+                      "freqRatio": 4,
+                      "q": 0.5,
+                      "gain": 0.28,
+                      "decay": 0.7,
+                      "floor": 0.18
+                    },
+                    {
+                      "kind": "noise",
+                      "filter": "bandpass",
+                      "freqRatio": 1.4,
+                      "q": 0.8,
+                      "gain": 0.3,
+                      "decay": 0.6,
+                      "floor": 0.12
+                    }
+                  ],
+                  "env": {
+                    "a": 0.18,
+                    "d": 0.6,
+                    "s": 0.6,
+                    "r": 0.5
+                  },
+                  "gain": 0.15848931924611137,
+                  "space": 0.336
+                },
+                "semis": 0
+              }
+            ]
+          }
+        },
+        "claude.wild-composer.instrument": {
+          "format": "wild-instrument",
+          "version": "0.1.0",
+          "kind": "instrument",
+          "id": "snd-glass-breath",
+          "name": "玻璃上的呼吸",
+          "family": "glass",
+          "engine": {
+            "voice": "claude-voice/1",
+            "fx": "kit-fx/1"
+          },
+          "fx": [
+            {
+              "kind": "reverb",
+              "on": true,
+              "wet": 0.28,
+              "p": {
+                "size": 2.8,
+                "tone": 7000,
+                "pre": 0.015
+              }
+            }
+          ],
+          "trim": 4,
+          "roles": [
+            "pad",
+            "lead",
+            "fx"
+          ],
+          "feel": "對著冷玻璃呵氣，聲音從霧裡顯出來，邊緣微微發抖。",
+          "use": "沒有起點的長音、安靜段落、疊在鋼琴後面。",
+          "tags": [
+            "透明",
+            "顫抖",
+            "浮現"
+          ],
+          "assets": [],
+          "license": "自行合成，無外部素材",
+          "author": "WILD COMPOSER 內建",
+          "lineage": null,
+          "createdAt": 0,
+          "layers": [
+            {
+              "id": "l1",
+              "name": "摩擦",
+              "on": true,
+              "gain": 1,
+              "pan": 0,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.62
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.05
+                      }
+                    ],
+                    "gain": 0.7
+                  },
+                  {
+                    "kind": "noise",
+                    "filter": "bandpass",
+                    "freqRatio": 1,
+                    "q": 26,
+                    "gain": 2.6
+                  },
+                  {
+                    "kind": "noise",
+                    "filter": "bandpass",
+                    "freqRatio": 2.32,
+                    "q": 18,
+                    "gain": 0.45,
+                    "shape": {
+                      "a": 0.9
+                    }
+                  }
+                ],
+                "env": {
+                  "a": 0.45,
+                  "d": 0.8,
+                  "s": 0.85,
+                  "r": 0.8
+                },
+                "gain": 0.25,
+                "tremolo": {
+                  "rate": 7.3,
+                  "depth": 0.28
+                },
+                "vibrato": {
+                  "rate": 3.1,
+                  "depth": 6,
+                  "delay": 0.3
+                },
+                "gm": 92
+              }
+            },
+            {
+              "id": "l2",
+              "name": "杯壁",
+              "on": true,
+              "gain": 0.3,
+              "pan": 0.3,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 2.32,
+                        "amplitude": 0.5
+                      },
+                      {
+                        "ratio": 2.327,
+                        "amplitude": 0.4
+                      },
+                      {
+                        "ratio": 4.25,
+                        "amplitude": 0.26
+                      },
+                      {
+                        "ratio": 6.63,
+                        "amplitude": 0.1
+                      }
+                    ],
+                    "gain": 0.5,
+                    "shape": {
+                      "a": 1.4
+                    }
+                  }
+                ],
+                "env": {
+                  "a": 0.7,
+                  "d": 1,
+                  "s": 0.8,
+                  "r": 1.2
+                },
+                "gain": 0.25,
+                "tremolo": {
+                  "rate": 0.6,
+                  "depth": 0.7
+                }
+              }
+            },
+            {
+              "id": "l3",
+              "name": "呵氣",
+              "on": true,
+              "gain": 0.4,
+              "pan": -0.25,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "noise",
+                    "filter": "highpass",
+                    "freqRatio": 4,
+                    "q": 0.5,
+                    "gain": 0.28,
+                    "decay": 0.7,
+                    "floor": 0.18
+                  },
+                  {
+                    "kind": "noise",
+                    "filter": "bandpass",
+                    "freqRatio": 1.4,
+                    "q": 0.8,
+                    "gain": 0.3,
+                    "decay": 0.6,
+                    "floor": 0.12
+                  }
+                ],
+                "env": {
+                  "a": 0.18,
+                  "d": 0.6,
+                  "s": 0.6,
+                  "r": 0.5
+                },
+                "gain": 0.25
+              }
+            }
+          ],
+          "play": {
+            "voices": "poly",
+            "polyphony": 6,
+            "glide": 0,
+            "range": [
+              55,
+              93
+            ],
+            "sweet": [
+              62,
+              84
+            ],
+            "pitched": true,
+            "touch": 0.8,
+            "human": 0.25,
+            "seed": 140
+          }
+        }
+      }
+    },
+    {
+      "id": "wif-snd-clean-gtr",
+      "name": "清音電吉他",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.121
+          },
+          {
+            "ratio": 1.0014,
+            "amplitude": 0.064
+          },
+          {
+            "ratio": 2.0004,
+            "amplitude": 0.215
+          },
+          {
+            "ratio": 2.003,
+            "amplitude": 0.039
+          },
+          {
+            "ratio": 3.0014,
+            "amplitude": 0.175
+          },
+          {
+            "ratio": 4.0036,
+            "amplitude": 0.044
+          },
+          {
+            "ratio": 5.0072,
+            "amplitude": 0.058
+          },
+          {
+            "ratio": 6.0126,
+            "amplitude": 0.063
+          },
+          {
+            "ratio": 8.0302,
+            "amplitude": 0.021
+          },
+          {
+            "ratio": 9.0431,
+            "amplitude": 0.017
+          },
+          {
+            "ratio": 10.0592,
+            "amplitude": 0.079
+          },
+          {
+            "ratio": 11.0789,
+            "amplitude": 0.096
+          }
+        ],
+        "attackSec": 0.002,
+        "decaySec": 5.5,
+        "sustain": 0,
+        "releaseSec": 0.16,
+        "gain": 0.13123148663317977
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "recipe": {
+            "engine": "claude-voice/1",
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.5661,
+                    "decay": 3.6
+                  },
+                  {
+                    "ratio": 2.0004,
+                    "amplitude": 1,
+                    "decay": 3.2579
+                  },
+                  {
+                    "ratio": 3.0014,
+                    "amplitude": 0.815,
+                    "decay": 2.8125
+                  },
+                  {
+                    "ratio": 4.0036,
+                    "amplitude": 0.2079,
+                    "decay": 2.3607
+                  },
+                  {
+                    "ratio": 5.0072,
+                    "amplitude": 0.2722,
+                    "decay": 1.9565
+                  },
+                  {
+                    "ratio": 6.0126,
+                    "amplitude": 0.2965,
+                    "decay": 1.618
+                  },
+                  {
+                    "ratio": 7.0201,
+                    "amplitude": 0.0355,
+                    "decay": 1.3433
+                  },
+                  {
+                    "ratio": 8.0302,
+                    "amplitude": 0.0982,
+                    "decay": 1.1232
+                  },
+                  {
+                    "ratio": 9.0431,
+                    "amplitude": 0.0819,
+                    "decay": 0.9474
+                  },
+                  {
+                    "ratio": 10.0592,
+                    "amplitude": 0.3711,
+                    "decay": 0.8063
+                  },
+                  {
+                    "ratio": 11.0789,
+                    "amplitude": 0.449,
+                    "decay": 0.6923
+                  }
+                ],
+                "gain": 0.6
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1.0014,
+                    "amplitude": 0.36,
+                    "decay": 4.4
+                  },
+                  {
+                    "ratio": 2.003,
+                    "amplitude": 0.22,
+                    "decay": 3
+                  }
+                ],
+                "gain": 0.5
+              }
+            ],
+            "env": {
+              "a": 0.002,
+              "d": 5.5,
+              "s": 0,
+              "r": 0.16
+            },
+            "gain": 0.18747355233311397,
+            "pitchEnv": {
+              "semis": 0.22,
+              "decay": 0.06
+            },
+            "body": [
+              {
+                "hz": 2700,
+                "q": 1.3,
+                "db": 4
+              },
+              {
+                "hz": 420,
+                "q": 1,
+                "db": -2
+              }
+            ],
+            "keyDecay": 0.4,
+            "gm": 27,
+            "space": 0.156,
+            "stack": [
+              {
+                "recipe": {
+                  "engine": "claude-voice/1",
+                  "layers": [
+                    {
+                      "kind": "noise",
+                      "filter": "bandpass",
+                      "freqRatio": 8,
+                      "q": 1.2,
+                      "gain": 0.8,
+                      "decay": 0.012
+                    },
+                    {
+                      "kind": "noise",
+                      "filter": "highpass",
+                      "freqRatio": 16,
+                      "q": 0.7,
+                      "gain": 0.25,
+                      "decay": 0.02
+                    }
+                  ],
+                  "env": {
+                    "a": 0.002,
+                    "d": 0.06,
+                    "s": 0,
+                    "r": 0.04
+                  },
+                  "gain": 0.06561574331658988,
+                  "space": 0.156
+                },
+                "semis": 0
+              },
+              {
+                "recipe": {
+                  "engine": "claude-voice/1",
+                  "layers": [
+                    {
+                      "kind": "partials",
+                      "partials": [
+                        {
+                          "ratio": 5,
+                          "amplitude": 0.3,
+                          "decay": 0.6
+                        },
+                        {
+                          "ratio": 7,
+                          "amplitude": 0.34,
+                          "decay": 0.45
+                        },
+                        {
+                          "ratio": 9.01,
+                          "amplitude": 0.24,
+                          "decay": 0.32
+                        },
+                        {
+                          "ratio": 12.03,
+                          "amplitude": 0.16,
+                          "decay": 0.2
+                        }
+                      ],
+                      "gain": 1
+                    }
+                  ],
+                  "env": {
+                    "a": 0.002,
+                    "d": 1,
+                    "s": 0,
+                    "r": 0.1
+                  },
+                  "gain": 0.07498942093324559,
+                  "drive": 0.1,
+                  "space": 0.156
+                },
+                "semis": 0,
+                "velLo": 0.82
+              }
+            ]
+          }
+        },
+        "claude.wild-composer.instrument": {
+          "format": "wild-instrument",
+          "version": "0.1.0",
+          "kind": "instrument",
+          "id": "snd-clean-gtr",
+          "name": "清音電吉他",
+          "family": "guitar",
+          "engine": {
+            "voice": "claude-voice/1",
+            "fx": "kit-fx/1"
+          },
+          "fx": [
+            {
+              "kind": "chorus",
+              "on": true,
+              "wet": 0.26,
+              "p": {
+                "rate": 0.8,
+                "depth": 0.28
+              }
+            },
+            {
+              "kind": "reverb",
+              "on": true,
+              "wet": 0.13,
+              "p": {
+                "size": 1.6,
+                "tone": 5200,
+                "pre": 0.01
+              }
+            }
+          ],
+          "trim": -2.5,
+          "roles": [
+            "harmony",
+            "lead",
+            "rhythm"
+          ],
+          "feel": "乾淨的電吉他感，有鋼弦的彈性和一點中高頻的亮。",
+          "use": "切分的和弦、有空間的單音句、疊在電鋼琴旁邊。",
+          "tags": [
+            "鋼弦",
+            "清楚",
+            "有彈性"
+          ],
+          "assets": [],
+          "license": "自行合成，無外部素材",
+          "author": "WILD COMPOSER 內建",
+          "lineage": null,
+          "createdAt": 0,
+          "layers": [
+            {
+              "id": "l1",
+              "name": "鋼弦",
+              "on": true,
+              "gain": 1,
+              "pan": 0,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.5661,
+                        "decay": 3.6
+                      },
+                      {
+                        "ratio": 2.0004,
+                        "amplitude": 1,
+                        "decay": 3.2579
+                      },
+                      {
+                        "ratio": 3.0014,
+                        "amplitude": 0.815,
+                        "decay": 2.8125
+                      },
+                      {
+                        "ratio": 4.0036,
+                        "amplitude": 0.2079,
+                        "decay": 2.3607
+                      },
+                      {
+                        "ratio": 5.0072,
+                        "amplitude": 0.2722,
+                        "decay": 1.9565
+                      },
+                      {
+                        "ratio": 6.0126,
+                        "amplitude": 0.2965,
+                        "decay": 1.618
+                      },
+                      {
+                        "ratio": 7.0201,
+                        "amplitude": 0.0355,
+                        "decay": 1.3433
+                      },
+                      {
+                        "ratio": 8.0302,
+                        "amplitude": 0.0982,
+                        "decay": 1.1232
+                      },
+                      {
+                        "ratio": 9.0431,
+                        "amplitude": 0.0819,
+                        "decay": 0.9474
+                      },
+                      {
+                        "ratio": 10.0592,
+                        "amplitude": 0.3711,
+                        "decay": 0.8063
+                      },
+                      {
+                        "ratio": 11.0789,
+                        "amplitude": 0.449,
+                        "decay": 0.6923
+                      }
+                    ],
+                    "gain": 0.6
+                  },
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 1.0014,
+                        "amplitude": 0.36,
+                        "decay": 4.4
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.22,
+                        "decay": 3
+                      }
+                    ],
+                    "gain": 0.5
+                  }
+                ],
+                "env": {
+                  "a": 0.002,
+                  "d": 5.5,
+                  "s": 0,
+                  "r": 0.16
+                },
+                "gain": 0.25,
+                "pitchEnv": {
+                  "semis": 0.22,
+                  "decay": 0.06
+                },
+                "body": [
+                  {
+                    "hz": 2700,
+                    "q": 1.3,
+                    "db": 4
+                  },
+                  {
+                    "hz": 420,
+                    "q": 1,
+                    "db": -2
+                  }
+                ],
+                "keyDecay": 0.4,
+                "gm": 27
+              }
+            },
+            {
+              "id": "l2",
+              "name": "撥片",
+              "on": true,
+              "gain": 0.35,
+              "pan": 0,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "noise",
+                    "filter": "bandpass",
+                    "freqRatio": 8,
+                    "q": 1.2,
+                    "gain": 0.8,
+                    "decay": 0.012
+                  },
+                  {
+                    "kind": "noise",
+                    "filter": "highpass",
+                    "freqRatio": 16,
+                    "q": 0.7,
+                    "gain": 0.25,
+                    "decay": 0.02
+                  }
+                ],
+                "env": {
+                  "a": 0.002,
+                  "d": 0.06,
+                  "s": 0,
+                  "r": 0.04
+                },
+                "gain": 0.25
+              }
+            },
+            {
+              "id": "l3",
+              "name": "用力撥",
+              "on": true,
+              "gain": 0.4,
+              "pan": 0,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "velLo": 0.82,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.3,
+                        "decay": 0.6
+                      },
+                      {
+                        "ratio": 7,
+                        "amplitude": 0.34,
+                        "decay": 0.45
+                      },
+                      {
+                        "ratio": 9.01,
+                        "amplitude": 0.24,
+                        "decay": 0.32
+                      },
+                      {
+                        "ratio": 12.03,
+                        "amplitude": 0.16,
+                        "decay": 0.2
+                      }
+                    ],
+                    "gain": 1
+                  }
+                ],
+                "env": {
+                  "a": 0.002,
+                  "d": 1,
+                  "s": 0,
+                  "r": 0.1
+                },
+                "gain": 0.25,
+                "drive": 0.1
+              }
+            }
+          ],
+          "play": {
+            "voices": "poly",
+            "polyphony": 8,
+            "glide": 0,
+            "range": [
+              40,
+              90
+            ],
+            "sweet": [
+              50,
+              77
+            ],
+            "pitched": true,
+            "touch": 0.95,
+            "human": 0.25,
+            "seed": 107
+          }
+        }
+      }
+    },
+    {
+      "id": "wif-snd-slap-bass",
+      "name": "拍弦低音",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.085
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.113
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.129
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.137
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.139
+          },
+          {
+            "ratio": 6,
+            "amplitude": 0.134
+          },
+          {
+            "ratio": 7,
+            "amplitude": 0.124
+          },
+          {
+            "ratio": 8,
+            "amplitude": 0.029
+          },
+          {
+            "ratio": 9,
+            "amplitude": 0.029
+          },
+          {
+            "ratio": 10,
+            "amplitude": 0.027
+          },
+          {
+            "ratio": 11,
+            "amplitude": 0.025
+          },
+          {
+            "ratio": 12,
+            "amplitude": 0.023
+          }
+        ],
+        "attackSec": 0.003,
+        "decaySec": 2.4,
+        "sustain": 0,
+        "releaseSec": 0.07,
+        "gain": 0.1342882606383183
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "recipe": {
+            "engine": "claude-voice/1",
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.6124,
+                    "decay": 2
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.8134,
+                    "decay": 1.9305
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.931,
+                    "decay": 1.8248
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.99,
+                    "decay": 1.6949
+                  },
+                  {
+                    "ratio": 5,
+                    "amplitude": 1,
+                    "decay": 1.5528
+                  },
+                  {
+                    "ratio": 6,
+                    "amplitude": 0.9671,
+                    "decay": 1.4085
+                  },
+                  {
+                    "ratio": 7,
+                    "amplitude": 0.8968,
+                    "decay": 1.269
+                  }
+                ],
+                "gain": 0.6
+              },
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 8,
+                    "amplitude": 0.3
+                  },
+                  {
+                    "ratio": 9,
+                    "amplitude": 0.3
+                  },
+                  {
+                    "ratio": 10,
+                    "amplitude": 0.28
+                  },
+                  {
+                    "ratio": 11,
+                    "amplitude": 0.26
+                  },
+                  {
+                    "ratio": 12,
+                    "amplitude": 0.24
+                  },
+                  {
+                    "ratio": 13,
+                    "amplitude": 0.16
+                  },
+                  {
+                    "ratio": 14,
+                    "amplitude": 0.08
+                  },
+                  {
+                    "ratio": 15,
+                    "amplitude": 0.14
+                  },
+                  {
+                    "ratio": 16,
+                    "amplitude": 0.2
+                  },
+                  {
+                    "ratio": 17,
+                    "amplitude": 0.22
+                  },
+                  {
+                    "ratio": 18,
+                    "amplitude": 0.22
+                  },
+                  {
+                    "ratio": 19,
+                    "amplitude": 0.2
+                  },
+                  {
+                    "ratio": 20,
+                    "amplitude": 0.18
+                  },
+                  {
+                    "ratio": 21,
+                    "amplitude": 0.16
+                  },
+                  {
+                    "ratio": 22,
+                    "amplitude": 0.14
+                  },
+                  {
+                    "ratio": 23,
+                    "amplitude": 0.1
+                  },
+                  {
+                    "ratio": 24,
+                    "amplitude": 0.06
+                  },
+                  {
+                    "ratio": 25,
+                    "amplitude": 0.1
+                  },
+                  {
+                    "ratio": 26,
+                    "amplitude": 0.12
+                  },
+                  {
+                    "ratio": 27,
+                    "amplitude": 0.13
+                  },
+                  {
+                    "ratio": 28,
+                    "amplitude": 0.13
+                  },
+                  {
+                    "ratio": 29,
+                    "amplitude": 0.12
+                  },
+                  {
+                    "ratio": 30,
+                    "amplitude": 0.1
+                  },
+                  {
+                    "ratio": 31,
+                    "amplitude": 0.09
+                  },
+                  {
+                    "ratio": 32,
+                    "amplitude": 0.08
+                  }
+                ],
+                "gain": 0.42,
+                "shape": {
+                  "d": 0.7,
+                  "s": 0.07
+                }
+              }
+            ],
+            "env": {
+              "a": 0.003,
+              "d": 2.4,
+              "s": 0,
+              "r": 0.07
+            },
+            "gain": 0.19184037234045473,
+            "pitchEnv": {
+              "semis": 0.7,
+              "decay": 0.035
+            },
+            "keyDecay": 0.3,
+            "body": [
+              {
+                "hz": 85,
+                "q": 1.2,
+                "db": 6
+              },
+              {
+                "hz": 480,
+                "q": 0.8,
+                "db": -9
+              },
+              {
+                "hz": 1500,
+                "q": 1.1,
+                "db": 4.5
+              }
+            ],
+            "gm": 36,
+            "stack": [
+              {
+                "recipe": {
+                  "engine": "claude-voice/1",
+                  "layers": [
+                    {
+                      "kind": "noise",
+                      "filter": "highpass",
+                      "freqRatio": 34,
+                      "q": 0.8,
+                      "gain": 0.7,
+                      "decay": 0.02
+                    },
+                    {
+                      "kind": "noise",
+                      "filter": "bandpass",
+                      "freqRatio": 30,
+                      "q": 3,
+                      "gain": 0.9,
+                      "decay": 0.045
+                    }
+                  ],
+                  "env": {
+                    "a": 0.002,
+                    "d": 0.12,
+                    "s": 0,
+                    "r": 0.04
+                  },
+                  "gain": 0.09592018617022736
+                },
+                "semis": 0
+              },
+              {
+                "recipe": {
+                  "engine": "claude-voice/1",
+                  "layers": [
+                    {
+                      "kind": "partials",
+                      "partials": [
+                        {
+                          "ratio": 6,
+                          "amplitude": 0.22,
+                          "decay": 0.5
+                        },
+                        {
+                          "ratio": 9,
+                          "amplitude": 0.26,
+                          "decay": 0.4
+                        },
+                        {
+                          "ratio": 13,
+                          "amplitude": 0.22,
+                          "decay": 0.28
+                        },
+                        {
+                          "ratio": 18,
+                          "amplitude": 0.16,
+                          "decay": 0.2
+                        }
+                      ],
+                      "gain": 1
+                    },
+                    {
+                      "kind": "noise",
+                      "filter": "bandpass",
+                      "freqRatio": 40,
+                      "q": 2,
+                      "gain": 0.6,
+                      "decay": 0.012
+                    }
+                  ],
+                  "env": {
+                    "a": 0.002,
+                    "d": 0.6,
+                    "s": 0,
+                    "r": 0.05
+                  },
+                  "gain": 0.0767361489361819,
+                  "pitchEnv": {
+                    "semis": 1,
+                    "decay": 0.025
+                  },
+                  "drive": 0.08
+                },
+                "semis": 0,
+                "velLo": 0.82
+              }
+            ]
+          }
+        },
+        "claude.wild-composer.instrument": {
+          "format": "wild-instrument",
+          "version": "0.1.0",
+          "kind": "instrument",
+          "id": "snd-slap-bass",
+          "name": "拍弦低音",
+          "family": "bass",
+          "engine": {
+            "voice": "claude-voice/1",
+            "fx": "kit-fx/1"
+          },
+          "fx": [],
+          "trim": -2.3,
+          "roles": [
+            "bass",
+            "rhythm"
+          ],
+          "feel": "拇指敲、手指勾，金屬邊很亮，中間是空的。",
+          "use": "切分的放克句、要在鼓的縫隙裡跳出來的低音。",
+          "tags": [
+            "金屬",
+            "彈跳",
+            "亮"
+          ],
+          "assets": [],
+          "license": "自行合成，無外部素材",
+          "author": "WILD COMPOSER 內建",
+          "lineage": null,
+          "createdAt": 0,
+          "layers": [
+            {
+              "id": "l1",
+              "name": "敲下的弦",
+              "on": true,
+              "gain": 1,
+              "pan": 0,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6124,
+                        "decay": 2
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.8134,
+                        "decay": 1.9305
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.931,
+                        "decay": 1.8248
+                      },
+                      {
+                        "ratio": 4,
+                        "amplitude": 0.99,
+                        "decay": 1.6949
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 1,
+                        "decay": 1.5528
+                      },
+                      {
+                        "ratio": 6,
+                        "amplitude": 0.9671,
+                        "decay": 1.4085
+                      },
+                      {
+                        "ratio": 7,
+                        "amplitude": 0.8968,
+                        "decay": 1.269
+                      }
+                    ],
+                    "gain": 0.6
+                  },
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 8,
+                        "amplitude": 0.3
+                      },
+                      {
+                        "ratio": 9,
+                        "amplitude": 0.3
+                      },
+                      {
+                        "ratio": 10,
+                        "amplitude": 0.28
+                      },
+                      {
+                        "ratio": 11,
+                        "amplitude": 0.26
+                      },
+                      {
+                        "ratio": 12,
+                        "amplitude": 0.24
+                      },
+                      {
+                        "ratio": 13,
+                        "amplitude": 0.16
+                      },
+                      {
+                        "ratio": 14,
+                        "amplitude": 0.08
+                      },
+                      {
+                        "ratio": 15,
+                        "amplitude": 0.14
+                      },
+                      {
+                        "ratio": 16,
+                        "amplitude": 0.2
+                      },
+                      {
+                        "ratio": 17,
+                        "amplitude": 0.22
+                      },
+                      {
+                        "ratio": 18,
+                        "amplitude": 0.22
+                      },
+                      {
+                        "ratio": 19,
+                        "amplitude": 0.2
+                      },
+                      {
+                        "ratio": 20,
+                        "amplitude": 0.18
+                      },
+                      {
+                        "ratio": 21,
+                        "amplitude": 0.16
+                      },
+                      {
+                        "ratio": 22,
+                        "amplitude": 0.14
+                      },
+                      {
+                        "ratio": 23,
+                        "amplitude": 0.1
+                      },
+                      {
+                        "ratio": 24,
+                        "amplitude": 0.06
+                      },
+                      {
+                        "ratio": 25,
+                        "amplitude": 0.1
+                      },
+                      {
+                        "ratio": 26,
+                        "amplitude": 0.12
+                      },
+                      {
+                        "ratio": 27,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 28,
+                        "amplitude": 0.13
+                      },
+                      {
+                        "ratio": 29,
+                        "amplitude": 0.12
+                      },
+                      {
+                        "ratio": 30,
+                        "amplitude": 0.1
+                      },
+                      {
+                        "ratio": 31,
+                        "amplitude": 0.09
+                      },
+                      {
+                        "ratio": 32,
+                        "amplitude": 0.08
+                      }
+                    ],
+                    "gain": 0.42,
+                    "shape": {
+                      "d": 0.7,
+                      "s": 0.07
+                    }
+                  }
+                ],
+                "env": {
+                  "a": 0.003,
+                  "d": 2.4,
+                  "s": 0,
+                  "r": 0.07
+                },
+                "gain": 0.25,
+                "pitchEnv": {
+                  "semis": 0.7,
+                  "decay": 0.035
+                },
+                "keyDecay": 0.3,
+                "body": [
+                  {
+                    "hz": 85,
+                    "q": 1.2,
+                    "db": 6
+                  },
+                  {
+                    "hz": 480,
+                    "q": 0.8,
+                    "db": -9
+                  },
+                  {
+                    "hz": 1500,
+                    "q": 1.1,
+                    "db": 4.5
+                  }
+                ],
+                "gm": 36
+              }
+            },
+            {
+              "id": "l2",
+              "name": "撞到品格",
+              "on": true,
+              "gain": 0.5,
+              "pan": 0,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "noise",
+                    "filter": "highpass",
+                    "freqRatio": 34,
+                    "q": 0.8,
+                    "gain": 0.7,
+                    "decay": 0.02
+                  },
+                  {
+                    "kind": "noise",
+                    "filter": "bandpass",
+                    "freqRatio": 30,
+                    "q": 3,
+                    "gain": 0.9,
+                    "decay": 0.045
+                  }
+                ],
+                "env": {
+                  "a": 0.002,
+                  "d": 0.12,
+                  "s": 0,
+                  "r": 0.04
+                },
+                "gain": 0.25
+              }
+            },
+            {
+              "id": "l3",
+              "name": "勾弦",
+              "on": true,
+              "gain": 0.4,
+              "pan": 0,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "velLo": 0.82,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 6,
+                        "amplitude": 0.22,
+                        "decay": 0.5
+                      },
+                      {
+                        "ratio": 9,
+                        "amplitude": 0.26,
+                        "decay": 0.4
+                      },
+                      {
+                        "ratio": 13,
+                        "amplitude": 0.22,
+                        "decay": 0.28
+                      },
+                      {
+                        "ratio": 18,
+                        "amplitude": 0.16,
+                        "decay": 0.2
+                      }
+                    ],
+                    "gain": 1
+                  },
+                  {
+                    "kind": "noise",
+                    "filter": "bandpass",
+                    "freqRatio": 40,
+                    "q": 2,
+                    "gain": 0.6,
+                    "decay": 0.012
+                  }
+                ],
+                "env": {
+                  "a": 0.002,
+                  "d": 0.6,
+                  "s": 0,
+                  "r": 0.05
+                },
+                "gain": 0.25,
+                "pitchEnv": {
+                  "semis": 1,
+                  "decay": 0.025
+                },
+                "drive": 0.08
+              }
+            }
+          ],
+          "play": {
+            "voices": "poly",
+            "polyphony": 3,
+            "glide": 0,
+            "range": [
+              28,
+              67
+            ],
+            "sweet": [
+              28,
+              52
+            ],
+            "pitched": true,
+            "touch": 1,
+            "human": 0.2,
+            "seed": 111
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "song-stairs-m27",
+      "trackId": "melody",
+      "startTick": 15360,
+      "durationTicks": 1325,
+      "pitch": 78,
+      "velocity": 0.84
+    },
+    {
+      "id": "song-stairs-m28",
+      "trackId": "melody",
+      "startTick": 16800,
+      "durationTicks": 221,
+      "pitch": 79,
+      "velocity": 0.76
+    },
+    {
+      "id": "song-stairs-m29",
+      "trackId": "melody",
+      "startTick": 17040,
+      "durationTicks": 221,
+      "pitch": 78,
+      "velocity": 0.72
+    },
+    {
+      "id": "song-stairs-m30",
+      "trackId": "melody",
+      "startTick": 17280,
+      "durationTicks": 883,
+      "pitch": 74,
+      "velocity": 0.76
+    },
+    {
+      "id": "song-stairs-m31",
+      "trackId": "melody",
+      "startTick": 19200,
+      "durationTicks": 1325,
+      "pitch": 76,
+      "velocity": 0.82
+    },
+    {
+      "id": "song-stairs-m32",
+      "trackId": "melody",
+      "startTick": 20640,
+      "durationTicks": 221,
+      "pitch": 78,
+      "velocity": 0.74
+    },
+    {
+      "id": "song-stairs-m33",
+      "trackId": "melody",
+      "startTick": 20880,
+      "durationTicks": 221,
+      "pitch": 76,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-m34",
+      "trackId": "melody",
+      "startTick": 21120,
+      "durationTicks": 883,
+      "pitch": 73,
+      "velocity": 0.76
+    },
+    {
+      "id": "song-stairs-m35",
+      "trackId": "melody",
+      "startTick": 22560,
+      "durationTicks": 221,
+      "pitch": 73,
+      "velocity": 0.68
+    },
+    {
+      "id": "song-stairs-m36",
+      "trackId": "melody",
+      "startTick": 22800,
+      "durationTicks": 221,
+      "pitch": 74,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-m37",
+      "trackId": "melody",
+      "startTick": 23040,
+      "durationTicks": 221,
+      "pitch": 76,
+      "velocity": 0.76
+    },
+    {
+      "id": "song-stairs-m38",
+      "trackId": "melody",
+      "startTick": 23280,
+      "durationTicks": 221,
+      "pitch": 78,
+      "velocity": 0.78
+    },
+    {
+      "id": "song-stairs-m39",
+      "trackId": "melody",
+      "startTick": 23520,
+      "durationTicks": 442,
+      "pitch": 79,
+      "velocity": 0.82
+    },
+    {
+      "id": "song-stairs-m40",
+      "trackId": "melody",
+      "startTick": 24000,
+      "durationTicks": 883,
+      "pitch": 83,
+      "velocity": 0.92,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "accent"
+        }
+      }
+    },
+    {
+      "id": "song-stairs-m41",
+      "trackId": "melody",
+      "startTick": 24960,
+      "durationTicks": 442,
+      "pitch": 81,
+      "velocity": 0.82
+    },
+    {
+      "id": "song-stairs-m42",
+      "trackId": "melody",
+      "startTick": 25440,
+      "durationTicks": 221,
+      "pitch": 79,
+      "velocity": 0.74
+    },
+    {
+      "id": "song-stairs-m43",
+      "trackId": "melody",
+      "startTick": 25680,
+      "durationTicks": 221,
+      "pitch": 78,
+      "velocity": 0.72
+    },
+    {
+      "id": "song-stairs-m44",
+      "trackId": "melody",
+      "startTick": 25920,
+      "durationTicks": 442,
+      "pitch": 76,
+      "velocity": 0.76
+    },
+    {
+      "id": "song-stairs-m45",
+      "trackId": "melody",
+      "startTick": 26400,
+      "durationTicks": 442,
+      "pitch": 73,
+      "velocity": 0.72
+    },
+    {
+      "id": "song-stairs-m46",
+      "trackId": "melody",
+      "startTick": 26880,
+      "durationTicks": 221,
+      "pitch": 76,
+      "velocity": 0.82,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "staccato"
+        }
+      }
+    },
+    {
+      "id": "song-stairs-m47",
+      "trackId": "melody",
+      "startTick": 27600,
+      "durationTicks": 221,
+      "pitch": 74,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-m48",
+      "trackId": "melody",
+      "startTick": 27840,
+      "durationTicks": 442,
+      "pitch": 71,
+      "velocity": 0.74
+    },
+    {
+      "id": "song-stairs-m49",
+      "trackId": "melody",
+      "startTick": 28560,
+      "durationTicks": 221,
+      "pitch": 74,
+      "velocity": 0.72
+    },
+    {
+      "id": "song-stairs-m50",
+      "trackId": "melody",
+      "startTick": 28800,
+      "durationTicks": 883,
+      "pitch": 76,
+      "velocity": 0.84
+    },
+    {
+      "id": "accompany-0-1np0z11.1",
+      "trackId": "v-explorer",
+      "startTick": 0,
+      "durationTicks": 886,
+      "pitch": 90,
+      "velocity": 0.462
+    },
+    {
+      "id": "accompany-0-1np0z11.2",
+      "trackId": "v-explorer",
+      "startTick": 960,
+      "durationTicks": 886,
+      "pitch": 88,
+      "velocity": 0.42
+    },
+    {
+      "id": "accompany-0-1np0z11.3",
+      "trackId": "v-explorer",
+      "startTick": 1920,
+      "durationTicks": 886,
+      "pitch": 91,
+      "velocity": 0.498
+    },
+    {
+      "id": "accompany-0-1np0z11.4",
+      "trackId": "v-explorer",
+      "startTick": 2880,
+      "durationTicks": 886,
+      "pitch": 90,
+      "velocity": 0.46
+    },
+    {
+      "id": "accompany-0-1np0z11.5",
+      "trackId": "v-explorer",
+      "startTick": 3840,
+      "durationTicks": 886,
+      "pitch": 85,
+      "velocity": 0.529
+    },
+    {
+      "id": "accompany-0-1np0z11.6",
+      "trackId": "v-explorer",
+      "startTick": 4800,
+      "durationTicks": 886,
+      "pitch": 83,
+      "velocity": 0.521
+    },
+    {
+      "id": "accompany-0-1np0z11.7",
+      "trackId": "v-explorer",
+      "startTick": 5760,
+      "durationTicks": 886,
+      "pitch": 90,
+      "velocity": 0.546
+    },
+    {
+      "id": "accompany-0-1np0z11.8",
+      "trackId": "v-explorer",
+      "startTick": 6720,
+      "durationTicks": 886,
+      "pitch": 91,
+      "velocity": 0.552
+    },
+    {
+      "id": "accompany-0-1np0z11.9",
+      "trackId": "v-explorer",
+      "startTick": 7680,
+      "durationTicks": 886,
+      "pitch": 88,
+      "velocity": 0.627
+    },
+    {
+      "id": "accompany-0-1np0z11.10",
+      "trackId": "v-explorer",
+      "startTick": 8640,
+      "durationTicks": 886,
+      "pitch": 90,
+      "velocity": 0.562
+    },
+    {
+      "id": "accompany-0-1np0z11.11",
+      "trackId": "v-explorer",
+      "startTick": 9600,
+      "durationTicks": 886,
+      "pitch": 86,
+      "velocity": 0.609,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "slide"
+        }
+      }
+    },
+    {
+      "id": "accompany-0-1np0z11.12",
+      "trackId": "v-explorer",
+      "startTick": 10560,
+      "durationTicks": 886,
+      "pitch": 88,
+      "velocity": 0.562
+    },
+    {
+      "id": "accompany-0-1np0z11.13",
+      "trackId": "v-explorer",
+      "startTick": 11520,
+      "durationTicks": 1329,
+      "pitch": 90,
+      "velocity": 0.596
+    },
+    {
+      "id": "accompany-0-1np0z11.14",
+      "trackId": "v-explorer",
+      "startTick": 12960,
+      "durationTicks": 1329,
+      "pitch": 91,
+      "velocity": 0.569
+    },
+    {
+      "id": "song-stairs-c1-1",
+      "trackId": "back1",
+      "startTick": 480,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-2",
+      "trackId": "back1",
+      "startTick": 488,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-3",
+      "trackId": "back1",
+      "startTick": 496,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-4",
+      "trackId": "back1",
+      "startTick": 504,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-stairs-c1-5",
+      "trackId": "back1",
+      "startTick": 1200,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-6",
+      "trackId": "back1",
+      "startTick": 1208,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-7",
+      "trackId": "back1",
+      "startTick": 1216,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-8",
+      "trackId": "back1",
+      "startTick": 1224,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.667
+    },
+    {
+      "id": "song-stairs-c1-9",
+      "trackId": "back1",
+      "startTick": 1680,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-10",
+      "trackId": "back1",
+      "startTick": 1688,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-11",
+      "trackId": "back1",
+      "startTick": 1696,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-12",
+      "trackId": "back1",
+      "startTick": 1704,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.444
+    },
+    {
+      "id": "song-stairs-c1-13",
+      "trackId": "back1",
+      "startTick": 2400,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-14",
+      "trackId": "back1",
+      "startTick": 2408,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-15",
+      "trackId": "back1",
+      "startTick": 2416,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-16",
+      "trackId": "back1",
+      "startTick": 2424,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-stairs-c1-17",
+      "trackId": "back1",
+      "startTick": 3120,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-18",
+      "trackId": "back1",
+      "startTick": 3128,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-19",
+      "trackId": "back1",
+      "startTick": 3136,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-20",
+      "trackId": "back1",
+      "startTick": 3144,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.667
+    },
+    {
+      "id": "song-stairs-c1-21",
+      "trackId": "back1",
+      "startTick": 4320,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-22",
+      "trackId": "back1",
+      "startTick": 4328,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-23",
+      "trackId": "back1",
+      "startTick": 4336,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-24",
+      "trackId": "back1",
+      "startTick": 4344,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-stairs-c1-25",
+      "trackId": "back1",
+      "startTick": 5040,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-26",
+      "trackId": "back1",
+      "startTick": 5048,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-27",
+      "trackId": "back1",
+      "startTick": 5056,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-28",
+      "trackId": "back1",
+      "startTick": 5064,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.667
+    },
+    {
+      "id": "song-stairs-c1-29",
+      "trackId": "back1",
+      "startTick": 5520,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-30",
+      "trackId": "back1",
+      "startTick": 5528,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-31",
+      "trackId": "back1",
+      "startTick": 5536,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-32",
+      "trackId": "back1",
+      "startTick": 5544,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.444
+    },
+    {
+      "id": "song-stairs-c1-33",
+      "trackId": "back1",
+      "startTick": 6240,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-34",
+      "trackId": "back1",
+      "startTick": 6248,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-35",
+      "trackId": "back1",
+      "startTick": 6256,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-36",
+      "trackId": "back1",
+      "startTick": 6264,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.667
+    },
+    {
+      "id": "song-stairs-c1-37",
+      "trackId": "back1",
+      "startTick": 7200,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-38",
+      "trackId": "back1",
+      "startTick": 7208,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-39",
+      "trackId": "back1",
+      "startTick": 7216,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-40",
+      "trackId": "back1",
+      "startTick": 7224,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-stairs-c1-41",
+      "trackId": "back1",
+      "startTick": 8160,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-42",
+      "trackId": "back1",
+      "startTick": 8168,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-43",
+      "trackId": "back1",
+      "startTick": 8176,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-44",
+      "trackId": "back1",
+      "startTick": 8184,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-stairs-c1-45",
+      "trackId": "back1",
+      "startTick": 8880,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-46",
+      "trackId": "back1",
+      "startTick": 8888,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-47",
+      "trackId": "back1",
+      "startTick": 8896,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-48",
+      "trackId": "back1",
+      "startTick": 8904,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.667
+    },
+    {
+      "id": "song-stairs-c1-49",
+      "trackId": "back1",
+      "startTick": 9360,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-50",
+      "trackId": "back1",
+      "startTick": 9368,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-51",
+      "trackId": "back1",
+      "startTick": 9376,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-52",
+      "trackId": "back1",
+      "startTick": 9384,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.444
+    },
+    {
+      "id": "song-stairs-c1-53",
+      "trackId": "back1",
+      "startTick": 10080,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-54",
+      "trackId": "back1",
+      "startTick": 10088,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-55",
+      "trackId": "back1",
+      "startTick": 10096,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-56",
+      "trackId": "back1",
+      "startTick": 10104,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-stairs-c1-57",
+      "trackId": "back1",
+      "startTick": 10800,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-58",
+      "trackId": "back1",
+      "startTick": 10808,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-59",
+      "trackId": "back1",
+      "startTick": 10816,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-60",
+      "trackId": "back1",
+      "startTick": 10824,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.667
+    },
+    {
+      "id": "song-stairs-c1-61",
+      "trackId": "back1",
+      "startTick": 12000,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-62",
+      "trackId": "back1",
+      "startTick": 12008,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-63",
+      "trackId": "back1",
+      "startTick": 12016,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-64",
+      "trackId": "back1",
+      "startTick": 12024,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-stairs-c1-65",
+      "trackId": "back1",
+      "startTick": 12720,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-66",
+      "trackId": "back1",
+      "startTick": 12728,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-67",
+      "trackId": "back1",
+      "startTick": 12736,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-68",
+      "trackId": "back1",
+      "startTick": 12744,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.667
+    },
+    {
+      "id": "song-stairs-c1-69",
+      "trackId": "back1",
+      "startTick": 13200,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-70",
+      "trackId": "back1",
+      "startTick": 13208,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-71",
+      "trackId": "back1",
+      "startTick": 13216,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-72",
+      "trackId": "back1",
+      "startTick": 13224,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.444
+    },
+    {
+      "id": "song-stairs-c1-73",
+      "trackId": "back1",
+      "startTick": 13920,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-74",
+      "trackId": "back1",
+      "startTick": 13928,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-75",
+      "trackId": "back1",
+      "startTick": 13936,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-76",
+      "trackId": "back1",
+      "startTick": 13944,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.667
+    },
+    {
+      "id": "song-stairs-c1-77",
+      "trackId": "back1",
+      "startTick": 14880,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-78",
+      "trackId": "back1",
+      "startTick": 14888,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-79",
+      "trackId": "back1",
+      "startTick": 14896,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-80",
+      "trackId": "back1",
+      "startTick": 14904,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-stairs-c1-81",
+      "trackId": "back1",
+      "startTick": 15840,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-82",
+      "trackId": "back1",
+      "startTick": 15848,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-83",
+      "trackId": "back1",
+      "startTick": 15856,
+      "durationTicks": 212,
+      "pitch": 59,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-84",
+      "trackId": "back1",
+      "startTick": 15864,
+      "durationTicks": 204,
+      "pitch": 62,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-stairs-c1-85",
+      "trackId": "back1",
+      "startTick": 16560,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-86",
+      "trackId": "back1",
+      "startTick": 16568,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-87",
+      "trackId": "back1",
+      "startTick": 16576,
+      "durationTicks": 212,
+      "pitch": 59,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-88",
+      "trackId": "back1",
+      "startTick": 16584,
+      "durationTicks": 204,
+      "pitch": 62,
+      "velocity": 0.667
+    },
+    {
+      "id": "song-stairs-c1-89",
+      "trackId": "back1",
+      "startTick": 17040,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-90",
+      "trackId": "back1",
+      "startTick": 17048,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-91",
+      "trackId": "back1",
+      "startTick": 17056,
+      "durationTicks": 212,
+      "pitch": 59,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-92",
+      "trackId": "back1",
+      "startTick": 17064,
+      "durationTicks": 204,
+      "pitch": 62,
+      "velocity": 0.444
+    },
+    {
+      "id": "song-stairs-c1-93",
+      "trackId": "back1",
+      "startTick": 17760,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-94",
+      "trackId": "back1",
+      "startTick": 17768,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-95",
+      "trackId": "back1",
+      "startTick": 17776,
+      "durationTicks": 212,
+      "pitch": 59,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-96",
+      "trackId": "back1",
+      "startTick": 17784,
+      "durationTicks": 204,
+      "pitch": 62,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-stairs-c1-97",
+      "trackId": "back1",
+      "startTick": 18480,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-98",
+      "trackId": "back1",
+      "startTick": 18488,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-99",
+      "trackId": "back1",
+      "startTick": 18496,
+      "durationTicks": 212,
+      "pitch": 59,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-100",
+      "trackId": "back1",
+      "startTick": 18504,
+      "durationTicks": 204,
+      "pitch": 62,
+      "velocity": 0.667
+    },
+    {
+      "id": "song-stairs-c1-101",
+      "trackId": "back1",
+      "startTick": 19680,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-102",
+      "trackId": "back1",
+      "startTick": 19688,
+      "durationTicks": 220,
+      "pitch": 52,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-103",
+      "trackId": "back1",
+      "startTick": 19696,
+      "durationTicks": 212,
+      "pitch": 57,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-104",
+      "trackId": "back1",
+      "startTick": 19704,
+      "durationTicks": 204,
+      "pitch": 61,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-stairs-c1-105",
+      "trackId": "back1",
+      "startTick": 20400,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-106",
+      "trackId": "back1",
+      "startTick": 20408,
+      "durationTicks": 220,
+      "pitch": 52,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-107",
+      "trackId": "back1",
+      "startTick": 20416,
+      "durationTicks": 212,
+      "pitch": 57,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-108",
+      "trackId": "back1",
+      "startTick": 20424,
+      "durationTicks": 204,
+      "pitch": 61,
+      "velocity": 0.667
+    },
+    {
+      "id": "song-stairs-c1-109",
+      "trackId": "back1",
+      "startTick": 20880,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-110",
+      "trackId": "back1",
+      "startTick": 20888,
+      "durationTicks": 220,
+      "pitch": 52,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-111",
+      "trackId": "back1",
+      "startTick": 20896,
+      "durationTicks": 212,
+      "pitch": 57,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-112",
+      "trackId": "back1",
+      "startTick": 20904,
+      "durationTicks": 204,
+      "pitch": 61,
+      "velocity": 0.444
+    },
+    {
+      "id": "song-stairs-c1-113",
+      "trackId": "back1",
+      "startTick": 21600,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-114",
+      "trackId": "back1",
+      "startTick": 21608,
+      "durationTicks": 220,
+      "pitch": 52,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-115",
+      "trackId": "back1",
+      "startTick": 21616,
+      "durationTicks": 212,
+      "pitch": 57,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-116",
+      "trackId": "back1",
+      "startTick": 21624,
+      "durationTicks": 204,
+      "pitch": 61,
+      "velocity": 0.667
+    },
+    {
+      "id": "song-stairs-c1-117",
+      "trackId": "back1",
+      "startTick": 22560,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-118",
+      "trackId": "back1",
+      "startTick": 22568,
+      "durationTicks": 220,
+      "pitch": 52,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-119",
+      "trackId": "back1",
+      "startTick": 22576,
+      "durationTicks": 212,
+      "pitch": 57,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-120",
+      "trackId": "back1",
+      "startTick": 22584,
+      "durationTicks": 204,
+      "pitch": 61,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-stairs-c1-121",
+      "trackId": "back1",
+      "startTick": 23520,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-122",
+      "trackId": "back1",
+      "startTick": 23528,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-123",
+      "trackId": "back1",
+      "startTick": 23536,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-124",
+      "trackId": "back1",
+      "startTick": 23544,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-stairs-c1-125",
+      "trackId": "back1",
+      "startTick": 24240,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-126",
+      "trackId": "back1",
+      "startTick": 24248,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-127",
+      "trackId": "back1",
+      "startTick": 24256,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-128",
+      "trackId": "back1",
+      "startTick": 24264,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.667
+    },
+    {
+      "id": "song-stairs-c1-129",
+      "trackId": "back1",
+      "startTick": 24720,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-130",
+      "trackId": "back1",
+      "startTick": 24728,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-131",
+      "trackId": "back1",
+      "startTick": 24736,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-132",
+      "trackId": "back1",
+      "startTick": 24744,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.444
+    },
+    {
+      "id": "song-stairs-c1-133",
+      "trackId": "back1",
+      "startTick": 25440,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-134",
+      "trackId": "back1",
+      "startTick": 25448,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-135",
+      "trackId": "back1",
+      "startTick": 25456,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-136",
+      "trackId": "back1",
+      "startTick": 25464,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-stairs-c1-137",
+      "trackId": "back1",
+      "startTick": 26160,
+      "durationTicks": 228,
+      "pitch": 49,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-138",
+      "trackId": "back1",
+      "startTick": 26168,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-139",
+      "trackId": "back1",
+      "startTick": 26176,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-140",
+      "trackId": "back1",
+      "startTick": 26184,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.667
+    },
+    {
+      "id": "song-stairs-c1-141",
+      "trackId": "back1",
+      "startTick": 27360,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-142",
+      "trackId": "back1",
+      "startTick": 27368,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-143",
+      "trackId": "back1",
+      "startTick": 27376,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-144",
+      "trackId": "back1",
+      "startTick": 27384,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-stairs-c1-145",
+      "trackId": "back1",
+      "startTick": 28080,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-146",
+      "trackId": "back1",
+      "startTick": 28088,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-147",
+      "trackId": "back1",
+      "startTick": 28096,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-148",
+      "trackId": "back1",
+      "startTick": 28104,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.667
+    },
+    {
+      "id": "song-stairs-c1-149",
+      "trackId": "back1",
+      "startTick": 28560,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-150",
+      "trackId": "back1",
+      "startTick": 28568,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-151",
+      "trackId": "back1",
+      "startTick": 28576,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.4
+    },
+    {
+      "id": "song-stairs-c1-152",
+      "trackId": "back1",
+      "startTick": 28584,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.444
+    },
+    {
+      "id": "song-stairs-c1-153",
+      "trackId": "back1",
+      "startTick": 29280,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-154",
+      "trackId": "back1",
+      "startTick": 29288,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-155",
+      "trackId": "back1",
+      "startTick": 29296,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.6
+    },
+    {
+      "id": "song-stairs-c1-156",
+      "trackId": "back1",
+      "startTick": 29304,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.667
+    },
+    {
+      "id": "song-stairs-c1-157",
+      "trackId": "back1",
+      "startTick": 30240,
+      "durationTicks": 228,
+      "pitch": 50,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-158",
+      "trackId": "back1",
+      "startTick": 30248,
+      "durationTicks": 220,
+      "pitch": 54,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-159",
+      "trackId": "back1",
+      "startTick": 30256,
+      "durationTicks": 212,
+      "pitch": 55,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-stairs-c1-160",
+      "trackId": "back1",
+      "startTick": 30264,
+      "durationTicks": 204,
+      "pitch": 59,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-stairs-b1",
+      "trackId": "bass",
+      "startTick": 0,
+      "durationTicks": 442,
+      "pitch": 40,
+      "velocity": 0.82
+    },
+    {
+      "id": "song-stairs-b2",
+      "trackId": "bass",
+      "startTick": 720,
+      "durationTicks": 221,
+      "pitch": 40,
+      "velocity": 0.6,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "ghost"
+        }
+      }
+    },
+    {
+      "id": "song-stairs-b3",
+      "trackId": "bass",
+      "startTick": 1440,
+      "durationTicks": 221,
+      "pitch": 35,
+      "velocity": 0.68
+    },
+    {
+      "id": "song-stairs-b4",
+      "trackId": "bass",
+      "startTick": 1680,
+      "durationTicks": 221,
+      "pitch": 38,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b5",
+      "trackId": "bass",
+      "startTick": 1920,
+      "durationTicks": 442,
+      "pitch": 40,
+      "velocity": 0.8
+    },
+    {
+      "id": "song-stairs-b6",
+      "trackId": "bass",
+      "startTick": 2640,
+      "durationTicks": 221,
+      "pitch": 40,
+      "velocity": 0.6,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "ghost"
+        }
+      }
+    },
+    {
+      "id": "song-stairs-b7",
+      "trackId": "bass",
+      "startTick": 3360,
+      "durationTicks": 221,
+      "pitch": 43,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b8",
+      "trackId": "bass",
+      "startTick": 3600,
+      "durationTicks": 221,
+      "pitch": 44,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b9",
+      "trackId": "bass",
+      "startTick": 3840,
+      "durationTicks": 442,
+      "pitch": 45,
+      "velocity": 0.82
+    },
+    {
+      "id": "song-stairs-b10",
+      "trackId": "bass",
+      "startTick": 4560,
+      "durationTicks": 221,
+      "pitch": 45,
+      "velocity": 0.6,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "ghost"
+        }
+      }
+    },
+    {
+      "id": "song-stairs-b11",
+      "trackId": "bass",
+      "startTick": 5280,
+      "durationTicks": 221,
+      "pitch": 40,
+      "velocity": 0.68
+    },
+    {
+      "id": "song-stairs-b12",
+      "trackId": "bass",
+      "startTick": 5520,
+      "durationTicks": 221,
+      "pitch": 43,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b13",
+      "trackId": "bass",
+      "startTick": 5760,
+      "durationTicks": 442,
+      "pitch": 45,
+      "velocity": 0.8
+    },
+    {
+      "id": "song-stairs-b14",
+      "trackId": "bass",
+      "startTick": 6480,
+      "durationTicks": 221,
+      "pitch": 45,
+      "velocity": 0.6,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "ghost"
+        }
+      }
+    },
+    {
+      "id": "song-stairs-b15",
+      "trackId": "bass",
+      "startTick": 7200,
+      "durationTicks": 221,
+      "pitch": 43,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b16",
+      "trackId": "bass",
+      "startTick": 7440,
+      "durationTicks": 221,
+      "pitch": 42,
+      "velocity": 0.68
+    },
+    {
+      "id": "song-stairs-b17",
+      "trackId": "bass",
+      "startTick": 7680,
+      "durationTicks": 442,
+      "pitch": 40,
+      "velocity": 0.82
+    },
+    {
+      "id": "song-stairs-b18",
+      "trackId": "bass",
+      "startTick": 8400,
+      "durationTicks": 221,
+      "pitch": 40,
+      "velocity": 0.6,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "ghost"
+        }
+      }
+    },
+    {
+      "id": "song-stairs-b19",
+      "trackId": "bass",
+      "startTick": 9120,
+      "durationTicks": 221,
+      "pitch": 35,
+      "velocity": 0.68
+    },
+    {
+      "id": "song-stairs-b20",
+      "trackId": "bass",
+      "startTick": 9360,
+      "durationTicks": 221,
+      "pitch": 38,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b21",
+      "trackId": "bass",
+      "startTick": 9600,
+      "durationTicks": 442,
+      "pitch": 40,
+      "velocity": 0.8
+    },
+    {
+      "id": "song-stairs-b22",
+      "trackId": "bass",
+      "startTick": 10320,
+      "durationTicks": 221,
+      "pitch": 40,
+      "velocity": 0.6,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "ghost"
+        }
+      }
+    },
+    {
+      "id": "song-stairs-b23",
+      "trackId": "bass",
+      "startTick": 11040,
+      "durationTicks": 221,
+      "pitch": 43,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b24",
+      "trackId": "bass",
+      "startTick": 11280,
+      "durationTicks": 221,
+      "pitch": 44,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b25",
+      "trackId": "bass",
+      "startTick": 11520,
+      "durationTicks": 442,
+      "pitch": 45,
+      "velocity": 0.82
+    },
+    {
+      "id": "song-stairs-b26",
+      "trackId": "bass",
+      "startTick": 12240,
+      "durationTicks": 221,
+      "pitch": 45,
+      "velocity": 0.6,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "ghost"
+        }
+      }
+    },
+    {
+      "id": "song-stairs-b27",
+      "trackId": "bass",
+      "startTick": 12960,
+      "durationTicks": 221,
+      "pitch": 40,
+      "velocity": 0.68
+    },
+    {
+      "id": "song-stairs-b28",
+      "trackId": "bass",
+      "startTick": 13200,
+      "durationTicks": 221,
+      "pitch": 43,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b29",
+      "trackId": "bass",
+      "startTick": 13440,
+      "durationTicks": 883,
+      "pitch": 45,
+      "velocity": 0.8
+    },
+    {
+      "id": "song-stairs-b30",
+      "trackId": "bass",
+      "startTick": 14880,
+      "durationTicks": 442,
+      "pitch": 42,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b31",
+      "trackId": "bass",
+      "startTick": 15360,
+      "durationTicks": 442,
+      "pitch": 43,
+      "velocity": 0.82
+    },
+    {
+      "id": "song-stairs-b32",
+      "trackId": "bass",
+      "startTick": 16080,
+      "durationTicks": 221,
+      "pitch": 43,
+      "velocity": 0.6,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "ghost"
+        }
+      }
+    },
+    {
+      "id": "song-stairs-b33",
+      "trackId": "bass",
+      "startTick": 16800,
+      "durationTicks": 221,
+      "pitch": 38,
+      "velocity": 0.68
+    },
+    {
+      "id": "song-stairs-b34",
+      "trackId": "bass",
+      "startTick": 17040,
+      "durationTicks": 221,
+      "pitch": 42,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b35",
+      "trackId": "bass",
+      "startTick": 17280,
+      "durationTicks": 883,
+      "pitch": 43,
+      "velocity": 0.8
+    },
+    {
+      "id": "song-stairs-b36",
+      "trackId": "bass",
+      "startTick": 18720,
+      "durationTicks": 442,
+      "pitch": 43,
+      "velocity": 0.68
+    },
+    {
+      "id": "song-stairs-b37",
+      "trackId": "bass",
+      "startTick": 19200,
+      "durationTicks": 442,
+      "pitch": 42,
+      "velocity": 0.82
+    },
+    {
+      "id": "song-stairs-b38",
+      "trackId": "bass",
+      "startTick": 19920,
+      "durationTicks": 221,
+      "pitch": 42,
+      "velocity": 0.6,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "ghost"
+        }
+      }
+    },
+    {
+      "id": "song-stairs-b39",
+      "trackId": "bass",
+      "startTick": 20640,
+      "durationTicks": 221,
+      "pitch": 37,
+      "velocity": 0.68
+    },
+    {
+      "id": "song-stairs-b40",
+      "trackId": "bass",
+      "startTick": 20880,
+      "durationTicks": 221,
+      "pitch": 40,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b41",
+      "trackId": "bass",
+      "startTick": 21120,
+      "durationTicks": 883,
+      "pitch": 42,
+      "velocity": 0.8
+    },
+    {
+      "id": "song-stairs-b42",
+      "trackId": "bass",
+      "startTick": 22560,
+      "durationTicks": 442,
+      "pitch": 41,
+      "velocity": 0.68
+    },
+    {
+      "id": "song-stairs-b43",
+      "trackId": "bass",
+      "startTick": 23040,
+      "durationTicks": 442,
+      "pitch": 40,
+      "velocity": 0.82
+    },
+    {
+      "id": "song-stairs-b44",
+      "trackId": "bass",
+      "startTick": 23760,
+      "durationTicks": 221,
+      "pitch": 40,
+      "velocity": 0.6,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "ghost"
+        }
+      }
+    },
+    {
+      "id": "song-stairs-b45",
+      "trackId": "bass",
+      "startTick": 24480,
+      "durationTicks": 221,
+      "pitch": 43,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b46",
+      "trackId": "bass",
+      "startTick": 24720,
+      "durationTicks": 221,
+      "pitch": 44,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b47",
+      "trackId": "bass",
+      "startTick": 24960,
+      "durationTicks": 442,
+      "pitch": 45,
+      "velocity": 0.82
+    },
+    {
+      "id": "song-stairs-b48",
+      "trackId": "bass",
+      "startTick": 25920,
+      "durationTicks": 442,
+      "pitch": 43,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b49",
+      "trackId": "bass",
+      "startTick": 26400,
+      "durationTicks": 442,
+      "pitch": 42,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b50",
+      "trackId": "bass",
+      "startTick": 26880,
+      "durationTicks": 442,
+      "pitch": 40,
+      "velocity": 0.84
+    },
+    {
+      "id": "song-stairs-b51",
+      "trackId": "bass",
+      "startTick": 27600,
+      "durationTicks": 221,
+      "pitch": 35,
+      "velocity": 0.68
+    },
+    {
+      "id": "song-stairs-b52",
+      "trackId": "bass",
+      "startTick": 28320,
+      "durationTicks": 221,
+      "pitch": 38,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b53",
+      "trackId": "bass",
+      "startTick": 28560,
+      "durationTicks": 221,
+      "pitch": 39,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-stairs-b54",
+      "trackId": "bass",
+      "startTick": 28800,
+      "durationTicks": 883,
+      "pitch": 40,
+      "velocity": 0.82
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 4,
+    "scaleIntervals": [
+      0,
+      2,
+      3,
+      5,
+      7,
+      9,
+      10
+    ]
+  },
+  "extensions": {
+    "claude.wild-composer": {
+      "groove": {
+        "on": true,
+        "volume": 0.55,
+        "preset": "velvet",
+        "variant": 0,
+        "swing": null,
+        "density": 1,
+        "dynamics": 0.5,
+        "rhythm": {
+          "title": "對方先開口的鼓",
+          "lengthTicks": 30720,
+          "hits": [
+            {
+              "tick": 0,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 3,
+              "voice": "kick",
+              "vel": 0.76
+            },
+            {
+              "tick": 244,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 483,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 721,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 961,
+              "voice": "snare",
+              "vel": 0.76
+            },
+            {
+              "tick": 963,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 1197,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 1437,
+              "voice": "kick",
+              "vel": 0.591
+            },
+            {
+              "tick": 1444,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 1677,
+              "voice": "snare",
+              "vel": 0.253
+            },
+            {
+              "tick": 1680,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 1918,
+              "voice": "kick",
+              "vel": 0.76
+            },
+            {
+              "tick": 1923,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 2164,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 2400,
+              "voice": "kick",
+              "vel": 0.423
+            },
+            {
+              "tick": 2404,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 2643,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 2883,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 2883,
+              "voice": "snare",
+              "vel": 0.76
+            },
+            {
+              "tick": 2884,
+              "voice": "clap",
+              "vel": 0.507
+            },
+            {
+              "tick": 3120,
+              "voice": "hatO",
+              "vel": 0.591
+            },
+            {
+              "tick": 3361,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 3361,
+              "voice": "snare",
+              "vel": 0.337
+            },
+            {
+              "tick": 3364,
+              "voice": "kick",
+              "vel": 0.507
+            },
+            {
+              "tick": 3597,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 3840,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 3843,
+              "voice": "kick",
+              "vel": 0.76
+            },
+            {
+              "tick": 4084,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 4323,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 4561,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 4801,
+              "voice": "snare",
+              "vel": 0.76
+            },
+            {
+              "tick": 4803,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 5037,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 5277,
+              "voice": "kick",
+              "vel": 0.591
+            },
+            {
+              "tick": 5284,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 5517,
+              "voice": "snare",
+              "vel": 0.253
+            },
+            {
+              "tick": 5520,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 5758,
+              "voice": "kick",
+              "vel": 0.76
+            },
+            {
+              "tick": 5763,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 6004,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 6240,
+              "voice": "kick",
+              "vel": 0.423
+            },
+            {
+              "tick": 6244,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 6483,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 6723,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 6723,
+              "voice": "snare",
+              "vel": 0.76
+            },
+            {
+              "tick": 6724,
+              "voice": "clap",
+              "vel": 0.507
+            },
+            {
+              "tick": 6960,
+              "voice": "hatO",
+              "vel": 0.591
+            },
+            {
+              "tick": 7201,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 7201,
+              "voice": "snare",
+              "vel": 0.337
+            },
+            {
+              "tick": 7204,
+              "voice": "kick",
+              "vel": 0.507
+            },
+            {
+              "tick": 7437,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 7680,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 7683,
+              "voice": "kick",
+              "vel": 0.76
+            },
+            {
+              "tick": 7924,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 8163,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 8401,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 8641,
+              "voice": "snare",
+              "vel": 0.76
+            },
+            {
+              "tick": 8643,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 8877,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 9117,
+              "voice": "kick",
+              "vel": 0.591
+            },
+            {
+              "tick": 9124,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 9357,
+              "voice": "snare",
+              "vel": 0.253
+            },
+            {
+              "tick": 9360,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 9598,
+              "voice": "kick",
+              "vel": 0.76
+            },
+            {
+              "tick": 9603,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 9844,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 10080,
+              "voice": "kick",
+              "vel": 0.423
+            },
+            {
+              "tick": 10084,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 10323,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 10563,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 10563,
+              "voice": "snare",
+              "vel": 0.76
+            },
+            {
+              "tick": 10564,
+              "voice": "clap",
+              "vel": 0.507
+            },
+            {
+              "tick": 10800,
+              "voice": "hatO",
+              "vel": 0.591
+            },
+            {
+              "tick": 11041,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 11041,
+              "voice": "snare",
+              "vel": 0.337
+            },
+            {
+              "tick": 11044,
+              "voice": "kick",
+              "vel": 0.507
+            },
+            {
+              "tick": 11277,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 11520,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 11523,
+              "voice": "kick",
+              "vel": 0.76
+            },
+            {
+              "tick": 11764,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 12003,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 12241,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 12481,
+              "voice": "snare",
+              "vel": 0.76
+            },
+            {
+              "tick": 12483,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 12717,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 12957,
+              "voice": "kick",
+              "vel": 0.591
+            },
+            {
+              "tick": 12964,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 13197,
+              "voice": "snare",
+              "vel": 0.253
+            },
+            {
+              "tick": 13200,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 13438,
+              "voice": "kick",
+              "vel": 0.76
+            },
+            {
+              "tick": 13443,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 13684,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 13920,
+              "voice": "kick",
+              "vel": 0.423
+            },
+            {
+              "tick": 13924,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 14163,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 14403,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 14403,
+              "voice": "snare",
+              "vel": 0.76
+            },
+            {
+              "tick": 14404,
+              "voice": "clap",
+              "vel": 0.507
+            },
+            {
+              "tick": 14640,
+              "voice": "hatO",
+              "vel": 0.591
+            },
+            {
+              "tick": 14881,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 14881,
+              "voice": "snare",
+              "vel": 0.337
+            },
+            {
+              "tick": 14884,
+              "voice": "kick",
+              "vel": 0.507
+            },
+            {
+              "tick": 15117,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 15360,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 15363,
+              "voice": "kick",
+              "vel": 0.76
+            },
+            {
+              "tick": 15604,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 15843,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 16081,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 16321,
+              "voice": "snare",
+              "vel": 0.76
+            },
+            {
+              "tick": 16323,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 16557,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 16797,
+              "voice": "kick",
+              "vel": 0.591
+            },
+            {
+              "tick": 16804,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 17037,
+              "voice": "snare",
+              "vel": 0.253
+            },
+            {
+              "tick": 17040,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 17278,
+              "voice": "kick",
+              "vel": 0.76
+            },
+            {
+              "tick": 17283,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 17524,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 17760,
+              "voice": "kick",
+              "vel": 0.423
+            },
+            {
+              "tick": 17764,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 18003,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 18243,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 18243,
+              "voice": "snare",
+              "vel": 0.76
+            },
+            {
+              "tick": 18244,
+              "voice": "clap",
+              "vel": 0.507
+            },
+            {
+              "tick": 18480,
+              "voice": "hatO",
+              "vel": 0.591
+            },
+            {
+              "tick": 18721,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 18721,
+              "voice": "snare",
+              "vel": 0.337
+            },
+            {
+              "tick": 18724,
+              "voice": "kick",
+              "vel": 0.507
+            },
+            {
+              "tick": 18957,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 19200,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 19203,
+              "voice": "kick",
+              "vel": 0.76
+            },
+            {
+              "tick": 19444,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 19683,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 19921,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 20161,
+              "voice": "snare",
+              "vel": 0.76
+            },
+            {
+              "tick": 20163,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 20397,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 20637,
+              "voice": "kick",
+              "vel": 0.591
+            },
+            {
+              "tick": 20644,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 20877,
+              "voice": "snare",
+              "vel": 0.253
+            },
+            {
+              "tick": 20880,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 21118,
+              "voice": "kick",
+              "vel": 0.76
+            },
+            {
+              "tick": 21123,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 21364,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 21600,
+              "voice": "kick",
+              "vel": 0.423
+            },
+            {
+              "tick": 21604,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 21843,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 22083,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 22083,
+              "voice": "snare",
+              "vel": 0.76
+            },
+            {
+              "tick": 22084,
+              "voice": "clap",
+              "vel": 0.507
+            },
+            {
+              "tick": 22320,
+              "voice": "hatO",
+              "vel": 0.591
+            },
+            {
+              "tick": 22561,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 22561,
+              "voice": "snare",
+              "vel": 0.337
+            },
+            {
+              "tick": 22564,
+              "voice": "kick",
+              "vel": 0.507
+            },
+            {
+              "tick": 22797,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 23040,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 23043,
+              "voice": "kick",
+              "vel": 0.76
+            },
+            {
+              "tick": 23284,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 23523,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 23761,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 24001,
+              "voice": "snare",
+              "vel": 0.76
+            },
+            {
+              "tick": 24003,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 24237,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 24477,
+              "voice": "kick",
+              "vel": 0.591
+            },
+            {
+              "tick": 24484,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 24717,
+              "voice": "snare",
+              "vel": 0.253
+            },
+            {
+              "tick": 24720,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 24958,
+              "voice": "kick",
+              "vel": 0.76
+            },
+            {
+              "tick": 24963,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 25204,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 25440,
+              "voice": "kick",
+              "vel": 0.423
+            },
+            {
+              "tick": 25444,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 25683,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 25923,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 25923,
+              "voice": "snare",
+              "vel": 0.76
+            },
+            {
+              "tick": 25924,
+              "voice": "clap",
+              "vel": 0.507
+            },
+            {
+              "tick": 26160,
+              "voice": "hatO",
+              "vel": 0.591
+            },
+            {
+              "tick": 26401,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 26401,
+              "voice": "snare",
+              "vel": 0.337
+            },
+            {
+              "tick": 26404,
+              "voice": "kick",
+              "vel": 0.507
+            },
+            {
+              "tick": 26637,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 26880,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 26883,
+              "voice": "kick",
+              "vel": 0.76
+            },
+            {
+              "tick": 27124,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 27363,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 27601,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 27841,
+              "voice": "snare",
+              "vel": 0.76
+            },
+            {
+              "tick": 27843,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 28077,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 28317,
+              "voice": "kick",
+              "vel": 0.591
+            },
+            {
+              "tick": 28324,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 28557,
+              "voice": "snare",
+              "vel": 0.253
+            },
+            {
+              "tick": 28560,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 28798,
+              "voice": "kick",
+              "vel": 0.76
+            },
+            {
+              "tick": 28803,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 29044,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 29280,
+              "voice": "kick",
+              "vel": 0.423
+            },
+            {
+              "tick": 29284,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 29523,
+              "voice": "hatC",
+              "vel": 0.253
+            },
+            {
+              "tick": 29763,
+              "voice": "hatC",
+              "vel": 0.591
+            },
+            {
+              "tick": 29763,
+              "voice": "snare",
+              "vel": 0.76
+            },
+            {
+              "tick": 29764,
+              "voice": "clap",
+              "vel": 0.507
+            },
+            {
+              "tick": 30000,
+              "voice": "hatO",
+              "vel": 0.591
+            },
+            {
+              "tick": 30241,
+              "voice": "hatC",
+              "vel": 0.507
+            },
+            {
+              "tick": 30241,
+              "voice": "snare",
+              "vel": 0.337
+            },
+            {
+              "tick": 30244,
+              "voice": "kick",
+              "vel": 0.507
+            },
+            {
+              "tick": 30477,
+              "voice": "hatC",
+              "vel": 0.253
+            }
+          ],
+          "source": "對方先開口",
+          "wrf": {
+            "format": "wild-rhythm",
+            "version": "0.1.0",
+            "kind": "rhythm",
+            "id": "wrf-song-stairs@0-30720",
+            "title": "對方先開口的鼓",
+            "ppq": 960,
+            "meter": [
+              4,
+              4
+            ],
+            "tempoBpm": 102,
+            "lengthTicks": 30720,
+            "voices": [
+              {
+                "id": "v-hatC",
+                "name": "閉合鈸",
+                "role": "closed-hat",
+                "gain": 1
+              },
+              {
+                "id": "v-kick",
+                "name": "大鼓",
+                "role": "kick",
+                "gain": 1
+              },
+              {
+                "id": "v-snare",
+                "name": "小鼓",
+                "role": "snare",
+                "gain": 1
+              },
+              {
+                "id": "v-clap",
+                "name": "拍手",
+                "role": "clap",
+                "gain": 1
+              },
+              {
+                "id": "v-hatO",
+                "name": "開放鈸",
+                "role": "open-hat",
+                "gain": 1
+              }
+            ],
+            "hits": [
+              {
+                "id": "h1",
+                "voiceId": "v-hatC",
+                "tick": 0,
+                "velocity": 0.591
+              },
+              {
+                "id": "h2",
+                "voiceId": "v-kick",
+                "tick": 3,
+                "velocity": 0.76
+              },
+              {
+                "id": "h3",
+                "voiceId": "v-hatC",
+                "tick": 244,
+                "velocity": 0.253
+              },
+              {
+                "id": "h4",
+                "voiceId": "v-hatC",
+                "tick": 483,
+                "velocity": 0.507
+              },
+              {
+                "id": "h5",
+                "voiceId": "v-hatC",
+                "tick": 721,
+                "velocity": 0.253
+              },
+              {
+                "id": "h6",
+                "voiceId": "v-snare",
+                "tick": 961,
+                "velocity": 0.76
+              },
+              {
+                "id": "h7",
+                "voiceId": "v-hatC",
+                "tick": 963,
+                "velocity": 0.591
+              },
+              {
+                "id": "h8",
+                "voiceId": "v-hatC",
+                "tick": 1197,
+                "velocity": 0.253
+              },
+              {
+                "id": "h9",
+                "voiceId": "v-kick",
+                "tick": 1437,
+                "velocity": 0.591
+              },
+              {
+                "id": "h10",
+                "voiceId": "v-hatC",
+                "tick": 1444,
+                "velocity": 0.507
+              },
+              {
+                "id": "h11",
+                "voiceId": "v-snare",
+                "tick": 1677,
+                "velocity": 0.253
+              },
+              {
+                "id": "h12",
+                "voiceId": "v-hatC",
+                "tick": 1680,
+                "velocity": 0.253
+              },
+              {
+                "id": "h13",
+                "voiceId": "v-kick",
+                "tick": 1918,
+                "velocity": 0.76
+              },
+              {
+                "id": "h14",
+                "voiceId": "v-hatC",
+                "tick": 1923,
+                "velocity": 0.591
+              },
+              {
+                "id": "h15",
+                "voiceId": "v-hatC",
+                "tick": 2164,
+                "velocity": 0.253
+              },
+              {
+                "id": "h16",
+                "voiceId": "v-kick",
+                "tick": 2400,
+                "velocity": 0.423
+              },
+              {
+                "id": "h17",
+                "voiceId": "v-hatC",
+                "tick": 2404,
+                "velocity": 0.507
+              },
+              {
+                "id": "h18",
+                "voiceId": "v-hatC",
+                "tick": 2643,
+                "velocity": 0.253
+              },
+              {
+                "id": "h19",
+                "voiceId": "v-hatC",
+                "tick": 2883,
+                "velocity": 0.591
+              },
+              {
+                "id": "h20",
+                "voiceId": "v-snare",
+                "tick": 2883,
+                "velocity": 0.76
+              },
+              {
+                "id": "h21",
+                "voiceId": "v-clap",
+                "tick": 2884,
+                "velocity": 0.507
+              },
+              {
+                "id": "h22",
+                "voiceId": "v-hatO",
+                "tick": 3120,
+                "velocity": 0.591
+              },
+              {
+                "id": "h23",
+                "voiceId": "v-hatC",
+                "tick": 3361,
+                "velocity": 0.507
+              },
+              {
+                "id": "h24",
+                "voiceId": "v-snare",
+                "tick": 3361,
+                "velocity": 0.337
+              },
+              {
+                "id": "h25",
+                "voiceId": "v-kick",
+                "tick": 3364,
+                "velocity": 0.507
+              },
+              {
+                "id": "h26",
+                "voiceId": "v-hatC",
+                "tick": 3597,
+                "velocity": 0.253
+              },
+              {
+                "id": "h27",
+                "voiceId": "v-hatC",
+                "tick": 3840,
+                "velocity": 0.591
+              },
+              {
+                "id": "h28",
+                "voiceId": "v-kick",
+                "tick": 3843,
+                "velocity": 0.76
+              },
+              {
+                "id": "h29",
+                "voiceId": "v-hatC",
+                "tick": 4084,
+                "velocity": 0.253
+              },
+              {
+                "id": "h30",
+                "voiceId": "v-hatC",
+                "tick": 4323,
+                "velocity": 0.507
+              },
+              {
+                "id": "h31",
+                "voiceId": "v-hatC",
+                "tick": 4561,
+                "velocity": 0.253
+              },
+              {
+                "id": "h32",
+                "voiceId": "v-snare",
+                "tick": 4801,
+                "velocity": 0.76
+              },
+              {
+                "id": "h33",
+                "voiceId": "v-hatC",
+                "tick": 4803,
+                "velocity": 0.591
+              },
+              {
+                "id": "h34",
+                "voiceId": "v-hatC",
+                "tick": 5037,
+                "velocity": 0.253
+              },
+              {
+                "id": "h35",
+                "voiceId": "v-kick",
+                "tick": 5277,
+                "velocity": 0.591
+              },
+              {
+                "id": "h36",
+                "voiceId": "v-hatC",
+                "tick": 5284,
+                "velocity": 0.507
+              },
+              {
+                "id": "h37",
+                "voiceId": "v-snare",
+                "tick": 5517,
+                "velocity": 0.253
+              },
+              {
+                "id": "h38",
+                "voiceId": "v-hatC",
+                "tick": 5520,
+                "velocity": 0.253
+              },
+              {
+                "id": "h39",
+                "voiceId": "v-kick",
+                "tick": 5758,
+                "velocity": 0.76
+              },
+              {
+                "id": "h40",
+                "voiceId": "v-hatC",
+                "tick": 5763,
+                "velocity": 0.591
+              },
+              {
+                "id": "h41",
+                "voiceId": "v-hatC",
+                "tick": 6004,
+                "velocity": 0.253
+              },
+              {
+                "id": "h42",
+                "voiceId": "v-kick",
+                "tick": 6240,
+                "velocity": 0.423
+              },
+              {
+                "id": "h43",
+                "voiceId": "v-hatC",
+                "tick": 6244,
+                "velocity": 0.507
+              },
+              {
+                "id": "h44",
+                "voiceId": "v-hatC",
+                "tick": 6483,
+                "velocity": 0.253
+              },
+              {
+                "id": "h45",
+                "voiceId": "v-hatC",
+                "tick": 6723,
+                "velocity": 0.591
+              },
+              {
+                "id": "h46",
+                "voiceId": "v-snare",
+                "tick": 6723,
+                "velocity": 0.76
+              },
+              {
+                "id": "h47",
+                "voiceId": "v-clap",
+                "tick": 6724,
+                "velocity": 0.507
+              },
+              {
+                "id": "h48",
+                "voiceId": "v-hatO",
+                "tick": 6960,
+                "velocity": 0.591
+              },
+              {
+                "id": "h49",
+                "voiceId": "v-hatC",
+                "tick": 7201,
+                "velocity": 0.507
+              },
+              {
+                "id": "h50",
+                "voiceId": "v-snare",
+                "tick": 7201,
+                "velocity": 0.337
+              },
+              {
+                "id": "h51",
+                "voiceId": "v-kick",
+                "tick": 7204,
+                "velocity": 0.507
+              },
+              {
+                "id": "h52",
+                "voiceId": "v-hatC",
+                "tick": 7437,
+                "velocity": 0.253
+              },
+              {
+                "id": "h53",
+                "voiceId": "v-hatC",
+                "tick": 7680,
+                "velocity": 0.591
+              },
+              {
+                "id": "h54",
+                "voiceId": "v-kick",
+                "tick": 7683,
+                "velocity": 0.76
+              },
+              {
+                "id": "h55",
+                "voiceId": "v-hatC",
+                "tick": 7924,
+                "velocity": 0.253
+              },
+              {
+                "id": "h56",
+                "voiceId": "v-hatC",
+                "tick": 8163,
+                "velocity": 0.507
+              },
+              {
+                "id": "h57",
+                "voiceId": "v-hatC",
+                "tick": 8401,
+                "velocity": 0.253
+              },
+              {
+                "id": "h58",
+                "voiceId": "v-snare",
+                "tick": 8641,
+                "velocity": 0.76
+              },
+              {
+                "id": "h59",
+                "voiceId": "v-hatC",
+                "tick": 8643,
+                "velocity": 0.591
+              },
+              {
+                "id": "h60",
+                "voiceId": "v-hatC",
+                "tick": 8877,
+                "velocity": 0.253
+              },
+              {
+                "id": "h61",
+                "voiceId": "v-kick",
+                "tick": 9117,
+                "velocity": 0.591
+              },
+              {
+                "id": "h62",
+                "voiceId": "v-hatC",
+                "tick": 9124,
+                "velocity": 0.507
+              },
+              {
+                "id": "h63",
+                "voiceId": "v-snare",
+                "tick": 9357,
+                "velocity": 0.253
+              },
+              {
+                "id": "h64",
+                "voiceId": "v-hatC",
+                "tick": 9360,
+                "velocity": 0.253
+              },
+              {
+                "id": "h65",
+                "voiceId": "v-kick",
+                "tick": 9598,
+                "velocity": 0.76
+              },
+              {
+                "id": "h66",
+                "voiceId": "v-hatC",
+                "tick": 9603,
+                "velocity": 0.591
+              },
+              {
+                "id": "h67",
+                "voiceId": "v-hatC",
+                "tick": 9844,
+                "velocity": 0.253
+              },
+              {
+                "id": "h68",
+                "voiceId": "v-kick",
+                "tick": 10080,
+                "velocity": 0.423
+              },
+              {
+                "id": "h69",
+                "voiceId": "v-hatC",
+                "tick": 10084,
+                "velocity": 0.507
+              },
+              {
+                "id": "h70",
+                "voiceId": "v-hatC",
+                "tick": 10323,
+                "velocity": 0.253
+              },
+              {
+                "id": "h71",
+                "voiceId": "v-hatC",
+                "tick": 10563,
+                "velocity": 0.591
+              },
+              {
+                "id": "h72",
+                "voiceId": "v-snare",
+                "tick": 10563,
+                "velocity": 0.76
+              },
+              {
+                "id": "h73",
+                "voiceId": "v-clap",
+                "tick": 10564,
+                "velocity": 0.507
+              },
+              {
+                "id": "h74",
+                "voiceId": "v-hatO",
+                "tick": 10800,
+                "velocity": 0.591
+              },
+              {
+                "id": "h75",
+                "voiceId": "v-hatC",
+                "tick": 11041,
+                "velocity": 0.507
+              },
+              {
+                "id": "h76",
+                "voiceId": "v-snare",
+                "tick": 11041,
+                "velocity": 0.337
+              },
+              {
+                "id": "h77",
+                "voiceId": "v-kick",
+                "tick": 11044,
+                "velocity": 0.507
+              },
+              {
+                "id": "h78",
+                "voiceId": "v-hatC",
+                "tick": 11277,
+                "velocity": 0.253
+              },
+              {
+                "id": "h79",
+                "voiceId": "v-hatC",
+                "tick": 11520,
+                "velocity": 0.591
+              },
+              {
+                "id": "h80",
+                "voiceId": "v-kick",
+                "tick": 11523,
+                "velocity": 0.76
+              },
+              {
+                "id": "h81",
+                "voiceId": "v-hatC",
+                "tick": 11764,
+                "velocity": 0.253
+              },
+              {
+                "id": "h82",
+                "voiceId": "v-hatC",
+                "tick": 12003,
+                "velocity": 0.507
+              },
+              {
+                "id": "h83",
+                "voiceId": "v-hatC",
+                "tick": 12241,
+                "velocity": 0.253
+              },
+              {
+                "id": "h84",
+                "voiceId": "v-snare",
+                "tick": 12481,
+                "velocity": 0.76
+              },
+              {
+                "id": "h85",
+                "voiceId": "v-hatC",
+                "tick": 12483,
+                "velocity": 0.591
+              },
+              {
+                "id": "h86",
+                "voiceId": "v-hatC",
+                "tick": 12717,
+                "velocity": 0.253
+              },
+              {
+                "id": "h87",
+                "voiceId": "v-kick",
+                "tick": 12957,
+                "velocity": 0.591
+              },
+              {
+                "id": "h88",
+                "voiceId": "v-hatC",
+                "tick": 12964,
+                "velocity": 0.507
+              },
+              {
+                "id": "h89",
+                "voiceId": "v-snare",
+                "tick": 13197,
+                "velocity": 0.253
+              },
+              {
+                "id": "h90",
+                "voiceId": "v-hatC",
+                "tick": 13200,
+                "velocity": 0.253
+              },
+              {
+                "id": "h91",
+                "voiceId": "v-kick",
+                "tick": 13438,
+                "velocity": 0.76
+              },
+              {
+                "id": "h92",
+                "voiceId": "v-hatC",
+                "tick": 13443,
+                "velocity": 0.591
+              },
+              {
+                "id": "h93",
+                "voiceId": "v-hatC",
+                "tick": 13684,
+                "velocity": 0.253
+              },
+              {
+                "id": "h94",
+                "voiceId": "v-kick",
+                "tick": 13920,
+                "velocity": 0.423
+              },
+              {
+                "id": "h95",
+                "voiceId": "v-hatC",
+                "tick": 13924,
+                "velocity": 0.507
+              },
+              {
+                "id": "h96",
+                "voiceId": "v-hatC",
+                "tick": 14163,
+                "velocity": 0.253
+              },
+              {
+                "id": "h97",
+                "voiceId": "v-hatC",
+                "tick": 14403,
+                "velocity": 0.591
+              },
+              {
+                "id": "h98",
+                "voiceId": "v-snare",
+                "tick": 14403,
+                "velocity": 0.76
+              },
+              {
+                "id": "h99",
+                "voiceId": "v-clap",
+                "tick": 14404,
+                "velocity": 0.507
+              },
+              {
+                "id": "h100",
+                "voiceId": "v-hatO",
+                "tick": 14640,
+                "velocity": 0.591
+              },
+              {
+                "id": "h101",
+                "voiceId": "v-hatC",
+                "tick": 14881,
+                "velocity": 0.507
+              },
+              {
+                "id": "h102",
+                "voiceId": "v-snare",
+                "tick": 14881,
+                "velocity": 0.337
+              },
+              {
+                "id": "h103",
+                "voiceId": "v-kick",
+                "tick": 14884,
+                "velocity": 0.507
+              },
+              {
+                "id": "h104",
+                "voiceId": "v-hatC",
+                "tick": 15117,
+                "velocity": 0.253
+              },
+              {
+                "id": "h105",
+                "voiceId": "v-hatC",
+                "tick": 15360,
+                "velocity": 0.591
+              },
+              {
+                "id": "h106",
+                "voiceId": "v-kick",
+                "tick": 15363,
+                "velocity": 0.76
+              },
+              {
+                "id": "h107",
+                "voiceId": "v-hatC",
+                "tick": 15604,
+                "velocity": 0.253
+              },
+              {
+                "id": "h108",
+                "voiceId": "v-hatC",
+                "tick": 15843,
+                "velocity": 0.507
+              },
+              {
+                "id": "h109",
+                "voiceId": "v-hatC",
+                "tick": 16081,
+                "velocity": 0.253
+              },
+              {
+                "id": "h110",
+                "voiceId": "v-snare",
+                "tick": 16321,
+                "velocity": 0.76
+              },
+              {
+                "id": "h111",
+                "voiceId": "v-hatC",
+                "tick": 16323,
+                "velocity": 0.591
+              },
+              {
+                "id": "h112",
+                "voiceId": "v-hatC",
+                "tick": 16557,
+                "velocity": 0.253
+              },
+              {
+                "id": "h113",
+                "voiceId": "v-kick",
+                "tick": 16797,
+                "velocity": 0.591
+              },
+              {
+                "id": "h114",
+                "voiceId": "v-hatC",
+                "tick": 16804,
+                "velocity": 0.507
+              },
+              {
+                "id": "h115",
+                "voiceId": "v-snare",
+                "tick": 17037,
+                "velocity": 0.253
+              },
+              {
+                "id": "h116",
+                "voiceId": "v-hatC",
+                "tick": 17040,
+                "velocity": 0.253
+              },
+              {
+                "id": "h117",
+                "voiceId": "v-kick",
+                "tick": 17278,
+                "velocity": 0.76
+              },
+              {
+                "id": "h118",
+                "voiceId": "v-hatC",
+                "tick": 17283,
+                "velocity": 0.591
+              },
+              {
+                "id": "h119",
+                "voiceId": "v-hatC",
+                "tick": 17524,
+                "velocity": 0.253
+              },
+              {
+                "id": "h120",
+                "voiceId": "v-kick",
+                "tick": 17760,
+                "velocity": 0.423
+              },
+              {
+                "id": "h121",
+                "voiceId": "v-hatC",
+                "tick": 17764,
+                "velocity": 0.507
+              },
+              {
+                "id": "h122",
+                "voiceId": "v-hatC",
+                "tick": 18003,
+                "velocity": 0.253
+              },
+              {
+                "id": "h123",
+                "voiceId": "v-hatC",
+                "tick": 18243,
+                "velocity": 0.591
+              },
+              {
+                "id": "h124",
+                "voiceId": "v-snare",
+                "tick": 18243,
+                "velocity": 0.76
+              },
+              {
+                "id": "h125",
+                "voiceId": "v-clap",
+                "tick": 18244,
+                "velocity": 0.507
+              },
+              {
+                "id": "h126",
+                "voiceId": "v-hatO",
+                "tick": 18480,
+                "velocity": 0.591
+              },
+              {
+                "id": "h127",
+                "voiceId": "v-hatC",
+                "tick": 18721,
+                "velocity": 0.507
+              },
+              {
+                "id": "h128",
+                "voiceId": "v-snare",
+                "tick": 18721,
+                "velocity": 0.337
+              },
+              {
+                "id": "h129",
+                "voiceId": "v-kick",
+                "tick": 18724,
+                "velocity": 0.507
+              },
+              {
+                "id": "h130",
+                "voiceId": "v-hatC",
+                "tick": 18957,
+                "velocity": 0.253
+              },
+              {
+                "id": "h131",
+                "voiceId": "v-hatC",
+                "tick": 19200,
+                "velocity": 0.591
+              },
+              {
+                "id": "h132",
+                "voiceId": "v-kick",
+                "tick": 19203,
+                "velocity": 0.76
+              },
+              {
+                "id": "h133",
+                "voiceId": "v-hatC",
+                "tick": 19444,
+                "velocity": 0.253
+              },
+              {
+                "id": "h134",
+                "voiceId": "v-hatC",
+                "tick": 19683,
+                "velocity": 0.507
+              },
+              {
+                "id": "h135",
+                "voiceId": "v-hatC",
+                "tick": 19921,
+                "velocity": 0.253
+              },
+              {
+                "id": "h136",
+                "voiceId": "v-snare",
+                "tick": 20161,
+                "velocity": 0.76
+              },
+              {
+                "id": "h137",
+                "voiceId": "v-hatC",
+                "tick": 20163,
+                "velocity": 0.591
+              },
+              {
+                "id": "h138",
+                "voiceId": "v-hatC",
+                "tick": 20397,
+                "velocity": 0.253
+              },
+              {
+                "id": "h139",
+                "voiceId": "v-kick",
+                "tick": 20637,
+                "velocity": 0.591
+              },
+              {
+                "id": "h140",
+                "voiceId": "v-hatC",
+                "tick": 20644,
+                "velocity": 0.507
+              },
+              {
+                "id": "h141",
+                "voiceId": "v-snare",
+                "tick": 20877,
+                "velocity": 0.253
+              },
+              {
+                "id": "h142",
+                "voiceId": "v-hatC",
+                "tick": 20880,
+                "velocity": 0.253
+              },
+              {
+                "id": "h143",
+                "voiceId": "v-kick",
+                "tick": 21118,
+                "velocity": 0.76
+              },
+              {
+                "id": "h144",
+                "voiceId": "v-hatC",
+                "tick": 21123,
+                "velocity": 0.591
+              },
+              {
+                "id": "h145",
+                "voiceId": "v-hatC",
+                "tick": 21364,
+                "velocity": 0.253
+              },
+              {
+                "id": "h146",
+                "voiceId": "v-kick",
+                "tick": 21600,
+                "velocity": 0.423
+              },
+              {
+                "id": "h147",
+                "voiceId": "v-hatC",
+                "tick": 21604,
+                "velocity": 0.507
+              },
+              {
+                "id": "h148",
+                "voiceId": "v-hatC",
+                "tick": 21843,
+                "velocity": 0.253
+              },
+              {
+                "id": "h149",
+                "voiceId": "v-hatC",
+                "tick": 22083,
+                "velocity": 0.591
+              },
+              {
+                "id": "h150",
+                "voiceId": "v-snare",
+                "tick": 22083,
+                "velocity": 0.76
+              },
+              {
+                "id": "h151",
+                "voiceId": "v-clap",
+                "tick": 22084,
+                "velocity": 0.507
+              },
+              {
+                "id": "h152",
+                "voiceId": "v-hatO",
+                "tick": 22320,
+                "velocity": 0.591
+              },
+              {
+                "id": "h153",
+                "voiceId": "v-hatC",
+                "tick": 22561,
+                "velocity": 0.507
+              },
+              {
+                "id": "h154",
+                "voiceId": "v-snare",
+                "tick": 22561,
+                "velocity": 0.337
+              },
+              {
+                "id": "h155",
+                "voiceId": "v-kick",
+                "tick": 22564,
+                "velocity": 0.507
+              },
+              {
+                "id": "h156",
+                "voiceId": "v-hatC",
+                "tick": 22797,
+                "velocity": 0.253
+              },
+              {
+                "id": "h157",
+                "voiceId": "v-hatC",
+                "tick": 23040,
+                "velocity": 0.591
+              },
+              {
+                "id": "h158",
+                "voiceId": "v-kick",
+                "tick": 23043,
+                "velocity": 0.76
+              },
+              {
+                "id": "h159",
+                "voiceId": "v-hatC",
+                "tick": 23284,
+                "velocity": 0.253
+              },
+              {
+                "id": "h160",
+                "voiceId": "v-hatC",
+                "tick": 23523,
+                "velocity": 0.507
+              },
+              {
+                "id": "h161",
+                "voiceId": "v-hatC",
+                "tick": 23761,
+                "velocity": 0.253
+              },
+              {
+                "id": "h162",
+                "voiceId": "v-snare",
+                "tick": 24001,
+                "velocity": 0.76
+              },
+              {
+                "id": "h163",
+                "voiceId": "v-hatC",
+                "tick": 24003,
+                "velocity": 0.591
+              },
+              {
+                "id": "h164",
+                "voiceId": "v-hatC",
+                "tick": 24237,
+                "velocity": 0.253
+              },
+              {
+                "id": "h165",
+                "voiceId": "v-kick",
+                "tick": 24477,
+                "velocity": 0.591
+              },
+              {
+                "id": "h166",
+                "voiceId": "v-hatC",
+                "tick": 24484,
+                "velocity": 0.507
+              },
+              {
+                "id": "h167",
+                "voiceId": "v-snare",
+                "tick": 24717,
+                "velocity": 0.253
+              },
+              {
+                "id": "h168",
+                "voiceId": "v-hatC",
+                "tick": 24720,
+                "velocity": 0.253
+              },
+              {
+                "id": "h169",
+                "voiceId": "v-kick",
+                "tick": 24958,
+                "velocity": 0.76
+              },
+              {
+                "id": "h170",
+                "voiceId": "v-hatC",
+                "tick": 24963,
+                "velocity": 0.591
+              },
+              {
+                "id": "h171",
+                "voiceId": "v-hatC",
+                "tick": 25204,
+                "velocity": 0.253
+              },
+              {
+                "id": "h172",
+                "voiceId": "v-kick",
+                "tick": 25440,
+                "velocity": 0.423
+              },
+              {
+                "id": "h173",
+                "voiceId": "v-hatC",
+                "tick": 25444,
+                "velocity": 0.507
+              },
+              {
+                "id": "h174",
+                "voiceId": "v-hatC",
+                "tick": 25683,
+                "velocity": 0.253
+              },
+              {
+                "id": "h175",
+                "voiceId": "v-hatC",
+                "tick": 25923,
+                "velocity": 0.591
+              },
+              {
+                "id": "h176",
+                "voiceId": "v-snare",
+                "tick": 25923,
+                "velocity": 0.76
+              },
+              {
+                "id": "h177",
+                "voiceId": "v-clap",
+                "tick": 25924,
+                "velocity": 0.507
+              },
+              {
+                "id": "h178",
+                "voiceId": "v-hatO",
+                "tick": 26160,
+                "velocity": 0.591
+              },
+              {
+                "id": "h179",
+                "voiceId": "v-hatC",
+                "tick": 26401,
+                "velocity": 0.507
+              },
+              {
+                "id": "h180",
+                "voiceId": "v-snare",
+                "tick": 26401,
+                "velocity": 0.337
+              },
+              {
+                "id": "h181",
+                "voiceId": "v-kick",
+                "tick": 26404,
+                "velocity": 0.507
+              },
+              {
+                "id": "h182",
+                "voiceId": "v-hatC",
+                "tick": 26637,
+                "velocity": 0.253
+              },
+              {
+                "id": "h183",
+                "voiceId": "v-hatC",
+                "tick": 26880,
+                "velocity": 0.591
+              },
+              {
+                "id": "h184",
+                "voiceId": "v-kick",
+                "tick": 26883,
+                "velocity": 0.76
+              },
+              {
+                "id": "h185",
+                "voiceId": "v-hatC",
+                "tick": 27124,
+                "velocity": 0.253
+              },
+              {
+                "id": "h186",
+                "voiceId": "v-hatC",
+                "tick": 27363,
+                "velocity": 0.507
+              },
+              {
+                "id": "h187",
+                "voiceId": "v-hatC",
+                "tick": 27601,
+                "velocity": 0.253
+              },
+              {
+                "id": "h188",
+                "voiceId": "v-snare",
+                "tick": 27841,
+                "velocity": 0.76
+              },
+              {
+                "id": "h189",
+                "voiceId": "v-hatC",
+                "tick": 27843,
+                "velocity": 0.591
+              },
+              {
+                "id": "h190",
+                "voiceId": "v-hatC",
+                "tick": 28077,
+                "velocity": 0.253
+              },
+              {
+                "id": "h191",
+                "voiceId": "v-kick",
+                "tick": 28317,
+                "velocity": 0.591
+              },
+              {
+                "id": "h192",
+                "voiceId": "v-hatC",
+                "tick": 28324,
+                "velocity": 0.507
+              },
+              {
+                "id": "h193",
+                "voiceId": "v-snare",
+                "tick": 28557,
+                "velocity": 0.253
+              },
+              {
+                "id": "h194",
+                "voiceId": "v-hatC",
+                "tick": 28560,
+                "velocity": 0.253
+              },
+              {
+                "id": "h195",
+                "voiceId": "v-kick",
+                "tick": 28798,
+                "velocity": 0.76
+              },
+              {
+                "id": "h196",
+                "voiceId": "v-hatC",
+                "tick": 28803,
+                "velocity": 0.591
+              },
+              {
+                "id": "h197",
+                "voiceId": "v-hatC",
+                "tick": 29044,
+                "velocity": 0.253
+              },
+              {
+                "id": "h198",
+                "voiceId": "v-kick",
+                "tick": 29280,
+                "velocity": 0.423
+              },
+              {
+                "id": "h199",
+                "voiceId": "v-hatC",
+                "tick": 29284,
+                "velocity": 0.507
+              },
+              {
+                "id": "h200",
+                "voiceId": "v-hatC",
+                "tick": 29523,
+                "velocity": 0.253
+              },
+              {
+                "id": "h201",
+                "voiceId": "v-hatC",
+                "tick": 29763,
+                "velocity": 0.591
+              },
+              {
+                "id": "h202",
+                "voiceId": "v-snare",
+                "tick": 29763,
+                "velocity": 0.76
+              },
+              {
+                "id": "h203",
+                "voiceId": "v-clap",
+                "tick": 29764,
+                "velocity": 0.507
+              },
+              {
+                "id": "h204",
+                "voiceId": "v-hatO",
+                "tick": 30000,
+                "velocity": 0.591
+              },
+              {
+                "id": "h205",
+                "voiceId": "v-hatC",
+                "tick": 30241,
+                "velocity": 0.507
+              },
+              {
+                "id": "h206",
+                "voiceId": "v-snare",
+                "tick": 30241,
+                "velocity": 0.337
+              },
+              {
+                "id": "h207",
+                "voiceId": "v-kick",
+                "tick": 30244,
+                "velocity": 0.507
+              },
+              {
+                "id": "h208",
+                "voiceId": "v-hatC",
+                "tick": 30477,
+                "velocity": 0.253
+              }
+            ],
+            "extensions": {
+              "claude.wild-composer": {
+                "groove": {
+                  "preset": "velvet",
+                  "variant": 0,
+                  "swing": null,
+                  "density": 1,
+                  "dynamics": 0.5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "claude.wild-composer.ground": {
+      "v": 1,
+      "key": {
+        "root": 4,
+        "scale": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          9,
+          10
+        ]
+      },
+      "feel": "straight",
+      "chords": [
+        {
+          "sym": "Em9",
+          "root": 4,
+          "bass": 4,
+          "ints": [
+            0,
+            3,
+            7,
+            10,
+            14
+          ],
+          "start": 0,
+          "dur": 3840
+        },
+        {
+          "sym": "A13",
+          "root": 9,
+          "bass": 9,
+          "ints": [
+            0,
+            4,
+            10,
+            14,
+            21
+          ],
+          "start": 3840,
+          "dur": 3840
+        },
+        {
+          "sym": "Em9",
+          "root": 4,
+          "bass": 4,
+          "ints": [
+            0,
+            3,
+            7,
+            10,
+            14
+          ],
+          "start": 7680,
+          "dur": 3840
+        },
+        {
+          "sym": "A13",
+          "root": 9,
+          "bass": 9,
+          "ints": [
+            0,
+            4,
+            10,
+            14,
+            21
+          ],
+          "start": 11520,
+          "dur": 3840
+        },
+        {
+          "sym": "Gmaj7",
+          "root": 7,
+          "bass": 7,
+          "ints": [
+            0,
+            4,
+            7,
+            11
+          ],
+          "start": 15360,
+          "dur": 3840
+        },
+        {
+          "sym": "F#m7",
+          "root": 6,
+          "bass": 6,
+          "ints": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "start": 19200,
+          "dur": 3840
+        },
+        {
+          "sym": "Em9",
+          "root": 4,
+          "bass": 4,
+          "ints": [
+            0,
+            3,
+            7,
+            10,
+            14
+          ],
+          "start": 23040,
+          "dur": 1920
+        },
+        {
+          "sym": "A13",
+          "root": 9,
+          "bass": 9,
+          "ints": [
+            0,
+            4,
+            10,
+            14,
+            21
+          ],
+          "start": 24960,
+          "dur": 1920
+        },
+        {
+          "sym": "Em9",
+          "root": 4,
+          "bass": 4,
+          "ints": [
+            0,
+            3,
+            7,
+            10,
+            14
+          ],
+          "start": 26880,
+          "dur": 3840
+        }
+      ],
+      "from": "written",
+      "roles": {
+        "melody": "melody",
+        "v-explorer": "answer",
+        "back1": "rhythm",
+        "bass": "bass"
+      }
+    },
+    "claude.wild-composer.turns": {
+      "v": 1,
+      "sections": [
+        {
+          "title": "探險家帶頭",
+          "at": 0,
+          "lengthTicks": 15360,
+          "lead": "v-explorer",
+          "rest": [
+            "melody"
+          ],
+          "gain": {
+            "melody": 0,
+            "v-explorer": 1
+          }
+        },
+        {
+          "title": "主旋律帶頭",
+          "at": 15360,
+          "lengthTicks": 15360,
+          "lead": "melody",
+          "rest": [
+            "v-explorer"
+          ],
+          "gain": {
+            "melody": 1,
+            "v-explorer": 0
+          }
+        }
+      ],
+      "turns": [
+        {
+          "a": 0,
+          "b": 15360,
+          "lead": "v-explorer",
+          "quiet": [
+            "melody"
+          ]
+        },
+        {
+          "a": 15360,
+          "b": 30720,
+          "lead": "melody",
+          "quiet": [
+            "v-explorer"
+          ]
+        }
+      ]
+    }
+  }
+}

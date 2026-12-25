@@ -1,0 +1,167 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-mist",
+ "name": "薄霧",
+ "family": "mist",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [
+  {
+   "kind": "reverb",
+   "on": true,
+   "wet": 0.42,
+   "p": {
+    "size": 4,
+    "tone": 4200,
+    "pre": 0.04
+   }
+  }
+ ],
+ "trim": -0.6,
+ "roles": [
+  "pad",
+  "fx"
+ ],
+ "feel": "沒有邊緣的一團白，靠近才發現裡面有音高。",
+ "use": "最後面的背景、段落淡入、不想讓人注意到但拿掉會空的一層。",
+ "tags": [
+  "朦朧",
+  "氣",
+  "沒有起音"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "近的霧",
+   "on": true,
+   "gain": 1,
+   "pan": -0.4,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 1,
+      "q": 17,
+      "gain": 3
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 2,
+      "q": 24,
+      "gain": 1.8
+     },
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.16
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.03
+       }
+      ],
+      "gain": 1
+     }
+    ],
+    "env": {
+     "a": 0.9,
+     "d": 1,
+     "s": 0.92,
+     "r": 1.4
+    },
+    "gain": 0.9,
+    "vibrato": {
+     "rate": 0.23,
+     "depth": 9,
+     "delay": 0
+    },
+    "tremolo": {
+     "rate": 0.29,
+     "depth": 0.25
+    },
+    "gm": 91
+   }
+  },
+  {
+   "id": "l2",
+   "name": "遠的霧",
+   "on": true,
+   "gain": 0.8,
+   "pan": 0.45,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0.1,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 3,
+      "q": 20,
+      "gain": 1.6
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 1,
+      "q": 9,
+      "gain": 1.2
+     },
+     {
+      "kind": "noise",
+      "filter": "highpass",
+      "freqRatio": 9,
+      "q": 0.4,
+      "gain": 0.025
+     }
+    ],
+    "env": {
+     "a": 1.5,
+     "d": 1,
+     "s": 0.95,
+     "r": 1.8
+    },
+    "gain": 0.25,
+    "tremolo": {
+     "rate": 0.41,
+     "depth": 0.55
+    }
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 6,
+  "glide": 0,
+  "range": [
+   43,
+   88
+  ],
+  "sweet": [
+   52,
+   79
+  ],
+  "pitched": true,
+  "touch": 0.5,
+  "human": 0.3,
+  "seed": 150
+ }
+}

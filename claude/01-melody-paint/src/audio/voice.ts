@@ -10,7 +10,7 @@ import { makeRng } from '../domain/rng';
 import { pitchToHz } from '../domain/music';
 import type { Patch } from '../domain/types';
 import { recipeOf } from './patches';
-import type { Layer, Recipe } from './recipe';
+import type { Layer, Recipe, VoiceZone } from './recipe';
 import { MIN_ATTACK, MIN_RELEASE, adsrAt, portableEnv, type EnvShape } from './schedule';
 
 export interface Graph {
@@ -160,8 +160,25 @@ function scheduleEnv(param: AudioParam, on: number, hold: number | null, e: EnvS
 const highAtten = (pitch: number) => (pitch > 84 ? 2 ** (-(pitch - 84) / 24) : 1);
 
 export function buildVoice(g: Graph, patch: Patch, spec: VoiceSpec, dest: AudioNode, portableOnly: boolean, sendDest: AudioNode = g.reverbIn): Voice {
-  const ctx = g.ctx;
   const recipe = portableOnly ? null : recipeOf(patch);
+  if (!recipe?.stack?.length) return buildOne(g, patch, recipe, spec, dest, sendDest);
+  // 06: a layered instrument is several complete voices driven as one
+  const inside = (z: VoiceZone | undefined) => !z || (spec.pitch >= (z.lo ?? 0) && spec.pitch <= (z.hi ?? 127) && spec.velocity >= (z.velLo ?? 0) && spec.velocity <= (z.velHi ?? 1));
+  const more = recipe.stack.filter(inside);
+  const vs = (inside(recipe.zone) || !more.length ? [{ v: buildOne(g, patch, recipe, spec, dest, sendDest), semis: 0 }] : [])
+    .concat(more.map((x) => ({ semis: x.semis ?? 0, v: buildOne(g, patch, x.recipe, { ...spec, pitch: spec.pitch + (x.semis ?? 0), on: spec.on + Math.max(0, x.delay ?? 0), gain: spec.gain * (x.gain ?? 1) }, dest, sendDest) })));
+  return {
+    start: vs[0].v.start,
+    get end() { return Math.max(...vs.map((x) => x.v.end)); },
+    release: (at) => vs.forEach((x) => x.v.release(at)),
+    kill: (at) => vs.forEach((x) => x.v.kill(at)),
+    setPitch: (p, at, gl) => vs.forEach((x) => x.v.setPitch(p + x.semis, at, gl)),
+    retrigger: (at) => vs.forEach((x) => x.v.retrigger(at)),
+  };
+}
+
+function buildOne(g: Graph, patch: Patch, recipe: Recipe | null, spec: VoiceSpec, dest: AudioNode, sendDest: AudioNode): Voice {
+  const ctx = g.ctx;
   const on = Math.max(spec.on, ctx.currentTime);
   const sources: AudioScheduledSourceNode[] = [];
   const nodes: AudioNode[] = [];

@@ -1,0 +1,145 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-sub",
+ "name": "深水低音",
+ "family": "bass",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [],
+ "trim": -3.3,
+ "roles": [
+  "bass",
+  "pad"
+ ],
+ "feel": "感覺比聽到的多，一整塊平穩的低，邊緣很柔。",
+ "use": "長音鋪底、電子節奏、需要把空間讓給別人的編曲。",
+ "tags": [
+  "深",
+  "平穩",
+  "長音"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "深處",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.6
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.12
+       },
+       {
+        "ratio": 3,
+        "amplitude": 0.05
+       }
+      ],
+      "gain": 1
+     }
+    ],
+    "env": {
+     "a": 0.012,
+     "d": 0.6,
+     "s": 0.86,
+     "r": 0.12
+    },
+    "gain": 0.25,
+    "pitchEnv": {
+     "semis": 5,
+     "decay": 0.045
+    },
+    "drive": 0.08,
+    "tremolo": {
+     "rate": 0.4,
+     "depth": 0.12
+    },
+    "gm": 38
+   }
+  },
+  {
+   "id": "l2",
+   "name": "小喇叭聽得到的邊",
+   "on": true,
+   "gain": 0.44,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "wave",
+      "wave": "triangle",
+      "gain": 0.5,
+      "ratio": 2,
+      "detune": 3
+     },
+     {
+      "kind": "wave",
+      "wave": "triangle",
+      "gain": 0.4,
+      "ratio": 4,
+      "detune": -4
+     }
+    ],
+    "env": {
+     "a": 0.03,
+     "d": 1.2,
+     "s": 0.6,
+     "r": 0.12
+    },
+    "gain": 0.25,
+    "filter": {
+     "type": "lowpass",
+     "base": 7,
+     "q": 0.8,
+     "keytrack": 0.3
+    },
+    "filterLfo": {
+     "rate": 0.23,
+     "depth": 700
+    }
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 2,
+  "glide": 0,
+  "range": [
+   24,
+   60
+  ],
+  "sweet": [
+   28,
+   45
+  ],
+  "pitched": true,
+  "touch": 0.6,
+  "human": 0.05,
+  "seed": 113
+ }
+}

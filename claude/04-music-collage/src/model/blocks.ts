@@ -10,7 +10,7 @@ import { grooveById, isCustomRhythm, type GrooveSettings } from '@core/domain/gr
 import { rhythmFromWrf } from '@core/storage/wrfBridge';
 import type { WrfDoc } from '@core/storage/wrf';
 import { newId } from '@core/domain/ids';
-import { BAR, GROOVE_PART, type Block, type BlockGroove, type Part, type Role, type SourceTool } from './types';
+import { BAR, BEAT, GROOVE_PART, type Block, type BlockGroove, type Part, type Role, type SourceTool } from './types';
 
 const ROLE_WORDS: Array<[RegExp, Role]> = [
   [/低音|bass/i, 'bass'],
@@ -194,4 +194,16 @@ export function fmtSec(ticks: number, bpm: number): string {
 /** Family members of a block in a list (ancestors and descendants). */
 export function familyOf(blocks: Block[], b: Block): Block[] {
   return blocks.filter((x) => x.familyId === b.familyId);
+}
+
+/** 08 can say who leads where. Returns sections that cover the whole block, on whole beats, or null when there is nothing to split. */
+export const TURN_EXT = 'claude.wild-composer.turns';
+export function turnsOf(b: Block): Array<{ title: string; lengthTicks: number }> | null {
+  const raw = (b.snapshot.extensions?.[TURN_EXT] as { sections?: unknown } | undefined)?.sections;
+  if (!Array.isArray(raw)) return null;
+  const cuts = raw.flatMap((x: { at?: unknown; title?: unknown }) => (typeof x?.at === 'number' && Number.isFinite(x.at) ? [{ a: Math.round(x.at / BEAT) * BEAT, title: typeof x.title === 'string' && x.title.trim() ? x.title.trim().slice(0, 40) : '段落' }] : []))
+    .filter((x) => x.a >= 0 && x.a < b.lengthTicks).sort((x, y) => x.a - y.a).filter((x, i, all) => !i || x.a > all[i - 1].a).slice(0, 64);
+  if (cuts.length < 2) return null;
+  cuts[0] = { ...cuts[0], a: 0 };
+  return cuts.map((x, i) => ({ title: x.title, lengthTicks: (cuts[i + 1]?.a ?? b.lengthTicks) - x.a }));
 }

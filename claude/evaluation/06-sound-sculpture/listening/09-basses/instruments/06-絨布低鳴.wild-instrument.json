@@ -1,0 +1,214 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-velvet-hum",
+ "name": "絨布低鳴",
+ "family": "velvet",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [
+  {
+   "kind": "reverb",
+   "on": true,
+   "wet": 0.14,
+   "p": {
+    "size": 1.6,
+    "tone": 2600,
+    "pre": 0.01
+   }
+  }
+ ],
+ "trim": -4,
+ "roles": [
+  "pad",
+  "lead",
+  "harmony"
+ ],
+ "feel": "把臉埋在絨布裡哼歌，沒有稜角，只有胸口的震動。",
+ "use": "中低音域的旋律、搖籃曲、在人聲後面墊一層溫度。",
+ "tags": [
+  "柔軟",
+  "低",
+  "貼近"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "哼",
+   "on": true,
+   "gain": 1,
+   "pan": -0.2,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.7
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.42
+       },
+       {
+        "ratio": 3,
+        "amplitude": 0.16
+       },
+       {
+        "ratio": 4,
+        "amplitude": 0.07
+       },
+       {
+        "ratio": 5,
+        "amplitude": 0.03
+       }
+      ],
+      "gain": 0.7,
+      "detune": -3
+     },
+     {
+      "kind": "noise",
+      "filter": "lowpass",
+      "freqRatio": 2.2,
+      "q": 0.6,
+      "gain": 0.14
+     }
+    ],
+    "env": {
+     "a": 0.13,
+     "d": 0.5,
+     "s": 0.9,
+     "r": 0.3
+    },
+    "gain": 0.25,
+    "filter": {
+     "type": "lowpass",
+     "base": 2.4,
+     "q": 0.4,
+     "keytrack": 0.3
+    },
+    "filterLfo": {
+     "rate": 0.27,
+     "depth": 380
+    },
+    "velToBright": 0.5,
+    "vibrato": {
+     "rate": 4.4,
+     "depth": 12,
+     "delay": 0.5
+    },
+    "pitchEnv": {
+     "semis": -0.5,
+     "decay": 0.16
+    },
+    "body": [
+     {
+      "hz": 250,
+      "q": 2.2,
+      "db": 6
+     },
+     {
+      "hz": 1000,
+      "q": 1,
+      "db": -9
+     }
+    ],
+    "gm": 53
+   }
+  },
+  {
+   "id": "l2",
+   "name": "絨",
+   "on": true,
+   "gain": 0.6,
+   "pan": 0.25,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.5
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.3
+       },
+       {
+        "ratio": 3,
+        "amplitude": 0.05
+       }
+      ],
+      "gain": 0.7,
+      "detune": 8
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 1,
+      "q": 3,
+      "gain": 0.4
+     }
+    ],
+    "env": {
+     "a": 0.3,
+     "d": 0.8,
+     "s": 0.85,
+     "r": 0.45
+    },
+    "gain": 0.25,
+    "tremolo": {
+     "rate": 0.52,
+     "depth": 0.4
+    },
+    "vibrato": {
+     "rate": 3.3,
+     "depth": 9,
+     "delay": 0.7
+    },
+    "body": [
+     {
+      "hz": 210,
+      "q": 2,
+      "db": 4
+     }
+    ]
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 6,
+  "glide": 0,
+  "range": [
+   36,
+   76
+  ],
+  "sweet": [
+   43,
+   64
+  ],
+  "pitched": true,
+  "touch": 0.75,
+  "human": 0.35,
+  "seed": 141
+ }
+}

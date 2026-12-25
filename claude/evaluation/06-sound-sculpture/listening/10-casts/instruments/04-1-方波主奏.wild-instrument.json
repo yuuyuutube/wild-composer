@@ -1,0 +1,136 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-square-lead",
+ "name": "方波主奏",
+ "family": "lead",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [],
+ "trim": 0.4,
+ "roles": [
+  "lead",
+  "deco",
+  "answer"
+ ],
+ "feel": "老遊戲機般的方方直直，但中間是活的，會輕輕扭動。",
+ "use": "跳躍的主旋律、快速的裝飾音、電子與遊戲感的曲子。",
+ "tags": [
+  "電子",
+  "復古",
+  "直接"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "方波",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "wave",
+      "wave": "square",
+      "gain": 0.34,
+      "detune": -4.5
+     },
+     {
+      "kind": "wave",
+      "wave": "square",
+      "gain": 0.3,
+      "detune": 4.5
+     }
+    ],
+    "env": {
+     "a": 0.003,
+     "d": 0.16,
+     "s": 0.72,
+     "r": 0.05
+    },
+    "gain": 0.25,
+    "filter": {
+     "type": "lowpass",
+     "base": 7,
+     "q": 0.6,
+     "env": 0.5,
+     "envDecay": 0.1,
+     "keytrack": 0.6
+    },
+    "velToBright": 0.6,
+    "vibrato": {
+     "rate": 6.2,
+     "depth": 13,
+     "delay": 0.28
+    },
+    "gm": 80
+   }
+  },
+  {
+   "id": "l2",
+   "name": "嗶",
+   "on": true,
+   "gain": 0.45,
+   "pan": 0,
+   "semis": 12,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "wave",
+      "wave": "square",
+      "gain": 0.4,
+      "shape": {
+       "d": 0.045,
+       "s": 0
+      }
+     }
+    ],
+    "env": {
+     "a": 0.002,
+     "d": 0.06,
+     "s": 0,
+     "r": 0.03
+    },
+    "gain": 0.25,
+    "filter": {
+     "type": "lowpass",
+     "base": 5,
+     "q": 0.7,
+     "keytrack": 0.6
+    }
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 6,
+  "glide": 0,
+  "range": [
+   45,
+   98
+  ],
+  "sweet": [
+   57,
+   86
+  ],
+  "pitched": true,
+  "touch": 0.6,
+  "human": 0,
+  "seed": 131
+ }
+}

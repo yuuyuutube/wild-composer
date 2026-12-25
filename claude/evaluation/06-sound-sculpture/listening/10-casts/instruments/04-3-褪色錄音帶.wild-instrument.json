@@ -1,0 +1,248 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-tape-memory",
+ "name": "褪色錄音帶",
+ "family": "tape",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [
+  {
+   "kind": "tape",
+   "on": true,
+   "wet": 1,
+   "p": {
+    "wow": 0.45,
+    "flutter": 0.4,
+    "dull": 4200
+   }
+  },
+  {
+   "kind": "reverb",
+   "on": true,
+   "wet": 0.12,
+   "p": {
+    "size": 1.4,
+    "tone": 2800,
+    "pre": 0.01
+   }
+  }
+ ],
+ "trim": -3.3,
+ "roles": [
+  "harmony",
+  "lead",
+  "pad"
+ ],
+ "feel": "在抽屜裡找到的錄音帶，每個音都有點軟、有點歪。",
+ "use": "回憶段落、第二次出現的主題、讓乾淨的編曲變舊。",
+ "tags": [
+  "搖晃",
+  "懷舊",
+  "嘶聲"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "鍵盤",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.5,
+        "decay": 3.4
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.22,
+        "decay": 2
+       },
+       {
+        "ratio": 3,
+        "amplitude": 0.16,
+        "decay": 1.3
+       },
+       {
+        "ratio": 4,
+        "amplitude": 0.07,
+        "decay": 0.7
+       },
+       {
+        "ratio": 5,
+        "amplitude": 0.06,
+        "decay": 0.5
+       }
+      ],
+      "gain": 1
+     }
+    ],
+    "env": {
+     "a": 0.012,
+     "d": 4,
+     "s": 0.05,
+     "r": 0.35
+    },
+    "gain": 0.25,
+    "pitchEnv": {
+     "semis": -0.6,
+     "decay": 0.16
+    },
+    "vibrato": {
+     "rate": 0.71,
+     "depth": 17,
+     "delay": 0
+    },
+    "drive": 0.1,
+    "keyDecay": 0.2,
+    "body": [
+     {
+      "hz": 900,
+      "q": 0.9,
+      "db": 3
+     }
+    ],
+    "gm": 4
+   }
+  },
+  {
+   "id": "l2",
+   "name": "舊管樂",
+   "on": true,
+   "gain": 0.55,
+   "pan": 0.15,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.5
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.3
+       },
+       {
+        "ratio": 3,
+        "amplitude": 0.2
+       },
+       {
+        "ratio": 4,
+        "amplitude": 0.1
+       },
+       {
+        "ratio": 5,
+        "amplitude": 0.06
+       }
+      ],
+      "gain": 0.55,
+      "detune": 6
+     }
+    ],
+    "env": {
+     "a": 0.14,
+     "d": 1,
+     "s": 0.75,
+     "r": 0.4
+    },
+    "gain": 0.25,
+    "vibrato": {
+     "rate": 1.13,
+     "depth": 13,
+     "delay": 0
+    },
+    "tremolo": {
+     "rate": 6.4,
+     "depth": 0.16
+    },
+    "body": [
+     {
+      "hz": 1300,
+      "q": 1.2,
+      "db": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "l3",
+   "name": "嘶聲",
+   "on": true,
+   "gain": 0.32,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "noise",
+      "filter": "highpass",
+      "freqRatio": 10,
+      "q": 0.5,
+      "gain": 0.1
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 7,
+      "q": 0.6,
+      "gain": 0.08
+     }
+    ],
+    "env": {
+     "a": 0.03,
+     "d": 0.4,
+     "s": 0.9,
+     "r": 0.3
+    },
+    "gain": 0.25,
+    "tremolo": {
+     "rate": 2.9,
+     "depth": 0.35
+    }
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 7,
+  "glide": 0,
+  "range": [
+   41,
+   84
+  ],
+  "sweet": [
+   48,
+   74
+  ],
+  "pitched": true,
+  "touch": 0.8,
+  "human": 0.5,
+  "seed": 152
+ }
+}

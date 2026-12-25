@@ -14,7 +14,7 @@ export const REVERB_TAIL = 1.8;
 export function releaseOf(patch: Patch, portable: boolean): number {
   const r = portable ? null : recipeOf(patch);
   if (!r) return patch.portable.releaseSec;
-  return r.env.r * 2.5 + (r.space ? REVERB_TAIL : 0);
+  return Math.max(...[r, ...(r.stack ?? []).map((x) => x.recipe)].map((x) => x.env.r * 2.5 + (x.space ? REVERB_TAIL : 0)));
 }
 
 /** Schedule one note on a graph. Shared by live playback and offline export. */

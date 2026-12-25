@@ -50,4 +50,21 @@ export interface Recipe {
   gain: number;
   /** General MIDI program used for .mid export. */
   gm?: number;
+  // ── 06 SOUND SCULPTURE addition, optional; absent = one voice, built exactly as before ──
+  /** Further complete voices that sound together with this one (a layered instrument). Older builds ignore them and play this voice alone. */
+  stack?: StackVoice[];
+  /** Where this voice itself sounds (only meaningful in a stack). */
+  zone?: VoiceZone;
+}
+
+/** Pitch and velocity window (inclusive) in which a stacked voice sounds. */
+export interface VoiceZone { lo?: number; hi?: number; velLo?: number; velHi?: number }
+export interface StackVoice extends VoiceZone {
+  /** Its own `stack` is ignored. */
+  recipe: Recipe;
+  /** Semitones (may be fractional) from the written note. */
+  semis?: number;
+  gain?: number;
+  /** Seconds after the note starts. */
+  delay?: number;
 }

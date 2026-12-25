@@ -1,0 +1,339 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-choir",
+ "name": "親代乙：無字合唱",
+ "family": "pad",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [
+  {
+   "kind": "reverb",
+   "on": true,
+   "wet": 0.3,
+   "p": {
+    "size": 3.2,
+    "tone": 4800,
+    "pre": 0.025
+   }
+  }
+ ],
+ "trim": -4.8,
+ "roles": [
+  "pad",
+  "harmony",
+  "lead"
+ ],
+ "feel": "一群人沒有歌詞地唱，一開始閉著嘴，慢慢張開。",
+ "use": "副歌後的長和弦、寬闊的畫面、停下來的瞬間。",
+ "tags": [
+  "人聲感",
+  "張開",
+  "長音"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "嗚",
+   "on": true,
+   "gain": 1,
+   "pan": -0.3,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.8
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.5
+       },
+       {
+        "ratio": 3,
+        "amplitude": 0.3
+       },
+       {
+        "ratio": 4,
+        "amplitude": 0.2
+       },
+       {
+        "ratio": 5,
+        "amplitude": 0.14
+       },
+       {
+        "ratio": 6,
+        "amplitude": 0.1
+       },
+       {
+        "ratio": 7,
+        "amplitude": 0.07
+       },
+       {
+        "ratio": 8,
+        "amplitude": 0.05
+       }
+      ],
+      "gain": 0.6,
+      "detune": -6,
+      "shape": {
+       "a": 0.12,
+       "d": 1.6,
+       "s": 0.35
+      }
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 4,
+      "q": 0.8,
+      "gain": 0.07
+     }
+    ],
+    "env": {
+     "a": 0.2,
+     "d": 0.8,
+     "s": 0.9,
+     "r": 0.5
+    },
+    "gain": 0.25,
+    "filter": {
+     "type": "lowpass",
+     "base": 2.4,
+     "q": 0.6,
+     "keytrack": 0.2
+    },
+    "vibrato": {
+     "rate": 5,
+     "depth": 14,
+     "delay": 0.5
+    },
+    "body": [
+     {
+      "hz": 330,
+      "q": 3,
+      "db": 9
+     },
+     {
+      "hz": 750,
+      "q": 4,
+      "db": 6
+     }
+    ],
+    "gm": 52
+   }
+  },
+  {
+   "id": "l2",
+   "name": "啊",
+   "on": true,
+   "gain": 0.7,
+   "pan": 0.3,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "wave",
+      "wave": "sawtooth",
+      "gain": 0.3,
+      "detune": 5,
+      "shape": {
+       "a": 0.7
+      }
+     },
+     {
+      "kind": "wave",
+      "wave": "sawtooth",
+      "gain": 0.22,
+      "detune": -9,
+      "shape": {
+       "a": 0.9
+      }
+     }
+    ],
+    "env": {
+     "a": 0.25,
+     "d": 1,
+     "s": 0.9,
+     "r": 0.55
+    },
+    "gain": 0.25,
+    "filter": {
+     "type": "lowpass",
+     "base": 3.6,
+     "q": 0.5,
+     "keytrack": 0.1
+    },
+    "vibrato": {
+     "rate": 5.6,
+     "depth": 17,
+     "delay": 0.7
+    },
+    "body": [
+     {
+      "hz": 700,
+      "q": 4,
+      "db": 12
+     },
+     {
+      "hz": 1120,
+      "q": 5,
+      "db": 10
+     },
+     {
+      "hz": 2650,
+      "q": 5,
+      "db": 9
+     },
+     {
+      "hz": 380,
+      "q": 2,
+      "db": -5
+     }
+    ]
+   }
+  },
+  {
+   "id": "l3",
+   "name": "另一群人",
+   "on": true,
+   "gain": 0.55,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0.03,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.6
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.45
+       },
+       {
+        "ratio": 3,
+        "amplitude": 0.4
+       },
+       {
+        "ratio": 4,
+        "amplitude": 0.34
+       },
+       {
+        "ratio": 5,
+        "amplitude": 0.26
+       },
+       {
+        "ratio": 6,
+        "amplitude": 0.18
+       },
+       {
+        "ratio": 7,
+        "amplitude": 0.14
+       },
+       {
+        "ratio": 8,
+        "amplitude": 0.1
+       },
+       {
+        "ratio": 9,
+        "amplitude": 0.08
+       },
+       {
+        "ratio": 10,
+        "amplitude": 0.06
+       }
+      ],
+      "gain": 0.45,
+      "detune": 11,
+      "shape": {
+       "a": 0.5
+      }
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 6,
+      "q": 0.9,
+      "gain": 0.08,
+      "shape": {
+       "a": 0.5
+      }
+     }
+    ],
+    "env": {
+     "a": 0.35,
+     "d": 1,
+     "s": 0.9,
+     "r": 0.6
+    },
+    "gain": 0.25,
+    "vibrato": {
+     "rate": 4.5,
+     "depth": 15,
+     "delay": 0.9
+    },
+    "tremolo": {
+     "rate": 0.37,
+     "depth": 0.2
+    },
+    "body": [
+     {
+      "hz": 600,
+      "q": 4,
+      "db": 9
+     },
+     {
+      "hz": 1000,
+      "q": 5,
+      "db": 7
+     },
+     {
+      "hz": 2900,
+      "q": 5,
+      "db": 6
+     }
+    ]
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 8,
+  "glide": 0,
+  "range": [
+   43,
+   86
+  ],
+  "sweet": [
+   50,
+   77
+  ],
+  "pitched": true,
+  "touch": 0.7,
+  "human": 0.25,
+  "seed": 135
+ }
+}

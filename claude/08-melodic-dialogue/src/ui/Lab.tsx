@@ -1,0 +1,22 @@
+/** Experiments beside the work: change one thing, hear the difference, then decide whether it is worth taking home. */
+import { Switch } from '@core/ui/controls';
+import { Act, Chips } from '@kit/ui/parts';
+import { useBase } from '@kit/ui/base';
+import { EXCHANGES } from '../library';
+import { GARDEN } from '../model/garden';
+import { branchOut, compareBy, desk, DIMS, emptier, EVOLVES, keepAll, KINDS, LABS, plantHere, showGarden, showPiece, type LabId } from '../app/lab';
+import { store } from '../app/store';
+import { voicesOf } from '../library';
+import { Glyph, Ideas, Row, Tabs } from './bits';
+import { Rounds } from './Jam';
+import { Breath, Checked } from './Studio';
+
+const go = (id: LabId) => { desk.lab = id; store.close(false); if (id !== 'garden' && id !== 'shelf') store.beside('', null); store.emit(); };
+const Blind = () => <Switch label="先聽，再看名字" checked={desk.blind} onChange={(v) => { desk.blind = v; const b = store.batch; if (b?.key === 'lab-space') emptier(); else if (b?.key.startsWith('lab-')) compareBy(); else store.emit(); }} />;
+function Parallel() { const s = useBase(store), b = s.batch?.key.startsWith('lab-'), d = DIMS.find((x) => x.id === desk.dim); return <><Row name="只換一件事"><Chips row label="換什麼" value={desk.dim} again onChange={(id) => compareBy(id)} options={DIMS} /></Row><div class="md-go is-lab">{!b && d && <Act ink id="compare" icon="twin" onClick={() => compareBy(desk.dim)}>比{d.name}</Act>}<Blind /><Switch label="只聽對話" checked={s.bare} onChange={(bare) => { s.set({ bare }); s.refresh(); }} /></div>{b && <Ideas />}</>; }
+function GardenLab() { const s = useBase(store), g = GARDEN.find((x) => x.id === desk.garden), on = s.sand?.key.startsWith('garden-'); return <><Chips label="寫法" value={on ? desk.garden : null} again onChange={(id) => showGarden(id)} options={GARDEN.map((x) => ({ id: x.id, name: x.name, hint: x.what }))} />{on && g && <><p class="md-say-so">{g.what}。{g.note}。</p><div class="md-go"><Act id="plant" ink onClick={() => plantHere(g.id)}>用在我的句子上</Act><Act icon="dice" onClick={() => { desk.turn++; showGarden(g.id); }}>換一段旋律</Act>{s.w.voices.map((v) => <Act key={v.id} small on={s.only?.[0] === v.id} onClick={() => s.hearOnly(s.only?.[0] === v.id ? null : [v.id])}>只聽{v.name}</Act>)}</div><Checked /></>}</>; }
+const thumbs = new Map<string, ReturnType<typeof voicesOf>>(), thumb = (id: string) => { let t = thumbs.get(id); if (!t) thumbs.set(id, (t = voicesOf(EXCHANGES.find((x) => x.id === id)!, { bed: false }))); return t; };
+function Shelf() { const s = useBase(store), on = s.sand?.key.startsWith('piece-') ? EXCHANGES.find((x) => x.id === desk.piece) : null, list = EXCHANGES.filter((x) => x.kind === desk.kind); return <><Chips row label="哪一種對話" value={desk.kind} onChange={(k) => { desk.kind = k; s.emit(); }} options={KINDS.map((k) => ({ id: k.id as string, name: k.name, hint: k.about }))} /><div class="md-shelf" role="group" aria-label="素材">{list.map((x) => { const t = thumb(x.id); return <button type="button" key={x.id} data-piece={x.id} class={`k-offer${on?.id === x.id ? ' is-on' : ''}`} aria-pressed={on?.id === x.id} onClick={() => showPiece(x.id)}><Glyph notes={t.voices[0].notes} under={t.voices[1]?.notes} range={{ a: 0, b: Math.min(t.ground.len, 3840 * 4) }} h={34} /><span>{x.name}</span></button>; })}</div>{on ? <><p class="md-say-so">{on.listen}</p><div class="md-go">{s.w.voices.map((v) => <Act key={v.id} small on={s.only?.[0] === v.id} onClick={() => s.hearOnly(s.only?.[0] === v.id ? null : [v.id])}>只聽{v.name}</Act>)}</div></> : <p class="md-say-so">{KINDS.find((k) => k.id === desk.kind)?.about}</p>}</>; }
+function Space() { const s = useBase(store), b = s.batch?.key === 'lab-space'; return <><div class="md-go"><Act ink id="emptier" icon="thin" onClick={emptier}>同一段，空出七種樣子</Act><Blind /></div>{b && <Ideas />}<Breath /></>; }
+function Evolve() { const s = useBase(store), id = s.batch?.key.startsWith('evo-') ? s.batch.key.slice(4) : null; return <><Chips label="怎麼長" value={id} again onChange={(x) => branchOut(x as never)} options={EVOLVES} />{id && <><Ideas /><div class="md-go"><Act id="keep-all" icon="save" onClick={keepAll}>全部留成版本</Act></div></>}{!id && (s.w.rounds.length ? <Rounds /> : <p class="md-say-so">留住一邊，讓另一邊往前走。每個分支都可以留下來，也都回得去。</p>)}</>; }
+export function Lab() { useBase(store); const P = { parallel: Parallel, garden: GardenLab, shelf: Shelf, space: Space, evolve: Evolve }[desk.lab]; return <section class="md-deck"><Tabs label="實驗" value={desk.lab} items={LABS} onChange={go} /><div class="md-pane"><P /></div></section>; }

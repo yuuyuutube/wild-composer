@@ -1,0 +1,223 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-drawbar",
+ "name": "拉桿風琴",
+ "family": "organ",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [
+  {
+   "kind": "reverb",
+   "on": true,
+   "wet": 0.12,
+   "p": {
+    "size": 1.2,
+    "tone": 5000,
+    "pre": 0.008
+   }
+  }
+ ],
+ "trim": -6.9,
+ "roles": [
+  "harmony",
+  "lead",
+  "rhythm"
+ ],
+ "feel": "按住就一直在的風琴感，聲音在箱子裡打轉，開頭有一聲喀。",
+ "use": "撐住長和弦、短促的切分伴奏、放聲的獨奏。",
+ "tags": [
+  "持續",
+  "旋轉",
+  "有力"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "低音喇叭",
+   "on": true,
+   "gain": 1,
+   "pan": -0.15,
+   "semis": -12,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.5
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.9
+       },
+       {
+        "ratio": 3,
+        "amplitude": 0.42
+       }
+      ],
+      "gain": 0.6
+     }
+    ],
+    "env": {
+     "a": 0.005,
+     "d": 0.05,
+     "s": 1,
+     "r": 0.06
+    },
+    "gain": 0.25,
+    "drive": 0.07,
+    "tremolo": {
+     "rate": 5.7,
+     "depth": 0.16
+    },
+    "vibrato": {
+     "rate": 5.7,
+     "depth": 3,
+     "delay": 0
+    },
+    "gm": 16
+   }
+  },
+  {
+   "id": "l2",
+   "name": "高音喇叭",
+   "on": true,
+   "gain": 1.25,
+   "pan": 0.15,
+   "semis": -12,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 4,
+        "amplitude": 0.5
+       },
+       {
+        "ratio": 6,
+        "amplitude": 0.34
+       },
+       {
+        "ratio": 8,
+        "amplitude": 0.3
+       },
+       {
+        "ratio": 10,
+        "amplitude": 0.12
+       },
+       {
+        "ratio": 12,
+        "amplitude": 0.1
+       },
+       {
+        "ratio": 16,
+        "amplitude": 0.16
+       }
+      ],
+      "gain": 0.6
+     }
+    ],
+    "env": {
+     "a": 0.004,
+     "d": 0.05,
+     "s": 1,
+     "r": 0.05
+    },
+    "gain": 0.25,
+    "drive": 0.06,
+    "tremolo": {
+     "rate": 6.7,
+     "depth": 0.42
+    },
+    "vibrato": {
+     "rate": 6.7,
+     "depth": 11,
+     "delay": 0
+    }
+   }
+  },
+  {
+   "id": "l3",
+   "name": "敲擊與喀聲",
+   "on": true,
+   "gain": 0.5,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 3,
+        "amplitude": 0.8,
+        "decay": 0.32
+       }
+      ],
+      "gain": 1
+     },
+     {
+      "kind": "noise",
+      "filter": "highpass",
+      "freqRatio": 9,
+      "q": 0.6,
+      "gain": 0.3,
+      "decay": 0.007
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 2.5,
+      "q": 1,
+      "gain": 0.6,
+      "decay": 0.012
+     }
+    ],
+    "env": {
+     "a": 0.002,
+     "d": 0.5,
+     "s": 0,
+     "r": 0.05
+    },
+    "gain": 0.25
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 10,
+  "glide": 0,
+  "range": [
+   36,
+   96
+  ],
+  "sweet": [
+   48,
+   79
+  ],
+  "pitched": true,
+  "touch": 0.25,
+  "human": 0.05,
+  "seed": 104
+ }
+}

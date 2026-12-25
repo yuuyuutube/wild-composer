@@ -1,0 +1,278 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-bright-piano",
+ "name": "明亮鋼琴",
+ "family": "piano",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [
+  {
+   "kind": "reverb",
+   "on": true,
+   "wet": 0.13,
+   "p": {
+    "size": 1.9,
+    "tone": 6000,
+    "pre": 0.018
+   }
+  }
+ ],
+ "trim": -5.2,
+ "roles": [
+  "lead",
+  "harmony",
+  "rhythm"
+ ],
+ "feel": "硬一點的鋼琴感，每個音的邊緣清楚，彈越重越有金屬光。",
+ "use": "要穿過整個編曲的主旋律、節奏感強的和弦。",
+ "tags": [
+  "明亮",
+  "顆粒清楚",
+  "衰減"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "弦",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.9718,
+        "decay": 4.2
+       },
+       {
+        "ratio": 2.0013,
+        "amplitude": 1,
+        "decay": 3.6052
+       },
+       {
+        "ratio": 3.005,
+        "amplitude": 0.9322,
+        "decay": 2.9167
+       },
+       {
+        "ratio": 4.0126,
+        "amplitude": 0.7992,
+        "decay": 2.3014
+       },
+       {
+        "ratio": 5.0251,
+        "amplitude": 0.6225,
+        "decay": 1.8103
+       },
+       {
+        "ratio": 6.0439,
+        "amplitude": 0.4227,
+        "decay": 1.4359
+       },
+       {
+        "ratio": 7.0702,
+        "amplitude": 0.2201,
+        "decay": 1.1538
+       },
+       {
+        "ratio": 8.1051,
+        "amplitude": 0.0334,
+        "decay": 0.9406
+       },
+       {
+        "ratio": 9.1499,
+        "amplitude": 0.1217,
+        "decay": 0.7778
+       },
+       {
+        "ratio": 10.2057,
+        "amplitude": 0.234,
+        "decay": 0.6517
+       },
+       {
+        "ratio": 11.2737,
+        "amplitude": 0.2976,
+        "decay": 0.5526
+       }
+      ],
+      "gain": 1
+     },
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1.0011,
+        "amplitude": 0.5,
+        "decay": 6
+       },
+       {
+        "ratio": 2.004,
+        "amplitude": 0.3,
+        "decay": 3.4
+       }
+      ],
+      "gain": 0.6
+     }
+    ],
+    "env": {
+     "a": 0.002,
+     "d": 6,
+     "s": 0,
+     "r": 0.32
+    },
+    "gain": 0.12,
+    "filter": {
+     "type": "lowpass",
+     "base": 9,
+     "q": 0.4,
+     "env": 1.6,
+     "envDecay": 0.3,
+     "keytrack": 0.6
+    },
+    "body": [
+     {
+      "hz": 105,
+      "q": 1,
+      "db": 2.5
+     },
+     {
+      "hz": 260,
+      "q": 1.2,
+      "db": 2
+     },
+     {
+      "hz": 1100,
+      "q": 1.5,
+      "db": 1.5
+     }
+    ],
+    "keyDecay": 0.45,
+    "velToBright": 0.8,
+    "gm": 1
+   }
+  },
+  {
+   "id": "l2",
+   "name": "擊槌",
+   "on": true,
+   "gain": 0.42,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 6,
+      "q": 0.7,
+      "gain": 0.9,
+      "decay": 0.016
+     },
+     {
+      "kind": "noise",
+      "filter": "lowpass",
+      "freqRatio": 1.2,
+      "q": 0.7,
+      "gain": 0.6,
+      "decay": 0.03
+     }
+    ],
+    "env": {
+     "a": 0.002,
+     "d": 0.1,
+     "s": 0,
+     "r": 0.05
+    },
+    "gain": 0.12,
+    "body": [
+     {
+      "hz": 900,
+      "q": 1,
+      "db": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "l3",
+   "name": "重擊的光",
+   "on": true,
+   "gain": 0.3,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "velLo": 0.82,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 9.15,
+        "amplitude": 0.3,
+        "decay": 0.5
+       },
+       {
+        "ratio": 11.27,
+        "amplitude": 0.2,
+        "decay": 0.35
+       },
+       {
+        "ratio": 13.4,
+        "amplitude": 0.13,
+        "decay": 0.25
+       }
+      ],
+      "gain": 1
+     }
+    ],
+    "env": {
+     "a": 0.002,
+     "d": 0.7,
+     "s": 0,
+     "r": 0.2
+    },
+    "gain": 0.12,
+    "keyDecay": 0.4
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 12,
+  "glide": 0,
+  "range": [
+   28,
+   100
+  ],
+  "sweet": [
+   52,
+   84
+  ],
+  "pitched": true,
+  "touch": 1,
+  "human": 0.2,
+  "seed": 101
+ }
+}

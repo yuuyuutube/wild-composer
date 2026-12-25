@@ -1,0 +1,245 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-felt-piano",
+ "name": "毛氈鋼琴",
+ "family": "piano",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [
+  {
+   "kind": "reverb",
+   "on": true,
+   "wet": 0.17,
+   "p": {
+    "size": 1.5,
+    "tone": 3600,
+    "pre": 0.01
+   }
+  }
+ ],
+ "trim": -3.3,
+ "roles": [
+  "lead",
+  "harmony",
+  "answer"
+ ],
+ "feel": "隔著一層氈的鋼琴感，起音是悶悶的一下，聽得到機件輕輕動。",
+ "use": "獨白般的旋律、稀疏的和弦、靠近耳邊的段落。",
+ "tags": [
+  "柔軟",
+  "近",
+  "衰減"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "弦",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.5,
+        "decay": 1.3
+       },
+       {
+        "ratio": 1.0007,
+        "amplitude": 0.36,
+        "decay": 6.5
+       },
+       {
+        "ratio": 2.001,
+        "amplitude": 0.24,
+        "decay": 1.5
+       },
+       {
+        "ratio": 2.0026,
+        "amplitude": 0.08,
+        "decay": 4.2
+       },
+       {
+        "ratio": 3.004,
+        "amplitude": 0.085,
+        "decay": 0.9
+       },
+       {
+        "ratio": 4.009,
+        "amplitude": 0.036,
+        "decay": 0.55
+       },
+       {
+        "ratio": 5.018,
+        "amplitude": 0.014,
+        "decay": 0.3
+       }
+      ],
+      "gain": 1
+     }
+    ],
+    "env": {
+     "a": 0.007,
+     "d": 7,
+     "s": 0,
+     "r": 0.55
+    },
+    "gain": 0.25,
+    "filter": {
+     "type": "lowpass",
+     "base": 5,
+     "q": 0.4,
+     "env": 0.9,
+     "envDecay": 0.16,
+     "keytrack": 0.55
+    },
+    "body": [
+     {
+      "hz": 190,
+      "q": 1.1,
+      "db": 2.5
+     },
+     {
+      "hz": 420,
+      "q": 1.4,
+      "db": 1.5
+     }
+    ],
+    "keyDecay": 0.42,
+    "velToBright": 0.85,
+    "gm": 0
+   }
+  },
+  {
+   "id": "l2",
+   "name": "氈與木頭",
+   "on": true,
+   "gain": 0.55,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "noise",
+      "filter": "lowpass",
+      "freqRatio": 1.5,
+      "q": 0.8,
+      "gain": 0.9,
+      "decay": 0.05
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 7,
+      "q": 0.7,
+      "gain": 0.07,
+      "decay": 0.16,
+      "shape": {
+       "a": 0.012
+      }
+     }
+    ],
+    "env": {
+     "a": 0.004,
+     "d": 0.25,
+     "s": 0,
+     "r": 0.1
+    },
+    "gain": 0.25,
+    "body": [
+     {
+      "hz": 130,
+      "q": 1.6,
+      "db": 5
+     }
+    ]
+   }
+  },
+  {
+   "id": "l3",
+   "name": "重觸的弦",
+   "on": true,
+   "gain": 0.35,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "velLo": 0.82,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 3.004,
+        "amplitude": 0.4,
+        "decay": 0.7
+       },
+       {
+        "ratio": 4.009,
+        "amplitude": 0.34,
+        "decay": 0.5
+       },
+       {
+        "ratio": 6.03,
+        "amplitude": 0.2,
+        "decay": 0.3
+       },
+       {
+        "ratio": 7.05,
+        "amplitude": 0.12,
+        "decay": 0.2
+       }
+      ],
+      "gain": 1
+     }
+    ],
+    "env": {
+     "a": 0.003,
+     "d": 1.2,
+     "s": 0,
+     "r": 0.3
+    },
+    "gain": 0.25,
+    "keyDecay": 0.55
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 12,
+  "glide": 0,
+  "range": [
+   33,
+   96
+  ],
+  "sweet": [
+   48,
+   76
+  ],
+  "pitched": true,
+  "touch": 1,
+  "human": 0.3,
+  "seed": 100
+ }
+}

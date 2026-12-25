@@ -87,7 +87,9 @@ export interface Incoming { project: Project; melody: string | null; backing: st
 /** A suggestion only: the dialog shows it and you decide which voice is the melody. */
 export function lookAt(p: Project): Incoming {
   const own = backingOf(p)?.trackIds ?? [], roles = suggestRoles(p);
-  const back = new Set([...own, ...roles.backing]);
+  // 06–08 write down what each voice is for; without that only the harmony marks are known
+  const said = (p.extensions?.['claude.wild-composer.ground'] as { roles?: Record<string, unknown> } | undefined)?.roles ?? {};
+  const back = new Set([...own, ...roles.backing, ...Object.keys(said).filter((id) => typeof said[id] === 'string' && said[id] !== 'melody' && said[id] !== 'answer')]);
   const choices = p.tracks.map((t) => { const ns = p.notes.filter((n) => n.trackId === t.id), ps = ns.map((n) => n.pitch); return { id: t.id, name: t.name, notes: ns.length, lo: ps.length ? Math.min(...ps) : 0, hi: ps.length ? Math.max(...ps) : 0 }; });
   const mel = choices.filter((c) => !back.has(c.id) && c.notes);
   return { project: p, melody: mel.length === 1 ? mel[0].id : null, backing: choices.filter((c) => back.has(c.id) && c.notes).map((c) => c.id), choices };

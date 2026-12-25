@@ -451,7 +451,7 @@ export class Rhythm {
     if (h.wmf) {
       const r = parseWild(h.wmf);
       if (r.ok && r.project) {
-        const tool = h.from === '03' ? 'file' : h.from;
+        const tool = h.from === '03' || h.from === '06' || h.from === '07' || h.from === '08' ? 'file' : h.from;
         w = { ...newWork(r.project.title || h.title, 'paper', 2, r.project.tempoBpm), accompaniment: accompanimentFrom(r.project, { tool }) };
       } else notes.push('音樂沒有帶過來（檔案有問題）');
     }

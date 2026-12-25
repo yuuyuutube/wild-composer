@@ -1,0 +1,215 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-glass-breath",
+ "name": "玻璃上的呼吸",
+ "family": "glass",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [
+  {
+   "kind": "reverb",
+   "on": true,
+   "wet": 0.28,
+   "p": {
+    "size": 2.8,
+    "tone": 7000,
+    "pre": 0.015
+   }
+  }
+ ],
+ "trim": 4,
+ "roles": [
+  "pad",
+  "lead",
+  "fx"
+ ],
+ "feel": "對著冷玻璃呵氣，聲音從霧裡顯出來，邊緣微微發抖。",
+ "use": "沒有起點的長音、安靜段落、疊在鋼琴後面。",
+ "tags": [
+  "透明",
+  "顫抖",
+  "浮現"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "摩擦",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.62
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.05
+       }
+      ],
+      "gain": 0.7
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 1,
+      "q": 26,
+      "gain": 2.6
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 2.32,
+      "q": 18,
+      "gain": 0.45,
+      "shape": {
+       "a": 0.9
+      }
+     }
+    ],
+    "env": {
+     "a": 0.45,
+     "d": 0.8,
+     "s": 0.85,
+     "r": 0.8
+    },
+    "gain": 0.25,
+    "tremolo": {
+     "rate": 7.3,
+     "depth": 0.28
+    },
+    "vibrato": {
+     "rate": 3.1,
+     "depth": 6,
+     "delay": 0.3
+    },
+    "gm": 92
+   }
+  },
+  {
+   "id": "l2",
+   "name": "杯壁",
+   "on": true,
+   "gain": 0.3,
+   "pan": 0.3,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 2.32,
+        "amplitude": 0.5
+       },
+       {
+        "ratio": 2.327,
+        "amplitude": 0.4
+       },
+       {
+        "ratio": 4.25,
+        "amplitude": 0.26
+       },
+       {
+        "ratio": 6.63,
+        "amplitude": 0.1
+       }
+      ],
+      "gain": 0.5,
+      "shape": {
+       "a": 1.4
+      }
+     }
+    ],
+    "env": {
+     "a": 0.7,
+     "d": 1,
+     "s": 0.8,
+     "r": 1.2
+    },
+    "gain": 0.25,
+    "tremolo": {
+     "rate": 0.6,
+     "depth": 0.7
+    }
+   }
+  },
+  {
+   "id": "l3",
+   "name": "呵氣",
+   "on": true,
+   "gain": 0.4,
+   "pan": -0.25,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "noise",
+      "filter": "highpass",
+      "freqRatio": 4,
+      "q": 0.5,
+      "gain": 0.28,
+      "decay": 0.7,
+      "floor": 0.18
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 1.4,
+      "q": 0.8,
+      "gain": 0.3,
+      "decay": 0.6,
+      "floor": 0.12
+     }
+    ],
+    "env": {
+     "a": 0.18,
+     "d": 0.6,
+     "s": 0.6,
+     "r": 0.5
+    },
+    "gain": 0.25
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 6,
+  "glide": 0,
+  "range": [
+   55,
+   93
+  ],
+  "sweet": [
+   62,
+   84
+  ],
+  "pitched": true,
+  "touch": 0.8,
+  "human": 0.25,
+  "seed": 140
+ }
+}

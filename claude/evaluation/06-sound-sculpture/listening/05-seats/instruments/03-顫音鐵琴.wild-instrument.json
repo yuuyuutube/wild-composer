@@ -1,0 +1,202 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-vibes",
+ "name": "顫音鐵琴",
+ "family": "mallet",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [
+  {
+   "kind": "reverb",
+   "on": true,
+   "wet": 0.16,
+   "p": {
+    "size": 2.2,
+    "tone": 5200,
+    "pre": 0.015
+   }
+  }
+ ],
+ "trim": -1.5,
+ "roles": [
+  "lead",
+  "harmony",
+  "deco"
+ ],
+ "feel": "涼涼的金屬長音，自己緩緩開合，像慢慢轉的風扇。",
+ "use": "夜晚的旋律、和弦之間的點綴、留很多空白的句子。",
+ "tags": [
+  "金屬",
+  "長尾音",
+  "起伏"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "棒與共鳴管",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.95,
+        "decay": 5.2
+       },
+       {
+        "ratio": 1.0012,
+        "amplitude": 0.12,
+        "decay": 3.5
+       }
+      ],
+      "gain": 1
+     }
+    ],
+    "env": {
+     "a": 0.003,
+     "d": 7,
+     "s": 0,
+     "r": 1.1
+    },
+    "gain": 0.25,
+    "tremolo": {
+     "rate": 4.9,
+     "depth": 0.55
+    },
+    "keyDecay": 0.4,
+    "gm": 11
+   }
+  },
+  {
+   "id": "l2",
+   "name": "棒的高處",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 3.99,
+        "amplitude": 0.24,
+        "decay": 1.5
+       },
+       {
+        "ratio": 9.9,
+        "amplitude": 0.07,
+        "decay": 0.35
+       },
+       {
+        "ratio": 16.1,
+        "amplitude": 0.02,
+        "decay": 0.12
+       }
+      ],
+      "gain": 1
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 4,
+      "q": 1,
+      "gain": 0.22,
+      "decay": 0.012
+     }
+    ],
+    "env": {
+     "a": 0.002,
+     "d": 2.2,
+     "s": 0,
+     "r": 0.7
+    },
+    "gain": 0.25,
+    "keyDecay": 0.5
+   }
+  },
+  {
+   "id": "l3",
+   "name": "硬槌",
+   "on": true,
+   "gain": 0.5,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "velLo": 0.82,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 3.99,
+        "amplitude": 0.4,
+        "decay": 0.8
+       },
+       {
+        "ratio": 9.9,
+        "amplitude": 0.3,
+        "decay": 0.3
+       },
+       {
+        "ratio": 16.1,
+        "amplitude": 0.12,
+        "decay": 0.12
+       }
+      ],
+      "gain": 1
+     }
+    ],
+    "env": {
+     "a": 0.002,
+     "d": 1,
+     "s": 0,
+     "r": 0.4
+    },
+    "gain": 0.25,
+    "keyDecay": 0.5
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 10,
+  "glide": 0,
+  "range": [
+   48,
+   96
+  ],
+  "sweet": [
+   60,
+   84
+  ],
+  "pitched": true,
+  "touch": 0.95,
+  "human": 0.15,
+  "seed": 125
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "inst-nroul9b9s62",
+ "name": "只有八度",
+ "family": "electric",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [],
+ "trim": 0,
+ "roles": [
+  "lead"
+ ],
+ "feel": "",
+ "use": "",
+ "tags": [],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "ly-nroul9b9s61",
+   "name": "主體",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.6738683701293516
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.5107922245580485
+       },
+       {
+        "ratio": 4,
+        "amplitude": 0.3868004444542478
+       },
+       {
+        "ratio": 8,
+        "amplitude": 0.29313274100626796
+       },
+       {
+        "ratio": 16,
+        "amplitude": 0.22237656214268606
+       }
+      ],
+      "gain": 0.8
+     }
+    ],
+    "env": {
+     "a": 0.008,
+     "d": 0.4,
+     "s": 0.8,
+     "r": 0.15
+    },
+    "gain": 0.5
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 10,
+  "glide": 0,
+  "range": [
+   36,
+   96
+  ],
+  "sweet": [
+   48,
+   84
+  ],
+  "pitched": true,
+  "touch": 0.8,
+  "human": 0,
+  "seed": 1
+ },
+ "extensions": {
+  "claude.sound-sculpture.bars": {
+   "ly-nroul9b9s61": 0.5390946961034814
+  }
+ }
+}

@@ -1,0 +1,800 @@
+{
+ "at": "2026-12-25T06:07:35.609Z",
+ "seconds": 47,
+ "pass": 132,
+ "fail": 0,
+ "rows": [
+  {
+   "id": "開場",
+   "what": "打開就有一首歌、鼓、旋律和一條低音",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "手機",
+   "what": "織布台在上半部",
+   "result": "PASS",
+   "info": "162–483"
+  },
+  {
+   "id": "匯入 02 的作品",
+   "what": "問哪個聲部是旋律、哪個是低音",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "PARALLEL FOUNDATIONS",
+   "what": "七種地基加上你的和原本的，排在一起",
+   "result": "PASS",
+   "info": "9"
+  },
+  {
+   "id": "手機",
+   "what": "手指拉一個音換音高",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "匯入 02 的作品",
+   "what": "和弦跟著進來，速度不變",
+   "result": "PASS",
+   "info": "C G Am F C G Am F F Am9 Dm9 Fmaj7 E Am9 Dm9 Fmaj7 E A7 Dm7 G7 Cmaj7 Dm7 G7 C"
+  },
+  {
+   "id": "BASS LOOM",
+   "what": "播放：位置前進，正在響的低音亮起來",
+   "result": "PASS",
+   "info": "{\"on\":true,\"pos\":1499.9040000000002,\"lit\":1}"
+  },
+  {
+   "id": "Wizard A",
+   "what": "先聽沒有低音",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "換一種低音",
+   "what": "一次好幾種不同的低音",
+   "result": "PASS",
+   "info": "x-octave,x-bass-romantic,x-citypop-sea-breeze,x-distance"
+  },
+  {
+   "id": "其他聲部一個音都沒變",
+   "what": "匯入檔和匯出檔逐音比對",
+   "result": "PASS",
+   "info": "2 個聲部，和聲旅程＋旋律（腳本示範）.wild.json"
+  },
+  {
+   "id": "匯出作品檔",
+   "what": "01 的讀取程式讀得回來",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "保存",
+   "what": "重新整理，昨天的低音還在",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "PARALLEL FOUNDATIONS",
+   "what": "同一個位置切換，聲音不停",
+   "result": "PASS",
+   "info": "1021,1435,1795,2108,2394"
+  },
+  {
+   "id": "PARALLEL FOUNDATIONS",
+   "what": "其他聲部沒有為低音改變",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "織布機長高",
+   "what": "沒有候選時用掉空白，有候選時縮回去",
+   "result": "PASS",
+   "info": "542 → 452 → 542"
+  },
+  {
+   "id": "織布機長高",
+   "what": "過渡中沒有一格是空白的，也不是一步跳過去",
+   "result": "PASS",
+   "info": "33 格，空白 0 格，最大一步 14：542 528 514 500 487 477 470 464 460 458 456 454 453 453 452 452 452 466 480 494 507 517 524 530 534 536 538 540 541 541 542 542 542"
+  },
+  {
+   "id": "手機",
+   "what": "「用這個」不用捲動就看得到",
+   "result": "PASS",
+   "info": "744 高 44"
+  },
+  {
+   "id": "我的作品",
+   "what": "列得出來",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "盲聽",
+   "what": "名字和線都遮起來",
+   "result": "PASS",
+   "info": "甲乙丙丁戊己庚辛壬"
+  },
+  {
+   "id": "同位置切換",
+   "what": "快速切五次，播放沒有停也沒有跳回開頭",
+   "result": "PASS",
+   "info": "走了 977，時鐘算起來該走 975"
+  },
+  {
+   "id": "不採用就不變",
+   "what": "聽候選時作品沒有動",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "手機",
+   "what": "採用",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "採用",
+   "what": "按「用這個」才寫進作品",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "其他聲部不動",
+   "what": "和弦、鼓、旋律、伴奏、速度一個都沒變",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "盲聽",
+   "what": "揭曉後名字回來",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "我的作品",
+   "what": "刪除前會先問",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "有低音與無低音",
+   "what": "你的／原本的／拿掉，同一個位置切換",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "Undo",
+   "what": "⌘Z 回到原來那條",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "同一首歌不同的手",
+   "what": "每一位樂手各一條",
+   "result": "PASS",
+   "info": "14"
+  },
+  {
+   "id": "Redo",
+   "what": "⇧⌘Z 又換上",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "讀 01／02／05 的作品",
+   "what": "同一個網站上的作品直接列出來",
+   "result": "PASS",
+   "info": "15"
+  },
+  {
+   "id": "低音與鼓",
+   "what": "每一條都看得到跟鼓重疊多少",
+   "result": "PASS",
+   "info": "跟鼓同時 67% 跟鼓同時 72% 跟鼓同時 88% 跟鼓同時 18% 跟鼓同時 27% 跟鼓同時 75% 跟鼓同時 67% 跟鼓同時 75% 跟鼓同時 45% "
+  },
+  {
+   "id": "拿：移動",
+   "what": "往上拉換音高，時間不變",
+   "result": "PASS",
+   "info": "38 → 42"
+  },
+  {
+   "id": "讀懂一個音",
+   "what": "選到的音有一句話說明它在和弦裡做什麼",
+   "result": "PASS",
+   "info": "Dmaj9 的大三度，說出和弦的明暗。（靠到音階裡的音）"
+  },
+  {
+   "id": "Wizard A",
+   "what": "換聲音",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "低音與旋律",
+   "what": "六種關係",
+   "result": "PASS",
+   "info": "9"
+  },
+  {
+   "id": "Wizard A",
+   "what": "九段走完，選過的都在",
+   "result": "PASS",
+   "info": "這條低音是你的了 {\"br\":5,\"took\":3}"
+  },
+  {
+   "id": "ROOT & BEYOND",
+   "what": "15 種，每種都有好幾個不同的候選",
+   "result": "PASS",
+   "info": "第一個候選有 15 種"
+  },
+  {
+   "id": "拿：長短",
+   "what": "拉尾巴變短",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "轉位說明",
+   "what": "低音讓和弦換底時，用一句話說關係",
+   "result": "PASS",
+   "info": "第 2 小節：C#m7 聽起來像 C#m7/E：三音在下面，聽起來比較輕、想往前。這裡只找到 2 種不一樣的，太像的先拿掉了。"
+  },
+  {
+   "id": "拿：加音",
+   "what": "點空白加一個音",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "導覽",
+   "what": "八個問題走完，作品沒有被改",
+   "result": "PASS",
+   "info": "先把低音拿掉／同一首歌，底下換一條線／根音是家，不是規定／低音和大鼓是同一雙腳／低音也可以唱歌／練的是往下聽／帶回你自己的歌／按下去，先聽 "
+  },
+  {
+   "id": "情境",
+   "what": "六種情境：只有鼓、只有和聲、只有旋律、稀疏、密集、完整",
+   "result": "PASS",
+   "info": "{\"drums\":{\"mute\":3,\"lanes\":4,\"d\":184},\"harmony\":{\"mute\":2,\"lanes\":4,\"d\":184},\"melody\":{\"mute\":3,\"lanes\":4,\"d\":184},\"thin\":{\"mute\":0,\"lanes\":4,\"d\":44},\"thick\":{\"mute\":0,\"lanes\":6,\"d\":184},\"full\":{\"mute\":0,\"lanes\":4,\"d\":184}}"
+  },
+  {
+   "id": "不寫別人的資料庫",
+   "what": "用過之後 01–05 的資料一個字都沒變",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "存在自己的資料庫",
+   "what": "wild-composer-claude-07",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "導覽（手機）",
+   "what": "八個問題走完，作品沒有被改",
+   "result": "PASS",
+   "info": "先把低音拿掉／同一首歌，底下換一條線／根音是家，不是規定／低音和大鼓是同一雙腳／低音也可以唱歌／練的是往下聽／帶回你自己的歌／按下去，先聽 "
+  },
+  {
+   "id": "手機",
+   "what": "手指拉鉛錘",
+   "result": "PASS",
+   "info": "1"
+  },
+  {
+   "id": "演奏法",
+   "what": "短、重音、悶音、拍、滑，寫進音符",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "實驗室",
+   "what": "用這條：寫進作品，排列還在",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "複製與刪除",
+   "what": "接在後面再來一次，再刪掉",
+   "result": "PASS",
+   "info": "13 → 14 → 13"
+  },
+  {
+   "id": "聲部",
+   "what": "關掉鼓",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "小實驗：少了低音",
+   "what": "動手就有聲音，放進歌裡才改作品",
+   "result": "PASS",
+   "info": "{\"idea\":\"toy\",\"n\":28,\"playing\":true}"
+  },
+  {
+   "id": "鎖定",
+   "what": "鎖住的音拉不動",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "06 音色",
+   "what": "換成木質大提琴撥弦",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "獨立低音旋律",
+   "what": "6 種，每種都有好幾個不同的候選",
+   "result": "PASS",
+   "info": "第一個候選有 6 種"
+  },
+  {
+   "id": "畫",
+   "what": "畫一條線變成好幾個音",
+   "result": "PASS",
+   "info": "8"
+  },
+  {
+   "id": "小實驗：和弦換個底",
+   "what": "動手就有聲音，放進歌裡才改作品",
+   "result": "PASS",
+   "info": "{\"idea\":\"toy\",\"n\":30,\"playing\":true}"
+  },
+  {
+   "id": "送到 01",
+   "what": "對方打開，也收下了",
+   "result": "PASS",
+   "info": "MELODY PAINT 已儲存 第一次來？看看這裡能做什麼 作品 匯入 匯出 素材館 畫 選取 擦 靈感 骰子設定 印章 底稿 和聲 鉛筆 毛筆 噴槍 水彩 星塵 迴聲 雙頭筆 "
+  },
+  {
+   "id": "力度",
+   "what": "往下拖變輕",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "Wizard B",
+   "what": "從鼓點做出低音 Hook",
+   "result": "PASS",
+   "info": "這一句可以帶去哪裡？"
+  },
+  {
+   "id": "滑音",
+   "what": "點一個音，從前面滑過來",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "WALKING PATHS",
+   "what": "在織布台點起點和終點，出現好幾條路",
+   "result": "PASS",
+   "info": "8 條"
+  },
+  {
+   "id": "框選",
+   "what": "一次選好幾個",
+   "result": "PASS",
+   "info": "8"
+  },
+  {
+   "id": "小實驗：節奏不變",
+   "what": "動手就有聲音，放進歌裡才改作品",
+   "result": "PASS",
+   "info": "{\"idea\":\"toy\",\"n\":32,\"playing\":true}"
+  },
+  {
+   "id": "WALKING PATHS",
+   "what": "走到下一個和弦",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "寬度掃描",
+   "what": "360–1400 沒有橫向溢出，按鈕沒有被切掉",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "觸控大小",
+   "what": "手機上每個能按的都至少 44×44",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "陰影",
+   "what": "沒有被捲動區切掉的陰影",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "提示訊息",
+   "what": "不蓋住任何按鈕",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "WALKING PATHS",
+   "what": "整段每拍一步",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "擦",
+   "what": "擦過去就不見",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "手機",
+   "what": "手指一次拉出一排高度",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "小實驗：只用一個音",
+   "what": "動手就有聲音，放進歌裡才改作品",
+   "result": "PASS",
+   "info": "{\"idea\":\"toy\",\"n\":36,\"playing\":true}"
+  },
+  {
+   "id": "送到 02",
+   "what": "對方打開，也收下了",
+   "result": "PASS",
+   "info": "已存 帶我一步步做 第一次來？看看這裡能做什麼 色票 配方 收藏 隨便給我三組 我想要某種感覺 替我的旋律找 接著目前的音樂 水底 貼合 2 小節 最貼著你的長音和重拍 和旋律一起"
+  },
+  {
+   "id": "小實驗：踩著大鼓",
+   "what": "動手就有聲音，放進歌裡才改作品",
+   "result": "PASS",
+   "info": "{\"idea\":\"toy\",\"n\":32,\"playing\":true}"
+  },
+  {
+   "id": "邊播邊換六十次",
+   "what": "聲音不停、記憶體沒有一直長",
+   "result": "PASS",
+   "info": "5 MB，最慢 64 ms"
+  },
+  {
+   "id": "拉鉛錘時播放",
+   "what": "即時換線，不中斷",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "小實驗：等旋律換氣",
+   "what": "動手就有聲音，放進歌裡才改作品",
+   "result": "PASS",
+   "info": "{\"idea\":\"toy\",\"n\":12,\"playing\":true}"
+  },
+  {
+   "id": "等旋律換氣",
+   "what": "每個空隙的名字都分得出來",
+   "result": "PASS",
+   "info": "第 1 小節第 1 拍，停 0.5 拍；第 2 小節第 2 拍，停 0.6 拍；第 3 小節第 1 拍，停 0.6 拍；第 4 小節第 2 拍，停 0.5 拍；第 4 小節第 4 拍，停 0.6 拍；第 5 小節第 4 拍，停 0.6 拍；第 7 小節第 2 拍，停 0.6 拍；第 8 小節第 4 拍，停 1.1 拍"
+  },
+  {
+   "id": "Wizard C",
+   "what": "低音變成第二條旋律",
+   "result": "PASS",
+   "info": "兩條線都留下來"
+  },
+  {
+   "id": "四種看法",
+   "what": "音高、級數、距離、高低",
+   "result": "PASS",
+   "info": "true,true,true,true"
+  },
+  {
+   "id": "顯示",
+   "what": "可以收起鼓",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "GROOVE LOCK",
+   "what": "7 種，每種都有好幾個不同的候選",
+   "result": "PASS",
+   "info": "第一個候選有 7 種"
+  },
+  {
+   "id": "鍵盤",
+   "what": "不用滑鼠也能選音和移動",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "小實驗：走到下一個",
+   "what": "動手就有聲音，放進歌裡才改作品",
+   "result": "PASS",
+   "info": "{\"idea\":\"toy\",\"n\":32,\"playing\":true}"
+  },
+  {
+   "id": "鍵盤",
+   "what": "空白鍵播放",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "減少動態",
+   "what": "全部照常能用",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "小實驗：越少越好",
+   "what": "動手就有聲音，放進歌裡才改作品",
+   "result": "PASS",
+   "info": "{\"idea\":\"toy\",\"n\":14,\"playing\":true}"
+  },
+  {
+   "id": "送到 04",
+   "what": "對方打開，也收下了",
+   "result": "PASS",
+   "info": "MUSIC COLLAGE 已存 我的第一首作品 第一次來？看看這裡能做什麼 作品 匯入 匯出 我的素材 共同素材 鼓點 01・02 作品 匯入檔案 加一段留白 從 02 來的 2"
+  },
+  {
+   "id": "GROOVE LOCK",
+   "what": "「一起踩」跟鼓重疊明顯多過「輪流說話」",
+   "result": "PASS",
+   "info": "0.88 / 0.18"
+  },
+  {
+   "id": "小實驗：低音先來",
+   "what": "直接開始一首歌",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "家族樹",
+   "what": "點祖先先聽，作品不變",
+   "result": "PASS",
+   "info": "7"
+  },
+  {
+   "id": "BASS HERO",
+   "what": "先有低音，再長出和弦和旋律，低音一個音都沒動",
+   "result": "PASS",
+   "info": "{\"ch\":7,\"mel\":10,\"back\":1}"
+  },
+  {
+   "id": "只換節奏／只換音高",
+   "what": "只換音高時每個音的時間都沒動",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "家族樹",
+   "what": "回到祖先，後代都還在，也記住了喜歡的",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "Wizard",
+   "what": "隨時可以回到自己來",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "送到 05",
+   "what": "對方打開，也收下了",
+   "result": "PASS",
+   "info": "MELODY GARDEN 花園 帶我做 遊樂場 這裡能做什麼 我沒有靈感 我有一小段旋律 我有喜歡的伴奏 我老是想到熟悉的歌 自己畫 種子 印章 骰子 全部 歌唱 律動 問句 回"
+  },
+  {
+   "id": "從 06 送來",
+   "what": "聲音直接當成低音",
+   "result": "PASS",
+   "info": "我做的低音"
+  },
+  {
+   "id": "從 04 送來",
+   "what": "記得要放回哪一首歌",
+   "result": "PASS",
+   "info": "帶走整首 WAV所有聲部，可以直接聽只有低音 WAV放進別的軟體疊上去沒有低音 WAV伴奏帶，自己彈低音MIDI給編曲軟體，低音自己一軌作品檔.wild.json，01 到 05 都能打開完整專案家族樹、鎖住的段落都在，明天再繼續低音的節奏"
+  },
+  {
+   "id": "貝斯手人格",
+   "what": "11 種，每種都有好幾個不同的候選",
+   "result": "PASS",
+   "info": "第一個候選有 11 種"
+  },
+  {
+   "id": "貝斯手人格",
+   "what": "至少八位",
+   "result": "PASS",
+   "info": "11"
+  },
+  {
+   "id": "送到 06",
+   "what": "對方打開，也收下了",
+   "result": "PASS",
+   "info": "SOUND SCULPTURE 雕塑 帶我做 實驗室 已儲存 第一次來？聽四個人說同一句話 樂器 材質 我的 全部 喜歡 鋼琴 電鋼琴 風琴 吉他 低音 弦樂 銅管 木管 鍵盤打擊"
+  },
+  {
+   "id": "素材庫",
+   "what": "12 種，每種都有好幾個不同的候選",
+   "result": "PASS",
+   "info": "第一個候選有 12 種"
+  },
+  {
+   "id": "送到 08",
+   "what": "對方打開，也收下了",
+   "result": "PASS",
+   "info": "MELODIC DIALOGUE 對話 排練 帶我做 實驗室 四個音怎麼變成對話 燈留一盞 76 寫 選 句 擦 分開 同一個音高 你 說書人 拇指琴 回答 關係 對位 指揮 輪流"
+  },
+  {
+   "id": "送到 03",
+   "what": "對方打開，也收下了",
+   "result": "PASS",
+   "info": "RHYTHM STAMP 第一次來？看看這裡能做什麼 精靈 匯出・帶回 錄音 84BPM 鼓＋音樂 只聽鼓 只聽音樂 已存在這台裝置 大鼓 1 小鼓 2 閉合鈸 3 開放鈸 4 拍"
+  },
+  {
+   "id": "WAV",
+   "what": "整首／只有低音／沒有低音，都有訊號、不破音",
+   "result": "PASS",
+   "info": "{\"all\":{\"peak\":0.794,\"live\":0.98,\"sec\":71.7},\"bass\":{\"peak\":0.328,\"live\":0.98,\"sec\":71.5},\"rest\":{\"peak\":0.741,\"live\":0.98,\"sec\":71.7}}"
+  },
+  {
+   "id": "MIDI",
+   "what": "標準 MIDI 檔",
+   "result": "PASS",
+   "info": "和聲旅程＋旋律（腳本示範）.mid 3528"
+  },
+  {
+   "id": "低音的節奏",
+   "what": "03 的格式",
+   "result": "PASS",
+   "info": "和聲旅程＋旋律（腳本示範） 低音的節奏的鼓.wild-rhythm.json"
+  },
+  {
+   "id": "聲音檔",
+   "what": "06 的格式",
+   "result": "PASS",
+   "info": "圓木低音.wild-instrument.json"
+  },
+  {
+   "id": "素材庫（風格）",
+   "what": "20 種，每種都有好幾個不同的候選",
+   "result": "PASS",
+   "info": "第一個候選有 17 種"
+  },
+  {
+   "id": "完整專案",
+   "what": "存下來再打開，低音、家族樹都在",
+   "result": "PASS",
+   "info": "和聲旅程＋旋律（腳本示範）.bass.json"
+  },
+  {
+   "id": "壞檔不影響作品",
+   "what": "壞掉的 JSON",
+   "result": "PASS",
+   "info": "檔案讀不出來，可能已經損毀。織布台上的東西沒有變"
+  },
+  {
+   "id": "壞檔不影響作品",
+   "what": "別的格式",
+   "result": "PASS",
+   "info": "這不是 WILD COMPOSER 的檔案。織布台上的東西沒有變"
+  },
+  {
+   "id": "壞檔不影響作品",
+   "what": "缺了曲子的專案",
+   "result": "PASS",
+   "info": "檔案裡沒有曲子的長度，沒辦法打開。織布台上的東西沒有變"
+  },
+  {
+   "id": "壞檔不影響作品",
+   "what": "空檔案",
+   "result": "PASS",
+   "info": "檔案讀不出來，可能已經損毀。織布台上的東西沒有變"
+  },
+  {
+   "id": "BASS DICE",
+   "what": "12 種，每種都有好幾個不同的候選",
+   "result": "PASS",
+   "info": "第一個候選有 11 種"
+  },
+  {
+   "id": "BASS DICE",
+   "what": "換一批是新的一批",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "樂手檔",
+   "what": "帶走一位樂手，也能請一位進來",
+   "result": "PASS",
+   "info": "精密機械師.wild-player.json"
+  },
+  {
+   "id": "BASS BREEDER",
+   "what": "鎖住節奏生孩子：每個音的時間都留著",
+   "result": "PASS",
+   "info": "1"
+  },
+  {
+   "id": "匯入 06 的聲音",
+   "what": "低音換成它",
+   "result": "PASS",
+   "info": "圓木低音"
+  },
+  {
+   "id": "BASS BREEDER",
+   "what": "跟另一條低音混",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "只看不換",
+   "what": "試完全部之後，作品和其他聲部都沒動",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "匯入 03 的節奏",
+   "what": "只有鼓也能開始",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "匯入 03 的節奏",
+   "what": "從鼓長出低音",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "GRAVITY",
+   "what": "把「密集」的鉛錘往下拉，低音真的變密",
+   "result": "PASS",
+   "info": "{\"n\":79,\"g\":1}"
+  },
+  {
+   "id": "匯入 01 的作品",
+   "what": "旋律放上來",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "GRAVITY",
+   "what": "放回中間就是原來那條",
+   "result": "PASS",
+   "info": "0.5"
+  },
+  {
+   "id": "BASS MAGNETISM",
+   "what": "磁力選「大鼓」，新的音自己靠到大鼓上，也說了原因",
+   "result": "PASS",
+   "info": "{\"near\":0,\"why\":\"跟大鼓一起，靠到和弦音\"}"
+  },
+  {
+   "id": "BASS MAGNETISM",
+   "what": "整條吸過去也是先給候選或說明原因",
+   "result": "PASS",
+   "info": "1"
+  },
+  {
+   "id": "只換一段",
+   "what": "拖一段刻度，只有那幾小節被換掉",
+   "result": "PASS",
+   "info": "{\"a\":3840,\"b\":11520}"
+  },
+  {
+   "id": "鎖定一段",
+   "what": "鎖住的小節在每個候選裡都原封不動",
+   "result": "PASS",
+   "info": ""
+  },
+  {
+   "id": "主控台",
+   "what": "沒有任何錯誤",
+   "result": "PASS",
+   "info": ""
+  }
+ ]
+}

@@ -28,7 +28,7 @@ import {
   setTransition, sliceClips, songLength, spanOf, splitSection, swapBlock, transitionAfter, trimClip, validateSong, withBlock, pruneBlocks,
   type ExtendMode,
 } from '../model/song';
-import { blockFromGroove, blockFromProject, blockFromRhythm } from '../model/blocks';
+import { blockFromGroove, blockFromProject, blockFromRhythm, turnsOf } from '../model/blocks';
 import { materialize, windowPlan, type RenderPlan } from '../model/materialize';
 import { planSeconds, player, renderPlan } from '../audio/player';
 import { referenceProject, REF_NAMES } from '../model/reference';
@@ -576,6 +576,13 @@ export class Collage {
   async useBlock(b: Block, how: 'section' | 'layer' = 'section', parts?: string[]) {
     const t = await this.tempoOk(b);
     if (!t) return;
+    const turns = how === 'section' && !parts && t !== 'stretch' ? turnsOf(b) : null;
+    const cut = turns ? await this.ask('照輪流分段嗎？', [
+      { id: 'turns', label: `分成 ${turns.length} 段`, hint: turns.map((x) => x.title).join('、').slice(0, 60), primary: true },
+      { id: 'whole', label: '放成一整段' },
+      { id: 'no', label: '取消' },
+    ], `「${b.name}」裡有人輪流當主角。`) : 'whole';
+    if (!cut || cut === 'no') return;
     if (t === 'new') { await this.newSongNow(b.name); this.commit(setTempo(this.song, b.tempoBpm), '速度'); }
     let s = this.song;
     if (!s.sections.length) s = setTempo({ ...s, title: s.title === '未命名作品' ? b.name : s.title }, b.tempoBpm);
@@ -593,6 +600,14 @@ export class Collage {
     }
     const r = placeBlock(s, b, sectionId, at, { parts, scale });
     if (!s.seedIds.length) r.song.seedIds = [b.id];
+    if (turns && cut === 'turns') {
+      let id = sectionId;
+      turns.forEach((x, i) => {
+        r.song = renameSection(r.song, id, x.title);
+        const z = i < turns.length - 1 ? splitSection(r.song, id, x.lengthTicks) : null;
+        if (z && !('error' in z)) { r.song = z.song; id = z.sectionId; }
+      });
+    }
     this.commit(r.song, `${how === 'layer' ? `疊上「${b.name}」` : `放入「${b.name}」`}${scale !== 1 ? `（保持原本秒數，×${scale}）` : ''}`);
     this.sel = { sectionId, clipIds: r.clipIds };
     if (!this.library.some((x) => x.id === b.id)) await this.addToLibrary(b, true);

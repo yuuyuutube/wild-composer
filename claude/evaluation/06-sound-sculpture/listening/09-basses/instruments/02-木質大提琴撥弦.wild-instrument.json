@@ -1,0 +1,302 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-upright",
+ "name": "木質大提琴撥弦",
+ "family": "bass",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [
+  {
+   "kind": "reverb",
+   "on": true,
+   "wet": 0.09,
+   "p": {
+    "size": 0.9,
+    "tone": 3400,
+    "pre": 0.006
+   }
+  }
+ ],
+ "trim": -6.4,
+ "roles": [
+  "bass"
+ ],
+ "feel": "大木箱裡「嘣」一聲，圓而短，尾端有木頭的鼻音。",
+ "use": "走路般的四分音符低音、爵士與民謠感的伴奏。",
+ "tags": [
+  "木箱",
+  "短",
+  "不插電感"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "粗弦",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.8,
+        "decay": 1.2
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.8,
+        "decay": 0.85
+       },
+       {
+        "ratio": 3.003,
+        "amplitude": 0.55,
+        "decay": 0.6
+       },
+       {
+        "ratio": 4.01,
+        "amplitude": 0.36,
+        "decay": 0.42
+       },
+       {
+        "ratio": 5.02,
+        "amplitude": 0.26,
+        "decay": 0.32
+       },
+       {
+        "ratio": 6.04,
+        "amplitude": 0.2,
+        "decay": 0.24
+       }
+      ],
+      "gain": 1
+     },
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 7,
+        "amplitude": 0.16
+       },
+       {
+        "ratio": 8,
+        "amplitude": 0.16
+       },
+       {
+        "ratio": 9,
+        "amplitude": 0.14
+       },
+       {
+        "ratio": 10,
+        "amplitude": 0.12
+       },
+       {
+        "ratio": 11,
+        "amplitude": 0.1
+       },
+       {
+        "ratio": 12,
+        "amplitude": 0.1
+       },
+       {
+        "ratio": 13,
+        "amplitude": 0.08
+       },
+       {
+        "ratio": 14,
+        "amplitude": 0.07
+       },
+       {
+        "ratio": 15,
+        "amplitude": 0.06
+       },
+       {
+        "ratio": 16,
+        "amplitude": 0.05
+       },
+       {
+        "ratio": 17,
+        "amplitude": 0.05
+       },
+       {
+        "ratio": 18,
+        "amplitude": 0.04
+       }
+      ],
+      "gain": 0.6,
+      "shape": {
+       "d": 0.22,
+       "s": 0
+      }
+     }
+    ],
+    "env": {
+     "a": 0.008,
+     "d": 1.7,
+     "s": 0,
+     "r": 0.14
+    },
+    "gain": 0.25,
+    "pitchEnv": {
+     "semis": 0.55,
+     "decay": 0.1
+    },
+    "keyDecay": 0.45,
+    "body": [
+     {
+      "hz": 98,
+      "q": 2.6,
+      "db": 5
+     },
+     {
+      "hz": 205,
+      "q": 2.4,
+      "db": 5
+     },
+     {
+      "hz": 560,
+      "q": 2,
+      "db": 4
+     }
+    ],
+    "gm": 32
+   }
+  },
+  {
+   "id": "l2",
+   "name": "木頭的鼻音",
+   "on": true,
+   "gain": 0.7,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 3,
+        "amplitude": 0.4,
+        "decay": 1.1
+       },
+       {
+        "ratio": 4,
+        "amplitude": 0.4,
+        "decay": 0.95
+       },
+       {
+        "ratio": 5.01,
+        "amplitude": 0.34,
+        "decay": 0.8
+       },
+       {
+        "ratio": 7.03,
+        "amplitude": 0.3,
+        "decay": 0.6
+       }
+      ],
+      "gain": 1,
+      "shape": {
+       "a": 0.05
+      }
+     }
+    ],
+    "env": {
+     "a": 0.01,
+     "d": 1,
+     "s": 0,
+     "r": 0.12
+    },
+    "gain": 0.25,
+    "body": [
+     {
+      "hz": 480,
+      "q": 3,
+      "db": 6
+     }
+    ],
+    "keyDecay": 0.4
+   }
+  },
+  {
+   "id": "l3",
+   "name": "手指與指板",
+   "on": true,
+   "gain": 0.6,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "noise",
+      "filter": "lowpass",
+      "freqRatio": 7,
+      "q": 0.8,
+      "gain": 1.3,
+      "decay": 0.035
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 24,
+      "q": 1.6,
+      "gain": 1.1,
+      "decay": 0.022
+     }
+    ],
+    "env": {
+     "a": 0.002,
+     "d": 0.1,
+     "s": 0,
+     "r": 0.05
+    },
+    "gain": 0.25,
+    "body": [
+     {
+      "hz": 180,
+      "q": 2,
+      "db": 6
+     }
+    ]
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 3,
+  "glide": 0,
+  "range": [
+   28,
+   62
+  ],
+  "sweet": [
+   28,
+   50
+  ],
+  "pitched": true,
+  "touch": 1,
+  "human": 0.45,
+  "seed": 110
+ }
+}

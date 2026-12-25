@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { referenceProject } from '../src/model/reference';
-import { blockFromProject } from '../src/model/blocks';
+import { blockFromProject, TURN_EXT, turnsOf } from '../src/model/blocks';
 import { layout, setTransition, validateSong, coverage } from '../src/model/song';
 import { materialize } from '../src/model/materialize';
 import { buildLayout, LAYOUTS } from '../src/model/templates';
@@ -139,5 +139,18 @@ describe('P2 blueprint files', () => {
     expect(r.bp!.name.length).toBe(60);
     expect(r.bp!.marks.map((m) => m.kind)).toEqual(['theme']);
     expect('extra' in r.bp!).toBe(false);
+  });
+});
+
+describe('a work from 08 with turns', () => {
+  const b = ref('A'), at = (sections: unknown) => ({ ...b, snapshot: { ...b.snapshot, extensions: { ...b.snapshot.extensions, [TURN_EXT]: { v: 1, sections } } } });
+  it('can be split where the lead changes, covering the whole block', () => {
+    const t = turnsOf(at([{ title: '你帶頭', at: 0 }, { title: '說書人帶頭', at: BAR * 2 }, { title: '一起', at: BAR * 3 }]))!;
+    expect(t.map((x) => x.title)).toEqual(['你帶頭', '說書人帶頭', '一起']);
+    expect(t.reduce((s, x) => s + x.lengthTicks, 0)).toBe(b.lengthTicks);
+  });
+  it('is left whole when the timeline is missing, short or broken', () => {
+    expect(turnsOf(b)).toBeNull(); expect(turnsOf(at('x'))).toBeNull(); expect(turnsOf(at([{ title: 'a', at: 0 }]))).toBeNull();
+    expect(turnsOf(at([null, { at: 'x' }, { title: 1, at: -5 }, { at: 1e12 }]))).toBeNull();
   });
 });

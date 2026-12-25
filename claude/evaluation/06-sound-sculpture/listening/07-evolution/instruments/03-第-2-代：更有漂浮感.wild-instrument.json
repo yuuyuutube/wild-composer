@@ -1,0 +1,255 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "inst-2bs1l9db86p",
+ "name": "第 2 代：更有漂浮感",
+ "family": "mallet",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [
+  {
+   "kind": "delay",
+   "on": true,
+   "wet": 0.456,
+   "p": {
+    "beats": 0.75,
+    "back": 0.5559942088723182,
+    "tone": 2400,
+    "cross": 1
+   }
+  },
+  {
+   "kind": "reverb",
+   "on": true,
+   "wet": 0.1,
+   "p": {
+    "size": 1,
+    "tone": 4500,
+    "pre": 0.006
+   }
+  }
+ ],
+ "trim": 0.2,
+ "roles": [
+  "lead",
+  "deco",
+  "rhythm"
+ ],
+ "feel": "拇指撥一片小鐵舌，聲音小小圓圓的，後面跟著一點沙沙的震動。",
+ "use": "簡單的重複句、睡前的旋律、手作感的小品。",
+ "tags": [
+  "小巧",
+  "沙沙尾音",
+  "木盒"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": {
+  "how": "更有漂浮感",
+  "parents": [
+   {
+    "id": "inst-2bs1l9d9r6m",
+    "name": "拇指琴"
+   }
+  ],
+  "detail": {
+   "dir": "floating",
+   "strength": 0.6,
+   "locks": [],
+   "move": "echoes",
+   "seed": 12
+  },
+  "at": 1798178850980
+ },
+ "createdAt": 1798178850980,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "鐵舌",
+   "on": true,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 1,
+        "decay": 1.7
+       },
+       {
+        "ratio": 2.02,
+        "amplitude": 0.06,
+        "decay": 0.8
+       },
+       {
+        "ratio": 5.42,
+        "amplitude": 0.16,
+        "decay": 0.13
+       },
+       {
+        "ratio": 14.9,
+        "amplitude": 0.05,
+        "decay": 0.04
+       }
+      ],
+      "gain": 1
+     }
+    ],
+    "env": {
+     "a": 0.079,
+     "d": 2.4,
+     "s": 0,
+     "r": 0.7
+    },
+    "pitchEnv": {
+     "semis": 0.18,
+     "decay": 0.05
+    },
+    "body": [
+     {
+      "hz": 340,
+      "q": 2.2,
+      "db": 5
+     },
+     {
+      "hz": 1250,
+      "q": 2,
+      "db": 2
+     }
+    ],
+    "keyDecay": 0.5,
+    "gm": 108,
+    "gain": 0.25
+   },
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0
+  },
+  {
+   "id": "l2",
+   "name": "鬆掉的鐵環",
+   "on": true,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 3,
+        "amplitude": 0.12,
+        "decay": 0.6
+       },
+       {
+        "ratio": 4,
+        "amplitude": 0.1,
+        "decay": 0.5
+       },
+       {
+        "ratio": 6,
+        "amplitude": 0.09,
+        "decay": 0.4
+       },
+       {
+        "ratio": 7,
+        "amplitude": 0.07,
+        "decay": 0.35
+       }
+      ],
+      "gain": 1
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 8.5,
+      "q": 3.5,
+      "gain": 0.55,
+      "decay": 0.4
+     }
+    ],
+    "env": {
+     "a": 0.079,
+     "d": 0.9,
+     "s": 0,
+     "r": 0.3
+    },
+    "tremolo": {
+     "rate": 19,
+     "depth": 0.7
+    },
+    "keyDecay": 0.4,
+    "gain": 0.25
+   },
+   "gain": 0.42,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0
+  },
+  {
+   "id": "l3",
+   "name": "拇指與木盒",
+   "on": true,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 1.7,
+      "q": 1.2,
+      "gain": 0.8,
+      "decay": 0.018
+     }
+    ],
+    "env": {
+     "a": 0.079,
+     "d": 0.08,
+     "s": 0,
+     "r": 0.05
+    },
+    "body": [
+     {
+      "hz": 260,
+      "q": 2,
+      "db": 6
+     }
+    ],
+    "gain": 0.25
+   },
+   "gain": 0.5,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 12,
+  "glide": 0,
+  "range": [
+   48,
+   91
+  ],
+  "sweet": [
+   60,
+   81
+  ],
+  "pitched": true,
+  "touch": 0.95,
+  "human": 0.35,
+  "seed": 127
+ },
+ "extensions": {
+  "claude.sound-sculpture.skin": "wood"
+ }
+}

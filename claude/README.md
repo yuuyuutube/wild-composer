@@ -7,11 +7,14 @@
 | 03 RHYTHM STAMP 節奏印章工作室 | [`03-rhythm-stamp/`](03-rhythm-stamp/README.md) | P0、P1 完成（含精靈、導覽）；P2 待辦（暫緩） |
 | 04 MUSIC COLLAGE LITE 音樂拼貼工作室 | [`04-music-collage/`](04-music-collage/README.md) | P0、P1、P2 完成 |
 | 05 MELODY GARDEN 旋律育種花園 | [`05-melody-garden/`](05-melody-garden/README.md) | 2026-12-25 從頭重做（v2）；P0 完成，P1 部分完成 |
+| 06 SOUND SCULPTURE 聲音雕塑 | [`06-sound-sculpture/`](06-sound-sculpture/README.md) | 2026-12-25 完成 P0 |
+| 07 BASS WEAVER 低音編織 | [`07-bass-weaver/`](07-bass-weaver/README.md) | 2026-12-25 完成 P0 |
+| 08 MELODIC DIALOGUE 旋律對話 | [`08-melodic-dialogue/`](08-melodic-dialogue/README.md) | 2026-12-25 完成 P0 |
 | CLAUDE LITE 選卡片作曲 | [`lite/`](lite/README.md) | 2026-12-25 從頭重做；六步流程、快速模式、匯出、試聽室完成 |
 
 共同規格：`../docs/wild-composer-kit/`（唯讀）。這個資料夾不讀取也不修改 `../codex/`。
 
-本地資料（IndexedDB）：`wild-composer-claude-01`、`wild-composer-claude-02`、`wild-composer-claude-03`、`wild-composer-claude-04`、`wild-composer-claude-05`。開發 port：01 是 5180，02 是 5190，03 是 5210，04 是 5200，05 是 5230，LITE 是 5240（資料庫 `wild-composer-claude-lite-2`）。新版 05 的花園放在 `wild-composer-claude-05-vine`，舊版的作品留在 `wild-composer-claude-05`，不會被改動。
+本地資料（IndexedDB）：`wild-composer-claude-01`、`wild-composer-claude-02`、`wild-composer-claude-03`、`wild-composer-claude-04`、`wild-composer-claude-05`。開發 port：01 是 5180，02 是 5190，03 是 5210，04 是 5200，05 是 5230，LITE 是 5240（資料庫 `wild-composer-claude-lite-2`），06 是 5250，07 是 5260，08 是 5270（資料庫 `wild-composer-claude-06`、`-07`、`-08`）。新版 05 的花園放在 `wild-composer-claude-05-vine`，舊版的作品留在 `wild-composer-claude-05`，不會被改動。
 
 封存：[`archive/`](archive/README.md)（舊版 05 與舊版 CLAUDE LITE）。
 
@@ -56,3 +59,10 @@
 - 05 的任何一顆種子都可以帶去 01（含伴奏）、02（試和聲）、03（旋律的起音變成 WRF 節奏）、04；從 04 來的旋律會帶著回程資訊，帶回 04 時由 04 預覽、你決定怎麼放。
 - 04 會自動讀到 05 花園裡的作品（只讀）。
 - 驗收與聽測素材：[`05-melody-garden/TEST-REPORT.md`](05-melody-garden/TEST-REPORT.md)、`evaluation/05-melody-garden/`。
+
+## 06／07／08 和前面的工具一起用
+
+- 三個工具共用 [`kit/`](kit/docs)：播放器、樂器格式、12 首示範歌。樂器格式的說明在 [`kit/docs/INSTRUMENT-CONTRACT.md`](kit/docs/INSTRUMENT-CONTRACT.md)，樂手人格在 [`kit/docs/PLAYER-CONTRACT.md`](kit/docs/PLAYER-CONTRACT.md)。
+- 作品都存成 WMF v0.1。誰是旋律、低音、和聲，記在擴充欄位 `claude.wild-composer.ground`；08 的輪流記在 `claude.wild-composer.turns`。WMF 本身沒有改動，舊工具看不懂的部分會原樣保留。
+- 04 可以直接讀 06、07、08 的作品；放進 08 的對話時會先問要不要照輪流分段。
+- 分享圖與手機圖示用各工具自己的繪圖程式產生：`node kit/scripts/brand.mjs`。

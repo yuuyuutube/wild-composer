@@ -1,0 +1,288 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-finger-bass",
+ "name": "指彈低音",
+ "family": "bass",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [],
+ "trim": -1.8,
+ "roles": [
+  "bass"
+ ],
+ "feel": "指尖撥粗弦，圓、紮實，尾音平平地留著。",
+ "use": "大多數編曲都坐得住的低音，跟大鼓一起走。",
+ "tags": [
+  "紮實",
+  "指彈",
+  "中性"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "弦",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.7152,
+        "decay": 2.6
+       },
+       {
+        "ratio": 2.0003,
+        "amplitude": 1,
+        "decay": 2.3529
+       },
+       {
+        "ratio": 3.0012,
+        "amplitude": 0.5831,
+        "decay": 2.0313
+       },
+       {
+        "ratio": 5.006,
+        "amplitude": 0.176,
+        "decay": 1.413
+       },
+       {
+        "ratio": 6.0105,
+        "amplitude": 0.0298,
+        "decay": 1.1685
+       },
+       {
+        "ratio": 7.0168,
+        "amplitude": 0.1665,
+        "decay": 0.9701
+       }
+      ],
+      "gain": 0.5
+     },
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 9,
+        "amplitude": 0.2
+       },
+       {
+        "ratio": 10,
+        "amplitude": 0.22
+       },
+       {
+        "ratio": 11,
+        "amplitude": 0.2
+       },
+       {
+        "ratio": 12,
+        "amplitude": 0.16
+       },
+       {
+        "ratio": 13,
+        "amplitude": 0.14
+       },
+       {
+        "ratio": 14,
+        "amplitude": 0.14
+       },
+       {
+        "ratio": 15,
+        "amplitude": 0.12
+       },
+       {
+        "ratio": 16,
+        "amplitude": 0.1
+       },
+       {
+        "ratio": 17,
+        "amplitude": 0.08
+       },
+       {
+        "ratio": 18,
+        "amplitude": 0.07
+       },
+       {
+        "ratio": 19,
+        "amplitude": 0.06
+       },
+       {
+        "ratio": 20,
+        "amplitude": 0.05
+       }
+      ],
+      "gain": 0.3,
+      "shape": {
+       "d": 0.9,
+       "s": 0.06
+      }
+     }
+    ],
+    "env": {
+     "a": 0.004,
+     "d": 4,
+     "s": 0,
+     "r": 0.1
+    },
+    "gain": 0.25,
+    "filter": {
+     "type": "lowpass",
+     "base": 9,
+     "q": 0.7,
+     "env": 0.7,
+     "envDecay": 0.15,
+     "keytrack": 0.4
+    },
+    "velToBright": 0.8,
+    "keyDecay": 0.3,
+    "drive": 0.05,
+    "body": [
+     {
+      "hz": 720,
+      "q": 1.1,
+      "db": 3.5
+     }
+    ],
+    "gm": 33
+   }
+  },
+  {
+   "id": "l2",
+   "name": "指尖",
+   "on": true,
+   "gain": 0.45,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "noise",
+      "filter": "lowpass",
+      "freqRatio": 4,
+      "q": 0.8,
+      "gain": 0.9,
+      "decay": 0.03
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 22,
+      "q": 1.2,
+      "gain": 0.3,
+      "decay": 0.014
+     }
+    ],
+    "env": {
+     "a": 0.002,
+     "d": 0.08,
+     "s": 0,
+     "r": 0.04
+    },
+    "gain": 0.25
+   }
+  },
+  {
+   "id": "l3",
+   "name": "咬字",
+   "on": true,
+   "gain": 0.45,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "velLo": 0.82,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 4,
+        "amplitude": 1,
+        "decay": 0.5385
+       },
+       {
+        "ratio": 5,
+        "amplitude": 0.9094,
+        "decay": 0.473
+       },
+       {
+        "ratio": 6,
+        "amplitude": 0.7433,
+        "decay": 0.4118
+       },
+       {
+        "ratio": 7,
+        "amplitude": 0.5234,
+        "decay": 0.3571
+       },
+       {
+        "ratio": 8,
+        "amplitude": 0.2743,
+        "decay": 0.3097
+       },
+       {
+        "ratio": 9,
+        "amplitude": 0.0222,
+        "decay": 0.2692
+       }
+      ],
+      "gain": 1
+     }
+    ],
+    "env": {
+     "a": 0.002,
+     "d": 0.8,
+     "s": 0,
+     "r": 0.08
+    },
+    "gain": 0.25,
+    "drive": 0.1,
+    "body": [
+     {
+      "hz": 1500,
+      "q": 1.4,
+      "db": 4
+     }
+    ]
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 4,
+  "glide": 0,
+  "range": [
+   28,
+   67
+  ],
+  "sweet": [
+   28,
+   50
+  ],
+  "pitched": true,
+  "touch": 1,
+  "human": 0.25,
+  "seed": 109
+ }
+}

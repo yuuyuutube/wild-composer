@@ -74,7 +74,7 @@ export async function receiveHandoff(pal: Palette): Promise<boolean> {
     await pal.bp.drawCards('melody');
   }
   if (h.from === '04' && returnInfoOf(r.project)) { pal.say('從 04 帶來了：挑好和聲後按上方「帶回 04」，只會換掉那一段的和聲', 'info'); return true; }
-  pal.say(harmonyOf(r.project) ? '從 01 帶回來了：旋律不會被改。左邊有三組別的和聲可以試，原本的和聲還在' : '從 01 帶來了：左邊是替這段旋律找的三組和聲', 'info');
+  pal.say(harmonyOf(r.project) ? `從 ${h.from} 帶${h.from === '01' ? '回來' : '來'}了：旋律不會被改。左邊有三組別的和聲可以試，原本的和聲還在` : `從 ${h.from} 帶來了：左邊是替這段旋律找的三組和聲`, 'info');
   return true;
 }
 

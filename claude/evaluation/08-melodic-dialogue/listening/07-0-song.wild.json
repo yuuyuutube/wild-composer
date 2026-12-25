@@ -1,0 +1,2600 @@
+{
+  "format": "wild-music",
+  "version": "0.1.0",
+  "kind": "melody",
+  "id": "wild-talk-y2qukukm662",
+  "title": "歌原本的低音",
+  "ppq": 960,
+  "tempoBpm": 66,
+  "meter": [
+    4,
+    4
+  ],
+  "lengthTicks": 30720,
+  "tracks": [
+    {
+      "id": "melody",
+      "name": "主旋律",
+      "patchId": "wif-snd-glass-breath",
+      "gain": 0.89
+    },
+    {
+      "id": "back1",
+      "name": "緩慢展開",
+      "patchId": "wif-snd-slow-sweep",
+      "gain": 0.26
+    },
+    {
+      "id": "back2",
+      "name": "遠處的亮點",
+      "patchId": "wif-snd-harp",
+      "gain": 0.63
+    },
+    {
+      "id": "bass",
+      "name": "低音",
+      "patchId": "wif-snd-sub",
+      "gain": 0.58
+    }
+  ],
+  "patches": [
+    {
+      "id": "wif-snd-glass-breath",
+      "name": "玻璃上的呼吸",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.433
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.034
+          }
+        ],
+        "attackSec": 0.45,
+        "decaySec": 0.8,
+        "sustain": 0.85,
+        "releaseSec": 0.8,
+        "gain": 0.2773563086806949
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "recipe": {
+            "engine": "claude-voice/1",
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.62
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.05
+                  }
+                ],
+                "gain": 0.7
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 1,
+                "q": 26,
+                "gain": 2.6
+              },
+              {
+                "kind": "noise",
+                "filter": "bandpass",
+                "freqRatio": 2.32,
+                "q": 18,
+                "gain": 0.45,
+                "shape": {
+                  "a": 0.9
+                }
+              }
+            ],
+            "env": {
+              "a": 0.45,
+              "d": 0.8,
+              "s": 0.85,
+              "r": 0.8
+            },
+            "gain": 0.3962232981152784,
+            "tremolo": {
+              "rate": 7.3,
+              "depth": 0.28
+            },
+            "vibrato": {
+              "rate": 3.1,
+              "depth": 6,
+              "delay": 0.3
+            },
+            "gm": 92,
+            "space": 0.336,
+            "stack": [
+              {
+                "recipe": {
+                  "engine": "claude-voice/1",
+                  "layers": [
+                    {
+                      "kind": "partials",
+                      "partials": [
+                        {
+                          "ratio": 2.32,
+                          "amplitude": 0.5
+                        },
+                        {
+                          "ratio": 2.327,
+                          "amplitude": 0.4
+                        },
+                        {
+                          "ratio": 4.25,
+                          "amplitude": 0.26
+                        },
+                        {
+                          "ratio": 6.63,
+                          "amplitude": 0.1
+                        }
+                      ],
+                      "gain": 0.5,
+                      "shape": {
+                        "a": 1.4
+                      }
+                    }
+                  ],
+                  "env": {
+                    "a": 0.7,
+                    "d": 1,
+                    "s": 0.8,
+                    "r": 1.2
+                  },
+                  "gain": 0.11886698943458351,
+                  "tremolo": {
+                    "rate": 0.6,
+                    "depth": 0.7
+                  },
+                  "space": 0.336
+                },
+                "semis": 0
+              },
+              {
+                "recipe": {
+                  "engine": "claude-voice/1",
+                  "layers": [
+                    {
+                      "kind": "noise",
+                      "filter": "highpass",
+                      "freqRatio": 4,
+                      "q": 0.5,
+                      "gain": 0.28,
+                      "decay": 0.7,
+                      "floor": 0.18
+                    },
+                    {
+                      "kind": "noise",
+                      "filter": "bandpass",
+                      "freqRatio": 1.4,
+                      "q": 0.8,
+                      "gain": 0.3,
+                      "decay": 0.6,
+                      "floor": 0.12
+                    }
+                  ],
+                  "env": {
+                    "a": 0.18,
+                    "d": 0.6,
+                    "s": 0.6,
+                    "r": 0.5
+                  },
+                  "gain": 0.15848931924611137,
+                  "space": 0.336
+                },
+                "semis": 0
+              }
+            ]
+          }
+        },
+        "claude.wild-composer.instrument": {
+          "format": "wild-instrument",
+          "version": "0.1.0",
+          "kind": "instrument",
+          "id": "snd-glass-breath",
+          "name": "玻璃上的呼吸",
+          "family": "glass",
+          "engine": {
+            "voice": "claude-voice/1",
+            "fx": "kit-fx/1"
+          },
+          "fx": [
+            {
+              "kind": "reverb",
+              "on": true,
+              "wet": 0.28,
+              "p": {
+                "size": 2.8,
+                "tone": 7000,
+                "pre": 0.015
+              }
+            }
+          ],
+          "trim": 4,
+          "roles": [
+            "pad",
+            "lead",
+            "fx"
+          ],
+          "feel": "對著冷玻璃呵氣，聲音從霧裡顯出來，邊緣微微發抖。",
+          "use": "沒有起點的長音、安靜段落、疊在鋼琴後面。",
+          "tags": [
+            "透明",
+            "顫抖",
+            "浮現"
+          ],
+          "assets": [],
+          "license": "自行合成，無外部素材",
+          "author": "WILD COMPOSER 內建",
+          "lineage": null,
+          "createdAt": 0,
+          "layers": [
+            {
+              "id": "l1",
+              "name": "摩擦",
+              "on": true,
+              "gain": 1,
+              "pan": 0,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.62
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.05
+                      }
+                    ],
+                    "gain": 0.7
+                  },
+                  {
+                    "kind": "noise",
+                    "filter": "bandpass",
+                    "freqRatio": 1,
+                    "q": 26,
+                    "gain": 2.6
+                  },
+                  {
+                    "kind": "noise",
+                    "filter": "bandpass",
+                    "freqRatio": 2.32,
+                    "q": 18,
+                    "gain": 0.45,
+                    "shape": {
+                      "a": 0.9
+                    }
+                  }
+                ],
+                "env": {
+                  "a": 0.45,
+                  "d": 0.8,
+                  "s": 0.85,
+                  "r": 0.8
+                },
+                "gain": 0.25,
+                "tremolo": {
+                  "rate": 7.3,
+                  "depth": 0.28
+                },
+                "vibrato": {
+                  "rate": 3.1,
+                  "depth": 6,
+                  "delay": 0.3
+                },
+                "gm": 92
+              }
+            },
+            {
+              "id": "l2",
+              "name": "杯壁",
+              "on": true,
+              "gain": 0.3,
+              "pan": 0.3,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 2.32,
+                        "amplitude": 0.5
+                      },
+                      {
+                        "ratio": 2.327,
+                        "amplitude": 0.4
+                      },
+                      {
+                        "ratio": 4.25,
+                        "amplitude": 0.26
+                      },
+                      {
+                        "ratio": 6.63,
+                        "amplitude": 0.1
+                      }
+                    ],
+                    "gain": 0.5,
+                    "shape": {
+                      "a": 1.4
+                    }
+                  }
+                ],
+                "env": {
+                  "a": 0.7,
+                  "d": 1,
+                  "s": 0.8,
+                  "r": 1.2
+                },
+                "gain": 0.25,
+                "tremolo": {
+                  "rate": 0.6,
+                  "depth": 0.7
+                }
+              }
+            },
+            {
+              "id": "l3",
+              "name": "呵氣",
+              "on": true,
+              "gain": 0.4,
+              "pan": -0.25,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "noise",
+                    "filter": "highpass",
+                    "freqRatio": 4,
+                    "q": 0.5,
+                    "gain": 0.28,
+                    "decay": 0.7,
+                    "floor": 0.18
+                  },
+                  {
+                    "kind": "noise",
+                    "filter": "bandpass",
+                    "freqRatio": 1.4,
+                    "q": 0.8,
+                    "gain": 0.3,
+                    "decay": 0.6,
+                    "floor": 0.12
+                  }
+                ],
+                "env": {
+                  "a": 0.18,
+                  "d": 0.6,
+                  "s": 0.6,
+                  "r": 0.5
+                },
+                "gain": 0.25
+              }
+            }
+          ],
+          "play": {
+            "voices": "poly",
+            "polyphony": 6,
+            "glide": 0,
+            "range": [
+              55,
+              93
+            ],
+            "sweet": [
+              62,
+              84
+            ],
+            "pitched": true,
+            "touch": 0.8,
+            "human": 0.25,
+            "seed": 140
+          }
+        }
+      }
+    },
+    {
+      "id": "wif-snd-slow-sweep",
+      "name": "緩慢展開",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.383
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.119
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.127
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.059
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.076
+          },
+          {
+            "ratio": 6,
+            "amplitude": 0.039
+          },
+          {
+            "ratio": 7,
+            "amplitude": 0.054
+          },
+          {
+            "ratio": 8,
+            "amplitude": 0.029
+          },
+          {
+            "ratio": 9,
+            "amplitude": 0.042
+          }
+        ],
+        "attackSec": 0.5,
+        "decaySec": 2,
+        "sustain": 0.85,
+        "releaseSec": 1.6,
+        "gain": 0.26487321847633644
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "recipe": {
+            "engine": "claude-voice/1",
+            "layers": [
+              {
+                "kind": "wave",
+                "wave": "sawtooth",
+                "gain": 0.4,
+                "detune": -7
+              },
+              {
+                "kind": "wave",
+                "wave": "square",
+                "gain": 0.24,
+                "detune": 6
+              }
+            ],
+            "env": {
+              "a": 0.5,
+              "d": 2,
+              "s": 0.85,
+              "r": 1.6
+            },
+            "gain": 0.37839031210905205,
+            "filter": {
+              "type": "lowpass",
+              "base": 13,
+              "q": 7,
+              "env": -0.93,
+              "envDecay": 7,
+              "keytrack": 0.4
+            },
+            "filterLfo": {
+              "rate": 0.11,
+              "depth": 300,
+              "delay": 3
+            },
+            "velToBright": 0.3,
+            "gm": 95,
+            "space": 0.264,
+            "stack": [
+              {
+                "recipe": {
+                  "engine": "claude-voice/1",
+                  "layers": [
+                    {
+                      "kind": "wave",
+                      "wave": "sawtooth",
+                      "gain": 0.34,
+                      "ratio": 1.5,
+                      "detune": 4
+                    }
+                  ],
+                  "env": {
+                    "a": 0.3,
+                    "d": 3,
+                    "s": 0.5,
+                    "r": 1.4
+                  },
+                  "gain": 0.22703418726543123,
+                  "filter": {
+                    "type": "bandpass",
+                    "base": 1.6,
+                    "q": 4,
+                    "env": 8,
+                    "envDecay": 5,
+                    "keytrack": 0.4
+                  },
+                  "space": 0.264
+                },
+                "semis": 0
+              },
+              {
+                "recipe": {
+                  "engine": "claude-voice/1",
+                  "layers": [
+                    {
+                      "kind": "wave",
+                      "wave": "triangle",
+                      "gain": 0.4,
+                      "ratio": 2,
+                      "detune": 8
+                    },
+                    {
+                      "kind": "partials",
+                      "partials": [
+                        {
+                          "ratio": 3,
+                          "amplitude": 0.18
+                        },
+                        {
+                          "ratio": 5,
+                          "amplitude": 0.12
+                        }
+                      ],
+                      "gain": 0.6
+                    }
+                  ],
+                  "env": {
+                    "a": 2.2,
+                    "d": 2,
+                    "s": 0.8,
+                    "r": 1.8
+                  },
+                  "gain": 0.18919515605452603,
+                  "tremolo": {
+                    "rate": 0.31,
+                    "depth": 0.5
+                  },
+                  "space": 0.264
+                },
+                "semis": 0,
+                "delay": 1.4
+              }
+            ]
+          }
+        },
+        "claude.wild-composer.instrument": {
+          "format": "wild-instrument",
+          "version": "0.1.0",
+          "kind": "instrument",
+          "id": "snd-slow-sweep",
+          "name": "緩慢展開",
+          "family": "pad",
+          "engine": {
+            "voice": "claude-voice/1",
+            "fx": "kit-fx/1"
+          },
+          "fx": [
+            {
+              "kind": "phaser",
+              "on": true,
+              "wet": 0.4,
+              "p": {
+                "rate": 0.09,
+                "depth": 0.7,
+                "back": 0.35
+              }
+            },
+            {
+              "kind": "reverb",
+              "on": true,
+              "wet": 0.22,
+              "p": {
+                "size": 3.4,
+                "tone": 5200,
+                "pre": 0.02
+              }
+            }
+          ],
+          "trim": 3.6,
+          "roles": [
+            "pad",
+            "fx"
+          ],
+          "feel": "一扇很重的門慢慢打開，光從縫裡擠出來。",
+          "use": "開場、轉場、一個和弦撐八拍也不會停住。",
+          "tags": [
+            "緩慢",
+            "共振",
+            "變化"
+          ],
+          "assets": [],
+          "license": "自行合成，無外部素材",
+          "author": "WILD COMPOSER 內建",
+          "lineage": null,
+          "createdAt": 0,
+          "layers": [
+            {
+              "id": "l1",
+              "name": "往上開",
+              "on": true,
+              "gain": 1,
+              "pan": -0.3,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "wave",
+                    "wave": "sawtooth",
+                    "gain": 0.4,
+                    "detune": -7
+                  },
+                  {
+                    "kind": "wave",
+                    "wave": "square",
+                    "gain": 0.24,
+                    "detune": 6
+                  }
+                ],
+                "env": {
+                  "a": 0.5,
+                  "d": 2,
+                  "s": 0.85,
+                  "r": 1.6
+                },
+                "gain": 0.25,
+                "filter": {
+                  "type": "lowpass",
+                  "base": 13,
+                  "q": 7,
+                  "env": -0.93,
+                  "envDecay": 7,
+                  "keytrack": 0.4
+                },
+                "filterLfo": {
+                  "rate": 0.11,
+                  "depth": 300,
+                  "delay": 3
+                },
+                "velToBright": 0.3,
+                "gm": 95
+              }
+            },
+            {
+              "id": "l2",
+              "name": "往下關",
+              "on": true,
+              "gain": 0.6,
+              "pan": 0.35,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "wave",
+                    "wave": "sawtooth",
+                    "gain": 0.34,
+                    "ratio": 1.5,
+                    "detune": 4
+                  }
+                ],
+                "env": {
+                  "a": 0.3,
+                  "d": 3,
+                  "s": 0.5,
+                  "r": 1.4
+                },
+                "gain": 0.25,
+                "filter": {
+                  "type": "bandpass",
+                  "base": 1.6,
+                  "q": 4,
+                  "env": 8,
+                  "envDecay": 5,
+                  "keytrack": 0.4
+                }
+              }
+            },
+            {
+              "id": "l3",
+              "name": "晚來的高處",
+              "on": true,
+              "gain": 0.5,
+              "pan": 0,
+              "semis": 0,
+              "cents": 0,
+              "delay": 1.4,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "wave",
+                    "wave": "triangle",
+                    "gain": 0.4,
+                    "ratio": 2,
+                    "detune": 8
+                  },
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.18
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.12
+                      }
+                    ],
+                    "gain": 0.6
+                  }
+                ],
+                "env": {
+                  "a": 2.2,
+                  "d": 2,
+                  "s": 0.8,
+                  "r": 1.8
+                },
+                "gain": 0.25,
+                "tremolo": {
+                  "rate": 0.31,
+                  "depth": 0.5
+                }
+              }
+            }
+          ],
+          "play": {
+            "voices": "poly",
+            "polyphony": 6,
+            "glide": 0,
+            "range": [
+              28,
+              79
+            ],
+            "sweet": [
+              36,
+              64
+            ],
+            "pitched": true,
+            "touch": 0.6,
+            "human": 0.05,
+            "seed": 136
+          }
+        }
+      }
+    },
+    {
+      "id": "wif-snd-harp",
+      "name": "豎琴",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.576
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.112
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.098
+          },
+          {
+            "ratio": 4,
+            "amplitude": 0.077
+          },
+          {
+            "ratio": 5,
+            "amplitude": 0.02
+          },
+          {
+            "ratio": 6,
+            "amplitude": 0.052
+          },
+          {
+            "ratio": 7,
+            "amplitude": 0.008
+          },
+          {
+            "ratio": 8,
+            "amplitude": 0.032
+          },
+          {
+            "ratio": 9,
+            "amplitude": 0.019
+          }
+        ],
+        "attackSec": 0.004,
+        "decaySec": 5,
+        "sustain": 0,
+        "releaseSec": 1.6,
+        "gain": 0.08872337394807324
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "recipe": {
+            "engine": "claude-voice/1",
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 1,
+                    "decay": 4
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.1951,
+                    "decay": 2.9412
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.1708,
+                    "decay": 2.0408
+                  },
+                  {
+                    "ratio": 4,
+                    "amplitude": 0.1342,
+                    "decay": 1.4286
+                  },
+                  {
+                    "ratio": 5,
+                    "amplitude": 0.0363,
+                    "decay": 1.0309
+                  },
+                  {
+                    "ratio": 6,
+                    "amplitude": 0.0917,
+                    "decay": 0.7692
+                  },
+                  {
+                    "ratio": 7,
+                    "amplitude": 0.014,
+                    "decay": 0.5917
+                  },
+                  {
+                    "ratio": 8,
+                    "amplitude": 0.0564,
+                    "decay": 0.4673
+                  },
+                  {
+                    "ratio": 9,
+                    "amplitude": 0.0339,
+                    "decay": 0.3774
+                  }
+                ],
+                "gain": 1
+              }
+            ],
+            "env": {
+              "a": 0.004,
+              "d": 5,
+              "s": 0,
+              "r": 1.6
+            },
+            "gain": 0.12674767706867607,
+            "filter": {
+              "type": "lowpass",
+              "base": 8,
+              "q": 0.3,
+              "env": 0.6,
+              "envDecay": 0.2,
+              "keytrack": 0.5
+            },
+            "velToBright": 0.8,
+            "keyDecay": 0.5,
+            "body": [
+              {
+                "hz": 190,
+                "q": 1.4,
+                "db": 2.5
+              },
+              {
+                "hz": 520,
+                "q": 1.6,
+                "db": 2
+              }
+            ],
+            "gm": 46,
+            "space": 0.24,
+            "stack": [
+              {
+                "recipe": {
+                  "engine": "claude-voice/1",
+                  "layers": [
+                    {
+                      "kind": "partials",
+                      "partials": [
+                        {
+                          "ratio": 1.002,
+                          "amplitude": 0.24,
+                          "decay": 6
+                        },
+                        {
+                          "ratio": 2.003,
+                          "amplitude": 0.2,
+                          "decay": 5
+                        },
+                        {
+                          "ratio": 2.996,
+                          "amplitude": 0.1,
+                          "decay": 3.5
+                        },
+                        {
+                          "ratio": 4.004,
+                          "amplitude": 0.05,
+                          "decay": 2.5
+                        }
+                      ],
+                      "gain": 1,
+                      "shape": {
+                        "a": 0.35
+                      }
+                    }
+                  ],
+                  "env": {
+                    "a": 0.05,
+                    "d": 6,
+                    "s": 0,
+                    "r": 1.9
+                  },
+                  "gain": 0.10139814165494086,
+                  "keyDecay": 0.5,
+                  "tremolo": {
+                    "rate": 0.9,
+                    "depth": 0.25
+                  },
+                  "space": 0.24
+                },
+                "semis": 0
+              },
+              {
+                "recipe": {
+                  "engine": "claude-voice/1",
+                  "layers": [
+                    {
+                      "kind": "noise",
+                      "filter": "bandpass",
+                      "freqRatio": 3,
+                      "q": 0.9,
+                      "gain": 0.5,
+                      "decay": 0.018
+                    }
+                  ],
+                  "env": {
+                    "a": 0.003,
+                    "d": 0.06,
+                    "s": 0,
+                    "r": 0.04
+                  },
+                  "gain": 0.03802430312060282,
+                  "space": 0.24
+                },
+                "semis": 0
+              }
+            ]
+          }
+        },
+        "claude.wild-composer.instrument": {
+          "format": "wild-instrument",
+          "version": "0.1.0",
+          "kind": "instrument",
+          "id": "snd-harp",
+          "name": "豎琴",
+          "family": "pluck",
+          "engine": {
+            "voice": "claude-voice/1",
+            "fx": "kit-fx/1"
+          },
+          "fx": [
+            {
+              "kind": "reverb",
+              "on": true,
+              "wet": 0.2,
+              "p": {
+                "size": 2.6,
+                "tone": 5200,
+                "pre": 0.02
+              }
+            }
+          ],
+          "trim": -5.9,
+          "roles": [
+            "deco",
+            "harmony",
+            "answer"
+          ],
+          "feel": "指腹離開弦的那一刻是圓的，之後整件樂器跟著輕輕響。",
+          "use": "琶音、上行下行的滑奏、開場與過場。",
+          "tags": [
+            "圓",
+            "長尾音",
+            "共振"
+          ],
+          "assets": [],
+          "license": "自行合成，無外部素材",
+          "author": "WILD COMPOSER 內建",
+          "lineage": null,
+          "createdAt": 0,
+          "layers": [
+            {
+              "id": "l1",
+              "name": "弦",
+              "on": true,
+              "gain": 1,
+              "pan": 0,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 1,
+                        "decay": 4
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.1951,
+                        "decay": 2.9412
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.1708,
+                        "decay": 2.0408
+                      },
+                      {
+                        "ratio": 4,
+                        "amplitude": 0.1342,
+                        "decay": 1.4286
+                      },
+                      {
+                        "ratio": 5,
+                        "amplitude": 0.0363,
+                        "decay": 1.0309
+                      },
+                      {
+                        "ratio": 6,
+                        "amplitude": 0.0917,
+                        "decay": 0.7692
+                      },
+                      {
+                        "ratio": 7,
+                        "amplitude": 0.014,
+                        "decay": 0.5917
+                      },
+                      {
+                        "ratio": 8,
+                        "amplitude": 0.0564,
+                        "decay": 0.4673
+                      },
+                      {
+                        "ratio": 9,
+                        "amplitude": 0.0339,
+                        "decay": 0.3774
+                      }
+                    ],
+                    "gain": 1
+                  }
+                ],
+                "env": {
+                  "a": 0.004,
+                  "d": 5,
+                  "s": 0,
+                  "r": 1.6
+                },
+                "gain": 0.25,
+                "filter": {
+                  "type": "lowpass",
+                  "base": 8,
+                  "q": 0.3,
+                  "env": 0.6,
+                  "envDecay": 0.2,
+                  "keytrack": 0.5
+                },
+                "velToBright": 0.8,
+                "keyDecay": 0.5,
+                "body": [
+                  {
+                    "hz": 190,
+                    "q": 1.4,
+                    "db": 2.5
+                  },
+                  {
+                    "hz": 520,
+                    "q": 1.6,
+                    "db": 2
+                  }
+                ],
+                "gm": 46
+              }
+            },
+            {
+              "id": "l2",
+              "name": "跟著響的鄰弦",
+              "on": true,
+              "gain": 0.8,
+              "pan": 0,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 1.002,
+                        "amplitude": 0.24,
+                        "decay": 6
+                      },
+                      {
+                        "ratio": 2.003,
+                        "amplitude": 0.2,
+                        "decay": 5
+                      },
+                      {
+                        "ratio": 2.996,
+                        "amplitude": 0.1,
+                        "decay": 3.5
+                      },
+                      {
+                        "ratio": 4.004,
+                        "amplitude": 0.05,
+                        "decay": 2.5
+                      }
+                    ],
+                    "gain": 1,
+                    "shape": {
+                      "a": 0.35
+                    }
+                  }
+                ],
+                "env": {
+                  "a": 0.05,
+                  "d": 6,
+                  "s": 0,
+                  "r": 1.9
+                },
+                "gain": 0.25,
+                "keyDecay": 0.5,
+                "tremolo": {
+                  "rate": 0.9,
+                  "depth": 0.25
+                }
+              }
+            },
+            {
+              "id": "l3",
+              "name": "指腹",
+              "on": true,
+              "gain": 0.3,
+              "pan": 0,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "noise",
+                    "filter": "bandpass",
+                    "freqRatio": 3,
+                    "q": 0.9,
+                    "gain": 0.5,
+                    "decay": 0.018
+                  }
+                ],
+                "env": {
+                  "a": 0.003,
+                  "d": 0.06,
+                  "s": 0,
+                  "r": 0.04
+                },
+                "gain": 0.25
+              }
+            }
+          ],
+          "play": {
+            "voices": "poly",
+            "polyphony": 14,
+            "glide": 0,
+            "range": [
+              28,
+              100
+            ],
+            "sweet": [
+              48,
+              84
+            ],
+            "pitched": true,
+            "touch": 1,
+            "human": 0.25,
+            "seed": 138
+          }
+        }
+      }
+    },
+    {
+      "id": "wif-snd-sub",
+      "name": "深水低音",
+      "portable": {
+        "partials": [
+          {
+            "ratio": 1,
+            "amplitude": 0.599
+          },
+          {
+            "ratio": 2,
+            "amplitude": 0.119
+          },
+          {
+            "ratio": 3,
+            "amplitude": 0.049
+          }
+        ],
+        "attackSec": 0.012,
+        "decaySec": 0.6,
+        "sustain": 0.86,
+        "releaseSec": 0.12,
+        "gain": 0.11968453827425013
+      },
+      "extensions": {
+        "claude.wild-composer": {
+          "recipe": {
+            "engine": "claude-voice/1",
+            "layers": [
+              {
+                "kind": "partials",
+                "partials": [
+                  {
+                    "ratio": 1,
+                    "amplitude": 0.6
+                  },
+                  {
+                    "ratio": 2,
+                    "amplitude": 0.12
+                  },
+                  {
+                    "ratio": 3,
+                    "amplitude": 0.05
+                  }
+                ],
+                "gain": 1
+              }
+            ],
+            "env": {
+              "a": 0.012,
+              "d": 0.6,
+              "s": 0.86,
+              "r": 0.12
+            },
+            "gain": 0.17097791182035735,
+            "pitchEnv": {
+              "semis": 5,
+              "decay": 0.045
+            },
+            "drive": 0.08,
+            "tremolo": {
+              "rate": 0.4,
+              "depth": 0.12
+            },
+            "gm": 38,
+            "stack": [
+              {
+                "recipe": {
+                  "engine": "claude-voice/1",
+                  "layers": [
+                    {
+                      "kind": "wave",
+                      "wave": "triangle",
+                      "gain": 0.5,
+                      "ratio": 2,
+                      "detune": 3
+                    },
+                    {
+                      "kind": "wave",
+                      "wave": "triangle",
+                      "gain": 0.4,
+                      "ratio": 4,
+                      "detune": -4
+                    }
+                  ],
+                  "env": {
+                    "a": 0.03,
+                    "d": 1.2,
+                    "s": 0.6,
+                    "r": 0.12
+                  },
+                  "gain": 0.07523028120095723,
+                  "filter": {
+                    "type": "lowpass",
+                    "base": 7,
+                    "q": 0.8,
+                    "keytrack": 0.3
+                  },
+                  "filterLfo": {
+                    "rate": 0.23,
+                    "depth": 700
+                  }
+                },
+                "semis": 0
+              }
+            ]
+          }
+        },
+        "claude.wild-composer.instrument": {
+          "format": "wild-instrument",
+          "version": "0.1.0",
+          "kind": "instrument",
+          "id": "snd-sub",
+          "name": "深水低音",
+          "family": "bass",
+          "engine": {
+            "voice": "claude-voice/1",
+            "fx": "kit-fx/1"
+          },
+          "fx": [],
+          "trim": -3.3,
+          "roles": [
+            "bass",
+            "pad"
+          ],
+          "feel": "感覺比聽到的多，一整塊平穩的低，邊緣很柔。",
+          "use": "長音鋪底、電子節奏、需要把空間讓給別人的編曲。",
+          "tags": [
+            "深",
+            "平穩",
+            "長音"
+          ],
+          "assets": [],
+          "license": "自行合成，無外部素材",
+          "author": "WILD COMPOSER 內建",
+          "lineage": null,
+          "createdAt": 0,
+          "layers": [
+            {
+              "id": "l1",
+              "name": "深處",
+              "on": true,
+              "gain": 1,
+              "pan": 0,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "partials",
+                    "partials": [
+                      {
+                        "ratio": 1,
+                        "amplitude": 0.6
+                      },
+                      {
+                        "ratio": 2,
+                        "amplitude": 0.12
+                      },
+                      {
+                        "ratio": 3,
+                        "amplitude": 0.05
+                      }
+                    ],
+                    "gain": 1
+                  }
+                ],
+                "env": {
+                  "a": 0.012,
+                  "d": 0.6,
+                  "s": 0.86,
+                  "r": 0.12
+                },
+                "gain": 0.25,
+                "pitchEnv": {
+                  "semis": 5,
+                  "decay": 0.045
+                },
+                "drive": 0.08,
+                "tremolo": {
+                  "rate": 0.4,
+                  "depth": 0.12
+                },
+                "gm": 38
+              }
+            },
+            {
+              "id": "l2",
+              "name": "小喇叭聽得到的邊",
+              "on": true,
+              "gain": 0.44,
+              "pan": 0,
+              "semis": 0,
+              "cents": 0,
+              "delay": 0,
+              "recipe": {
+                "engine": "claude-voice/1",
+                "layers": [
+                  {
+                    "kind": "wave",
+                    "wave": "triangle",
+                    "gain": 0.5,
+                    "ratio": 2,
+                    "detune": 3
+                  },
+                  {
+                    "kind": "wave",
+                    "wave": "triangle",
+                    "gain": 0.4,
+                    "ratio": 4,
+                    "detune": -4
+                  }
+                ],
+                "env": {
+                  "a": 0.03,
+                  "d": 1.2,
+                  "s": 0.6,
+                  "r": 0.12
+                },
+                "gain": 0.25,
+                "filter": {
+                  "type": "lowpass",
+                  "base": 7,
+                  "q": 0.8,
+                  "keytrack": 0.3
+                },
+                "filterLfo": {
+                  "rate": 0.23,
+                  "depth": 700
+                }
+              }
+            }
+          ],
+          "play": {
+            "voices": "poly",
+            "polyphony": 2,
+            "glide": 0,
+            "range": [
+              24,
+              60
+            ],
+            "sweet": [
+              28,
+              45
+            ],
+            "pitched": true,
+            "touch": 0.6,
+            "human": 0.05,
+            "seed": 113
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "song-under-moon-m1",
+      "trackId": "melody",
+      "startTick": 960,
+      "durationTicks": 2880,
+      "pitch": 76,
+      "velocity": 0.68,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "legato"
+        }
+      }
+    },
+    {
+      "id": "song-under-moon-m2",
+      "trackId": "melody",
+      "startTick": 3840,
+      "durationTicks": 883,
+      "pitch": 74,
+      "velocity": 0.66
+    },
+    {
+      "id": "song-under-moon-m3",
+      "trackId": "melody",
+      "startTick": 4800,
+      "durationTicks": 2208,
+      "pitch": 71,
+      "velocity": 0.68
+    },
+    {
+      "id": "song-under-moon-m4",
+      "trackId": "melody",
+      "startTick": 8640,
+      "durationTicks": 883,
+      "pitch": 72,
+      "velocity": 0.64
+    },
+    {
+      "id": "song-under-moon-m5",
+      "trackId": "melody",
+      "startTick": 9600,
+      "durationTicks": 1920,
+      "pitch": 79,
+      "velocity": 0.76,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "legato"
+        }
+      }
+    },
+    {
+      "id": "song-under-moon-m6",
+      "trackId": "melody",
+      "startTick": 11520,
+      "durationTicks": 883,
+      "pitch": 74,
+      "velocity": 0.68
+    },
+    {
+      "id": "song-under-moon-m7",
+      "trackId": "melody",
+      "startTick": 12480,
+      "durationTicks": 1766,
+      "pitch": 76,
+      "velocity": 0.7
+    },
+    {
+      "id": "song-under-moon-m8",
+      "trackId": "melody",
+      "startTick": 16320,
+      "durationTicks": 883,
+      "pitch": 79,
+      "velocity": 0.72
+    },
+    {
+      "id": "song-under-moon-m9",
+      "trackId": "melody",
+      "startTick": 17280,
+      "durationTicks": 1920,
+      "pitch": 83,
+      "velocity": 0.84,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "legato"
+        }
+      }
+    },
+    {
+      "id": "song-under-moon-m10",
+      "trackId": "melody",
+      "startTick": 19200,
+      "durationTicks": 883,
+      "pitch": 81,
+      "velocity": 0.76
+    },
+    {
+      "id": "song-under-moon-m11",
+      "trackId": "melody",
+      "startTick": 20160,
+      "durationTicks": 883,
+      "pitch": 79,
+      "velocity": 0.72
+    },
+    {
+      "id": "song-under-moon-m12",
+      "trackId": "melody",
+      "startTick": 21120,
+      "durationTicks": 1325,
+      "pitch": 74,
+      "velocity": 0.68
+    },
+    {
+      "id": "song-under-moon-m13",
+      "trackId": "melody",
+      "startTick": 24000,
+      "durationTicks": 883,
+      "pitch": 74,
+      "velocity": 0.66
+    },
+    {
+      "id": "song-under-moon-m14",
+      "trackId": "melody",
+      "startTick": 24960,
+      "durationTicks": 1920,
+      "pitch": 71,
+      "velocity": 0.66,
+      "extensions": {
+        "claude.wild-composer": {
+          "art": "legato"
+        }
+      }
+    },
+    {
+      "id": "song-under-moon-m15",
+      "trackId": "melody",
+      "startTick": 26880,
+      "durationTicks": 883,
+      "pitch": 72,
+      "velocity": 0.66
+    },
+    {
+      "id": "song-under-moon-m16",
+      "trackId": "melody",
+      "startTick": 27840,
+      "durationTicks": 1766,
+      "pitch": 69,
+      "velocity": 0.64
+    },
+    {
+      "id": "song-under-moon-c1-1",
+      "trackId": "back1",
+      "startTick": 0,
+      "durationTicks": 3648,
+      "pitch": 52,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-2",
+      "trackId": "back1",
+      "startTick": 0,
+      "durationTicks": 3648,
+      "pitch": 57,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-3",
+      "trackId": "back1",
+      "startTick": 0,
+      "durationTicks": 3648,
+      "pitch": 60,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-4",
+      "trackId": "back1",
+      "startTick": 0,
+      "durationTicks": 3648,
+      "pitch": 67,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-under-moon-c1-5",
+      "trackId": "back1",
+      "startTick": 3840,
+      "durationTicks": 3648,
+      "pitch": 50,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-6",
+      "trackId": "back1",
+      "startTick": 3840,
+      "durationTicks": 3648,
+      "pitch": 55,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-7",
+      "trackId": "back1",
+      "startTick": 3840,
+      "durationTicks": 3648,
+      "pitch": 59,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-8",
+      "trackId": "back1",
+      "startTick": 3840,
+      "durationTicks": 3648,
+      "pitch": 62,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-under-moon-c1-9",
+      "trackId": "back1",
+      "startTick": 7680,
+      "durationTicks": 3648,
+      "pitch": 52,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-10",
+      "trackId": "back1",
+      "startTick": 7680,
+      "durationTicks": 3648,
+      "pitch": 57,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-11",
+      "trackId": "back1",
+      "startTick": 7680,
+      "durationTicks": 3648,
+      "pitch": 60,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-12",
+      "trackId": "back1",
+      "startTick": 7680,
+      "durationTicks": 3648,
+      "pitch": 67,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-under-moon-c1-13",
+      "trackId": "back1",
+      "startTick": 11520,
+      "durationTicks": 3648,
+      "pitch": 52,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-14",
+      "trackId": "back1",
+      "startTick": 11520,
+      "durationTicks": 3648,
+      "pitch": 55,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-15",
+      "trackId": "back1",
+      "startTick": 11520,
+      "durationTicks": 3648,
+      "pitch": 59,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-16",
+      "trackId": "back1",
+      "startTick": 11520,
+      "durationTicks": 3648,
+      "pitch": 62,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-under-moon-c1-17",
+      "trackId": "back1",
+      "startTick": 15360,
+      "durationTicks": 3648,
+      "pitch": 52,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-18",
+      "trackId": "back1",
+      "startTick": 15360,
+      "durationTicks": 3648,
+      "pitch": 59,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-19",
+      "trackId": "back1",
+      "startTick": 15360,
+      "durationTicks": 3648,
+      "pitch": 60,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-20",
+      "trackId": "back1",
+      "startTick": 15360,
+      "durationTicks": 3648,
+      "pitch": 67,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-under-moon-c1-21",
+      "trackId": "back1",
+      "startTick": 19200,
+      "durationTicks": 3648,
+      "pitch": 52,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-22",
+      "trackId": "back1",
+      "startTick": 19200,
+      "durationTicks": 3648,
+      "pitch": 59,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-23",
+      "trackId": "back1",
+      "startTick": 19200,
+      "durationTicks": 3648,
+      "pitch": 62,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-24",
+      "trackId": "back1",
+      "startTick": 19200,
+      "durationTicks": 3648,
+      "pitch": 67,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-under-moon-c1-25",
+      "trackId": "back1",
+      "startTick": 23040,
+      "durationTicks": 3648,
+      "pitch": 50,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-26",
+      "trackId": "back1",
+      "startTick": 23040,
+      "durationTicks": 3648,
+      "pitch": 55,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-27",
+      "trackId": "back1",
+      "startTick": 23040,
+      "durationTicks": 3648,
+      "pitch": 59,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-28",
+      "trackId": "back1",
+      "startTick": 23040,
+      "durationTicks": 3648,
+      "pitch": 62,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-under-moon-c1-29",
+      "trackId": "back1",
+      "startTick": 26880,
+      "durationTicks": 3648,
+      "pitch": 52,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-30",
+      "trackId": "back1",
+      "startTick": 26880,
+      "durationTicks": 3648,
+      "pitch": 57,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-31",
+      "trackId": "back1",
+      "startTick": 26880,
+      "durationTicks": 3648,
+      "pitch": 60,
+      "velocity": 0.5
+    },
+    {
+      "id": "song-under-moon-c1-32",
+      "trackId": "back1",
+      "startTick": 26880,
+      "durationTicks": 3648,
+      "pitch": 67,
+      "velocity": 0.556
+    },
+    {
+      "id": "song-under-moon-c2-1",
+      "trackId": "back2",
+      "startTick": 0,
+      "durationTicks": 228,
+      "pitch": 57,
+      "velocity": 0.462
+    },
+    {
+      "id": "song-under-moon-c2-2",
+      "trackId": "back2",
+      "startTick": 1440,
+      "durationTicks": 228,
+      "pitch": 67,
+      "velocity": 0.378
+    },
+    {
+      "id": "song-under-moon-c2-3",
+      "trackId": "back2",
+      "startTick": 2400,
+      "durationTicks": 228,
+      "pitch": 60,
+      "velocity": 0.378
+    },
+    {
+      "id": "song-under-moon-c2-4",
+      "trackId": "back2",
+      "startTick": 4800,
+      "durationTicks": 228,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "song-under-moon-c2-5",
+      "trackId": "back2",
+      "startTick": 6720,
+      "durationTicks": 228,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "song-under-moon-c2-6",
+      "trackId": "back2",
+      "startTick": 7680,
+      "durationTicks": 228,
+      "pitch": 57,
+      "velocity": 0.462
+    },
+    {
+      "id": "song-under-moon-c2-7",
+      "trackId": "back2",
+      "startTick": 9120,
+      "durationTicks": 228,
+      "pitch": 67,
+      "velocity": 0.378
+    },
+    {
+      "id": "song-under-moon-c2-8",
+      "trackId": "back2",
+      "startTick": 10080,
+      "durationTicks": 228,
+      "pitch": 60,
+      "velocity": 0.378
+    },
+    {
+      "id": "song-under-moon-c2-9",
+      "trackId": "back2",
+      "startTick": 12480,
+      "durationTicks": 228,
+      "pitch": 59,
+      "velocity": 0.42
+    },
+    {
+      "id": "song-under-moon-c2-10",
+      "trackId": "back2",
+      "startTick": 14400,
+      "durationTicks": 228,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "song-under-moon-c2-11",
+      "trackId": "back2",
+      "startTick": 15360,
+      "durationTicks": 228,
+      "pitch": 59,
+      "velocity": 0.462
+    },
+    {
+      "id": "song-under-moon-c2-12",
+      "trackId": "back2",
+      "startTick": 16800,
+      "durationTicks": 228,
+      "pitch": 67,
+      "velocity": 0.378
+    },
+    {
+      "id": "song-under-moon-c2-13",
+      "trackId": "back2",
+      "startTick": 17760,
+      "durationTicks": 228,
+      "pitch": 60,
+      "velocity": 0.378
+    },
+    {
+      "id": "song-under-moon-c2-14",
+      "trackId": "back2",
+      "startTick": 20160,
+      "durationTicks": 228,
+      "pitch": 62,
+      "velocity": 0.42
+    },
+    {
+      "id": "song-under-moon-c2-15",
+      "trackId": "back2",
+      "startTick": 22080,
+      "durationTicks": 228,
+      "pitch": 67,
+      "velocity": 0.42
+    },
+    {
+      "id": "song-under-moon-c2-16",
+      "trackId": "back2",
+      "startTick": 23040,
+      "durationTicks": 228,
+      "pitch": 55,
+      "velocity": 0.462
+    },
+    {
+      "id": "song-under-moon-c2-17",
+      "trackId": "back2",
+      "startTick": 24480,
+      "durationTicks": 228,
+      "pitch": 62,
+      "velocity": 0.378
+    },
+    {
+      "id": "song-under-moon-c2-18",
+      "trackId": "back2",
+      "startTick": 25440,
+      "durationTicks": 228,
+      "pitch": 59,
+      "velocity": 0.378
+    },
+    {
+      "id": "song-under-moon-c2-19",
+      "trackId": "back2",
+      "startTick": 27840,
+      "durationTicks": 228,
+      "pitch": 60,
+      "velocity": 0.42
+    },
+    {
+      "id": "song-under-moon-c2-20",
+      "trackId": "back2",
+      "startTick": 29760,
+      "durationTicks": 228,
+      "pitch": 67,
+      "velocity": 0.42
+    },
+    {
+      "id": "song-under-moon-b1",
+      "trackId": "bass",
+      "startTick": 0,
+      "durationTicks": 2650,
+      "pitch": 41,
+      "velocity": 0.66
+    },
+    {
+      "id": "song-under-moon-b2",
+      "trackId": "bass",
+      "startTick": 2880,
+      "durationTicks": 883,
+      "pitch": 36,
+      "velocity": 0.54
+    },
+    {
+      "id": "song-under-moon-b3",
+      "trackId": "bass",
+      "startTick": 3840,
+      "durationTicks": 3533,
+      "pitch": 41,
+      "velocity": 0.64
+    },
+    {
+      "id": "song-under-moon-b4",
+      "trackId": "bass",
+      "startTick": 7680,
+      "durationTicks": 2650,
+      "pitch": 41,
+      "velocity": 0.66
+    },
+    {
+      "id": "song-under-moon-b5",
+      "trackId": "bass",
+      "startTick": 10560,
+      "durationTicks": 883,
+      "pitch": 36,
+      "velocity": 0.54
+    },
+    {
+      "id": "song-under-moon-b6",
+      "trackId": "bass",
+      "startTick": 11520,
+      "durationTicks": 3533,
+      "pitch": 40,
+      "velocity": 0.66
+    },
+    {
+      "id": "song-under-moon-b7",
+      "trackId": "bass",
+      "startTick": 15360,
+      "durationTicks": 2650,
+      "pitch": 45,
+      "velocity": 0.68
+    },
+    {
+      "id": "song-under-moon-b8",
+      "trackId": "bass",
+      "startTick": 18240,
+      "durationTicks": 883,
+      "pitch": 40,
+      "velocity": 0.54
+    },
+    {
+      "id": "song-under-moon-b9",
+      "trackId": "bass",
+      "startTick": 19200,
+      "durationTicks": 3533,
+      "pitch": 43,
+      "velocity": 0.66
+    },
+    {
+      "id": "song-under-moon-b10",
+      "trackId": "bass",
+      "startTick": 23040,
+      "durationTicks": 3533,
+      "pitch": 41,
+      "velocity": 0.66
+    },
+    {
+      "id": "song-under-moon-b11",
+      "trackId": "bass",
+      "startTick": 26880,
+      "durationTicks": 2650,
+      "pitch": 29,
+      "velocity": 0.66
+    }
+  ],
+  "strokes": [],
+  "assistance": {
+    "mode": "greenhouse",
+    "pitchSnap": "scale",
+    "timeSnapTicks": 240,
+    "rootPitchClass": 5,
+    "scaleIntervals": [
+      0,
+      2,
+      4,
+      6,
+      7,
+      9,
+      11
+    ]
+  },
+  "extensions": {
+    "claude.wild-composer": {
+      "groove": {
+        "on": true,
+        "volume": 0.55,
+        "preset": "velvet",
+        "variant": 0,
+        "swing": null,
+        "density": 1,
+        "dynamics": 0.5,
+        "rhythm": {
+          "title": "歌原本的低音的鼓",
+          "lengthTicks": 30720,
+          "hits": [
+            {
+              "tick": 4,
+              "voice": "kickSoft",
+              "vel": 0.5
+            },
+            {
+              "tick": 1443,
+              "voice": "knock",
+              "vel": 0.5
+            },
+            {
+              "tick": 5273,
+              "voice": "knock",
+              "vel": 0.4
+            },
+            {
+              "tick": 5752,
+              "voice": "ride",
+              "vel": 0.3
+            },
+            {
+              "tick": 7444,
+              "voice": "knock",
+              "vel": 0.6
+            },
+            {
+              "tick": 7684,
+              "voice": "kickSoft",
+              "vel": 0.5
+            },
+            {
+              "tick": 9123,
+              "voice": "knock",
+              "vel": 0.5
+            },
+            {
+              "tick": 12953,
+              "voice": "knock",
+              "vel": 0.4
+            },
+            {
+              "tick": 13432,
+              "voice": "ride",
+              "vel": 0.3
+            },
+            {
+              "tick": 15124,
+              "voice": "knock",
+              "vel": 0.6
+            },
+            {
+              "tick": 15364,
+              "voice": "kickSoft",
+              "vel": 0.5
+            },
+            {
+              "tick": 16803,
+              "voice": "knock",
+              "vel": 0.5
+            },
+            {
+              "tick": 20633,
+              "voice": "knock",
+              "vel": 0.4
+            },
+            {
+              "tick": 21112,
+              "voice": "ride",
+              "vel": 0.3
+            },
+            {
+              "tick": 22804,
+              "voice": "knock",
+              "vel": 0.6
+            },
+            {
+              "tick": 23044,
+              "voice": "kickSoft",
+              "vel": 0.5
+            },
+            {
+              "tick": 24483,
+              "voice": "knock",
+              "vel": 0.5
+            },
+            {
+              "tick": 28313,
+              "voice": "knock",
+              "vel": 0.4
+            },
+            {
+              "tick": 28792,
+              "voice": "ride",
+              "vel": 0.3
+            },
+            {
+              "tick": 30484,
+              "voice": "knock",
+              "vel": 0.6
+            }
+          ],
+          "source": "歌原本的低音",
+          "wrf": {
+            "format": "wild-rhythm",
+            "version": "0.1.0",
+            "kind": "rhythm",
+            "id": "wrf-song-under-moon@0-30720",
+            "title": "歌原本的低音的鼓",
+            "ppq": 960,
+            "meter": [
+              4,
+              4
+            ],
+            "tempoBpm": 66,
+            "lengthTicks": 30720,
+            "voices": [
+              {
+                "id": "v-kickSoft",
+                "name": "軟大鼓",
+                "role": "kick",
+                "gain": 1,
+                "extensions": {
+                  "claude.wild-composer": {
+                    "sound": "kickSoft"
+                  }
+                }
+              },
+              {
+                "id": "v-knock",
+                "name": "敲門聲",
+                "role": "woodblock",
+                "gain": 1,
+                "extensions": {
+                  "claude.wild-composer": {
+                    "sound": "knock"
+                  }
+                }
+              },
+              {
+                "id": "v-ride",
+                "name": "叮叮鈸",
+                "role": "ride",
+                "gain": 1
+              }
+            ],
+            "hits": [
+              {
+                "id": "h1",
+                "voiceId": "v-kickSoft",
+                "tick": 4,
+                "velocity": 0.5
+              },
+              {
+                "id": "h2",
+                "voiceId": "v-knock",
+                "tick": 1443,
+                "velocity": 0.5
+              },
+              {
+                "id": "h3",
+                "voiceId": "v-knock",
+                "tick": 5273,
+                "velocity": 0.4
+              },
+              {
+                "id": "h4",
+                "voiceId": "v-ride",
+                "tick": 5752,
+                "velocity": 0.3
+              },
+              {
+                "id": "h5",
+                "voiceId": "v-knock",
+                "tick": 7444,
+                "velocity": 0.6
+              },
+              {
+                "id": "h6",
+                "voiceId": "v-kickSoft",
+                "tick": 7684,
+                "velocity": 0.5
+              },
+              {
+                "id": "h7",
+                "voiceId": "v-knock",
+                "tick": 9123,
+                "velocity": 0.5
+              },
+              {
+                "id": "h8",
+                "voiceId": "v-knock",
+                "tick": 12953,
+                "velocity": 0.4
+              },
+              {
+                "id": "h9",
+                "voiceId": "v-ride",
+                "tick": 13432,
+                "velocity": 0.3
+              },
+              {
+                "id": "h10",
+                "voiceId": "v-knock",
+                "tick": 15124,
+                "velocity": 0.6
+              },
+              {
+                "id": "h11",
+                "voiceId": "v-kickSoft",
+                "tick": 15364,
+                "velocity": 0.5
+              },
+              {
+                "id": "h12",
+                "voiceId": "v-knock",
+                "tick": 16803,
+                "velocity": 0.5
+              },
+              {
+                "id": "h13",
+                "voiceId": "v-knock",
+                "tick": 20633,
+                "velocity": 0.4
+              },
+              {
+                "id": "h14",
+                "voiceId": "v-ride",
+                "tick": 21112,
+                "velocity": 0.3
+              },
+              {
+                "id": "h15",
+                "voiceId": "v-knock",
+                "tick": 22804,
+                "velocity": 0.6
+              },
+              {
+                "id": "h16",
+                "voiceId": "v-kickSoft",
+                "tick": 23044,
+                "velocity": 0.5
+              },
+              {
+                "id": "h17",
+                "voiceId": "v-knock",
+                "tick": 24483,
+                "velocity": 0.5
+              },
+              {
+                "id": "h18",
+                "voiceId": "v-knock",
+                "tick": 28313,
+                "velocity": 0.4
+              },
+              {
+                "id": "h19",
+                "voiceId": "v-ride",
+                "tick": 28792,
+                "velocity": 0.3
+              },
+              {
+                "id": "h20",
+                "voiceId": "v-knock",
+                "tick": 30484,
+                "velocity": 0.6
+              }
+            ],
+            "extensions": {
+              "claude.wild-composer": {
+                "groove": {
+                  "preset": "velvet",
+                  "variant": 0,
+                  "swing": null,
+                  "density": 1,
+                  "dynamics": 0.5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "claude.wild-composer.ground": {
+      "v": 1,
+      "key": {
+        "root": 5,
+        "scale": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9,
+          11
+        ]
+      },
+      "feel": "straight",
+      "chords": [
+        {
+          "sym": "Fmaj9",
+          "root": 5,
+          "bass": 5,
+          "ints": [
+            0,
+            4,
+            7,
+            11,
+            14
+          ],
+          "start": 0,
+          "dur": 3840
+        },
+        {
+          "sym": "G/F",
+          "root": 7,
+          "bass": 5,
+          "ints": [
+            0,
+            4,
+            7
+          ],
+          "start": 3840,
+          "dur": 3840
+        },
+        {
+          "sym": "Fmaj9",
+          "root": 5,
+          "bass": 5,
+          "ints": [
+            0,
+            4,
+            7,
+            11,
+            14
+          ],
+          "start": 7680,
+          "dur": 3840
+        },
+        {
+          "sym": "Em7",
+          "root": 4,
+          "bass": 4,
+          "ints": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "start": 11520,
+          "dur": 3840
+        },
+        {
+          "sym": "Am9",
+          "root": 9,
+          "bass": 9,
+          "ints": [
+            0,
+            3,
+            7,
+            10,
+            14
+          ],
+          "start": 15360,
+          "dur": 3840
+        },
+        {
+          "sym": "Em7/G",
+          "root": 4,
+          "bass": 7,
+          "ints": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "start": 19200,
+          "dur": 3840
+        },
+        {
+          "sym": "G/F",
+          "root": 7,
+          "bass": 5,
+          "ints": [
+            0,
+            4,
+            7
+          ],
+          "start": 23040,
+          "dur": 3840
+        },
+        {
+          "sym": "Fmaj9",
+          "root": 5,
+          "bass": 5,
+          "ints": [
+            0,
+            4,
+            7,
+            11,
+            14
+          ],
+          "start": 26880,
+          "dur": 3840
+        }
+      ],
+      "from": "written",
+      "roles": {
+        "melody": "melody",
+        "back1": "pad",
+        "back2": "harmony",
+        "bass": "bass"
+      }
+    }
+  }
+}

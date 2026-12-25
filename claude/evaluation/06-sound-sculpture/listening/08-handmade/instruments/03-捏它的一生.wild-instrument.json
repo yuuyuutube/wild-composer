@@ -1,0 +1,110 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "inst-d9ocl9fxy6a",
+ "name": "捏它的一生",
+ "family": "electric",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [],
+ "trim": 0,
+ "roles": [
+  "lead"
+ ],
+ "feel": "",
+ "use": "",
+ "tags": [],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "ly-d9ocl9fxy69",
+   "name": "主體",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.8366809438191404
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.04183404719095702
+       },
+       {
+        "ratio": 3,
+        "amplitude": 0.4183404719095702,
+        "decay": 1.6
+       },
+       {
+        "ratio": 4,
+        "amplitude": 0.2677379020221249,
+        "decay": 1.1
+       },
+       {
+        "ratio": 6,
+        "amplitude": 0.03346723775276561,
+        "decay": 0.8
+       },
+       {
+        "ratio": 7,
+        "amplitude": 0.2008034265165937,
+        "decay": 0.5
+       },
+       {
+        "ratio": 10,
+        "amplitude": 0.10040171325829685,
+        "decay": 0.25
+       }
+      ],
+      "gain": 0.8
+     }
+    ],
+    "env": {
+     "a": 0.006,
+     "d": 1.6,
+     "s": 0.22,
+     "r": 0.9
+    },
+    "gain": 0.5
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 10,
+  "glide": 0,
+  "range": [
+   36,
+   96
+  ],
+  "sweet": [
+   48,
+   84
+  ],
+  "pitched": true,
+  "touch": 0.8,
+  "human": 0,
+  "seed": 1
+ },
+ "extensions": {
+  "claude.sound-sculpture.bars": {
+   "ly-d9ocl9fxy69": 0.6693447550553123
+  }
+ }
+}

@@ -1,0 +1,337 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "snd-solo-string",
+ "name": "獨奏弓弦",
+ "family": "strings",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [
+  {
+   "kind": "reverb",
+   "on": true,
+   "wet": 0.18,
+   "p": {
+    "size": 2,
+    "tone": 4800,
+    "pre": 0.016
+   }
+  }
+ ],
+ "trim": -3.3,
+ "roles": [
+  "lead",
+  "answer"
+ ],
+ "feel": "一把弓慢慢咬住弦，站穩之後才開始抖，貼得很近。",
+ "use": "主旋律的長句、和鋼琴一來一往、情緒的高點。",
+ "tags": [
+  "歌唱",
+  "抖音",
+  "長音"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "弦與琴身",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.8
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.66
+       },
+       {
+        "ratio": 3,
+        "amplitude": 0.5
+       },
+       {
+        "ratio": 4,
+        "amplitude": 0.52
+       },
+       {
+        "ratio": 5,
+        "amplitude": 0.3
+       },
+       {
+        "ratio": 6,
+        "amplitude": 0.3
+       },
+       {
+        "ratio": 7,
+        "amplitude": 0.2
+       },
+       {
+        "ratio": 8,
+        "amplitude": 0.17
+       },
+       {
+        "ratio": 9,
+        "amplitude": 0.15
+       },
+       {
+        "ratio": 10,
+        "amplitude": 0.1
+       },
+       {
+        "ratio": 11,
+        "amplitude": 0.09
+       },
+       {
+        "ratio": 12,
+        "amplitude": 0.07
+       },
+       {
+        "ratio": 13,
+        "amplitude": 0.05
+       },
+       {
+        "ratio": 14,
+        "amplitude": 0.05
+       },
+       {
+        "ratio": 15,
+        "amplitude": 0.03
+       },
+       {
+        "ratio": 16,
+        "amplitude": 0.03
+       }
+      ],
+      "gain": 0.42
+     }
+    ],
+    "env": {
+     "a": 0.11,
+     "d": 0.5,
+     "s": 0.86,
+     "r": 0.17
+    },
+    "gain": 0.25,
+    "pitchEnv": {
+     "semis": -0.32,
+     "decay": 0.12
+    },
+    "filter": {
+     "type": "lowpass",
+     "base": 7,
+     "q": 0.5,
+     "env": -0.6,
+     "envDecay": 0.3,
+     "keytrack": 0.45
+    },
+    "velToBright": 0.85,
+    "vibrato": {
+     "rate": 5.5,
+     "depth": 19,
+     "delay": 0.32
+    },
+    "tremolo": {
+     "rate": 5.5,
+     "depth": 0.16,
+     "delay": 0.42
+    },
+    "body": [
+     {
+      "hz": 285,
+      "q": 4,
+      "db": 6
+     },
+     {
+      "hz": 480,
+      "q": 4,
+      "db": 5
+     },
+     {
+      "hz": 760,
+      "q": 3,
+      "db": -5
+     },
+     {
+      "hz": 1180,
+      "q": 3,
+      "db": 5
+     },
+     {
+      "hz": 2450,
+      "q": 2,
+      "db": 2.5
+     }
+    ],
+    "gm": 40
+   }
+  },
+  {
+   "id": "l2",
+   "name": "弓毛",
+   "on": true,
+   "gain": 0.42,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 4,
+      "q": 1.1,
+      "gain": 0.5,
+      "decay": 0.24,
+      "floor": 0.22
+     },
+     {
+      "kind": "noise",
+      "filter": "highpass",
+      "freqRatio": 9,
+      "q": 0.6,
+      "gain": 0.12,
+      "decay": 0.12,
+      "floor": 0.35
+     }
+    ],
+    "env": {
+     "a": 0.03,
+     "d": 0.3,
+     "s": 0.8,
+     "r": 0.12
+    },
+    "gain": 0.25,
+    "tremolo": {
+     "rate": 9.3,
+     "depth": 0.35
+    },
+    "body": [
+     {
+      "hz": 480,
+      "q": 3,
+      "db": 5
+     }
+    ]
+   }
+  },
+  {
+   "id": "l3",
+   "name": "重壓的弓",
+   "on": true,
+   "gain": 0.4,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "velLo": 0.82,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 4,
+        "amplitude": 0.3
+       },
+       {
+        "ratio": 5,
+        "amplitude": 0.3
+       },
+       {
+        "ratio": 6,
+        "amplitude": 0.3
+       },
+       {
+        "ratio": 7,
+        "amplitude": 0.28
+       },
+       {
+        "ratio": 8,
+        "amplitude": 0.24
+       },
+       {
+        "ratio": 9,
+        "amplitude": 0.22
+       },
+       {
+        "ratio": 10,
+        "amplitude": 0.2
+       },
+       {
+        "ratio": 11,
+        "amplitude": 0.16
+       },
+       {
+        "ratio": 12,
+        "amplitude": 0.13
+       },
+       {
+        "ratio": 13,
+        "amplitude": 0.1
+       },
+       {
+        "ratio": 14,
+        "amplitude": 0.08
+       }
+      ],
+      "gain": 0.4,
+      "shape": {
+       "a": 0.07,
+       "d": 0.8,
+       "s": 0.5
+      }
+     }
+    ],
+    "env": {
+     "a": 0.05,
+     "d": 0.5,
+     "s": 0.8,
+     "r": 0.14
+    },
+    "gain": 0.25,
+    "vibrato": {
+     "rate": 5.5,
+     "depth": 19,
+     "delay": 0.32
+    }
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 4,
+  "glide": 0,
+  "range": [
+   48,
+   94
+  ],
+  "sweet": [
+   55,
+   81
+  ],
+  "pitched": true,
+  "touch": 1,
+  "human": 0.3,
+  "seed": 118
+ }
+}

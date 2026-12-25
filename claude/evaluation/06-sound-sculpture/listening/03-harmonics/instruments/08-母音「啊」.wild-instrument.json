@@ -1,0 +1,141 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "inst-nroul9b9s62",
+ "name": "母音「啊」",
+ "family": "electric",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [],
+ "trim": 0,
+ "roles": [
+  "lead"
+ ],
+ "feel": "",
+ "use": "",
+ "tags": [],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "",
+ "lineage": null,
+ "createdAt": 0,
+ "layers": [
+  {
+   "id": "ly-nroul9b9s61",
+   "name": "主體",
+   "on": true,
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.11008467542539377
+       },
+       {
+        "ratio": 2,
+        "amplitude": 0.12315723063215928
+       },
+       {
+        "ratio": 3,
+        "amplitude": 0.22567358462205722
+       },
+       {
+        "ratio": 4,
+        "amplitude": 0.688029221408711
+       },
+       {
+        "ratio": 5,
+        "amplitude": 0.4313943218232619
+       },
+       {
+        "ratio": 6,
+        "amplitude": 0.4651077536722887
+       },
+       {
+        "ratio": 7,
+        "amplitude": 0.1637509546952732
+       },
+       {
+        "ratio": 8,
+        "amplitude": 0.06398671759101013
+       },
+       {
+        "ratio": 9,
+        "amplitude": 0.0371535779560704
+       },
+       {
+        "ratio": 10,
+        "amplitude": 0.028897227299165867
+       },
+       {
+        "ratio": 11,
+        "amplitude": 0.029585256520574574
+       },
+       {
+        "ratio": 12,
+        "amplitude": 0.04059372406311395
+       },
+       {
+        "ratio": 13,
+        "amplitude": 0.06880292214087111
+       },
+       {
+        "ratio": 14,
+        "amplitude": 0.06467474681241883
+       },
+       {
+        "ratio": 15,
+        "amplitude": 0.03302540262761813
+       },
+       {
+        "ratio": 16,
+        "amplitude": 0.017888759756626484
+       }
+      ],
+      "gain": 0.8
+     }
+    ],
+    "env": {
+     "a": 0.008,
+     "d": 0.4,
+     "s": 0.8,
+     "r": 0.15
+    },
+    "gain": 0.5
+   }
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 10,
+  "glide": 0,
+  "range": [
+   36,
+   96
+  ],
+  "sweet": [
+   48,
+   84
+  ],
+  "pitched": true,
+  "touch": 0.8,
+  "human": 0,
+  "seed": 1
+ },
+ "extensions": {
+  "claude.sound-sculpture.bars": {
+   "ly-nroul9b9s61": 0.5504233771269689
+  }
+ }
+}

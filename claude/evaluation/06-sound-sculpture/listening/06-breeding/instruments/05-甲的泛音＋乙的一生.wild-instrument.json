@@ -1,0 +1,199 @@
+{
+ "format": "wild-instrument",
+ "version": "0.1.0",
+ "kind": "instrument",
+ "id": "inst-nroul9cdo6g",
+ "name": "甲的泛音＋乙的一生",
+ "family": "mallet",
+ "engine": {
+  "voice": "claude-voice/1",
+  "fx": "kit-fx/1"
+ },
+ "fx": [
+  {
+   "kind": "reverb",
+   "on": true,
+   "wet": 0.12,
+   "p": {
+    "size": 1.3,
+    "tone": 4600,
+    "pre": 0.01
+   }
+  }
+ ],
+ "trim": -3.7,
+ "roles": [
+  "lead",
+  "rhythm",
+  "harmony"
+ ],
+ "feel": "暖而短的木頭聲，低音像在箱子裡跳，高音乾脆。",
+ "use": "跳動的分解和弦、重複的節奏型、不想要尾音糊在一起的旋律。",
+ "tags": [
+  "木頭",
+  "短",
+  "跳動"
+ ],
+ "assets": [],
+ "license": "自行合成，無外部素材",
+ "author": "WILD COMPOSER 內建",
+ "lineage": {
+  "how": "特質繼承",
+  "parents": [
+   {
+    "id": "snd-marimba",
+    "name": "木琴"
+   },
+   {
+    "id": "snd-choir",
+    "name": "無字合唱"
+   }
+  ],
+  "detail": {
+   "plan": "harmonics-life",
+   "fromB": [
+    "envelope",
+    "motion"
+   ]
+  },
+  "at": 1798178849772
+ },
+ "createdAt": 1798178849772,
+ "layers": [
+  {
+   "id": "l1",
+   "name": "木條",
+   "on": true,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 1,
+        "amplitude": 0.7599999999999999
+       },
+       {
+        "ratio": 3.93,
+        "amplitude": 0.08
+       },
+       {
+        "ratio": 9.24,
+        "amplitude": 0.009166666666666667
+       }
+      ],
+      "gain": 1
+     },
+     {
+      "kind": "noise",
+      "filter": "lowpass",
+      "freqRatio": 1.6,
+      "q": 0.9,
+      "gain": 0.55,
+      "decay": 0.022
+     }
+    ],
+    "env": {
+     "a": 0.2,
+     "d": 0.8,
+     "s": 0.9,
+     "r": 0.5
+    },
+    "vibrato": {
+     "rate": 5,
+     "depth": 14,
+     "delay": 0.5
+    },
+    "body": [
+     {
+      "hz": 170,
+      "q": 1,
+      "db": 2
+     }
+    ],
+    "gm": 12,
+    "gain": 0.25
+   },
+   "gain": 1,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0
+  },
+  {
+   "id": "l2",
+   "name": "硬槌",
+   "on": true,
+   "recipe": {
+    "engine": "claude-voice/1",
+    "layers": [
+     {
+      "kind": "partials",
+      "partials": [
+       {
+        "ratio": 3.93,
+        "amplitude": 0.1272727272727273
+       },
+       {
+        "ratio": 9.24,
+        "amplitude": 0.03714285714285715
+       },
+       {
+        "ratio": 15.8,
+        "amplitude": 0.009090909090909092
+       }
+      ],
+      "gain": 1
+     },
+     {
+      "kind": "noise",
+      "filter": "bandpass",
+      "freqRatio": 9,
+      "q": 1,
+      "gain": 0.2,
+      "decay": 0.008
+     }
+    ],
+    "env": {
+     "a": 0.25,
+     "d": 1,
+     "s": 0.9,
+     "r": 0.55
+    },
+    "vibrato": {
+     "rate": 5.6,
+     "depth": 17,
+     "delay": 0.7
+    },
+    "gain": 0.25
+   },
+   "gain": 0.5,
+   "pan": 0,
+   "semis": 0,
+   "cents": 0,
+   "delay": 0,
+   "velLo": 0.8
+  }
+ ],
+ "play": {
+  "voices": "poly",
+  "polyphony": 12,
+  "glide": 0,
+  "range": [
+   40,
+   96
+  ],
+  "sweet": [
+   48,
+   79
+  ],
+  "pitched": true,
+  "touch": 1,
+  "human": 0.25,
+  "seed": 135
+ },
+ "extensions": {
+  "claude.sound-sculpture.skin": "wood"
+ }
+}

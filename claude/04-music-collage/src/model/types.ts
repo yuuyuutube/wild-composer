@@ -53,7 +53,7 @@ export interface BlockGroove extends GrooveSettings {
 }
 
 /** Tools 04 can read works from on the same site (03 / 05: adapter ready, tools not built yet). */
-export type SiblingTool = '01' | '02' | '03' | '05';
+export type SiblingTool = '01' | '02' | '03' | '05' | '07' | '08';
 export type SourceTool = SiblingTool | '04' | 'file' | 'reference' | 'demo' | 'groove';
 
 export interface Block {
