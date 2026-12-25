@@ -1,5 +1,5 @@
 /** 異世界 — bright, tune-first anime-style pop, instrumental. Straight feel. */
-import { DORIAN, MAJOR } from '../theory';
+import { DORIAN, MAJOR, MINOR, MIXO } from '../theory';
 import type { CompDef, MelodyDef, RhythmDef } from '../types';
 
 const bs = (play: string, soft?: string, gain = 0.56) => ({ patch: 'l1-finger-bass', gain, play, soft });
@@ -60,6 +60,24 @@ export const COMPS: CompDef[] = [
     layers: [{ patch: 'l1-brass', gain: 0.25, pan: -0.15, play: '1:.4:b:8 1.75:.4:b:7 2.5:.9:b:8', soft: '-', voicing: { center: 62 } }, pad(0.25, 63)],
     bass: bs('1:.7:R:8 1.75:.45:R:7 2.5:.45:R:8 3:.45:5:7 3.5:.45:8:7 4:.45:5:7 4.5:.45:d:6', '1:1.9:R:7 3:1.9:5:6'),
   },
+  {
+    id: 'is-c-box', name: '音樂盒', desc: '速度慢，小鐵片一顆一顆從高處落下', why: '搖籃曲式的分解：每半小節先彈高音再往下，第二小節尾端留白；低音每小節只有一個長音。',
+    bpm: 76, key: 8, scale: MAJOR, feel: 'straight', a: 'Abadd9 | Fm7 | Dbmaj7 | Eb7', b: 'Dbmaj7 | Cm7 | Bbm7 | Eb7', z: 'Dbmaj7 | Eb7 | Ab | Abadd9',
+    layers: [{ patch: 'l1-kalimba', gain: 0.9, pan: -0.2, play: '1:.9:3:7 2:.45:1:5 2.5:.9:2:6 3:.9:3:7 4:.45:0:5 4.5:.45:1:5 | 1:.9:3:7 1.5:.9:2:5 2:.9:1:5 3:1.8:0:6', soft: '1:1.9:3:6 3:1.9:1:5', voicing: { center: 70 } }, pad(0.2)],
+    bass: bs('1:3.8:R:7', '1:3.8:R:6'),
+  },
+  {
+    id: 'is-c-snow', name: '慢速弦樂', desc: '弦樂兩拍一換，豎琴在小節尾撥上去', why: '小調慢歌：弦樂二分音符一起呼吸，豎琴第 4 拍十六分上行帶到下一個和弦；V 級用大和弦，拉回主和弦。',
+    bpm: 70, key: 4, scale: MINOR, feel: 'straight', a: 'Em | Cmaj7 | Am7 | B7', b: 'C | D | G | B7', z: 'Am7 | B7 | Em | Em',
+    layers: [{ patch: 'l1-ensemble', gain: 0.36, pan: 0.15, play: '1:1.95:b:7 3:1.95:b:6', soft: '1:3.95:b:5', voicing: { center: 62 } }, { patch: 'l1-harp', gain: 0.36, pan: -0.25, play: '4:.9:0:5 4.25:.7:1:5 4.5:.45:2:6 4.75:.24:3:6', soft: '-', voicing: { center: 66 } }],
+    bass: bs('1:1.9:R:8 3:1.4:R:6 4.5:.45:d:5', '1:3.8:R:7'),
+  },
+  {
+    id: 'is-c-camp', name: '營火刷弦', desc: '木吉他輕輕刷，像坐著慢慢唱', why: '民謠刷法「下、下上、上下上」：第 3 拍不刷，讓低音填；混合利底亞的 ♭VII 和弦帶鄉野感。',
+    bpm: 90, key: 7, scale: MIXO, feel: 'straight', a: 'G | F | C | G', b: 'C | G/B | Am7 | F', z: 'F | C | G | G',
+    layers: [{ patch: 'l1-nylon', gain: 0.4, pan: -0.2, play: '1:.9:r:7 2:.45:b:6 2.5:.45:u:5 3.5:.45:u:6 4:.45:b:6 4.5:.45:u:5', soft: '1:3.8:r:5', voicing: { center: 60 } }, { patch: 'l1-harmonium', gain: 0.12, pan: 0.25, play: '1:3.9:M:5', soft: '1:3.9:M:4' }],
+    bass: bs('1:1.9:R:8 3:.9:5:7 4:.9:R:6', '1:3.8:R:7'),
+  },
 ];
 
 export const RHYTHMS: RhythmDef[] = [
@@ -84,4 +102,7 @@ export const MELODIES: MelodyDef[] = [
   { id: 'is-m-steps', name: '小碎步', desc: '音符短而密，繞著同一個音', why: '級進與鄰音為主的八分旋律，圍繞五音，句尾才離開。', idea: '1:.5:c4 1.5:.5:5 2:.5:4 2.5:.5:3 3:.5:c4 3.5:.5:5 4:.5:6 4.5:.5:5 | 1:.5:c4 1.5:.5:3 2:1:c2 3:1.5:c4 | 1:.5:c4 1.5:.5:5 2:.5:4 2.5:.5:3 3:.5:c4 3.5:.5:6 4:.5:7 4.5:.5:8 | 1:2.8:c7' },
   { id: 'is-m-half', name: '兩種速度', desc: '前兩小節慢，後兩小節快一倍', why: '同一輪廓先用長音、再用一半時值，密度突然增加。', idea: '1:2:c2 3:1:c4 4:1:3 | 1:2:c5 3:1.8:c4 | 1:1:c4 2:.5:c6 2.5:.5:5 3:.5:c7 3.5:.5:6 4:.5:5 4.5:.5:6 | 1:.5:c7 1.5:.5:8 2:2:c7' },
   { id: 'is-m-sing', name: '慢慢唱', desc: '音符長，線條平順，最後才跳高', why: '級進長音旋律，最後一小節上跳六度作為記憶點。', idea: '1:1.5:c2 2.5:.5:3 3:2:c4 | 1:1.5:c3 2.5:.5:2 3:2:c1 | 1:1.5:c2 2.5:.5:3 3:1:c4 4:1:c5 | 1:.5:4 1.5:.5:3 2:2.5:c7' },
+  { id: 'is-m-horn', name: '號角開場', desc: '像吹號角，順著和弦往上跳到最高', why: '號角型：附點重複音起頭，沿和弦音往上再退一步，第三小節從更高的位置再來一次。', idea: '1:.75:c0 1.75:.25:0 2:1:c2 3:1:c4 4:1:c2 | 1:1.5:c4 2.5:.5:5 3:1.8:c7 | 1:.75:c4 1.75:.25:4 2:1:c6 3:1:c7 4:1:c9 | 1:1:c8 2:2.5:c7' },
+  { id: 'is-m-talk', name: '低問高答', desc: '低處問一句，隔一拍換高處回答', why: '兩個音區對話：奇數小節在低處、偶數小節空一拍後在高處，句子之間的跳進用休止隔開。', idea: '1:.5:c0 1.5:.5:1 2:.5:2 2.5:1.5:c1 | 2:.5:c5 2.5:.5:6 3:1.8:c7 | 1:.5:c1 1.5:.5:2 2:.5:3 2.5:1.5:c2 | 2:.5:6 2.5:2.5:c7' },
+  { id: 'is-m-wait', name: '第二拍進來', desc: '第一拍空著，三步走到下一小節的長音', why: '弱拍起句：每句從第 2 拍開始，用三個四分音符走到下一小節第 1 拍，空出來的正拍留給伴奏。', idea: '2:1:c2 3:1:c3 4:.95:4 | 1:2.8:c5 | 2:1:c4 3:1:c5 4:.95:6 | 1:3:c7' },
 ];

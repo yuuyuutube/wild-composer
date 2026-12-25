@@ -108,7 +108,7 @@ export function openDeck(p: Piece, step: Step, salt = 0): Deck {
   for (let i = order.length - 1; i > 0; i--) { const j = r.int(0, i); [order[i], order[j]] = [order[j], order[i]]; }
   return { order, at: 3, shown: order.slice(0, 3), seen: order.slice(0, 3), kept: [], draws: 0 };
 }
-/** Three other cards. The first two redraws show all nine; after that the order is reshuffled without repeating the three on the table. */
+/** Three other cards. Every card of the step comes up once before any comes back; then the order is reshuffled without repeating the three on the table. */
 export function redraw(p: Piece, step: Step, d: Deck): Deck {
   const out = new Set([...d.shown, ...d.kept.map((k) => k.id)]);
   let order = d.order, at = d.at;

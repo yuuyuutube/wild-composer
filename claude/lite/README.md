@@ -24,7 +24,7 @@
 
 | 位置 | 內容 |
 |---|---|
-| `src/music/lib/` | 素材。每個場景六步各九種（餐酒館節奏有搖擺與直拍各九種） |
+| `src/music/lib/` | 素材，每步至少九種，數量見 `docs/MATERIALS.md`。新素材加在清單最後，並在 `tests/fixtures/links.json` 後面補上用到它的連結 |
 | `src/music/play.ts` | 把伴奏、低音、鼓的寫法變成音符 |
 | `src/music/solve.ts` | 把旋律的節奏與輪廓配上當下的和弦 |
 | `src/music/develop.ts` | 從主旋律發展第二段的十四種作法 |

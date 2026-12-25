@@ -9,7 +9,7 @@ import { readMelody } from '../src/music/audit';
 
 const seeds = [1, 2, 3, 4, 5, 6, 7, 8];
 describe('decks', () => {
-  it('first hand and two redraws show nine different cards, then never the same three again', () => {
+  it('first hand and two redraws show nine different cards, a few more show the whole pool, and never the same three again', () => {
     for (const scene of SCENES) for (const seed of seeds) {
       let p = newPiece(scene, seed);
       p = choose(p, 'comp', openDeck(p, 'comp').shown[0]);
@@ -17,6 +17,7 @@ describe('decks', () => {
         let d = openDeck(p, step); const seen = new Set(d.shown);
         for (let i = 0; i < 2; i++) { d = redraw(p, step, d); d.shown.forEach((x) => seen.add(x)); }
         expect(seen.size).toBe(9);
+        const all = pool(p, step).length; for (let i = 9; i < all; i += 3) { d = redraw(p, step, d); d.shown.forEach((x) => seen.add(x)); } expect(seen.size).toBe(all);
         for (let i = 0; i < 12; i++) { const before = new Set(d.shown); d = redraw(p, step, d); expect(d.shown).toHaveLength(3); expect(new Set(d.shown).size).toBe(3); expect(d.shown.some((x) => before.has(x))).toBe(false); }
       }
     }

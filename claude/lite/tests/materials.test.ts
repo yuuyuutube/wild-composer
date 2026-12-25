@@ -19,19 +19,19 @@ import { readBackup } from '@song/model/io';
 /** Ids are permanent: old pieces point at them. Adding is fine, removing or renaming is not. */
 const IDS: Record<SceneId, Record<Step, string>> = {
   bistro: {
-    comp: 'two walk bossa shuffle ballad clave four descend modal',
+    comp: 'two walk bossa shuffle ballad clave four descend modal samba bolero organ even chacha',
     rhythm: 'ride brush two shuffle hat rim4 sparse tom snap bossa clave wood bolero straightbrush samba conga triangle quiet',
-    melody: 'ask late long fall riff leap trip chrom space', second: 'higher late mirror split fall broad gaps tail run',
+    melody: 'ask late long fall riff leap trip chrom space three rise breath', second: 'higher late mirror split fall broad gaps tail run',
     form: 'aaba bassfirst duet quietmid theme0 solo stairs lateB stop', ending: 'land tag bass solo fade echo hold pause climb',
   },
   fest: {
-    comp: 'ring palm riff arp off heavy piano gallop boogie', rhythm: 'eight four half double sixteen toms push crash stomp',
-    melody: 'hook climb long pickup synco octave pump gap run', second: 'rise long pedal split call tight mirror broad run',
+    comp: 'ring palm riff arp off heavy piano gallop boogie ballad sludge dusk', rhythm: 'eight four half double sixteen toms push crash stomp',
+    melody: 'hook climb long pickup synco octave pump gap run fall triple crowd', second: 'rise long pedal split call tight mirror broad run',
     form: 'build hookfirst drop drumintro twice breakdown riffbreak longbuild duel', ending: 'stop bang land solo fade pause coda again echo',
   },
   isekai: {
-    comp: 'royal minor stairs march turn village float city rise', rhythm: 'four drive march half taiko sixteen break folk chip',
-    melody: 'theme arch dotted early echo wide steps half sing', second: 'higher call rise late broad tight fall gaps tail',
+    comp: 'royal minor stairs march turn village float city rise box snow camp', rhythm: 'four drive march half taiko sixteen break folk chip',
+    melody: 'theme arch dotted early echo wide steps half sing horn talk wait', second: 'higher call rise late broad tight fall gaps tail',
     form: 'classic chorus fallback parade story swap three breath pulse', ending: 'again climb stop hold echo coda fade land solo',
   },
 };
@@ -106,9 +106,9 @@ describe('直拍與搖擺', () => {
   for (const scene of SCENES) {
     it(`${scene}：每個伴奏配每個合用節奏，七段都用同一種拍子`, () => {
       const bad = new Set<string>();
-      for (const comp of LIB[scene].comp) LIB[scene].rhythm.filter((r) => r.feel === comp.feel).forEach((rhythm, i) => {
-        const c = { ...choice(scene, { melody: i % 9, second: (i * 2) % 9, form: (i * 4) % 9 }, comp), rhythm };
-        firstSeven(c).forEach((s, k) => scan(c, s, `${comp.id} ${rhythm.id} ${c.form!.id} 第 ${k + 1} 段`).forEach((x) => bad.add(x)));
+      for (const [k, comp] of LIB[scene].comp.entries()) LIB[scene].rhythm.filter((r) => r.feel === comp.feel).forEach((rhythm, i) => {
+        const c = { ...choice(scene, { melody: (i + k) % LIB[scene].melody.length, second: (i * 2) % 9, form: (i * 4) % 9 }, comp), rhythm };
+        firstSeven(c).forEach((s, n) => scan(c, s, `${comp.id} ${rhythm.id} ${c.form!.id} 第 ${n + 1} 段`).forEach((x) => bad.add(x)));
       });
       expect([...bad]).toEqual([]);
     });
@@ -199,8 +199,8 @@ describe('整首', () => {
       expect(new Set(form.secs.map((d) => `${d.chords}${d.bass}${d.drums}`)).size, '編制種類').toBeGreaterThanOrEqual(3);
     });
     it(`${scene}：同樣的選擇每次得到同樣的音，音都落在段落裡`, () => {
-      for (let i = 0; i < 9; i++) {
-        const c = choice(scene, { comp: i, rhythm: i, melody: (i + 3) % 9, second: (i * 2) % 9, form: (i * 4) % 9, ending: (i * 5) % 9 }), s = wholeSong(c);
+      for (let i = 0; i < Math.max(LIB[scene].comp.length, LIB[scene].melody.length); i++) {
+        const c = choice(scene, { comp: i % LIB[scene].comp.length, rhythm: i, melody: (i + 3) % LIB[scene].melody.length, second: (i * 2) % 9, form: (i * 4) % 9, ending: (i * 5) % 9 }), s = wholeSong(c);
         expect(JSON.stringify(s)).toBe(JSON.stringify(wholeSong(structuredClone(c))));
         for (const x of s) { for (const p of x.parts) for (const n of p.notes) { expect(n.t, `${p.lane}`).toBeGreaterThanOrEqual(0); expect(n.d).toBeGreaterThan(0); expect(n.t + n.d).toBeLessThanOrEqual(4 * BAR + 1); } for (const h of x.drums) expect(h.t).toBeLessThan(4 * BAR); }
       }

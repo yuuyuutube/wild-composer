@@ -59,6 +59,10 @@
 - 餐酒館：tumbao 與 montuno（`bs-c-clave`）、藍調 shuffle（`bs-c-shuffle`、`bs-r-shuffle`）、鼓刷畫法（`bs-r-brush`、`bs-r-sparse`）、cáscara（`bs-r-wood`）、martillo（`bs-r-bolero`）、samba 大鼓（`bs-r-samba`）、康加鼓（`bs-r-conga`）、下行低音（`bs-c-descend`）、半音靠近（`bs-m-chrom`）。
 - 音樂祭：gallop（`fs-c-gallop`）的節奏、boogie（`fs-c-boogie`）、double-time（`fs-r-double`）、踏步拍手（`fs-r-stomp`）、大鈸四拍（`fs-r-crash`）。
 - 異世界：太鼓（`is-r-taiko`）、碎拍（`is-r-break`）、電子鼓（`is-r-chip`）、「J-Rock 搶拍」（`is-r-drive`）、多利亞民謠（`is-c-village`）、持續低音（`is-c-float`）、vi–IV–I–V（`is-c-minor`）、順階上行（`is-c-rise`）、副歌開場（`is-f-chorus`）。
+- 2026-12-25 新增的 20 項全部沒有另外查資料，是一般常識與自己的設計：
+  - 餐酒館：samba 低音重心（`bs-c-samba`）、bolero 分工（`bs-c-bolero`）、靈魂爵士低音句（`bs-c-organ`）、三三二分組（`bs-c-even`）、cha-cha 和弦位置（`bs-c-chacha`）、三拍動機（`bs-m-three`）、上行引導音（`bs-m-rise`）、跑動與長音交替（`bs-m-breath`）。
+  - 音樂祭：慢歌鋼琴（`fs-c-ballad`）、十六分切分重刷（`fs-c-sludge`）、十六分清音分解（`fs-c-dusk`）、下行主題（`fs-m-fall`）、四分三連音（`fs-m-triple`）、齊唱（`fs-m-crowd`）。
+  - 異世界：音樂盒（`is-c-box`）、慢速弦樂（`is-c-snow`）、民謠刷法（`is-c-camp`）、號角（`is-m-horn`）、音區對話（`is-m-talk`）、弱拍起句（`is-m-wait`）。
 - 第二段：反行（`bs-s-mirror`、`fs-s-mirror`）、增值（`bs-s-broad`、`fs-s-broad`、`is-s-broad`）、加花（`bs-s-run`、`fs-s-run`）、補空隙（`bs-s-gaps`、`is-s-gaps`）、持續音（`fs-s-pedal`）、頭尾對調（`bs-s-tail`、`is-s-tail`）、長音呼喚（`fs-s-call`、`is-s-call`）。Soundfly 與 Berklee 兩篇都沒有談反行，Soundfly 也沒有談增值。
 - 結尾：除了淡出，九種寫法（齊停、tag、變格終止、全休後終止、尾奏等）都是一般常識與自己的安排。
 

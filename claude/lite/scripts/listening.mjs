@@ -1,4 +1,5 @@
 // Writes the fixed listening pack to ../evaluation/lite/listening: same choices every time, rendered by the real engine in Chrome.
+// --new writes only the cards added after the first nine, to ../evaluation/lite/listening-new.
 // Whole pieces are the original mix. Short comparisons are matched in loudness by gain alone. node scripts/listening.mjs
 import { chromium } from 'playwright';
 import esbuild from 'esbuild';
@@ -8,9 +9,9 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const root = fileURLToPath(new URL('..', import.meta.url)), OUT = resolve(root, '../evaluation/lite/listening'), alias = { '@core': `${root}../01-melody-paint/src`, '@song': `${root}../04-music-collage/src` };
+const root = fileURLToPath(new URL('..', import.meta.url)), NEW = process.argv.includes('--new'), OUT = resolve(root, `../evaluation/lite/listening${NEW ? '-new' : ''}`), alias = { '@core': `${root}../01-melody-paint/src`, '@song': `${root}../04-music-collage/src` };
 const t0 = Date.now(), tmp = mkdtempSync(join(tmpdir(), 'lite-listening-')), base = { bundle: true, alias, nodePaths: [join(root, 'node_modules')], logLevel: 'error' };
-await esbuild.build({ ...base, stdin: { contents: `export * from './src/export/exports'; export { newPiece, choose, pool, preview, songOf, ENGINE } from './src/state/piece'; export { LIB, SCENES, SCENE_NAMES, matOf } from './src/music/lib'; export { NAMES } from './src/music/theory'; export { STEPS } from './src/music/types'; export { decodeWav } from '@core/storage/wav';`, resolveDir: root, loader: 'ts' }, format: 'esm', platform: 'node', outfile: join(tmp, 'lite.mjs') });
+await esbuild.build({ ...base, stdin: { contents: `export * from './src/export/exports'; export { newPiece, choose, choiceOf, keyOf, pool, preview, songOf, ENGINE } from './src/state/piece'; export { basic } from './src/music/render'; export { LIB, SCENES, SCENE_NAMES, matOf } from './src/music/lib'; export { NAMES } from './src/music/theory'; export { STEPS } from './src/music/types'; export { decodeWav } from '@core/storage/wav';`, resolveDir: root, loader: 'ts' }, format: 'esm', platform: 'node', outfile: join(tmp, 'lite.mjs') });
 const L = await import(pathToFileURL(join(tmp, 'lite.mjs')).href);
 const page = (await esbuild.build({ ...base, write: false, format: 'iife', stdin: { resolveDir: root, loader: 'ts', contents: `
 import { renderPlan } from '@song/audio/player'; import { materialize } from '@song/model/materialize'; import { encodeWav } from '@core/storage/wav';
@@ -37,7 +38,7 @@ const keyName = (k) => `${L.NAMES[k.root]} ${k.scale.includes(3) ? '小調' : '�
 const jobs = [];
 const facts = (p, v, x) => ({ scene: p.scene, sceneName: L.SCENE_NAMES[p.scene], pieceId: p.id, engine: p.engine, seed: p.seed, tempoBpm: v.bpm, key: keyName(v.key), bars: v.music.length ? L.songOf({ ...p, ...v }, v.music).sections.reduce((m, s) => m + s.lengthTicks, 0) / 3840 : 0, choices: choices(p, x) });
 const pieces = [];
-for (const scene of L.SCENES) {
+for (const scene of NEW ? [] : L.SCENES) {
   const ps = ROUTES[scene].map((r, i) => build(scene, r, i)), p = ps[0], n = (s) => L.pool(p, s), song = (v, t) => L.songOf({ ...p, ...v, title: t }, v.music);
   ps.forEach((q, i) => { const v = { music: q.music, bpm: q.bpm, key: q.key }, others = ps.length > 2 ? '三條路從伴奏到結尾都不同。' : ''; pieces.push(q); jobs.push({ set: scene === 'fest' ? '音樂祭的三條路' : '完整作品', match: false, items: [{ file: `${scene}/full-${i + 1}`, title: q.title, song: L.projectSong(q), facts: facts(q, v), listen: `${others}聽開場、主題、變化和結尾分不分得清楚；主旋律有沒有被伴奏蓋住；有沒有刺耳或打架的音。`, piece: q }] }); });
   const compare = (set, dir, step, at, listen) => jobs.push({ set, match: true, items: at.map((k, i) => { const m = n(step)[k % n(step).length], v = L.preview(p, step, m.id); return { file: `${scene}/${dir}-${i + 1}`, title: m.name, song: song(v, m.name), facts: facts(p, v, { [step]: m.id }), changed: step, listen: `${m.desc}。${listen}` }; }) });
@@ -46,6 +47,18 @@ for (const scene of L.SCENES) {
   jobs.push({ set: '主旋律與第二段旋律', match: true, items: [{ file: `${scene}/ab-1-first`, title: '主旋律', song: song(v, '主旋律'), facts: facts(p, v), listen: '先聽這一段，再聽第二段。' }, ...[0].map((k, i) => { const m = s2[k], w = L.preview(p, 'second', m.id); return { file: `${scene}/ab-${i + 2}-second`, title: `第二段旋律：${m.name}`, song: song(w, m.name), facts: facts(p, w, { second: m.id }), changed: 'second', listen: `第 1 小節是主旋律的最後一小節，之後是第二段。${m.desc}。聽兩段接得順不順，像不像同一首。` }; })] });
   compare('同一作品，不同安排', 'form', 'form', [0, 3, 6], '每個檔案是四個代表位置各兩小節：開頭、最滿、最空、結尾前。聽編制的差別。');
   compare('同一作品，不同結尾', 'ending', 'ending', scene === 'fest' ? [0, 4, 6] : [0, 3, 5], '前兩小節相同，之後是結尾。聽有沒有結束的感覺，尾音會不會太長或太短。');
+}
+
+/** Each new accompaniment with a fitting rhythm and the scene's first melody; each new melody over the usual and over a new accompaniment; one whole song a scene. */
+const FIT = { bistro: { rhythm: ['samba', 'bolero', 'straightbrush', 'quiet', 'conga'], full: 1 }, fest: { rhythm: ['eight', 'half', 'push'], full: 0 }, isekai: { rhythm: ['half', 'march', 'folk'], full: 1 } };
+if (NEW) for (const scene of L.SCENES) {
+  const lib = L.LIB[scene], pre = lib.rhythm[0].id.slice(0, 5), comps = lib.comp.slice(9), tunes = lib.melody.slice(9), usual = build(scene, { name: '', at: [0, 0, 0, 0, 0, 0] }, 0);
+  const with_ = (x, title) => ['comp', 'rhythm', 'melody'].reduce((p, s) => (x[s] ? L.choose(p, s, x[s], 'keep') : p), { ...usual, title });
+  const one = (p, on) => { const c = L.choiceOf(p), v = { music: on.map((o) => L.basic(c, o, o)), bpm: c.comp.bpm, key: L.keyOf(c) }; return { v, song: L.songOf({ ...p, ...v }, v.music) }; };
+  const k = FIT[scene].full, q = { ...with_({ comp: comps[k].id, rhythm: pre + FIT[scene].rhythm[k], melody: tunes[k].id }, `${L.SCENE_NAMES[scene]}・${comps[k].name}`), updatedAt: WHEN };
+  jobs.push({ set: '新素材的整首', match: false, items: [{ file: `${scene}/full-1`, title: q.title, song: L.projectSong(q), facts: facts(q, { music: q.music, bpm: q.bpm, key: q.key }), listen: '整首會不會太慢或太空；段落分不分得清楚；主旋律有沒有被蓋住。', piece: q }] });
+  jobs.push({ set: '新伴奏', match: true, items: comps.map((m, i) => { const p = with_({ comp: m.id, rhythm: pre + FIT[scene].rhythm[i] }, m.name), { v, song } = one(p, ['A', 'B']); return { file: `${scene}/comp-${i + 1}-${m.id.slice(5)}`, title: m.name, song, facts: facts(p, v), changed: 'comp', listen: `${m.desc}。前四小節配主旋律，後四小節配第二段。聽律動穩不穩、和弦順不順。` }; }) });
+  jobs.push({ set: '新主旋律', match: true, items: tunes.flatMap((m, i) => [[null, 'a'], [i, 'b']].map(([n, x]) => { const p = with_({ ...(n === null ? {} : { comp: comps[n].id, rhythm: pre + FIT[scene].rhythm[n] }), melody: m.id }, m.name), { v, song } = one(p, ['A']); return { file: `${scene}/melody-${i + 1}${x}-${m.id.slice(5)}`, title: `${m.name}（配「${L.matOf(scene, 'comp', p.picks.comp).name}」）`, song, facts: facts(p, v), changed: 'melody', listen: `${m.desc}。聽這一句記不記得住，和伴奏合不合。` }; })) });
 }
 
 // ── render, write, read back ──
@@ -76,7 +89,7 @@ await Promise.all([1, 2, 3, 4, 5, 6].map(work)); await b.close(); srv.close(); r
 const list = [...files].sort(([x], [y]) => x - y).flatMap(([, f]) => f);
 writeFileSync(old, `${JSON.stringify({ app: 'WILD COMPOSER CLAUDE LITE', engine: L.ENGINE, made: new Date().toISOString().slice(0, 10), listened: false, note: '長度、峰值和響度都是從寫出的檔案量的。還沒有人聽過，沒有任何好不好聽的結論。', files: list }, null, 1)}\n`);
 const mm = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
-writeFileSync(join(OUT, 'README.md'), `# CLAUDE LITE 聽測包
+writeFileSync(join(OUT, 'README.md'), `# CLAUDE LITE 聽測包${NEW ? '：新素材' : ''}
 
 **這些檔案還沒有人聽過。** 目前只檢查過長度、峰值、響度和檔案能不能打開，沒有任何關於好不好聽的結論。
 
@@ -92,8 +105,7 @@ writeFileSync(join(OUT, 'README.md'), `# CLAUDE LITE 聽測包
 
 ## 怎麼聽
 
-1. 先聽每個場景的完整作品。
-2. 再聽比較組。同一組只有一個步驟不同，其他選擇都一樣。
+${NEW ? '1. 先聽 \`comp-*\`：每種新伴奏八小節，配合適的節奏和該場景的第一種主旋律。\n2. 再聽 \`melody-*\`：a 配平常的伴奏，b 配新伴奏。最後聽 \`full-1\`。' : '1. 先聽每個場景的完整作品。\n2. 再聽比較組。同一組只有一個步驟不同，其他選擇都一樣。'}
 3. 用同一副耳機或喇叭，音量固定。記下檔名、時間和聽到的問題。
 
 ## 完整作品附的檔案
@@ -106,7 +118,7 @@ ${L.SCENES.map((s) => `### ${L.SCENE_NAMES[s]}\n\n| 檔案 | 內容 | 混音 | �
 
 ## 重做
 
-在 \`lite\` 資料夾執行 \`node scripts/listening.mjs\`。選擇是固定的；素材或引擎改過之後，聲音會跟著改。
+在 \`lite\` 資料夾執行 \`node scripts/listening.mjs${NEW ? ' --new' : ''}\`。選擇是固定的；素材或引擎改過之後，聲音會跟著改。
 `);
 console.log(`${list.length - bad} PASS, ${bad} FAIL, ${(bytes / 1048576).toFixed(0)} MB, ${((Date.now() - t0) / 1000).toFixed(0)} s → ${OUT}`);
 process.exit(bad ? 1 : 0);

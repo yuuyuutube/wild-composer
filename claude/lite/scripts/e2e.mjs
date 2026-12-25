@@ -95,7 +95,7 @@ const TESTS = {
     const ids = () => p.locator('.cards .pick').evaluateAll((l) => l.map((e) => e.dataset.id)); const seen = new Set(await ids());
     await u.hit(p.locator('.keep').nth(0)); const kept = (await ids())[0]; await p.waitForTimeout(150); await u.hit(p.locator('.keep').nth(1)); await p.waitForSelector('.kept >> nth=1');
     let prev = await ids(); for (let i = 0; i < 4; i++) { await u.hit(u.btn('重新抽選')); await p.waitForTimeout(150); const now = await ids(); if (i < 2) now.forEach((x) => seen.add(x)); ok(`重抽 ${i + 1}：三張都換了`, !now.some((x) => prev.includes(x)), now); prev = now; }
-    ok('初始加兩次重抽看得到九種', seen.size === 9, [...seen]);
+    ok('初始加兩次重抽，九張都不同', seen.size === 9, [...seen]);
     await p.waitForTimeout(400); const d = (await db(p)); ok('保留的卡存了實際音符', d.length === 0 || d[0].decks.comp.kept[0].music[0].parts[0].notes.length > 0);
     await u.hit(p.locator('.kept button').first()); await u.sounds(); await u.hit(u.btn('選擇並繼續')); await p.waitForTimeout(400); const x = (await db(p))[0]; ok('重抽後仍可採用保留的卡', x.picks.comp === kept, x.picks); ok('保留的音樂存進作品', x.decks.comp.kept.length === 2 && x.decks.comp.kept[0].music[0].parts[0].notes.length > 3);
     // quick, repeated clicking: only the last one sounds
@@ -143,8 +143,8 @@ const TESTS = {
     for (const [w, h, touch] of [[1280, 800, false], [390, 844, true]]) {
       const u = await person(`lab${w}`, { w, h, touch }), { p } = u; await p.goto(`${URL0}#/lab`); await p.waitForSelector('.row'); ok(`試聽室 ${w}：舊連結會帶到試聽室`, p.url().includes('lab.html'), p.url());
       const names = await p.locator('[role=radio]').allTextContents(); ok(`試聽室 ${w}：只有三個公開場景、六個步驟`, ['餐酒館', '音樂祭', '異世界', '伴奏', '節奏', '主旋律', '第二段旋律', '整首安排', '結尾'].every((n) => names.includes(n)) && !names.some((n) => n.includes('海岸')), names);
-      for (const place of ['餐酒館', '音樂祭', '異世界']) { await u.hit(p.getByRole('radio', { name: place })); for (const st of ['伴奏', '節奏', '主旋律', '第二段旋律', '整首安排', '結尾']) { await u.hit(p.getByRole('radio', { name: st, exact: true })); await p.waitForTimeout(60); const n = await p.locator('.row').count(), over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (n !== 9 || over > 0) ok(`試聽室 ${w}：${place} ${st}`, false, { n, over }); } }
-      ok(`試聽室 ${w}：18 頁各九種、沒有寬度溢出`, true);
+      for (const place of ['餐酒館', '音樂祭', '異世界']) { await u.hit(p.getByRole('radio', { name: place })); for (const st of ['伴奏', '節奏', '主旋律', '第二段旋律', '整首安排', '結尾']) { await u.hit(p.getByRole('radio', { name: st, exact: true })); await p.waitForTimeout(60); const n = await p.locator('.row').count(), over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (n < 9 || over > 0) ok(`試聽室 ${w}：${place} ${st}`, false, { n, over }); } }
+      ok(`試聽室 ${w}：18 頁每頁至少九種、沒有寬度溢出`, true);
       await u.hit(p.locator('.hear').nth(0)); await p.waitForSelector('.row.playing, .row .head'); await u.hit(p.locator('.hear').nth(1)); await p.waitForTimeout(700); ok(`試聽室 ${w}：換一項會停掉前一項`, await p.locator('.row .head').count() === 1); await u.shot('lab');
       const wav = await grab(u, () => u.hit(p.locator('.row').nth(1).getByRole('button', { name: /WAV/ }))); ok(`試聽室 ${w}：WAV 下載得到`, wav.bytes.toString('latin1', 0, 4) === 'RIFF' && wav.bytes.length > 2e5, wav.name);
       ok(`試聽室 ${w}：沒有寫進作品庫`, await p.evaluate(async () => !(await indexedDB.databases()).some((d) => d.name === 'wild-composer-claude-lite-2'))); await u.end();
