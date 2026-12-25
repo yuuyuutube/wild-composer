@@ -8,11 +8,13 @@ import { SCENES, SCENE_NAMES, matOf } from '../music/lib';
 import { STEPS, type SceneId, type Step } from '../music/types';
 import { branch, choose, complete, disturbs, keep, loops, MAX_KEPT, newPiece, nextStep, openDeck, preview, quick, redraw, songOf, type Deck, type Piece, type Preview } from '../state/piece';
 import { listPieces, savePiece } from '../storage/db';
+import { isShare, linkOf } from '../share/link';
+import { visit, type Visit } from '../share/visit';
 import { Icon, Torn, useSound } from './bits';
 import { Card, KeptSlip } from './Card';
 import { Done } from './Done';
 import { StepMark } from './art';
-import { ExportDialog, LaterDialog, WorksDialog } from './Dialogs';
+import { BrokenLink, ExportDialog, LaterDialog, LinkDialog, WorksDialog } from './Dialogs';
 import { Guide, guideSeen } from './Guide';
 
 export const STEP_NAMES: Record<Step, string> = { comp: '伴奏', rhythm: '節奏', melody: '主旋律', second: '第二段旋律', form: '整首安排', ending: '結尾' };
@@ -32,16 +34,19 @@ function tableFor(p: Piece, step: Step): Deck {
   return { ...d, shown: [id, ...d.shown.filter((x) => x !== id).slice(0, 2)] };
 }
 
-export function App() {
-  const [screen, setScreen] = useState<Screen>('home');
+export function App({ first }: { first: Visit | null }) {
+  const [screen, setScreen] = useState<Screen>(first?.piece ? 'done' : 'home');
   const [mode, setMode] = useState<'steps' | 'quick'>('steps');
   const [hover, setHover] = useState<SceneId | null>(null);
-  const [piece, setPiece] = useState<Piece | null>(null);
+  const [piece, setPiece] = useState<Piece | null>(first?.piece ?? null);
+  // a piece that came with a link stays off the shelf until you take it
+  const [guest, setGuest] = useState<{ id: string; hash: string } | null>(first?.piece && !first.mine ? { id: first.piece.id, hash: location.hash } : null);
+  const visiting = !!piece && piece.id === guest?.id;
   const [step, setStep] = useState<Step>('comp');
   const [sel, setSel] = useState<string | null>(null);
-  const [saved, setSaved] = useState<Saved>('none');
+  const [saved, setSaved] = useState<Saved>(first?.mine ? 'ok' : 'none');
   const [works, setWorks] = useState<Piece[]>([]);
-  const [dialog, setDialog] = useState<null | 'works' | 'export' | { later: string }>(null);
+  const [dialog, setDialog] = useState<null | 'works' | 'export' | { later: string } | { link: string } | { broken: 'broken' | 'newer' }>(first?.why ? { broken: first.why } : null);
   const [note, setNote] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [guide, setGuide] = useState(false);
@@ -63,7 +68,7 @@ export function App() {
     q.busy = true;
     void (async () => { try { while (q.p) { const x = q.p; q.p = null; await savePiece(x); } setSaved('ok'); } catch { setSaved('bad'); } finally { q.busy = false; void refresh(); } })();
   }, [refresh]);
-  const put = useCallback((p: Piece, keepIt = true) => { setPiece(p); if (keepIt && Object.keys(p.picks).length) store(p); }, [store]);
+  const put = useCallback((p: Piece, keepIt = true) => { setPiece(p); if (keepIt && p.id !== guest?.id && Object.keys(p.picks).length) store(p); }, [store, guest]);
   const say = (t: string) => { setNote(t); };
   useEffect(() => { if (!note) return; const t = setTimeout(() => setNote(null), 4200); return () => clearTimeout(t); }, [note]);
   useEffect(() => { if (snd.failed) say('瀏覽器沒有放行聲音，再按一次試聽。'); }, [snd.failed]);
@@ -81,7 +86,7 @@ export function App() {
     v.want = { ...v.want, open: screen === 'scenes' ? null : scene, hover, on: [...on], steps: screen === 'home' ? 5 : screen === 'done' ? 6 : doneCount, whole: screen === 'done', endFrom };
   }, [screen, scene, hover, piece, step, sel, snd.key, snd.ended, doneCount]);
   useEffect(() => {
-    const fit = () => { const v = view.current, c = canvas.current; if (!v || !c) return; const s = sheet.current?.getBoundingClientRect(), phone = innerWidth < 700; const h = s && phone && screen !== 'scenes' ? s.top + 16 : innerHeight; c.style.height = `${Math.round(h)}px`; v.want = { ...v.want, top: phone ? 48 : 60, bottom: phone && s && screen !== 'scenes' ? 18 : s && screen !== 'home' ? Math.max(0, innerHeight - s.top) : screen === 'home' ? 150 : 0 }; };
+    const fit = () => { const v = view.current, c = canvas.current; if (!v || !c) return; const el = sheet.current, phone = innerWidth < 700; /* its height, not its place: it is still rising when this runs */ const s = el && { top: innerHeight - el.offsetHeight }; const h = s && phone && screen !== 'scenes' ? s.top + 16 : innerHeight; c.style.height = `${Math.round(h)}px`; v.want = { ...v.want, top: phone ? 48 : 60, bottom: phone && s && screen !== 'scenes' ? 18 : s && screen !== 'home' ? Math.max(0, innerHeight - s.top) : screen === 'home' ? 150 : 0 }; };
     fit(); const ro = new ResizeObserver(fit); if (sheet.current) ro.observe(sheet.current); addEventListener('resize', fit); return () => { ro.disconnect(); removeEventListener('resize', fit); };
   }, [screen, step, piece?.id]);
   useEffect(() => { view.current?.settle(); }, []);
@@ -108,7 +113,25 @@ export function App() {
     return false;
   }, [screen, step, piece, dialog]);
   const backRef = useRef(back); backRef.current = back;
-  useEffect(() => { history.replaceState({ l: 0 }, ''); history.pushState({ l: 1 }, ''); const f = () => { if (backRef.current()) history.pushState({ l: 1 }, ''); }; addEventListener('popstate', f); return () => removeEventListener('popstate', f); }, []);
+  useEffect(() => { const here = location.href; history.replaceState({ l: 0 }, '', location.pathname + location.search); history.pushState({ l: 1 }, '', here); const f = () => { if (backRef.current()) history.pushState({ l: 1 }, ''); }; addEventListener('popstate', f); return () => removeEventListener('popstate', f); }, []);
+
+  // ── links ──
+  const arrive = (v: Visit, hash: string) => {
+    if (!v.piece) { setDialog({ broken: v.why! }); return; }
+    setDialog(null); setGuide(false); setPiece(v.piece); setGuest(v.mine ? null : { id: v.piece.id, hash }); setSaved(v.mine ? 'ok' : 'none'); go('done');
+  };
+  const arriveRef = useRef(arrive); arriveRef.current = arrive;
+  // a second link opened in the same tab only changes the part behind the #
+  useEffect(() => { const f = (e: HashChangeEvent) => { const h = new URL(e.newURL).hash; if (isShare(h)) void visit(h).then((v) => arriveRef.current(v, h)); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
+  // the address belongs to the shared piece only while you are with it
+  const address = visiting && screen !== 'home' && screen !== 'scenes' ? guest!.hash : '';
+  useEffect(() => { if (location.hash !== address && (address || isShare(location.hash))) history.replaceState(history.state, '', location.pathname + location.search + address); }, [address, piece?.id, dialog]);
+  const take = () => { if (!piece) return; setGuest(null); store({ ...piece, updatedAt: Date.now() }); say('收進作品了。'); };
+  const share = async (link: string) => {
+    const touch = matchMedia('(pointer: coarse)').matches;
+    if (touch && navigator.share) { try { await navigator.share({ title: piece?.title, url: link }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(link); say('連結複製好了。'); } catch { setDialog({ link }); }
+  };
 
   // ── one step ──
   const ids = table ? [...new Set([...table.shown, ...table.kept.map((k) => k.id)])] : [];
@@ -141,7 +164,7 @@ export function App() {
     let p = choose({ ...base, decks: { ...base.decks, [step]: table } }, step, id, later);
     if (!p.decks[step]) p = { ...p, decks: { ...p.decks, [step]: table } };
     put(p);
-    if (was && !same) say(`原本的作品保留著，這次改成「${p.title}」。`);
+    if (was && !same) say(visiting ? `改成「${p.title}」，存在你的作品裡。` : `原本的作品保留著，這次改成「${p.title}」。`);
     const nx = nextStep(p);
     if (!nx && p.music) { if (same && step !== 'ending') openStep(p, STEPS[STEPS.indexOf(step) + 1]); else go('done'); } else openStep(p, same ? STEPS[STEPS.indexOf(step) + 1] ?? nx! : nx!);
   };
@@ -206,11 +229,13 @@ export function App() {
           </div>
         </section>
       )}
-      {screen === 'done' && piece?.music && <Done sheet={sheet as never} piece={piece} names={STEP_NAMES} onTitle={(t) => put({ ...piece, title: t, updatedAt: Date.now() })} onStep={(s) => openStep(piece, s)} onExport={() => { sound.stop(); setDialog('export'); }} />}
+      {screen === 'done' && piece?.music && <Done key={piece.id} sheet={sheet as never} piece={piece} names={STEP_NAMES} visiting={visiting} onTake={take} onShare={share} link={() => linkOf(piece, location.href)} onTitle={(t) => put({ ...piece, title: t, updatedAt: Date.now() })} onStep={(s) => openStep(piece, s)} onExport={() => { sound.stop(); setDialog('export'); }} />}
 
       {dialog === 'works' && <WorksDialog works={works} current={piece?.id} onOpen={open} onClose={() => setDialog(null)} onChange={refresh} say={say} onGone={(id) => { if (piece?.id === id) { setPiece(null); go('home'); } }} />}
       {dialog === 'export' && piece && <ExportDialog piece={piece} onClose={() => setDialog(null)} say={say} />}
-      {dialog && typeof dialog === 'object' && piece && <LaterDialog step={step} names={STEP_NAMES} piece={piece} id={dialog.later} onKeep={() => settle(dialog.later, 'keep')} onClear={() => settle(dialog.later, 'clear')} onClose={() => setDialog(null)} />}
+      {dialog && typeof dialog === 'object' && 'link' in dialog && <LinkDialog link={dialog.link} onClose={() => setDialog(null)} />}
+      {dialog && typeof dialog === 'object' && 'broken' in dialog && <BrokenLink why={dialog.broken} onClose={() => setDialog(null)} />}
+      {dialog && typeof dialog === 'object' && 'later' in dialog && piece && <LaterDialog visiting={visiting} step={step} names={STEP_NAMES} piece={piece} id={dialog.later} onKeep={() => settle(dialog.later, 'keep')} onClear={() => settle(dialog.later, 'clear')} onClose={() => setDialog(null)} />}
       {guide && <Guide onClose={() => setGuide(false)} screen={screen} toStep={() => { if (screen === 'step') return; const p = newPiece('bistro', 11); p.title = nameNew('bistro', works); setPiece(p); openStep(p, 'comp'); }} />}
       <p class={`note${note ? ' on' : ''}`} role="status" aria-live="polite">{note}</p>
     </main>

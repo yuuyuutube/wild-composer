@@ -56,6 +56,40 @@ const TESTS = {
     await u.hit(u.btn('停止播放')); await p.waitForTimeout(150); ok(`${n}：停止後回到 00:00`, await p.locator('[data-now]').textContent() === '00:00');
     await u.hit(u.btn('匯出到其他工具')); await p.waitForTimeout(300); await u.shot('6-export'); await u.fits('匯出'); await u.end();
   }])),
+  // one person sends, another opens: two separate browsers with nothing in common but the address
+  ...Object.fromEntries([['desk', { w: 1280, h: 800 }, 0], ['phone', { w: 390, h: 844, touch: true }, 1], ['tablet', { w: 820, h: 1180, touch: true }, 2], ['small', { w: 360, h: 640, touch: true }, 2]].map(([n, o, sc]) => [`share-${n}`, async () => {
+    const a = await person(`share-${n}`, { ...o, seed: 90 + sc }), t = `分享 ${n}`;
+    await a.c.grantPermissions(['clipboard-read', 'clipboard-write']); await a.p.addInitScript(() => { navigator.share = async (d) => { window.__shared = d; }; });
+    await a.open(); await a.hit(a.btn('隨機產生一首')); await a.p.waitForTimeout(500); await a.hit(a.p.locator('.panels button').nth(sc)); await a.p.waitForSelector('.done');
+    await a.p.locator('.title input').fill('雨天的 <b>曲子</b>'); await a.p.keyboard.press('Enter'); await a.p.waitForTimeout(1200); await a.shot('1-own'); await a.fits('完成頁'); await a.small('完成頁');
+    await a.hit(a.btn('分享')); await a.p.waitForTimeout(200); const got = await a.p.evaluate(async (touch) => (touch ? window.__shared?.url : navigator.clipboard.readText()), !!o.touch);
+    ok(`${t}：連結短、指向場景頁`, got?.startsWith(`${URL0}${['bistro', 'fest', 'isekai'][sc]}/#p=1.`) && got.length < 200, got); const sent = (await db(a.p))[0];
+    if (!o.touch) ok(`${t}：有說已複製`, await a.p.locator('.note.on').textContent() === '連結複製好了。');
+    const b = await person(`share-${n}-friend`, o), { p } = b; await p.goto(got); await p.waitForSelector('.done'); await p.waitForTimeout(1500); await b.shot('2-friend'); await b.fits('朋友的畫面'); await b.small('朋友的畫面');
+    ok(`${t}：名稱原樣顯示`, await p.locator('.theirs').textContent() === '雨天的 <b>曲子</b>'); ok(`${t}：樂手沒有被面板遮住`, !o.touch || o.w > 699 || await p.evaluate(() => Math.abs(document.querySelector('.scene').getBoundingClientRect().bottom - 16 - document.querySelector('.sheet').getBoundingClientRect().top) < 2)); ok(`${t}：沒有自己播放`, await b.silent()); ok(`${t}：沒有偷放進作品`, (await db(p)).length === 0);
+    await b.hit(b.btn('播放整首')); await b.sounds(); await p.waitForTimeout(700); ok(`${t}：聽得到，時間在走`, await p.evaluate(() => window.__player.position() > 0)); await b.hit(b.btn('停止播放'));
+    await p.reload(); await p.waitForSelector('.theirs'); ok(`${t}：重新整理還在`, true);
+    await b.hit(b.btn('改編')); await p.waitForTimeout(350); await b.shot('3-swap'); await b.fits('改編');
+    await b.hit(p.locator('.swap button').nth(1)); await p.waitForTimeout(200); await b.hit(b.btn('重新抽選')); await p.waitForTimeout(300); await b.hit(p.locator('.cards .pick').nth(1)); await b.sounds(); ok(`${t}：抽卡試聽不算收下`, (await db(p)).length === 0);
+    await b.hit(b.btn('選擇並繼續')); await p.waitForSelector('.dialog'); await b.hit(p.locator('.choice').nth(0)); await p.waitForTimeout(700); let l = await db(p); ok(`${t}：改編存成自己的一份`, l.length === 1 && l[0].title === '雨天的 <b>曲子</b>（改 1）' && l[0].picks.rhythm !== sent.picks.rhythm && l[0].picks.melody === sent.picks.melody, l.map((x) => x.title)); ok(`${t}：改編後網址不再是朋友的`, !p.url().includes('#'), p.url());
+    await p.goto('about:blank'); await p.goto(got); await b.hit(b.btn('收進作品')); await p.waitForTimeout(500); l = await db(p); const kept = l.find((x) => x.title === sent.title); ok(`${t}：收進作品，音符一個不差`, l.length === 2 && same(kept?.music, sent.music), l.length); ok(`${t}：收下後可以改名、匯出、再分享`, await p.locator('.title input').count() === 1 && await b.btn('匯出到其他工具').isVisible() && await b.btn('分享').isVisible()); await b.shot('4-kept');
+    await p.goto('about:blank'); await p.goto(got); await p.waitForSelector('.done'); await p.waitForTimeout(400); ok(`${t}：再開一次就是作品裡那一份，不會重複`, await p.locator('.title input').count() === 1 && (await db(p)).length === 2);
+    await a.end(); await b.end();
+  }])),
+  'share-edges': async () => {
+    const LINKS = JSON.parse(readFileSync(join(root, 'tests/fixtures/links.json'), 'utf8')), u = await person('share-edges', { seed: 60 }), { p } = u;
+    await p.goto(`${URL0}#${LINKS[0]}`); await p.waitForSelector('.theirs'); ok('從首頁網址也打得開', true); await p.goBack(); await p.waitForSelector('.gate'); ok('上一頁回到首頁，網址清乾淨', !p.url().includes('#'), p.url()); await p.waitForTimeout(300); ok('回首頁後不會又跳回來', await p.locator('.gate').count() === 1);
+    await p.evaluate((h) => { location.hash = h; }, LINKS[20]); await p.waitForSelector('.theirs'); await p.waitForTimeout(400); ok('同一個分頁再開一個連結', await p.locator('.theirs').count() === 1 && p.url().endsWith(LINKS[20]), p.url());
+    await p.evaluate((h) => { location.hash = h; }, LINKS[41]); await p.waitForTimeout(700); ok('聽著一首又開另一首，會換過去', await p.locator('.theirs').count() === 1 && p.url().endsWith(LINKS[41]) && await p.locator('main').getAttribute('data-scene') === LINKS[41].split('.')[1], p.url());
+    await p.goto('about:blank'); await p.goto(`${URL0}bistro/#${LINKS[0].slice(0, 50)}`); await p.waitForSelector('.dialog'); await p.waitForTimeout(400); await u.shot('broken'); ok('少一段的連結會說明', (await p.locator('.dialog').textContent()).includes('請對方再傳一次')); await p.keyboard.press('Escape'); ok('關掉後是正常的首頁', await p.locator('.gate').count() === 1 && await p.locator('.dialog').count() === 0);
+    // from a place's own page the rest of the site still works, and a piece from an older engine carries its notes
+    await u.hit(u.btn('隨機產生一首')); await p.waitForTimeout(500); await u.hit(p.locator('.panels button').nth(1)); await p.waitForSelector('main[data-saved="ok"] .done');
+    await p.evaluate(() => new Promise((done, no) => { setTimeout(() => no(new Error('db')), 5000); const r = indexedDB.open('wild-composer-claude-lite-2'); r.onsuccess = () => { const t = r.result.transaction('pieces', 'readwrite'), s = t.objectStore('pieces'); s.getAll().onsuccess = (e) => { const x = e.target.result[0]; x.engine = 'lite-1.9'; x.music[0].parts[0].notes[0].v = 0.4321; s.put(x); }; t.oncomplete = () => { r.result.close(); done(); }; }; }));
+    await p.evaluate(() => { navigator.clipboard.writeText = async () => { throw new Error('no'); }; }); await p.reload(); await p.waitForSelector('.gate'); await p.evaluate(() => { navigator.clipboard.writeText = async () => { throw new Error('no'); }; });
+    await u.hit(u.btn('作品')); await u.hit(p.locator('.work').first()); await p.waitForSelector('.done'); await p.waitForTimeout(500); await u.hit(u.btn('分享')); await p.waitForSelector('.address'); await p.waitForTimeout(300); await u.shot('address'); const long = await p.locator('.address').inputValue(); ok('不能複製時，直接給連結', long.includes('/fest/#n=1.'), long.slice(0, 90));
+    ok('連結已經選取', await p.evaluate(() => { const i = document.querySelector('.address'); return document.activeElement === i && i.selectionEnd - i.selectionStart === i.value.length; }));
+    const was = (await db(p))[0], v = await person('share-long', {}); await v.p.goto(long); await v.hit(v.btn('收進作品')); await v.p.waitForTimeout(500); ok('舊引擎的作品，音符照原樣送到', same((await db(v.p))[0].music, was.music)); await v.end(); await u.end();
+  },
   cards: async () => {
     const u = await person('cards', {}), { p } = u; await u.open(); await u.place(0);
     const ids = () => p.locator('.cards .pick').evaluateAll((l) => l.map((e) => e.dataset.id)); const seen = new Set(await ids());
@@ -122,6 +156,6 @@ const TESTS = {
   },
 };
 const run = Object.entries(TESTS).filter(([n]) => !only || only.split(',').includes(n));
-const queue = [...run]; await Promise.all(Array.from({ length: 5 }, async () => { for (let x; (x = queue.shift());) { try { await x[1](); } catch (e) { ok(`${x[0]} 跑完`, false, e.message.split('\n')[0]); } } }));
+const queue = [...run]; await Promise.all(Array.from({ length: 5 }, async () => { for (let x; (x = queue.shift());) { try { await x[1](); } catch (e) { ok(`${x[0]} 跑完`, false, `${e.message.split('\n').slice(0, 3).join(' ')} ${/e2e\.mjs:\d+:\d+/.exec(e.stack ?? '')?.[0] ?? ''}`); } } }));
 console.log(lines.filter((l) => process.env.ALL || l.startsWith('FAIL')).join('\n')); console.log(`\n${pass} PASS  ${fail} FAIL`);
 await browser.close(); srv.close(); process.exit(fail ? 1 : 0);

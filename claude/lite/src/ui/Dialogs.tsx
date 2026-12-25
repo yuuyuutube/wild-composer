@@ -11,7 +11,7 @@ import { Notes } from './art';
 export function save(name: string, mime: string, data: BlobPart) { const u = URL.createObjectURL(new Blob([data], { type: mime })), a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000); }
 const give = (f: X.ExportFile) => save(f.name, f.mime, (f.bytes ?? f.text) as BlobPart);
 
-export function LaterDialog({ step, names, piece, id, onKeep, onClear, onClose }: { step: Step; names: Record<Step, string>; piece: Piece; id: string; onKeep: () => void; onClear: () => void; onClose: () => void }) {
+export function LaterDialog({ step, names, piece, id, visiting, onKeep, onClear, onClose }: { step: Step; names: Record<Step, string>; piece: Piece; id: string; visiting: boolean; onKeep: () => void; onClear: () => void; onClose: () => void }) {
   const later = STEPS.slice(STEPS.indexOf(step) + 1).filter((s) => piece.picks[s]);
   const lost = useMemo(() => { const p = choose(piece, step, id, 'keep'); return later.filter((s) => !p.picks[s]); }, []);
   const stay = later.filter((s) => !lost.includes(s));
@@ -22,9 +22,17 @@ export function LaterDialog({ step, names, piece, id, onKeep, onClear, onClose }
         <button class="choice" data-first onClick={onKeep}><b>沿用後面的選擇</b><small>{stay.length ? `${stay.map((s) => names[s]).join('、')}會配合新的${names[step]}重新產生。` : ''}{lost.length ? `${lost.map((s) => names[s]).join('、')}不合，需要重選。` : ''}</small></button>
         <button class="choice" onClick={onClear}><b>後面重新選</b><small>從下一步開始，看新的候選。</small></button>
       </div>
-      {complete(piece) && <p class="quiet">原本的作品會保留，改過的另存一份。</p>}
+      {complete(piece) && <p class="quiet">{visiting ? '改過的會存成你的作品。' : '原本的作品會保留，改過的另存一份。'}</p>}
     </Dialog>
   );
+}
+
+/** Only when the browser neither shares nor copies: the address itself, already selected. */
+export function LinkDialog({ link, onClose }: { link: string; onClose: () => void }) {
+  return <Dialog title="分享" onClose={onClose}><p>長按或複製這個連結。</p><input class="address" data-first readOnly value={link} aria-label="連結" onFocus={(e) => (e.target as HTMLInputElement).select()} /></Dialog>;
+}
+export function BrokenLink({ why, onClose }: { why: 'broken' | 'newer'; onClose: () => void }) {
+  return <Dialog title="連結打不開" onClose={onClose}><p>{why === 'newer' ? '這首是用比較新的版本做的。過十分鐘再打開一次連結。' : '可能少複製了一段。請對方再傳一次。'}</p></Dialog>;
 }
 
 const day = (t: number) => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };

@@ -17,6 +17,7 @@
 | `npm run receivers` | 把匯出的檔案實際匯入 01–05 |
 | `npm run listening` | 產生聽測包到 `../evaluation/lite/listening/` |
 | `node scripts/brand.mjs` | 重畫 favicon、apple-touch-icon、分享圖 |
+| `node scripts/brand-places.mjs` | 重畫三個場景的連結預覽圖 |
 | `node scripts/shot-scene.mjs <場景> <資料夾>` | 不開網站，只看場景插畫 |
 
 ## 結構
@@ -32,6 +33,8 @@
 | `src/state/piece.ts` | 作品、抽卡、保留、修改與版本 |
 | `src/scene/` | 插畫。只讀 `Stage`（音訊時鐘換算出的狀態），不碰聲音 |
 | `src/export/` | 八種匯出與備份讀取 |
+| `src/share/` | 作品 ↔ 分享連結，以及打開連結 |
+| `scripts/places.mjs` | 打包後產生 `bistro/`、`fest/`、`isekai/` 三個預覽頁 |
 | `src/lab/` | 素材試聽室 |
 
 共用 `../01-melody-paint/src`（`@core`）與 `../04-music-collage/src`（`@song`）的程式，沒有修改它們，也不需要其他網站在線上。詳見 `docs/REUSE.md`。
@@ -43,6 +46,14 @@
 - 完成的作品不會被改寫，任何更動都另存新版本。
 - 資料庫 `wild-composer-claude-lite-2` 只屬於這個網站。
 - 聲音全部是合成的。
+
+## 分享連結
+
+- 不存資料，作品全部在網址 `#` 後面，不會送到伺服器。朋友打開後先是訪客狀態，按「收進作品」或改編才會存。
+- 平常用短連結 `#p=`：場景、種子、移調、六張卡的代號、名稱、檢查碼。打開時重新算出音符，和檢查碼不符就不播。
+- 選擇算不出原本的音符時（例如舊引擎的作品），自動改用 `#n=`，把音符壓縮放進網址。
+- **連結送出後收不回來，第 1 版的意思不能改。** `lite-2.0` 的素材與作曲規則已經凍結；要改就保留舊的給第 1 版用，新的用第 2 版。`tests/fixtures/links.json` 的連結必須永遠打得開，不可以為了讓測試通過而重新產生。
+- 音色不在連結裡。改了合成音色，舊連結聽起來會跟著變。
 
 ## 文件
 

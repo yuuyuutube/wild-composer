@@ -8,12 +8,17 @@ import { barsOf, songOf, type Piece } from '../state/piece';
 import { Icon, Torn, mmss, useFrame, useSound } from './bits';
 import { StepMark } from './art';
 
-export function Done({ sheet, piece, names, onTitle, onStep, onExport }: { sheet: Ref<HTMLElement>; piece: Piece; names: Record<Step, string>; onTitle: (t: string) => void; onStep: (s: Step) => void; onExport: () => void }) {
+const ShareMark = () => <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.200 10.800 15.600 6.900M8.200 13.200l7.400 3.900" /><circle cx="6" cy="12" r="2.500" /><circle cx="17.800" cy="5.800" r="2.500" /><circle cx="17.800" cy="18.200" r="2.500" /></svg>;
+
+export function Done({ sheet, piece, names, visiting, link, onTake, onShare, onTitle, onStep, onExport }: { sheet: Ref<HTMLElement>; piece: Piece; names: Record<Step, string>; /** it came with a link and is not on the shelf */ visiting: boolean; link: () => Promise<string>; onTake: () => void; onShare: (link: string) => void; onTitle: (t: string) => void; onStep: (s: Step) => void; onExport: () => void }) {
   const snd = useSound(), music = piece.music!;
   const [edit, setEdit] = useState(false), [title, setTitle] = useState(piece.title);
   const track = useRef<HTMLDivElement>(null), fill = useRef<HTMLSpanElement>(null), now = useRef<HTMLSpanElement>(null);
   const [part, setPart] = useState(0);
   useEffect(() => setTitle(piece.title), [piece.id]);
+  // made beforehand: Safari only shares or copies directly inside the tap
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => { let on = true; setUrl(null); void link().then((u) => on && setUrl(u)).catch((e) => console.error(e)); return () => { on = false; }; }, [piece.id, piece.title, piece.music]);
   const secs = useMemo(() => { let at = 0; return music.map((s) => { const start = at; at += barsOf(s) * BAR; return { name: s.name, start, len: barsOf(s) * BAR, w: s.parts.reduce((m, p) => m + p.notes.length * (p.role === 'harmony' ? 0.35 : 1), 0) + s.drums.length * 0.6 }; }); }, [music]);
   const len = secs[secs.length - 1].start + secs[secs.length - 1].len, sec = (t: number) => (t / 960) * (60 / piece.bpm), max = Math.max(...secs.map((s) => s.w));
   const at = () => (snd.key === 'whole' || snd.key === null ? (snd.ended ? len : sound.position()) : 0);
@@ -45,9 +50,10 @@ export function Done({ sheet, piece, names, onTitle, onStep, onExport }: { sheet
         <div class="parts" role="group" aria-label="從段落開始聽">{secs.map((s, i) => <button key={i} class={i === part && (on || snd.ended) ? 'now' : ''} onClick={() => jump(s.start)}>{s.name}</button>)}</div>
       </div>
       <div class="own">
-        <label class="title"><span class="vh">作品名稱</span><input value={title} maxLength={40} placeholder="作品名稱" onInput={(e) => setTitle((e.target as HTMLInputElement).value)} onBlur={() => { const t = title.trim() || piece.title; setTitle(t); if (t !== piece.title) onTitle(t); }} onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }} /><Icon name="pencil" size={17} /></label>
-        <button class="line" aria-expanded={edit} onClick={() => setEdit(!edit)}>修改作品</button>
-        <button class="line" data-guide="export" onClick={onExport}>匯出到其他工具</button>
+        {visiting ? <p class="title theirs">{piece.title || '未命名'}</p> : <label class="title"><span class="vh">作品名稱</span><input value={title} maxLength={40} placeholder="作品名稱" onInput={(e) => setTitle((e.target as HTMLInputElement).value)} onBlur={() => { const t = title.trim() || piece.title; setTitle(t); if (t !== piece.title) onTitle(t); }} onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }} /><Icon name="pencil" size={17} /></label>}
+        {visiting ? <button class="line share" onClick={onTake}><Icon name="folder" size={19} />收進作品</button> : <button class="line share" disabled={!url} onClick={() => url && onShare(url)}><ShareMark />分享</button>}
+        <button class="line" aria-expanded={edit} onClick={() => setEdit(!edit)}>{visiting ? '改編' : '修改作品'}</button>
+        {!visiting && <button class="line" data-guide="export" onClick={onExport}>匯出到其他工具</button>}
       </div>
       {edit && <div class="swap" role="group" aria-label="選擇要改的部分">{STEPS.map((s) => <button key={s} onClick={() => onStep(s)}><StepMark step={s} /><span><b>{names[s]}</b><small>{matOf(piece.scene, s, piece.picks[s]!).name}</small></span></button>)}</div>}
     </section>

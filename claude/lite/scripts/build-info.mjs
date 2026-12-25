@@ -17,7 +17,7 @@ function hashOf(dir) {
   return { sha256: h.digest('hex'), files: files.length };
 }
 const git = (...a) => { try { return execFileSync('git', a, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return null; } };
-const state = git('status', '--porcelain', '--', ...Object.values(FOLDERS), ...['package.json', 'package-lock.json', 'vite.config.ts', 'index.html', 'lab.html', 'public'].map((f) => join(root, f)));
+const state = git('status', '--porcelain', '--', ...Object.values(FOLDERS), ...['package.json', 'package-lock.json', 'vite.config.ts', 'index.html', 'lab.html', 'public', 'scripts/places.mjs'].map((f) => join(root, f)));
 const info = {
   app: 'WILD COMPOSER CLAUDE LITE',
   engine: /export const ENGINE = '([^']+)'/.exec(readFileSync(join(root, 'src/state/piece.ts'), 'utf8'))?.[1] ?? null,

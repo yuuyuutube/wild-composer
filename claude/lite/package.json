@@ -7,7 +7,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "dev": "vite --port 5240 --strictPort",
-    "build": "tsc --noEmit && vite build && node scripts/build-info.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/places.mjs && node scripts/build-info.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "e2e": "node scripts/e2e.mjs",
